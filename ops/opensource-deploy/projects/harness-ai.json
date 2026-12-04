@@ -1,0 +1,28 @@
+{
+ "id": "harness-ai",
+ "name": "harness · 深度竞品调研",
+ "subtitle": "GitHub 高星 harness / agent 框架 / 编排运行时 / 沙箱 / 平台 / 协议的系统性竞品调研与 AIHub 战略含义。",
+ "summary": "从模型可插拔、工具协议、权限安全、并发调度、状态记忆、可观测与企业部署等维度比较 harness 生态；覆盖 coding agent、通用 agent 框架、运行时、平台与协议，给出 adopt/partner/build/compete 建议。",
+ "tags": [
+  "harness",
+  "竞品调研",
+  "coding agent",
+  "agent 框架",
+  "编排运行时",
+  "MCP",
+  "沙箱"
+ ],
+ "group": "ai-harness",
+ "tagline": "harness 生态全景与架构竞争分析",
+ "highlights": [
+  "高星项目证据矩阵",
+  "Top harness 架构深拆",
+  "AIHub 适配层与差异化"
+ ],
+ "links": [
+  {
+   "label": "阅读 harness 调研",
+   "href": "./ai/harness/index.html"
+  }
+ ]
+}

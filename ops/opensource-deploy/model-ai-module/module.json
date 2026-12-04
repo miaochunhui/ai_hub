@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "id": "model-ai",
+ "owner": "opensource-site",
+ "version": "2026-12-04.1",
+ "pages": [
+  {
+   "path": "ai/model/index.html",
+   "source": "../../../docs/opensource/ai/model/index.html"
+  }
+ ],
+ "registry": {
+  "name": "model · 网关 / 推理 / 生态调研",
+  "subtitle": "模型网关、路由器、推理运行时、模型仓库、评测与许可生态的深度竞品调研。",
+  "summary": "比较统一协议、多模型路由与回退、成本治理、推理部署、模型目录/能力发现、评测闭环与许可证/合规，为 AIHub 的模型独立层与接口标准提供证据。",
+  "tags": [
+   "model",
+   "LLM gateway",
+   "模型路由",
+   "推理引擎",
+   "模型生态",
+   "评测",
+   "许可证"
+  ],
+  "group": "model",
+  "tagline": "模型网关、推理与模型生态全景",
+  "highlights": [
+   "网关/路由/推理/生态四层矩阵",
+   "模型独立性与接口标准",
+   "许可、合规与部署建议"
+  ],
+  "links": [
+   {
+    "label": "阅读 model 调研",
+    "href": "./ai/model/index.html"
+   }
+  ]
+ }
+}

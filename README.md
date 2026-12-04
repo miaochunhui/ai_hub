@@ -1,93 +1,141 @@
-# ai_hub
+# AIHub（ai_hub）
 
+**定位**：本仓库是 AIHub 计划与其 model×harness 生态研究的公开资料与页面工程仓，包含三份长篇中文研究报告、一个零依赖的确定性静态页生成器，以及面向公开站点发布系统的页面元数据。AIHub 在材料中被定义为一个独立第三方的 model×harness 评测与治理控制面（能力护照、条件组合评测、审计证据、主权部署，以及受测矩阵与合同 SLA 内的可验证替换、导出和回滚）；**本仓库不包含 AIHub 产品实现、在线服务、SDK、模型权重或生产部署**。文中的路线图、市场、客户、价格与财务数字均为规划假设，不构成承诺、报价或投资建议。
 
+**关键词**：AIHub、model×harness、模型×运行框架、模型网关、模型路由、推理引擎、智能体运行框架（harness）、编码 Agent、沙箱、评测治理、能力护照、模型许可合规、数据主权、私有化部署、开源生态调研、竞品分析、商业计划；English: AIHub, model×harness, LLM gateway, model router, inference serving, agent harness, coding agent, sandbox, evaluation and governance, capability passport, licensing compliance, sovereign deployment, open-source ecosystem research, competitive analysis, business plan.
 
-## Getting started
+## 三页
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+表 1：三页内容与生成结果（口径：文件、章节与表数按 2026-12-04 仓库内容统计；三页 front matter 的 asof 均为 2026-12-04）
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+| 页面 | Markdown 唯一源 | 生成结果 | 内容与规模 |
+| --- | --- | --- | --- |
+| AIHub 商业计划 | `ops/opensource-deploy/ai-content/aihub.md` | `docs/opensource/aihub/index.html` | 独立第三方 model×harness 评测与治理控制面的商业与技术计划：定位与边界、参考架构、产品矩阵与版本门、客群（toG/toM/toB/toC）、竞品、定价与单位经济、GTM、开源与许可策略、合规与数据主权、组织与财务情景、风险与退出；16 个章节、34 张命名表 |
+| harness 深度调研 | `ops/opensource-deploy/ai-content/harness.md` | `docs/opensource/ai/harness/index.html` | 60 个去重开源项目矩阵与分层对比：编码 Agent CLI/IDE、通用框架、平台、编排、沙箱、协议、观测评测、模型接入数据面；12 个架构深拆、评测证据与可复现性、商业化与许可、安全供应链、AIHub 的 build/partner/integrate/compete 与适配器策略；8 个章节、18 张命名表 |
+| model 深度调研 | `ops/opensource-deploy/ai-content/model.md` | `docs/opensource/ai/model/index.html` | 61 个去重项目：模型网关与路由、推理引擎与 serving、集群编排与 KV、模型仓库与制品格式、SDK 兼容层、评测与可观测、embedding/rerank、开源与国产模型生态；协议兼容矩阵、路由与成本、推理部署与显存、权重许可与供应链、市场与资本、AIHub 标准建议；13 个章节、28 张命名表 |
 
-## Add your files
+三页为自包含静态 HTML（内联 CSS、无 JavaScript、无外部资源依赖），支持相互跳转与 h2 目录；表格按编号命名并带口径说明。页面中的“未核验”和首轮失败记录是被保留的内容，不是待删除的噪声。
 
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+## 目录结构
 
+```text
+.
+├── README.md                      # 本文件
+├── DEPLOYMENT.md                  # 发布契约：生成页、站点壳页、模块与 registry 约束
+├── ops/opensource-deploy/
+│   ├── gen_ai_pages.py            # 确定性页面生成器（仅 Python 标准库）
+│   ├── ai-content/
+│   │   ├── aihub.md               # AIHub 商业计划源
+│   │   ├── harness.md             # harness 调研源
+│   │   └── model.md               # model 调研源
+│   ├── projects/                  # 三个项目卡片元数据（registry fragment 同源字段）
+│   │   ├── harness-ai.json
+│   │   ├── model-ai.json
+│   │   └── harness-multilayer.json
+│   ├── harness-ai-module/module.json
+│   ├── model-ai-module/module.json
+│   └── harness-multilayer-module/module.json
+└── docs/opensource/
+    ├── aihub/index.html           # 生成页：AIHub 商业计划
+    ├── ai/harness/index.html      # 生成页：harness 调研
+    ├── ai/model/index.html        # 生成页：model 调研
+    ├── index.html                 # 最小站点壳页（AI 板块入口与导航，本地校验用）
+    ├── harness/                   # 关联 harness 页快照
+    ├── harness/dsh/index.html
+    ├── harness/multilayer/index.html
+    ├── model-compare.html         # 关联模型对比页快照
+    └── model-compare-v001.html
 ```
-cd existing_repo
-git remote add origin https://gitlab.ai4everyone.top/mch/ai_hub.git
-git branch -M main
-git push -uf origin main
+
+- Markdown 是内容唯一真源；`docs/opensource/` 中的三张 AI 页只能由生成器重出，禁止手改 HTML。
+- `index.html`、`harness/`、`model-compare.html` 由 `gen_shell_pages.py` 生成最小导航壳页，只用于本地链接校验与静态预览；它们不是线上站点生产内容。
+- `*-module/module.json` 与 `projects/*.json` 是发布契约元数据：前者声明页面归属与 registry 卡片，后者是同一卡片的项目片段；两处 registry 字段必须保持一致。模块版本在内容或元数据变化时应递增。
+
+## 构建与校验
+
+要求 Python 3.10+，仅使用标准库，不需要联网。所有命令从仓库根执行：
+
+```bash
+# 1) 生成器与壳页校验/自测
+python3 -B ops/opensource-deploy/gen_shell_pages.py --check
+python3 -B ops/opensource-deploy/gen_ai_pages.py --selftest
+
+# 2) 校验：渲染三页并与仓内 HTML 逐字节比对（仅归一化页脚时间戳）
+python3 -B ops/opensource-deploy/gen_ai_pages.py --check
+
+# 3) 重出三张 AI 页（只写 docs/opensource 下的三个输出）
+python3 -B ops/opensource-deploy/gen_ai_pages.py --write
+
+# 4) 需要字节稳定的可复现构建时固定页脚时间
+python3 -B ops/opensource-deploy/gen_ai_pages.py --write --now '2026-12-04 15:00:00 +08:00'
 ```
 
-## Integrate with your tools
+判定行形式为 `OPENSOURCE_AI_GEN verdict=PASS|FAIL|STALE ...` 与 `OPENSOURCE_AI_GEN_SELFTEST verdict=PASS ...`，失败时非零退出。`--check` 会把渲染结果与仓内三页比较并只对“最后修改”时间戳做归一化；其余任意字节差异、缺失目标或链接/锚点错误都会判失败。`--write` 默认写入当前时间，提交前可用 `--now` 固定时间得到可复现字节。
 
-* [Set up project integrations](https://gitlab.ai4everyone.top/mch/ai_hub/-/settings/integrations)
+生成器会校验 front matter（title/lead 必填，description/asof 可选且 asof 为日期）、Markdown 子集、输入大小与控制字符；原始 HTML 一律转义，生成页审计拒绝 script/iframe/object/embed/link/img 等标签与外部资源；外部链接只允许 https 且拒绝内嵌凭据，拒绝绝对、越界、百分号编码的本地路径，并校验本地链接目标与锚点存在。**这些是结构与安全校验，不校验事实、价格、许可证或法律结论的正确性**；内容变更仍需人工核对来源。
 
-## Collaborate with your team
+## 内容口径与未核验项
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+**统一口径**：
 
-## Test and Deploy
+- 三页都是 2026-12-04 的公开证据快照，`asof` 明确写在 front matter；它们不是实时数据库，数字会随外部页面变化而过期。
+- 每张表必须有名称和编号（“表 N：…”），标题或表注写清统计口径、时点与来源性质；每个数字可追到公开来源或明确标注为规划假设。
+- 外部事实只引用公开可访问的 https 页面；禁止内部路径、内部服务地址、凭据、token、私网信息或未公开数据进入内容。引用来源不等于背书，来源冲突时取官方原文/官方文档并标注差异。
+- 未取得证据的单元格写“未核验”，保留首轮失败记录；更新时补充访问时间与新来源，不把失败改写成成功，不把近似值写成精确值。
+- 生成器只负责格式与安全边界；事实核验、统计口径、许可判断和合规结论由维护者复核。
 
-Use the built-in continuous integration in GitLab.
+**已知未核验项与失败记录**：
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
+- harness：60 个项目不是全量普查，星标不是质量排名；在没有独立 benchmark、源码安全审计或客户访谈的情况下，能力字段与商业判断来自公开文档和来源时点。GitHub 匿名 API 配额耗尽后，部分星数改用 Shields 徽章近似值（B 口径，四舍五入、无 pushed_at），仅作量级参考；许可字段优先取 LICENSE 原文/API，但 NOASSERTION、自定义许可与多目录混合许可仍需法务复核；收购、融资、价格与归档状态可能变化。
+- model：61 个项目矩阵同样混合 GitHub API 精确值（A）与 Shields 徽章近似值（B）；首轮 GitHub API 配额耗尽（403/429）、raw 文件超时/403 等失败与未核验项集中保留在第 13 节表 28。价格、融资、估值与市场规模是来源时点口径，市场规模按公式与三档假设估算，不是事实；许可证摘要不构成法律意见，代码、权重、数据集、API 条款与可接受使用政策必须分开核验。
+- AIHub：所有市场、客户、价格、财务、融资与里程碑数字是规划假设或情景推演，不是已签合同、收入指引或投资建议；合规、认证、评估与授权是目标而非现有资质，readiness 不等于 authorization；法律、税务、出口、数据保护与许可证结论需持证专业人士复核。
+- 三页不包含独立复现的模型/agent benchmark 结果，也没有对任何第三方项目做源码安全审计；引用项目的性能、定价、融资和维护状态均按其来源时点理解。
 
-***
+## 来源、第三方权利与许可证注意
 
-# Editing this README
+来源索引保留在正文中：AIHub 主要公开来源见表 32；harness 来源表见第 8 节；model 来源、术语与未核验记录见第 13 节表 26–28。第三方项目名称、商标、代码、文档、模型权重、数据集与服务条款归各自权利人；本仓不包含第三方源码、权重或数据集，页面只做公开资料的摘要、比较与评论，引用不代表背书或认证。
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+页面中的许可证名称、义务摘要与合规分类是研究性整理，不是法律意见；不同许可证版本、混合许可目录、模型权重许可、数据集许可、API 服务条款与可接受使用政策需分别核对官方原文。使用、集成或再分发任何第三方项目/模型前，请以其官方 LICENSE、模型卡、NOTICE 与服务条款为准。
 
-## Suggestions for a good README
+**本仓库自身授权**：截至本版仓库未附独立的 `LICENSE` 文件，默认保留权利。AIHub 计划中提出的“Core 代码 Apache-2.0、文档与示例 CC BY 4.0”是产品治理规划，不等同于对本仓库当前内容的授权；转载、再分发或商业使用前请先取得维护者明确许可，未来如添加 LICENSE 以仓库根目录文件为准。
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+## 与 infra / web 发布源的关系
 
-## Name
-Choose a self-explaining name for your project.
+本仓是从上游发布源拆出的独立公开快照与页面工程仓，**不是线上站点的部署仓**：
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+- 内容真源：三份 Markdown 位于 `ops/opensource-deploy/ai-content/`；`gen_ai_pages.py` 从这些源生成三张 AI 页。
+- 线上发布：线上站点的公开页面仍由 infra 的 opensource 发布线按其发布系统生成/发布；本仓不包含该发布线的部署工具、主机/路由配置、站点存储、凭据或内部证据。
+- web 镜像：web 仓只登记并镜像已发布页面，是派生镜像而非内容源；镜像可能带发布器注入的站内信息，不得从镜像拷回本仓，也不得用镜像替代 Markdown 源。
+- 发布元数据：`*-module/module.json` 与 `projects/*.json` 是给上游发布系统读取的页面归属和 registry 契约；本仓不执行发布动作。内容发布流程是：修改 Markdown → `--selftest` + `--check`（必要时 `--write`）→ 同步上游发布源并按其流程发布 → web 镜像同步。
+- 一致性口径：本仓初始内容与生成器来自上游 2026-12-04 版本；规范页由 Markdown + 本仓生成器产生，web 镜像去除发布器注入内容后应与规范页一致。不一致时以 Markdown 规范页和上游发布线的回读校验为准，不从镜像反推或手改生成 HTML。
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+## 双远端同步
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+维护用克隆约定有两个远端：`origin` 指向 GitLab 主库，`github` 指向 GitHub 镜像从库（只接受从主库发出的单向同步，不直接接受反向修改）。从 GitHub 克隆的副本只用于阅读或提交补丁；维护者需要把主库地址配置为远端，不能把 GitHub 镜像当作主库。同步是**单向、非强制、仅 main**：GitLab 已落库的提交按顺序 fast-forward 到 GitHub；不从 GitHub 拉取或合并回主库，不改写任一远端历史；默认不同步 tags/releases，当前也没有自动镜像任务，每次都由维护者执行下列流程。远端为公开仓库，只有通过生成器校验且可公开的内容才能推送。
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+```bash
+# 一次性配置从库远端；URL 中不得包含用户名、口令或 token
+git remote add github <GITHUB_REMOTE_URL>
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+# 每次同步前：先让内容与生成物通过校验，并确认工作区干净
+python3 -B ops/opensource-deploy/gen_ai_pages.py --selftest
+python3 -B ops/opensource-deploy/gen_ai_pages.py --check
+test -z "$(git status --porcelain)"
+git switch main
+git fetch origin --prune
+git merge-base --is-ancestor origin/main HEAD
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+# 先主库，再从库；显式单分支 refspec，不加 force
+git push origin refs/heads/main:refs/heads/main
+test "$(git ls-remote origin refs/heads/main | awk '{print $1}')" = "$(git rev-parse HEAD)"
+git push github refs/heads/main:refs/heads/main
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+# 读回：两个远端 main 必须等于本地 HEAD
+LOCAL=$(git rev-parse HEAD)
+test "$(git ls-remote origin refs/heads/main | awk '{print $1}')" = "$LOCAL"
+test "$(git ls-remote github refs/heads/main | awk '{print $1}')" = "$LOCAL"
+```
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+- 凭据：使用 SSH key、凭据管理器或 `GIT_ASKPASS` 从受保护的机密来源读取；不得把 token 写入 URL、命令行参数、环境变量、仓库、`.git/config`、日志、报告或证据。使用 askpass 时用 `git -c credential.helper= ...` 避免继承的明文凭据存储；不要开启 `GIT_TRACE`/`GIT_CURL_VERBOSE` 等会打印请求头的跟踪。
+- 失败处理：401/403、权限拒绝、网络失败、交互式提示、non-fast-forward 或远端 SHA 不一致时立即停止并报告；不重试改写、不改 URL/代理/出口、不用 `--force`、`--force-with-lease`、`+refspec`、`--mirror`、`--all` 或 `--tags`。需要整合时从主库 fetch 后正常合并/回滚重来。
+- 主库 main 可能受保护；无直接推送权限时走合并请求，不绕过保护规则。GitHub 侧不接受直接编辑后反向同步，变更只在主库完成。

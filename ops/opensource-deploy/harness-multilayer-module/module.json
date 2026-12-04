@@ -1,0 +1,54 @@
+{
+ "schema": 1,
+ "id": "harness-multilayer",
+ "owner": "opensource-site",
+ "version": "2026-12-04.3",
+ "pages": [
+  {
+   "path": "aihub/index.html",
+   "source": "../../../docs/opensource/aihub/index.html"
+  },
+  {
+   "path": "harness/index.html",
+   "source": "../../../docs/opensource/harness/index.html"
+  },
+  {
+   "path": "harness/dsh/index.html",
+   "source": "../../../docs/opensource/harness/dsh/index.html"
+  },
+  {
+   "path": "harness/multilayer/index.html",
+   "source": "../../../docs/opensource/harness/multilayer/index.html"
+  }
+ ],
+ "registry": {
+  "name": "AIHub · 模型×harness 协同平台",
+  "subtitle": "第三方独立运营的 model×harness 高维协同平台商业计划：摆脱单一模型与 harness 依赖，服务 toG / toM / toB / toC。",
+  "summary": "AIHub 是一个独立第三方平台公司：以统一模型网关、harness 适配层、任务/沙箱运行时与评测治理控制面，把任意模型与任意 harness 组合成可评测、可迁移、可审计的协同工作流；覆盖政府、军方、企业与个人开发者，提供开源核心、企业私有化与托管服务。",
+  "tags": [
+   "AIHub",
+   "model×harness",
+   "模型路由",
+   "harness 编排",
+   "AI 治理",
+   "第三方中立",
+   "toG",
+   "toM",
+   "toB",
+   "toC"
+  ],
+  "group": "aihub",
+  "tagline": "模型×harness 第三方独立协同平台",
+  "highlights": [
+   "摆脱单一模型 / harness 锁定",
+   "toG·toM·toB·toC 商业计划",
+   "治理·评测·沙箱·路由 一体化"
+  ],
+  "links": [
+   {
+    "label": "阅读商业计划",
+    "href": "./aihub/index.html"
+   }
+  ]
+ }
+}
