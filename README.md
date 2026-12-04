@@ -44,7 +44,6 @@
     ├── harness/dsh/index.html
     ├── harness/multilayer/index.html
     ├── model-compare.html         # 关联模型对比页快照
-    └── model-compare-v001.html
 ```
 
 - Markdown 是内容唯一真源；`docs/opensource/` 中的三张 AI 页只能由生成器重出，禁止手改 HTML。
