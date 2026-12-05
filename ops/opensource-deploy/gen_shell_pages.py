@@ -33,7 +33,7 @@ PAGES = {
    '<nav aria-label="AI 板块"><a href="./aihub/index.html">AIHub 商业计划</a> · '
    '<a href="./ai/harness/index.html">harness 深度调研</a> · '
    '<a href="./ai/model/index.html">model 深度调研</a></nav>'
-   '<section class="card"><h2>AIHub</h2><p>独立第三方 model×harness 协同平台商业计划与生态研究。</p></section>'
+   '<section class="card"><h2>AIHub</h2><p>独立第三方 model×harness 评测与治理控制面商业计划与生态研究。</p></section>'
    '<section class="card"><h2>关联页面</h2><p><a href="./harness/index.html">Harness</a> · '
    '<a href="./model-compare.html">Model Compare</a></p></section></main>')),
  "harness/index.html": page("Harness · AIHub", (

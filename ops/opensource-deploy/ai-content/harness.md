@@ -424,7 +424,9 @@ harness 把不可信模型输出连接到高权限工具、凭据、网络与代
 
 ### 7.1 build、partner、integrate、compete
 
-AIHub 的正确定位不是“再做一个更好的 coding agent”，也不是“统一所有 harness 的 UI”，而是独立第三方、模型与 harness 中立的高维协同平台：向上提供统一任务与评测控制面，向下可替换模型接入与执行沙箱，横向连接多框架与多平台，纵向沉淀权限、状态、证据与合规数据。它不是单一 harness，也不做模型供应商；它的价值来自跨组合的可迁移性、可审计性与可复用的评测数据。与站点中 [AIHub 商业计划](../../aihub/index.html) 和 [DSH 页面](../../harness/dsh/index.html) 的定位一致，本页把 harness 生态视为 AIHub 的“可编程执行供给”，而不是竞争对手的简单集合。
+AIHub 的正确定位不是“再做一个更好的 coding agent”，也不是“统一所有 harness 的 UI”，而是独立第三方的 model×harness 评测与治理控制面：以能力护照、条件组合评测、审计证据与主权部署，在受测矩阵与合同 SLA 内提供可替换、导出与回滚；向上提供统一任务与评测控制面，向下接入可替换模型与执行沙箱，横向连接多框架，纵向沉淀权限、状态、证据与合规数据。
+
+它不是单一 harness，也不做模型供应商；价值来自受测矩阵内的可验证证据与可审计性，不承诺消除依赖或跨组合可迁移结论。与站点中 [AIHub 商业计划](../../aihub/index.html) 和 [DSH 页面](../../harness/dsh/index.html) 的定位一致，本页把 harness 生态视为 AIHub 的“可编程执行供给”，而不是竞争对手的简单集合。
 
 表 13：AIHub 行动矩阵（口径：按 AIHub 独立控制面定位给出 build、partner、integrate、compete 与优先级，优先级不等于收入预测）
 
@@ -543,7 +545,7 @@ AIHub 的差异化应集中在六个点。第一，可审计的评测证据：�
 | [LangChain Series C](https://www.langchain.com/blog/series-c) | 官方博客 | 融资、估值与 LangSmith 规模 | 2026-11-13 | 高（客户数字为厂商口径） |
 | [Temporal Series E](https://temporal.io/blog/temporal-raises-usd550m-series-e-at-usd12-55b-valuation-ai) | 官方博客 | 融资与估值 | 2026-09 | 高 |
 | [ClickHouse 与 Langfuse](https://clickhouse.com/blog/clickhouse-raises-400-million-series-d-acquires-langfuse-launches-postgres) | 官方博客 | 4 亿美元 D 轮与收购 | 2026-01-16 | 高 |
-| [Promptfoo 加入 OpenAI](https://www.promptfoo.dev/blog/promptfoo-joining-openai/) | 官方博客 | 收购与开源承诺 | 2026-03-09 | 高 |
+| [Promptfoo 将被 OpenAI 收购（交割待惯常条件）](https://www.promptfoo.dev/blog/promptfoo-joining-openai/) | 官方博客 | 拟并购与开源承诺；未见交割完成公告 | 2026-03-09 | 高 |
 | [Portkey 与 PANW](https://www.paloaltonetworks.com/blog/ai-security/securing-and-governing-ai-agents-at-scale-through-a-unified-ai-gateway/) | 官方博客 | 收购完成与 Prisma AIRS 整合 | 2026-05-29 | 高 |
 | [Stripe 与 OpenRouter](https://stripe.com/newsroom/news/stripe-agrees-to-acquire-openrouter) | 官方新闻室 | 收购意向 | 2026-08-18；正文抽取受限，交割细节第三方 | 中高 |
 | [Workday 收购 Flowise](https://newsroom.workday.com/2025-08-14-Workday-Acquires-Flowise,-Bringing-Powerful-AI-Agent-Builder-Capabilities-to-the-Workday-Platform) 与 [sunset](https://flowiseai.com/sunset) | 官方公告 | 收购与开源日落时间线 | 2025-08 与 2026 年公告 | 高 |
