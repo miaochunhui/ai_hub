@@ -72,7 +72,9 @@ asof: 2026-12-04
 | [τ²-bench](https://github.com/sierra-research/tau2-bench) | 约 2.6k（B） | MIT | Python | 未核验 | 工具、agent 与用户三方交互 benchmark | LiteLLM 多 provider | 工具调用 | 不适用 | 模拟环境 | 冻结任务集与轨迹 | Sierra 研究 | 用户模拟与工具策略评测参考 |
 | [lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness) | 14,582（A） | MIT | Python | 2026-11-04T14:34Z（A） | 语言模型 few-shot 评测框架 | 多模型后端 | 无 agent 工具 | 不适用 | 本地执行 | 结果 JSON 与缓存 | EleutherAI 非营利 | 模型能力底噪与版本对比基线 |
 
-表 1 口径补充：A 口径来自本轮归档的 GitHub REST 或 Search API 精确响应（fetched_at 均在 2026-12-04T05:00Z 到 05:17Z 窗口），可按归档证据 URL 复核；OpenCode 取 2026-12-04T05:02Z 的 Search API 精确值 230,921，并采用同一响应中的 pushed_at 2026-12-04T05:01Z。B 口径为 shields.io GitHub stars badge 四舍五入近似，抓取日期 2026-12-04，可用模板 https://img.shields.io/github/stars/OWNER/REPO.json 按仓库名推导，例如 Agent Router https://img.shields.io/github/stars/theagentrouter/agent-router.json、Bifrost https://img.shields.io/github/stars/maximhq/bifrost.json，其余 B 行按同一模板替换 OWNER 与 REPO。无本地精确证据的 17 个项目已由未经归档的整数改为 B 近似并保留日期，不再冒充 API 精确。MCP 规范许可按仓库 LICENSE 原文写为 MIT 到 Apache-2.0 的过渡（新贡献 Apache-2.0，文档贡献 CC-BY-4.0，未完成再许可的历史贡献仍按 MIT）；protocols 分类记录只引用 README 的 MIT 表述，两处来源冲突，本页采用 LICENSE 原文口径并标注需法务复核（[LICENSE](https://cdn.jsdelivr.net/gh/modelcontextprotocol/modelcontextprotocol@main/LICENSE)）。LangChain 融资采用 2026-11-13 官方 Series C 3 亿美元、30 亿美元估值口径（另有旧 B 轮 1.25 亿美元研究记录，属不同时点，取官方更新）；Daytona 许可采用 v0.190.0 LICENSE 的 AGPL-3.0 口径，另有“Apache 核心加 AGPL CLI”的历史或组件口径未核验；OpenHands 为品牌与仓库迁移，法人仍为 All Hands AI, Inc.。
+表 1 口径补充：A 口径来自本轮归档的 GitHub REST 或 Search API 精确响应（fetched_at 均在 2026-12-04T05:00Z 到 05:17Z 窗口），可按归档证据 URL 复核；OpenCode 取 2026-12-04T05:02Z 的 Search API 精确值 230,921，并采用同一响应中的 pushed_at 2026-12-04T05:01Z。B 口径为 shields.io GitHub stars badge 四舍五入近似，抓取日期 2026-12-04，可用模板 https://img.shields.io/github/stars/OWNER/REPO.json 按仓库名推导，例如 Agent Router https://img.shields.io/github/stars/theagentrouter/agent-router.json、Bifrost https://img.shields.io/github/stars/maximhq/bifrost.json，其余 B 行按同一模板替换 OWNER 与 REPO。
+
+无本地精确证据的 17 个项目已由未经归档的整数改为 B 近似并保留日期，不再冒充 API 精确。MCP 规范许可按仓库 LICENSE 原文写为 MIT 到 Apache-2.0 的过渡（新贡献 Apache-2.0，文档贡献 CC-BY-4.0，未完成再许可的历史贡献仍按 MIT）；protocols 分类记录只引用 README 的 MIT 表述，两处来源冲突，本页采用 LICENSE 原文口径并标注需法务复核（[LICENSE](https://cdn.jsdelivr.net/gh/modelcontextprotocol/modelcontextprotocol@main/LICENSE)）。LangChain 融资采用 2026-11-13 官方 Series C 3 亿美元、30 亿美元估值口径（另有旧 B 轮 1.25 亿美元研究记录，属不同时点，取官方更新）；Daytona 许可采用 v0.190.0 LICENSE 的 AGPL-3.0 口径，另有“Apache 核心加 AGPL CLI”的历史或组件口径未核验；OpenHands 为品牌与仓库迁移，法人仍为 All Hands AI, Inc.。
 
 ## 1 方法论、样本选择与口径偏差
 
@@ -373,7 +375,11 @@ harness 客户端本身很少直接收费。可核验的收入模式集中在四
 
 ### 5.2 许可：从“是不是开源”到“能否多租户托管”
 
-harness 生态的许可结构比 MIT 与 GPL 二分复杂得多：MIT、Apache-2.0 与 BSD 仍是编码 agent 与框架主流；平台层普遍转向 source-available 或自定义许可；可观测与企业功能常用 ee 目录或 ELv2；沙箱与网关出现 AGPL、SSPL、 BUSL 与 PolyForm；仓库元数据甚至出现代码仓库根目录 CC-BY-4.0 的情况（AutoGen），这类许可不是为软件专利与分发义务设计的，需要逐文件复核。许可证识别工具只能生产证据，不能替代法务结论；多目录混合许可与自定义条款必须在 SPDX 中以 LicenseRef 与附加文本记录，而不是硬映射为 Apache 或 MIT。GPL 与 AGPL 的义务在分发与网络服务场景下最容易踩坑，AGPL 的衍生判断不会因“独立进程”自动免责；源码可用许可（SUL、BUSL、SSPL、ELv2、FSL）对多租户托管与再分发限制需要逐条审查。模型权重、数据集和 API 服务条款是另一层，不能套用代码许可；Llama 4 有 7 亿月活阈值，旧版 Gemma 有独立的 Terms 与 Prohibited Use Policy，Gemma 4 改为 Apache-2.0，Qwen3 仓库元数据与模型卡许可不一致，DeepSeek V3 从 0324 起声明 MIT，Mistral 有 Apache 与 MNPL 混合；AIHub 的 metadata 至少应分开保存代码许可、权重许可、数据许可、API 条款与可接受使用政策。[n8n License FAQ](https://docs.n8n.io/n8n-community-license/community-license/license-faq.md)、[Elastic License 2.0](https://www.elastic.co/licensing/elastic-license)、[Business Source License](https://mariadb.com/bsl11/)、[Dify License](https://cdn.jsdelivr.net/gh/langgenius/dify@main/LICENSE)、[Open WebUI License](https://docs.openwebui.com/license)、[Langfuse License](https://cdn.jsdelivr.net/gh/langfuse/langfuse@main/LICENSE)、[Llama 4 许可](https://github.com/meta-llama/llama-models)、[Gemma 仓库](https://github.com/google-deepmind/gemma)
+harness 生态的许可结构比 MIT 与 GPL 二分复杂得多：MIT、Apache-2.0 与 BSD 仍是编码 agent 与框架主流；平台层普遍转向 source-available 或自定义许可；可观测与企业功能常用 ee 目录或 ELv2；沙箱与网关出现 AGPL、SSPL、 BUSL 与 PolyForm；仓库元数据甚至出现代码仓库根目录 CC-BY-4.0 的情况（AutoGen），这类许可不是为软件专利与分发义务设计的，需要逐文件复核。
+
+许可证识别工具只能生产证据，不能替代法务结论；多目录混合许可与自定义条款必须在 SPDX 中以 LicenseRef 与附加文本记录，而不是硬映射为 Apache 或 MIT。GPL 与 AGPL 的义务在分发与网络服务场景下最容易踩坑，AGPL 的衍生判断不会因“独立进程”自动免责；源码可用许可（SUL、BUSL、SSPL、ELv2、FSL）对多租户托管与再分发限制需要逐条审查。
+
+模型权重、数据集和 API 服务条款是另一层，不能套用代码许可；Llama 4 有 7 亿月活阈值，旧版 Gemma 有独立的 Terms 与 Prohibited Use Policy，Gemma 4 改为 Apache-2.0，Qwen3 仓库元数据与模型卡许可不一致，DeepSeek V3 从 0324 起声明 MIT，Mistral 有 Apache 与 MNPL 混合；AIHub 的 metadata 至少应分开保存代码许可、权重许可、数据许可、API 条款与可接受使用政策。[n8n License FAQ](https://docs.n8n.io/n8n-community-license/community-license/license-faq.md)、[Elastic License 2.0](https://www.elastic.co/licensing/elastic-license)、[Business Source License](https://mariadb.com/bsl11/)、[Dify License](https://cdn.jsdelivr.net/gh/langgenius/dify@main/LICENSE)、[Open WebUI License](https://docs.openwebui.com/license)、[Langfuse License](https://cdn.jsdelivr.net/gh/langfuse/langfuse@main/LICENSE)、[Llama 4 许可](https://github.com/meta-llama/llama-models)、[Gemma 仓库](https://github.com/google-deepmind/gemma)
 
 表 11：许可族义务与 harness 适用策略（示例项目来自表 1；条款总结基于公开许可证文本与项目 LICENSE，不构成法律意见）
 
@@ -448,7 +454,11 @@ AIHub 的正确定位不是“再做一个更好的 coding agent”，也不是�
 
 ### 7.2 harness adapter 策略
 
-adapter 不应只做“发一条 prompt 收一个结果”，而要覆盖六个面：身份与版本、模型路由、权限与审批、执行隔离、状态与事件、评测与证据。接入面优先级建议如下。ACP 是成本最低的异构 agent 接入路径：OpenHands 与 Goose 已经可以用 ACP 调起 Claude Code、Codex、Gemini CLI、Pi 与 OpenCode，Zed 也在维护 ACP registry；AIHub 应实现 ACP client 与 registry 适配器，并把 ACP 的 protocolVersion 与 capabilities 写入 passport。CLI headless 或 JSON 输出适合没有 ACP 或 SDK 的 harness，但需要解析版本化输出并注入模型路由与权限配置。SDK 嵌入适合需要深度控制执行与事件的产品，例如 Claude Agent SDK、OpenHands Software Agent SDK、OpenCode server 与 SDK、Pi SDK、Claude Agent SDK 之外各框架；代价是版本耦合与语言栈差异。MCP 是工具与上下文总线，不应与 harness 接入混为一谈；它解决“工具怎么接”，不解决“agent 会话怎么控制”。hooks 与 OTel 是观测与策略钩子，适合做审计补充，但不能替代权限与隔离。最后是沙箱 API：执行后端必须可插拔，harness 只声明需要的能力档位，由 AIHub 映射到 microVM、Kata、gVisor 或本机 OS 沙箱。[ACP README](https://github.com/zed-industries/agent-client-protocol)、[ACP Registry](https://zed.dev/blog/acp-registry)、[OpenHands ACP](https://docs.openhands.dev/openhands/usage/agent-canvas/acp-agents)、[Goose ACP](https://goose-docs.ai/docs/guides/acp-providers)
+adapter 不应只做“发一条 prompt 收一个结果”，而要覆盖六个面：身份与版本、模型路由、权限与审批、执行隔离、状态与事件、评测与证据。
+
+接入面优先级建议如下。ACP 是成本最低的异构 agent 接入路径：OpenHands 与 Goose 已经可以用 ACP 调起 Claude Code、Codex、Gemini CLI、Pi 与 OpenCode，Zed 也在维护 ACP registry；AIHub 应实现 ACP client 与 registry 适配器，并把 ACP 的 protocolVersion 与 capabilities 写入 passport。CLI headless 或 JSON 输出适合没有 ACP 或 SDK 的 harness，但需要解析版本化输出并注入模型路由与权限配置。SDK 嵌入适合需要深度控制执行与事件的产品，例如 Claude Agent SDK、OpenHands Software Agent SDK、OpenCode server 与 SDK、Pi SDK、Claude Agent SDK 之外各框架；代价是版本耦合与语言栈差异。
+
+MCP 是工具与上下文总线，不应与 harness 接入混为一谈；它解决“工具怎么接”，不解决“agent 会话怎么控制”。hooks 与 OTel 是观测与策略钩子，适合做审计补充，但不能替代权限与隔离。最后是沙箱 API：执行后端必须可插拔，harness 只声明需要的能力档位，由 AIHub 映射到 microVM、Kata、gVisor 或本机 OS 沙箱。[ACP README](https://github.com/zed-industries/agent-client-protocol)、[ACP Registry](https://zed.dev/blog/acp-registry)、[OpenHands ACP](https://docs.openhands.dev/openhands/usage/agent-canvas/acp-agents)、[Goose ACP](https://goose-docs.ai/docs/guides/acp-providers)
 
 表 14：harness adapter 优先级与映射（口径：优先级 P0 为首批 90 天，P1 为 3 到 6 个月，P2 为观察项；映射依据官方接口文档）
 

@@ -2,7 +2,7 @@
  "schema": 1,
  "id": "harness-ai",
  "owner": "opensource-site",
- "version": "2026-12-05.1",
+ "version": "2026-12-05.2",
  "pages": [
   {
    "path": "ai/harness/index.html",
