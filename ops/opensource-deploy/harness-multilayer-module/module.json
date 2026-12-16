@@ -2,23 +2,11 @@
  "schema": 1,
  "id": "harness-multilayer",
  "owner": "opensource-site",
- "version": "2026-12-16.1",
+ "version": "2026-12-16.2",
  "pages": [
   {
    "path": "aihub/index.html",
    "source": "../../../docs/opensource/aihub/index.html"
-  },
-  {
-   "path": "harness/index.html",
-   "source": "../../../docs/opensource/harness/index.html"
-  },
-  {
-   "path": "harness/dsh/index.html",
-   "source": "../../../docs/opensource/harness/dsh/index.html"
-  },
-  {
-   "path": "harness/multilayer/index.html",
-   "source": "../../../docs/opensource/harness/multilayer/index.html"
   }
  ],
  "registry": {

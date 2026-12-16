@@ -51,7 +51,7 @@
 ```
 
 - Markdown 是内容唯一真源；`docs/opensource/` 中的三张 AI 页只能由生成器重出，禁止手改 HTML。
-- `index.html`、`harness/`、`model-compare.html` 由 `gen_shell_pages.py` 生成最小导航壳页，只用于本地链接校验与静态预览；它们不是线上站点生产内容。
+- `index.html`、`harness/`、`model-compare.html` 由 `gen_shell_pages.py` 生成最小导航壳页，只用于本地链接校验与静态预览；它们不是线上站点生产内容，也不进入发布模块（发布模块只声明 `ai/harness/index.html`、`ai/model/index.html`、`aihub/index.html` 三张生产页）。
 - `*-module/module.json` 与 `projects/*.json` 是发布契约元数据：前者声明页面归属与 registry 卡片，后者是同一卡片的项目片段；两处 registry 字段必须保持一致。模块版本在内容或元数据变化时应递增。
 
 ## 构建与校验

@@ -5,7 +5,7 @@
 ## 生成页面
 
 `docs/opensource/aihub/index.html`、`docs/opensource/ai/harness/index.html`、`docs/opensource/ai/model/index.html` 由
-`ops/opensource-deploy/gen_ai_pages.py` 生成，禁止手改 HTML。站点壳页用于本地链接校验与静态预览：
+`ops/opensource-deploy/gen_ai_pages.py` 生成，禁止手改 HTML。站点壳页用于本地链接校验与静态预览，不进入发布模块：
 
 - `docs/opensource/index.html`：AI 板块入口最小壳页（`gen_shell_pages.py` 生成）
 - `docs/opensource/harness/`、`docs/opensource/model-compare.html`：AI 页本地链接所需最小壳页
@@ -13,13 +13,13 @@
 
 ## 发布模块
 
-`ops/opensource-deploy/` 下三个模块声明页面源与上游 registry fragment：
+`ops/opensource-deploy/` 下三个模块声明生产页面源与上游 registry fragment：
 
 | module | 页面 | group |
 |---|---|---|
 | harness-ai | ai/harness/index.html | ai-harness |
 | model-ai | ai/model/index.html | model |
-| harness-multilayer | aihub/index.html + harness 兼容页 | aihub |
+| harness-multilayer | aihub/index.html | aihub |
 
 模块 `registry` 字段与 `projects/` 中的对应字段必须保持一致；页面 source 相对模块目录指向 `docs/opensource/`。发布由外部 opensource 发布系统执行：模块发布（逐页 CAS）→ 共享 index composer 单写首页。不要在 GitHub 镜像上直接编辑或发布站点。
 
