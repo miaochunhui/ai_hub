@@ -1,0 +1,60 @@
+{
+  "schema": "aihub.delivery-policy-gate.v1",
+  "fixture": "synthetic-only; not a production measurement",
+  "target_tasks": 16,
+  "expected_tokens": 16,
+  "required_speedup": 2,
+  "observability": [
+    "wall_seconds",
+    "root_step_seconds",
+    "root_poll_calls",
+    "root_wait_agent_calls",
+    "scheduler_tasks",
+    "completed",
+    "tokens_found",
+    "tokens_total",
+    "retries"
+  ],
+  "arms": {
+    "adaptive": [
+      {
+        "run_id": "adaptive-a",
+        "wall_seconds": 8,
+        "root_step_seconds": 7,
+        "root_poll_calls": 0,
+        "root_wait_agent_calls": 0,
+        "scheduler_tasks": 0,
+        "completed": true,
+        "tokens_found": 16,
+        "tokens_total": 16,
+        "retries": 0
+      },
+      {
+        "run_id": "adaptive-b",
+        "wall_seconds": 9,
+        "root_step_seconds": 8,
+        "root_poll_calls": 0,
+        "root_wait_agent_calls": 0,
+        "scheduler_tasks": 0,
+        "completed": true,
+        "tokens_found": 16,
+        "tokens_total": 16,
+        "retries": 0
+      }
+    ],
+    "fixed_fanout": [
+      {
+        "run_id": "fixed-16",
+        "wall_seconds": 34,
+        "root_step_seconds": 32,
+        "root_poll_calls": 6,
+        "root_wait_agent_calls": 6,
+        "scheduler_tasks": 18,
+        "completed": true,
+        "tokens_found": 16,
+        "tokens_total": 16,
+        "retries": 0
+      }
+    ]
+  }
+}
