@@ -37,6 +37,7 @@
 │   ├── model-ai-module/module.json
 │   └── harness-multilayer-module/module.json
 ├── ops/dsh-multiagent-delivery/   # 从 DSH 单级调度迁移的交付策略硬性验收/行为测试（离线、合成夹具；非 AIHub 产品实现）
+├── ops/aihub-harness-contract/    # harness-of-harnesses 接口契约、替换兼容性检查与合成测试
 ├── ops/aihub-integration/         # 模块验证结论与集成方案/改造清单（公开摘要；不含产品实现）
 └── docs/opensource/
     ├── aihub/index.html           # 生成页：AIHub 商业计划

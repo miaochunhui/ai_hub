@@ -6,6 +6,12 @@
 
 AIHub 不自研 durable execution、agent harness、通用网关、追踪或评测底座；它们已有成熟开源实现。AIHub 的自建缺口是：`EndpointResourceProfile`、严格子任务验收契约、资源感知 DAG 调度策略（HEFT/oracle 基线）、预算 reservation/lease/fencing、审批等待、`ScheduleDecision`/`PlanEvidence` 证据链、在线重规划与交付时延基准。
 
+## 1.1 Harness-of-harnesses 契约层
+
+AIHub 的调度对象是**逻辑 harness**，不是某个具体 agent SDK 实例：`harness_id` 是稳定身份，`backend`/`implementation_digest` 是可由控制面替换的实现元数据；调度可见字段仅来自 `HarnessDescriptor` 与 `SubtaskContract`。每个 harness 只接收一个 `TaskEnvelope` 小任务，经 `Harness` 协议返回归一化 `RunEvent`/`HarnessResult`；DSH、OpenHands、LangGraph 等只提供 adapter，不把 SDK 类型泄漏给上层。具体契约与替换测试见 [../aihub-harness-contract/README.md](../aihub-harness-contract/README.md)。
+
+这条边界意味着：更换 harness 实现（例如 DSH → OpenHands）只替换 registry 中的实现引用，不修改调度策略；契约兼容性由 `assert_replacement_compatible` 检查（稳定 `harness_id`、契约版本、输入输出 schema，保留旧 task kinds/capability tags）。
+
 ## 2. 候选模块与复用方式
 
 表 1：候选模块（公开仓库/许可证按 2026-12-16 调研；实际集成前需重新核对版本与许可证）。
