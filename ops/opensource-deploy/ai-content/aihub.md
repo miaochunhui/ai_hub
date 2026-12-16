@@ -2,7 +2,7 @@
 title: AIHub
 lead: 独立第三方的 model×harness 评测与治理控制面：以能力护照、条件组合评测、审计证据与主权部署，在受测矩阵与合同 SLA 内提供可验证替换、导出与回滚，服务受监管私有化场景；第 4.8 节给出按资源禀赋编排完整子任务、以缩短整体交付时延为目标的候选参考方案（设计 N，未实现未测量，不构成效果承诺）。
 description: AIHub 商业计划：受监管私有化场景的 model×harness 评测、证据与治理控制面，覆盖产品边界、参考架构与资源禀赋感知的完整子任务编排及整体交付时延优化（第 4.8 节候选参考方案，设计 N，未实现未测量）、客群、竞品、定价、GTM、开源合规、项目管理与五年三情景财务。
-asof: 2026-12-05
+asof: 2026-12-16
 ---
 
 ## 1 执行摘要与公司定位
@@ -356,6 +356,8 @@ AIHub 采用“控制面集中决策、数据面就近执行”的两层架构�
 **接受判据与承诺。** 预注册判据至少包含：质量配对 95% 置信区间下界不低于非劣界（沿用表 11 的等价口径或任务族预注册界）、时延改善的配对区间上界显示收益且单位成功成本不高于预注册界（成本下降单独按自身口径承诺）、硬约束越权为零、预算准入违规为零且 reservation 与账本一致（承认在途停止延迟会少量超支并单独计量，不宣称字面原子上限）、有副作用步骤重复提交为零、每条决策证据字段完整率 100%、固定模型/harness/协议指纹与失效期；样本不足、oracle 或下界未算、消融未做不作结论。只有调度专项门通过且客户任务族重复测得满足判据，才能对外描述“缩短交付时间”，公开承诺绑定受测矩阵与失效期。调度策略为确定性策略，在线重规划按策略版本运行，不做在线策略学习；生产调度关闭探索，研究性探索只可在独立影子环境按预注册进行且不进入本阶段产品承诺，外部市场式匹配不在本阶段。
 
 **版本与模块映射。** 设计阶段包含 EndpointResourceProfile 字段、子任务契约、ScheduleDecision/PlanEvidence 日志与离线回放基线；资源账本、审批与 ContextPack 就绪并通过门后，V1 才启用调度策略与在线重规划，V2 再评估跨组织/联邦资源与市场式匹配（与表 8、表 9 和第 5 章一致，均为规划 N）；V2 的自适应/学习型路由只在预注册评测支持时开启，跨组织/联邦资源与市场式匹配另属条件项。调度策略是既有 Orchestrate/Govern 模块内的版本化策略层，运行在 Temporal/数据库持久执行之上，输入来自 Registry、Conformance、Router、账本与 ApprovalEvent，上下文用 ContextPack，工具用 MCP 一致性矩阵，证据进 Observe/Evaluate；不新增独立调度器产品或画布。对接产品只走有证据的 API/adapter：Orca 先按 CLI/MCP/本地插件能力评估，不假设公开 REST 或远程编排；T3、Multica、Paperclip 按各自公开 API/adapter 映射任务、审批与事件；验收挂在第 4.9 节与表 10 至表 12 的 G2/G3/G4/G5。
+
+**2026-12-16 模块级验证（非多级调度实现）。** 为第 4.8 节集成选型，对公开候选模块做了隔离验证：Temporal、Hatchet、Conductor 的本地 workflow/重试/恢复路径；LangGraph、Microsoft Agent Framework、Google ADK、CrewAI、OpenAI Agents SDK 的 checkpoint/多 agent/审批路径；DSH、OpenHands Software Agent SDK、SWE-agent、Hive 与 Omnigent 的安装/构建/最小运行；以及 Microsoft Agent Governance Toolkit、OpenTelemetry、Langfuse SDK、Inspect AI、SWE-bench 的治理/观测/评测路径。验证的是模块级最小/深度路径：AGT 对未知策略名的部分动作存在 fail-open、Hatchet CLI 自定义端口自检异常、LoopForge 部分测试和 Docker 镜像受限、SWE-bench 真实镜像需预加载等已知问题；未接真实模型，也未完成多级 AIHub 控制面串联、配对交付时延 A/B 或预算/lease/审批故障注入。因此这些结果仅用于选型，本节仍为设计 N（未实现、未测量）；完整验证摘要与集成方案保留在 AIHub 工程仓的公开文档中。
 
 ### 4.9 风险、验证与交付边界
 
