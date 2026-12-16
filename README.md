@@ -37,6 +37,7 @@
 │   ├── model-ai-module/module.json
 │   └── harness-multilayer-module/module.json
 ├── ops/dsh-multiagent-delivery/   # 从 DSH 单级调度迁移的交付策略硬性验收/行为测试（离线、合成夹具；非 AIHub 产品实现）
+├── ops/aihub-integration/         # 模块验证结论与集成方案/改造清单（公开摘要；不含产品实现）
 └── docs/opensource/
     ├── aihub/index.html           # 生成页：AIHub 商业计划
     ├── ai/harness/index.html      # 生成页：harness 调研
@@ -82,7 +83,7 @@ python3 -B -m unittest discover -s ops/dsh-multiagent-delivery/tests -p 'test_*.
 python3 -B ops/dsh-multiagent-delivery/policy_gate.py --selftest
 ```
 
-`DSH_MULTIAGENT_DELIVERY verdict=PASS|FAIL ...` 为闸门判定行；夹具人工合成，不含内部主机、会话、凭据或真实运行数据。
+`DSH_MULTIAGENT_DELIVERY verdict=PASS|FAIL ...` 为闸门判定行；夹具人工合成，不含内部主机、会话、凭据或真实运行数据。模块验证摘要见 `ops/dsh-multiagent-delivery/VERIFICATION.md`，集成方案与改造清单见 `ops/aihub-integration/README.md`。
 
 生成器会校验 front matter（title/lead 必填，description/asof 可选且 asof 为日期）、Markdown 子集、输入大小与控制字符；原始 HTML 一律转义，生成页审计拒绝 script/iframe/object/embed/link/img 等标签与外部资源；外部链接只允许 https 且拒绝内嵌凭据，拒绝绝对、越界、百分号编码的本地路径，并校验本地链接目标与锚点存在。**这些是结构与安全校验，不校验事实、价格、许可证或法律结论的正确性**；内容变更仍需人工核对来源。
 

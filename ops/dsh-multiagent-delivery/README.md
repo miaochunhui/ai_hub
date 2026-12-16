@@ -47,3 +47,4 @@ python3 -B ops/opensource-deploy/gen_shell_pages.py --check
 - **未迁移**：依赖私有 DSH 插件源码的单测、DSH Web/session API 客户端、真实会话/主机/凭据/原始实验数据和在线采集脚本；它们不应进入这个公开内容仓。
 - 与 AIHub 的接口：AIHub §4.8 要求每个子任务有独立验收器、可重放证据和相对基线的 makespan/质量/成本配对比较。本工具只覆盖其中「单级叶子 harness 的短任务自适应扇出验收」这一小块契约，并明确不验证多级 DAG 调度、HEFT/oracle 下界、预算/lease、审批重放或质量非劣。
 - 后续若在 AIHub 增加多级调度测试，应在此之上新建独立测试，不要把本工具的合成结果当作多级调度性能证据，也不要修改 `ai-content/aihub.md` 的“设计 N，未实现”状态。
+- 候选模块的安装/构建/最小运行验证摘要见 [VERIFICATION.md](VERIFICATION.md)；AIHub 集成选型与改造清单见 [../aihub-integration/README.md](../aihub-integration/README.md)。
