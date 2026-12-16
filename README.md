@@ -6,11 +6,11 @@
 
 ## 三页
 
-表 1：三页内容与生成结果（口径：文件、章节与表数按 2026-12-05 仓库内容统计；AIHub front matter 的 asof 为 2026-12-16（只追加模块级验证段，章节/表数不变），harness 与 model 两页仍为 2026-12-04）
+表 1：三页内容与生成结果（口径：文件、章节与表数按 2026-12-05 仓库内容统计，AIHub 于 2026-12-16 追加模块级验证段与第 17 章交接；harness 与 model 两页仍为 2026-12-04；AIHub front matter 的 asof 为 2026-12-16）
 
 | 页面 | Markdown 唯一源 | 生成结果 | 内容与规模 |
 | --- | --- | --- | --- |
-| AIHub 商业计划 | `ops/opensource-deploy/ai-content/aihub.md` | `docs/opensource/aihub/index.html` | 独立第三方 model×harness 评测与治理控制面的商业与技术计划：定位与边界、参考架构与资源禀赋感知的子任务调度、产品矩阵与版本门、客群（toG/toM/toB/toC）、竞品、定价与单位经济、GTM、开源与许可策略、合规与数据主权、组织与财务情景、风险与退出；16 个章节、36 张命名表 |
+| AIHub 商业计划 | `ops/opensource-deploy/ai-content/aihub.md` | `docs/opensource/aihub/index.html` | 独立第三方 model×harness 评测与治理控制面的商业与技术计划：定位与边界、参考架构与资源禀赋感知的子任务调度、产品矩阵与版本门、客群（toG/toM/toB/toC）、竞品、定价与单位经济、GTM、开源与许可策略、合规与数据主权、组织与财务情景、风险与退出；17 个章节、37 张命名表 |
 | harness 深度调研 | `ops/opensource-deploy/ai-content/harness.md` | `docs/opensource/ai/harness/index.html` | 60 个去重开源项目矩阵与分层对比：编码 Agent CLI/IDE、通用框架、平台、编排、沙箱、协议、观测评测、模型接入数据面；12 个架构深拆、评测证据与可复现性、商业化与许可、安全供应链、AIHub 的 build/partner/integrate/compete 与适配器策略；8 个章节、18 张命名表 |
 | model 深度调研 | `ops/opensource-deploy/ai-content/model.md` | `docs/opensource/ai/model/index.html` | 61 个去重项目：模型网关与路由、推理引擎与 serving、集群编排与 KV、模型仓库与制品格式、SDK 兼容层、评测与可观测、embedding/rerank、开源与国产模型生态；协议兼容矩阵、路由与成本、推理部署与显存、权重许可与供应链、市场与资本、AIHub 标准建议；13 个章节、28 张命名表 |
 
@@ -92,7 +92,7 @@ python3 -B ops/dsh-multiagent-delivery/policy_gate.py --selftest
 
 **统一口径**：
 
-- 三页均为公开证据快照：AIHub 的第 4、7 章按 2026-12-05 资料集成更新，并于 2026-12-16 在 4.8 节追加模块级验证段（不改变“设计 N”状态）；harness 与 model 两页仍为 2026-12-04 快照；`asof` 明确写在 front matter，页面不是实时数据库，数字会随外部页面变化而过期。
+- 三页均为公开证据快照：AIHub 的第 4、7 章按 2026-12-05 资料集成更新，并于 2026-12-16 在 4.8 节追加模块级验证段、增加第 17 章交接入口（不改变“设计 N”状态）；harness 与 model 两页仍为 2026-12-04 快照；`asof` 明确写在 front matter，页面不是实时数据库，数字会随外部页面变化而过期。
 - 每张表必须有名称和编号（“表 N：…”），标题或表注写清统计口径、时点与来源性质；每个数字可追到公开来源或明确标注为规划假设。
 - 外部事实只引用公开可访问的 https 页面；禁止内部路径、内部服务地址、凭据、token、私网信息或未公开数据进入内容。引用来源不等于背书，来源冲突时取官方原文/官方文档并标注差异。
 - 未取得证据的单元格写“未核验”，保留首轮失败记录；更新时补充访问时间与新来源，不把失败改写成成功，不把近似值写成精确值。
