@@ -2,11 +2,31 @@
  "schema": 1,
  "id": "harness-multilayer",
  "owner": "opensource-site",
- "version": "2026-12-16.3",
+ "version": "2026-12-17.1",
  "pages": [
   {
    "path": "aihub/index.html",
    "source": "../../../docs/opensource/aihub/index.html"
+  },
+  {
+   "path": "aihub/strategy/index.html",
+   "source": "../../../docs/opensource/aihub/strategy/index.html"
+  },
+  {
+   "path": "aihub/architecture/index.html",
+   "source": "../../../docs/opensource/aihub/architecture/index.html"
+  },
+  {
+   "path": "aihub/business/index.html",
+   "source": "../../../docs/opensource/aihub/business/index.html"
+  },
+  {
+   "path": "aihub/governance/index.html",
+   "source": "../../../docs/opensource/aihub/governance/index.html"
+  },
+  {
+   "path": "aihub/handoff/index.html",
+   "source": "../../../docs/opensource/aihub/handoff/index.html"
   }
  ],
  "registry": {

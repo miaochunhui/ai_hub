@@ -37,6 +37,11 @@ BOLD_RE = re.compile(r"\*\*([^*]+)\*\*|__([^_]+)__")
 TABLE_SEP_RE = re.compile(r"^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$")
 PAGES = (
     {"out": "aihub/index.html", "source": "aihub.md", "section": "aihub"},
+    {"out": "aihub/strategy/index.html", "source": "aihub/strategy.md", "section": "aihub"},
+    {"out": "aihub/architecture/index.html", "source": "aihub/architecture.md", "section": "aihub"},
+    {"out": "aihub/business/index.html", "source": "aihub/business.md", "section": "aihub"},
+    {"out": "aihub/governance/index.html", "source": "aihub/governance.md", "section": "aihub"},
+    {"out": "aihub/handoff/index.html", "source": "aihub/handoff.md", "section": "aihub"},
     {"out": "ai/harness/index.html", "source": "harness.md", "section": "harness"},
     {"out": "ai/model/index.html", "source": "model.md", "section": "model"},
 )
@@ -86,6 +91,22 @@ td,th{overflow-wrap:anywhere}
 @media(max-width:720px){.toc ol{columns:1}}
 footer.doc-updated{max-width:1080px;margin:0 auto;padding:14px clamp(16px,3vw,32px) 36px;border-top:1px solid var(--line);color:var(--ink2);font-size:.85rem}
 footer.doc-updated p{margin:0}
+"""
+
+AIHUB_PRINT_CSS = """
+@media print{
+@page{size:A4;margin:14mm}
+body{background:#fff;font-size:10.5pt;line-height:1.5}
+.wrap{max-width:none;padding:0}
+nav.topnav,.toc,.ai-links,footer.doc-updated{display:none}
+header.page,article.card{border:0;border-radius:0;padding:0;margin:0 0 8mm}
+header.page h1{font-size:18pt}
+.kicker{font-size:8pt}
+h2{font-size:13pt;margin:1em 0 .35em;break-after:avoid}
+h3{font-size:11.5pt;margin:.85em 0 .3em;break-after:avoid}
+p,li{line-height:1.5}
+pre,table,.table-wrap,blockquote{break-inside:avoid}
+}
 """
 
 
@@ -440,6 +461,7 @@ def render_page(page, ts, content_dir=None):
     asof = meta.get("asof")
     kicker = "开源项目 · AI 板块" + ((" · 数据/调研截至 " + esc(asof)) if asof else "")
     desc = meta.get("description") or meta["lead"]
+    page_css = CSS + (AIHUB_PRINT_CSS if page["section"] == "aihub" else "")
     page_html = """<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -471,12 +493,16 @@ def render_page(page, ts, content_dir=None):
 </footer>
 </body>
 </html>
-""" % (esc(meta["title"]), esc(desc), CSS, crumb_html, kicker, esc(meta["title"]), esc(meta["lead"]), " · ".join(peers), toc, body, esc(ts))
+""" % (esc(meta["title"]), esc(desc), page_css, crumb_html, kicker, esc(meta["title"]), esc(meta["lead"]), " · ".join(peers), toc, body, esc(ts))
     audit_html(outrel, page_html)
     return page_html
 
 
-AI_PAGE_SET = frozenset(("aihub/index.html", "ai/harness/index.html", "ai/model/index.html"))
+AI_PAGE_SET = frozenset((
+    "aihub/index.html", "aihub/strategy/index.html", "aihub/architecture/index.html",
+    "aihub/business/index.html", "aihub/governance/index.html", "aihub/handoff/index.html",
+    "ai/harness/index.html", "ai/model/index.html",
+))
 
 
 def render_all(ts, out_dir, content_dir=None, strict_links=True):
@@ -503,11 +529,7 @@ def run(mode, now, out_dir):
                     stale.append(str(path))
             print("%s verdict=%s mode=check pages=%d stale=%d out_dir=%s" % (VERDICT, "PASS" if not stale else "STALE", len(rendered), len(stale), out_dir))
             return 0 if not stale else 1
-        targets = (
-            (out_dir / "aihub" / "index.html", rendered[out_dir / "aihub/index.html"]),
-            (out_dir / "ai" / "harness" / "index.html", rendered[out_dir / "ai/harness/index.html"]),
-            (out_dir / "ai" / "model" / "index.html", rendered[out_dir / "ai/model/index.html"]),
-        )
+        targets = [(out_dir / p["out"], rendered[out_dir / p["out"]]) for p in PAGES]
         for path, text in targets:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text, encoding="utf-8")
@@ -562,10 +584,12 @@ Text with **bold** and `code` and [ok](https://example.com/x).
         root = pathlib.Path(td)
         cdir = root / "content"; cdir.mkdir()
         for p in PAGES:
-            (cdir / p["source"]).write_text(good, encoding="utf-8")
+            srcp = cdir / p["source"]
+            srcp.parent.mkdir(parents=True, exist_ok=True)
+            srcp.write_text(good, encoding="utf-8")
         out = root / "out"
         rendered = render_all(now_display("2026-12-04 00:00:00 +08:00"), out, cdir, strict_links=False)
-        ck("three", len(rendered) == 3)
+        ck("page_set", len(rendered) == len(PAGES))
         for p, t in rendered.items():
             p.parent.mkdir(parents=True, exist_ok=True); p.write_text(t, encoding="utf-8")
         out.mkdir(parents=True, exist_ok=True)

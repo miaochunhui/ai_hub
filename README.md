@@ -6,15 +6,15 @@
 
 ## 三页
 
-表 1：三页内容与生成结果（口径：文件、章节与表数按 2026-12-05 仓库内容统计，AIHub 于 2026-12-16 追加模块级验证段与第 17 章交接；harness 与 model 两页仍为 2026-12-04；AIHub front matter 的 asof 为 2026-12-16）
+表 1：三页内容与生成结果（口径：AI 主页面与 AIHub 五个详细子页合计按 2026-12-05 仓库内容统计；AIHub 于 2026-12-16 追加模块级验证段与第 17 章交接，2026-12-17 将 AIHub 主页面压为 2 页 A4 总览并把详细章节拆到五个子页；harness 与 model 两页仍为 2026-12-04；AIHub front matter 的 asof 为 2026-12-17）
 
 | 页面 | Markdown 唯一源 | 生成结果 | 内容与规模 |
 | --- | --- | --- | --- |
-| AIHub 商业计划 | `ops/opensource-deploy/ai-content/aihub.md` | `docs/opensource/aihub/index.html` | 独立第三方 model×harness 评测与治理控制面的商业与技术计划：定位与边界、参考架构与资源禀赋感知的子任务调度、产品矩阵与版本门、客群（toG/toM/toB/toC）、竞品、定价与单位经济、GTM、开源与许可策略、合规与数据主权、组织与财务情景、风险与退出；17 个章节、37 张命名表 |
+| AIHub 商业计划 | `ops/opensource-deploy/ai-content/aihub.md` | `docs/opensource/aihub/index.html` | 独立第三方 model×harness 评测与治理控制面的商业与技术计划：定位与边界、参考架构与资源禀赋感知的子任务调度、产品矩阵与版本门、客群（toG/toM/toB/toC）、竞品、定价与单位经济、GTM、开源与许可策略、合规与数据主权、组织与财务情景、风险与退出；主总览 + 5 个详细子页（战略、架构、商业、治理、交接）；合计 17 个章节、37 张命名表 |
 | harness 深度调研 | `ops/opensource-deploy/ai-content/harness.md` | `docs/opensource/ai/harness/index.html` | 60 个去重开源项目矩阵与分层对比：编码 Agent CLI/IDE、通用框架、平台、编排、沙箱、协议、观测评测、模型接入数据面；12 个架构深拆、评测证据与可复现性、商业化与许可、安全供应链、AIHub 的 build/partner/integrate/compete 与适配器策略；8 个章节、18 张命名表 |
 | model 深度调研 | `ops/opensource-deploy/ai-content/model.md` | `docs/opensource/ai/model/index.html` | 61 个去重项目：模型网关与路由、推理引擎与 serving、集群编排与 KV、模型仓库与制品格式、SDK 兼容层、评测与可观测、embedding/rerank、开源与国产模型生态；协议兼容矩阵、路由与成本、推理部署与显存、权重许可与供应链、市场与资本、AIHub 标准建议；13 个章节、28 张命名表 |
 
-三页为自包含静态 HTML（内联 CSS、无 JavaScript、无外部资源依赖），支持相互跳转与 h2 目录；表格按编号命名并带口径说明。页面中的“未核验”和首轮失败记录是被保留的内容，不是待删除的噪声。
+三页主入口与 AIHub 五个详细子页均为自包含静态 HTML（内联 CSS、无 JavaScript、无外部资源依赖），支持相互跳转与 h2 目录；AIHub 主页面固定为 2 页 A4 总览（附打印样式），详细内容经子页链接展开。表格按编号命名并带口径说明。页面中的“未核验”和首轮失败记录是被保留的内容，不是待删除的噪声。
 
 ## 目录结构
 
@@ -40,7 +40,12 @@
 ├── ops/aihub-harness-contract/    # harness-of-harnesses 接口契约、替换兼容性检查与合成测试
 ├── ops/aihub-integration/         # 模块验证结论与集成方案/改造清单（公开摘要；不含产品实现）
 └── docs/opensource/
-    ├── aihub/index.html           # 生成页：AIHub 商业计划
+    ├── aihub/index.html           # 生成页：AIHub 2 页 A4 总览
+    ├── aihub/strategy/index.html  # 生成页：AIHub 详细（战略/市场）
+    ├── aihub/architecture/index.html # 生成页：AIHub 详细（架构/产品）
+    ├── aihub/business/index.html  # 生成页：AIHub 详细（商业/运营/财务）
+    ├── aihub/governance/index.html # 生成页：AIHub 详细（开源/合规/附录）
+    ├── aihub/handoff/index.html   # 生成页：AIHub 详细（交接与继续开发）
     ├── ai/harness/index.html      # 生成页：harness 调研
     ├── ai/model/index.html        # 生成页：model 调研
     ├── index.html                 # 最小站点壳页（AI 板块入口与导航，本地校验用）
@@ -63,7 +68,7 @@
 python3 -B ops/opensource-deploy/gen_shell_pages.py --check
 python3 -B ops/opensource-deploy/gen_ai_pages.py --selftest
 
-# 2) 校验：渲染三页并与仓内 HTML 逐字节比对（仅归一化页脚时间戳）
+# 2) 校验：渲染所有 AI 页面（含 AIHub 子页）并与仓内 HTML 逐字节比对（仅归一化页脚时间戳）
 python3 -B ops/opensource-deploy/gen_ai_pages.py --check
 
 # 3) 重出三张 AI 页（只写 docs/opensource 下的三个输出）
@@ -73,7 +78,7 @@ python3 -B ops/opensource-deploy/gen_ai_pages.py --write
 python3 -B ops/opensource-deploy/gen_ai_pages.py --write --now '2026-12-05 11:00:00 +08:00'
 ```
 
-判定行形式为 `OPENSOURCE_AI_GEN verdict=PASS|FAIL|STALE ...` 与 `OPENSOURCE_AI_GEN_SELFTEST verdict=PASS ...`，失败时非零退出。`--check` 会把渲染结果与仓内三页比较并只对“最后修改”时间戳做归一化；其余任意字节差异、缺失目标或链接/锚点错误都会判失败。`--write` 默认写入当前时间，提交前可用 `--now` 固定时间得到可复现字节。
+判定行形式为 `OPENSOURCE_AI_GEN verdict=PASS|FAIL|STALE ...` 与 `OPENSOURCE_AI_GEN_SELFTEST verdict=PASS ...`，失败时非零退出。`--check` 会把渲染结果与仓内全部 AI 页面（主页面 + AIHub 子页）比较并只对“最后修改”时间戳做归一化；其余任意字节差异、缺失目标或链接/锚点错误都会判失败。`--write` 默认写入当前时间，提交前可用 `--now` 固定时间得到可复现字节。
 
 ### 迁移的 DSH 单级交付测试
 
@@ -92,7 +97,7 @@ python3 -B ops/dsh-multiagent-delivery/policy_gate.py --selftest
 
 **统一口径**：
 
-- 三页均为公开证据快照：AIHub 的第 4、7 章按 2026-12-05 资料集成更新，并于 2026-12-16 在 4.8 节追加模块级验证段、增加第 17 章交接入口（不改变“设计 N”状态）；harness 与 model 两页仍为 2026-12-04 快照；`asof` 明确写在 front matter，页面不是实时数据库，数字会随外部页面变化而过期。
+- 三页主入口及 AIHub 五个详细子页均为公开证据快照：AIHub 的第 4、7 章按 2026-12-05 资料集成更新，2026-12-16 在 4.8 节追加模块级验证段、增加第 17 章交接入口，2026-12-17 将主页面压为 2 页 A4 总览、详细章节拆入五个子页（不改变“设计 N”状态）；harness 与 model 两页仍为 2026-12-04 快照；`asof` 明确写在 front matter，页面不是实时数据库，数字会随外部页面变化而过期。
 - 每张表必须有名称和编号（“表 N：…”），标题或表注写清统计口径、时点与来源性质；每个数字可追到公开来源或明确标注为规划假设。
 - 外部事实只引用公开可访问的 https 页面；禁止内部路径、内部服务地址、凭据、token、私网信息或未公开数据进入内容。引用来源不等于背书，来源冲突时取官方原文/官方文档并标注差异。
 - 未取得证据的单元格写“未核验”，保留首轮失败记录；更新时补充访问时间与新来源，不把失败改写成成功，不把近似值写成精确值。
@@ -103,7 +108,7 @@ python3 -B ops/dsh-multiagent-delivery/policy_gate.py --selftest
 - harness：60 个项目不是全量普查，星标不是质量排名；在没有独立 benchmark、源码安全审计或客户访谈的情况下，能力字段与商业判断来自公开文档和来源时点。GitHub 匿名 API 配额耗尽后，部分星数改用 Shields 徽章近似值（B 口径，四舍五入、无 pushed_at），仅作量级参考；许可字段优先取 LICENSE 原文/API，但 NOASSERTION、自定义许可与多目录混合许可仍需法务复核；收购、融资、价格与归档状态可能变化。
 - model：61 个项目矩阵同样混合 GitHub API 精确值（A）与 Shields 徽章近似值（B）；首轮 GitHub API 配额耗尽（403/429）、raw 文件超时/403 等失败与未核验项集中保留在第 13 节表 28。价格、融资、估值与市场规模是来源时点口径，市场规模按公式与三档假设估算，不是事实；许可证摘要不构成法律意见，代码、权重、数据集、API 条款与可接受使用政策必须分开核验。
 - AIHub：所有市场、客户、价格、财务、融资与里程碑数字是规划假设或情景推演，不是已签合同、收入指引或投资建议；合规、认证、评估与授权是目标而非现有资质，readiness 不等于 authorization；法律、税务、出口、数据保护与许可证结论需持证专业人士复核。AIHub 新增控制面竞品内容资料时点为 2026-12-05：四个产品未安装实测，GitHub API/raw 访问受限、许可证实体与版本冲突、软件包级许可边界等未核验项已按 A/B/C/N 在正文保留；无公开价格数字时不推断价格。
-- 三页不包含独立复现的模型/agent benchmark 结果，也没有对任何第三方项目做源码安全审计；引用项目的性能、定价、融资和维护状态均按其来源时点理解。
+- 主页面与 AIHub 子页不包含独立复现的模型/agent benchmark 结果，也没有对任何第三方项目做源码安全审计；引用项目的性能、定价、融资和维护状态均按其来源时点理解。
 
 ## 来源、第三方权利与许可证注意
 
