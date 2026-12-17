@@ -2,7 +2,7 @@
  "schema": 1,
  "id": "harness-multilayer",
  "owner": "opensource-site",
- "version": "2026-12-17.1",
+ "version": "2026-12-17.3",
  "pages": [
   {
    "path": "aihub/index.html",

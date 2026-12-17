@@ -38,6 +38,7 @@
 │   └── harness-multilayer-module/module.json
 ├── ops/dsh-multiagent-delivery/   # 从 DSH 单级调度迁移的交付策略硬性验收/行为测试（离线、合成夹具；非 AIHub 产品实现）
 ├── ops/aihub-harness-contract/    # harness-of-harnesses 接口契约、替换兼容性检查与合成测试
+├── ops/aihub-adapters/            # 叶级 DSH/OpenHands Harness adapter、共享 descriptor、离线契约/真实 CLI 测试（P0；非多级调度器）
 ├── ops/aihub-integration/         # 模块验证结论与集成方案/改造清单（公开摘要；不含产品实现）
 └── docs/opensource/
     ├── aihub/index.html           # 生成页：AIHub 2 页 A4 总览
@@ -55,6 +56,7 @@
     ├── model-compare.html         # 关联模型对比页快照
 ```
 
+- `ops/aihub-adapters/` 只提供 P0 叶子级 `Harness` adapter 与测试（当前为 DSH headless CLI 与 OpenHands SDK 两个后端；共享状态机包含并发/取消/脱敏 hardening），边界、测试命令与验证记录见下文与 `ops/aihub-adapters/README.md`；它不是 AIHub 多级调度器或控制面，不提供预算账本/lease/审批、在线重规划或交付时延改善证据（AIHub 第 4.8 节仍为“设计 N”）。
 - Markdown 是内容唯一真源；`docs/opensource/` 中的三张 AI 页只能由生成器重出，禁止手改 HTML。
 - `index.html`、`harness/`、`model-compare.html` 由 `gen_shell_pages.py` 生成最小导航壳页，只用于本地链接校验与静态预览；它们不是线上站点生产内容，也不进入发布模块（发布模块只声明 `ai/harness/index.html`、`ai/model/index.html`、`aihub/index.html` 三张生产页）。
 - `*-module/module.json` 与 `projects/*.json` 是发布契约元数据：前者声明页面归属与 registry 卡片，后者是同一卡片的项目片段；两处 registry 字段必须保持一致。模块版本在内容或元数据变化时应递增。
@@ -89,7 +91,23 @@ python3 -B -m unittest discover -s ops/dsh-multiagent-delivery/tests -p 'test_*.
 python3 -B ops/dsh-multiagent-delivery/policy_gate.py --selftest
 ```
 
-`DSH_MULTIAGENT_DELIVERY verdict=PASS|FAIL ...` 为闸门判定行；夹具人工合成，不含内部主机、会话、凭据或真实运行数据。模块验证摘要见 `ops/dsh-multiagent-delivery/VERIFICATION.md`，集成方案与改造清单见 `ops/aihub-integration/README.md`。
+`DSH_MULTIAGENT_DELIVERY verdict=PASS|FAIL ...` 为闸门判定行；夹具人工合成，不含内部主机、会话、凭据或真实运行数据。当前 `ops/dsh-multiagent-delivery/tests` 为 12 项 unittest、`ops/aihub-harness-contract/tests` 为 9 项 unittest（2026-12-17 本机均通过；契约测试命令见 `ops/aihub-harness-contract/README.md`）。模块验证摘要见 `ops/dsh-multiagent-delivery/VERIFICATION.md`，集成方案与改造清单见 `ops/aihub-integration/README.md`。
+
+### P0 叶级 adapter 离线测试
+
+`ops/aihub-adapters/` 提供 DSH headless CLI 与 OpenHands SDK 两个叶子级 `Harness` adapter（共享 descriptor；细节与边界见 `ops/aihub-adapters/README.md` 第 9–10 节）。测试使用本地 OpenAI-compatible stub、fake DSH、已安装 DSH CLI + 本地 stub、OpenHands `TestLLM`/fake `Conversation` 与临时工作区，不配置真实模型凭据：
+
+```bash
+env -u OPENHANDS_MODEL -u OPENHANDS_API_KEY -u OPENHANDS_BASE_URL \
+    -u DEEPSEEK_API_KEY -u OPENAI_API_KEY -u ANTHROPIC_API_KEY \
+  python3 -B -m unittest discover -s ops/aihub-adapters/tests -p 'test_*.py' -v
+
+bash ops/aihub-adapters/run_offline_tests.sh   # 依次运行系统 Python 与 Python 3.12 OpenHands venv 两阶段
+```
+
+2026-12-17 本机验证：系统 Python 阶段 `Ran 50 tests`、`OK (skipped=5)`（5 项为未安装 OpenHands SDK 时跳过的 OpenHands 用例）；Python 3.12 + `openhands-sdk` 1.71.1 venv 阶段 `Ran 50 tests`、`OK`；两个阶段退出码均为 0。50 项构成：契约 8、DSH adapter 12（含进程组/残留后代与脱敏用例）、DSH real 2、DSH real failures 4、OpenHands adapter 4、OpenHands hardening 11（含有界取消/收尾与脱敏用例）、OpenHands tool flow 1、状态机 hardening 8。
+
+边界：仅实现并验证 DSH（已安装 `0.3.0-rc.2`；vendor 快照 `d87fa15e` 的 `0.3.0-rc.3` 系列未验证）与 OpenHands `1.71.1` 两个叶级 adapter；幂等表、事件与结果都在 adapter 实例的进程内存（进程内幂等，不是跨进程/跨重启持久幂等），进程重启或新建实例（包括切换 backend）后不持久；adapter 无 `close()`/`shutdown()`，run 与事件历史在实例生命周期内无上限驻留内存；只用本地 stub 模型，无真实模型凭据；两个 adapter 都不执行 `deadline_unix_s`，DSH 不读取 `budget_usd`，OpenHands 仅把 `budget_usd` 透传为 SDK `Conversation(max_budget_per_run=...)` 单次 run 上限，不构成预算账本/lease/fencing/审批；没有多级调度器/控制面、在线重规划或交付时延基准。
 
 生成器会校验 front matter（title/lead 必填，description/asof 可选且 asof 为日期）、Markdown 子集、输入大小与控制字符；原始 HTML 一律转义，生成页审计拒绝 script/iframe/object/embed/link/img 等标签与外部资源；外部链接只允许 https 且拒绝内嵌凭据，拒绝绝对、越界、百分号编码的本地路径，并校验本地链接目标与锚点存在。**这些是结构与安全校验，不校验事实、价格、许可证或法律结论的正确性**；内容变更仍需人工核对来源。
 

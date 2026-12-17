@@ -1,6 +1,6 @@
 # ai_hub 集成方案（公开摘要）
 
-用途：记录 AIHub 作为“多级 harness 控制面”的候选集成方案、可复用开源模块、许可证边界和改造顺序。这里**不包含产品实现**，AIHub 第 4.8 节调度仍为“设计 N，未实现”；本目录只做架构与选型说明。
+用途：记录 AIHub 作为“多级 harness 控制面”的候选集成方案、可复用开源模块、许可证边界和改造顺序。本目录只做架构与选型说明，不包含产品实现；已落地的 P0 契约层与叶子级 DSH/OpenHands adapter 在 `ops/aihub-harness-contract/` 与 `ops/aihub-adapters/`，不是控制面或调度器。AIHub 第 4.8 节调度仍为“设计 N，未实现”。
 
 ## 1. 定位
 
@@ -8,7 +8,7 @@ AIHub 不自研 durable execution、agent harness、通用网关、追踪或评�
 
 ## 1.1 Harness-of-harnesses 契约层
 
-AIHub 的调度对象是**逻辑 harness**，不是某个具体 agent SDK 实例：`harness_id` 是稳定身份，`backend`/`implementation_digest` 是可由控制面替换的实现元数据；调度可见字段仅来自 `HarnessDescriptor` 与 `SubtaskContract`。每个 harness 只接收一个 `TaskEnvelope` 小任务，经 `Harness` 协议返回归一化 `RunEvent`/`HarnessResult`；DSH、OpenHands、LangGraph 等只提供 adapter，不把 SDK 类型泄漏给上层。具体契约与替换测试见 [../aihub-harness-contract/README.md](../aihub-harness-contract/README.md)。
+AIHub 的调度对象是**逻辑 harness**，不是某个具体 agent SDK 实例：`harness_id` 是稳定身份，`backend`/`implementation_digest` 是可由控制面替换的实现元数据；调度可见字段仅来自 `HarnessDescriptor` 与 `SubtaskContract`。每个 harness 只接收一个 `TaskEnvelope` 小任务，经 `Harness` 协议返回归一化 `RunEvent`/`HarnessResult`；DSH、OpenHands、LangGraph 等（当前已实现 DSH 与 OpenHands）只提供 adapter，不把 SDK 类型泄漏给上层。具体契约与替换测试见 [../aihub-harness-contract/README.md](../aihub-harness-contract/README.md)。当前仓库已落地两个叶子级 adapter：`DshHarnessAdapter`（headless CLI）与 `OpenHandsHarnessAdapter`（SDK `Conversation`），共享 `aihub.leaf.coding.v1` descriptor，覆盖进程内幂等、输入/事件 JSON 快照、并发状态机与终态原子写入、取消竞争、DSH 与 OpenHands 秘密环境值脱敏、OpenHands 有界取消宽限/残留任务清理/事件循环收尾，以及 `budget_usd` 在 OpenHands 中的单次 run 透传；实现、边界与测试证据见 [../aihub-adapters/README.md](../aihub-adapters/README.md)。它们不包含任务图/调度策略，幂等与运行状态仅在进程内存（进程重启或新建 adapter 实例后丢失），无 adapter 级 `close()`/shutdown 且 run/事件历史在实例生命周期内无上限累积；只用本地 stub 模型验证且无真实凭据，仅覆盖已安装 DSH `0.3.0-rc.2`（vendor 快照 `d87fa15e` 未验证）与 OpenHands `1.71.1` 两个后端，也未接入真实模型 provider 或生产调度。
 
 这条边界意味着：更换 harness 实现（例如 DSH → OpenHands）只替换 registry 中的实现引用，不修改调度策略；契约兼容性由 `assert_replacement_compatible` 检查（稳定 `harness_id`、契约版本、输入输出 schema，保留旧 task kinds/capability tags）。
 
@@ -78,4 +78,6 @@ EvalAdapter SPI      -> Inspect / SWE-bench / 自定义质量基准
 
 详见 [ops/dsh-multiagent-delivery/VERIFICATION.md](../dsh-multiagent-delivery/VERIFICATION.md)：Temporal、Hatchet、Conductor、LangGraph、MSAF、ADK、CrewAI、OpenAI Agents、DSH、OpenHands SDK、SWE-agent、Hive、Omnigent、AGT、OTel、Langfuse SDK、Inspect、SWE-bench 的最小/深度路径已验证；LoopForge（Go 测试/Docker）及 Paperclip/Multica 仍为部分/静态；AGT fail-open、Hatchet CLI 自定义端口、SWE-bench 真实镜像代理、Python≥3.11 是集成前必须处理的事项。
 
-**不要把上述模块验证当作 AIHub 多级调度已实现、或端到端交付时延已缩短的证据。** 下一步是选定执行底座 + 2 个 harness，建立契约与证据层，再做固定 workload 的配对 A/B。
+P0 叶子 adapter（`ops/aihub-adapters/`）已于 2026-12-17 落地并完成并发/取消/脱敏 hardening；离线测试在两个阶段均为 50 项：系统 Python `Ran 50 tests`、`OK (skipped=5)`（未安装 OpenHands SDK 时跳过 5 项 OpenHands 用例），Python 3.12 + `openhands-sdk` 1.71.1 venv `Ran 50 tests`、`OK`（无跳过）；测试文件与计数为契约 8、DSH adapter 12、DSH real 2、DSH real failures 4、OpenHands adapter 4、OpenHands hardening 11、OpenHands tool flow 1、状态机 hardening 8。DSH 真实路径只用本地 OpenAI-compatible stub/关闭端口，OpenHands 只用 `TestLLM`/本地 stub 与 fake Conversation，无真实模型凭据；仅证明协议、生命周期、并发状态机、取消与本地工作区执行路径，未接入真实模型 provider。已实现范围仅 DSH（已安装 `0.3.0-rc.2`；vendor 快照 `d87fa15e` 的 `0.3.0-rc.3` 系列未验证）与 OpenHands `1.71.1` 两个叶级 adapter；adapter 无 `close()`/shutdown，run 与事件历史在实例生命周期内无上限驻留内存；两个 adapter 都不执行 `deadline_unix_s`，DSH 不读取 `budget_usd`，OpenHands 仅将 `budget_usd` 透传为 SDK `Conversation(max_budget_per_run=...)` 单次 run 上限；未实现多级调度器/控制面、预算账本/lease/fencing/审批、持久幂等/恢复、在线重规划或交付时延基准。边界与证据见 [ops/aihub-adapters/README.md](../aihub-adapters/README.md) 第 9–10 节。
+
+**不要把上述模块验证或 P0 叶子 adapter 的离线测试当作 AIHub 多级调度、跨重启持久幂等、预算/lease/审批、在线重规划已实现，或端到端交付时延已缩短的证据。** 下一步是选定执行底座，补齐预算/lease/审批与证据层，再做固定 workload 的配对 A/B。
