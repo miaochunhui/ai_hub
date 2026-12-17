@@ -1,12 +1,12 @@
 # AIHub（ai_hub）
 
-**定位**：本仓库是 AIHub 计划与其 model×harness 生态研究的公开资料与页面工程仓，包含三份长篇中文研究报告、一个零依赖的确定性静态页生成器，以及面向公开站点发布系统的页面元数据。AIHub 在材料中被定义为一个独立第三方的 model×harness 评测与治理控制面（能力护照、条件组合评测、审计证据、主权部署，以及受测矩阵与合同 SLA 内的可验证替换、导出和回滚）；**本仓库不包含 AIHub 产品实现、在线服务、SDK、模型权重或生产部署**。文中的路线图、市场、客户、价格与财务数字均为规划假设，不构成承诺、报价或投资建议。
+**定位**：本仓库是 AIHub 计划与其 model×harness 生态研究的公开资料与页面工程仓，包含三份长篇中文研究报告、一个零依赖的确定性静态页生成器，以及面向公开站点发布系统的页面元数据。AIHub 在材料中被定义为一个独立第三方的 model×harness 评测与治理控制面（能力护照、条件组合评测、审计证据、主权部署，以及受测矩阵与合同 SLA 内的可验证替换、导出和回滚）；**本仓库不包含可投产的 AIHub 产品实现、在线服务、SDK、模型权重或生产部署**；`ops/` 下包含离线验证的 P0 叶子 adapter 与 P1 最小控制面参考实现（非生产级调度器）。文中的路线图、市场、客户、价格与财务数字均为规划假设，不构成承诺、报价或投资建议。
 
 **关键词**：AIHub、model×harness、模型×运行框架、模型网关、模型路由、推理引擎、智能体运行框架（harness）、编码 Agent、沙箱、评测治理、能力护照、模型许可合规、数据主权、私有化部署、开源生态调研、竞品分析、商业计划；English: AIHub, model×harness, LLM gateway, model router, inference serving, agent harness, coding agent, sandbox, evaluation and governance, capability passport, licensing compliance, sovereign deployment, open-source ecosystem research, competitive analysis, business plan.
 
 ## 三页
 
-表 1：三页内容与生成结果（口径：AI 主页面与 AIHub 五个详细子页合计按 2026-12-05 仓库内容统计；AIHub 于 2026-12-16 追加模块级验证段与第 17 章交接，2026-12-17 将 AIHub 主页面压为 2 页 A4 总览并把详细章节拆到五个子页；harness 与 model 两页仍为 2026-12-04；AIHub front matter 的 asof 为 2026-12-17）
+表 1：三页内容与生成结果（口径：AI 主页面与 AIHub 五个详细子页合计按 2026-12-05 仓库内容统计；AIHub 于 2026-12-16 追加模块级验证段与第 17 章交接，2026-12-17 将 AIHub 主页面压为 2 页 A4 总览并把详细章节拆到五个子页，并同步 P1 最小控制面离线验证状态与 §4.8 未实现边界；harness 与 model 两页仍为 2026-12-04；AIHub front matter 的 asof 为 2026-12-17）
 
 | 页面 | Markdown 唯一源 | 生成结果 | 内容与规模 |
 | --- | --- | --- | --- |
@@ -39,6 +39,7 @@
 ├── ops/dsh-multiagent-delivery/   # 从 DSH 单级调度迁移的交付策略硬性验收/行为测试（离线、合成夹具；非 AIHub 产品实现）
 ├── ops/aihub-harness-contract/    # harness-of-harnesses 接口契约、替换兼容性检查与合成测试
 ├── ops/aihub-adapters/            # 叶级 DSH/OpenHands Harness adapter、共享 descriptor、离线契约/真实 CLI 测试（P0；非多级调度器）
+├── ops/aihub-control-plane/       # P1 最小控制面：schema/调度/治理/验收/证据/引擎 SPI/Temporal 适配/持久恢复（离线验证）
 ├── ops/aihub-integration/         # 模块验证结论与集成方案/改造清单（公开摘要；不含产品实现）
 └── docs/opensource/
     ├── aihub/index.html           # 生成页：AIHub 2 页 A4 总览
@@ -56,7 +57,8 @@
     ├── model-compare.html         # 关联模型对比页快照
 ```
 
-- `ops/aihub-adapters/` 只提供 P0 叶子级 `Harness` adapter 与测试（当前为 DSH headless CLI 与 OpenHands SDK 两个后端；共享状态机包含并发/取消/脱敏 hardening），边界、测试命令与验证记录见下文与 `ops/aihub-adapters/README.md`；它不是 AIHub 多级调度器或控制面，不提供预算账本/lease/审批、在线重规划或交付时延改善证据（AIHub 第 4.8 节仍为“设计 N”）。
+- `ops/aihub-adapters/` 只提供 P0 叶子级 `Harness` adapter 与测试（当前为 DSH headless CLI 与 OpenHands SDK 两个后端；共享状态机包含并发/取消/脱敏 hardening），边界、测试命令与验证记录见下文与 `ops/aihub-adapters/README.md`；adapter 本身不是 AIHub 多级调度器或控制面，不提供预算账本/lease/审批、在线重规划或交付时延改善证据。
+- `ops/aihub-control-plane/` 提供 P1 最小控制面参考实现与离线测试：七类 schema、DAG 编译/硬过滤/能力匹配/确定性 baseline 策略（仅 `capability_greedy` 与 `round_robin`，不是 HEFT/oracle）、预算账本/lease fencing/审批/幂等、结构化验收与 registry、追加式证据与本地 OTel 兼容 trace 元数据、ExecutionEngine SPI + Temporal 适配器、最小 submit/run 循环与单机 SQLite 持久恢复；边界、命令与证据见 `ops/aihub-control-plane/README.md`。公开 AIHub 总览与交接子页已于 2026-12-17 更新：写明 P1 最小控制面已实现并离线验证，§4.8 的完整生产级多级调度器、在线重规划与 P2 配对交付时延仍为设计 N（未实现/未测量）。
 - Markdown 是内容唯一真源；`docs/opensource/` 中的三张 AI 页只能由生成器重出，禁止手改 HTML。
 - `index.html`、`harness/`、`model-compare.html` 由 `gen_shell_pages.py` 生成最小导航壳页，只用于本地链接校验与静态预览；它们不是线上站点生产内容，也不进入发布模块（发布模块只声明 `ai/harness/index.html`、`ai/model/index.html`、`aihub/index.html` 三张生产页）。
 - `*-module/module.json` 与 `projects/*.json` 是发布契约元数据：前者声明页面归属与 registry 卡片，后者是同一卡片的项目片段；两处 registry 字段必须保持一致。模块版本在内容或元数据变化时应递增。
@@ -107,7 +109,20 @@ bash ops/aihub-adapters/run_offline_tests.sh   # 依次运行系统 Python 与 P
 
 2026-12-17 本机验证：系统 Python 阶段 `Ran 50 tests`、`OK (skipped=5)`（5 项为未安装 OpenHands SDK 时跳过的 OpenHands 用例）；Python 3.12 + `openhands-sdk` 1.71.1 venv 阶段 `Ran 50 tests`、`OK`；两个阶段退出码均为 0。50 项构成：契约 8、DSH adapter 12（含进程组/残留后代与脱敏用例）、DSH real 2、DSH real failures 4、OpenHands adapter 4、OpenHands hardening 11（含有界取消/收尾与脱敏用例）、OpenHands tool flow 1、状态机 hardening 8。
 
-边界：仅实现并验证 DSH（已安装 `0.3.0-rc.2`；vendor 快照 `d87fa15e` 的 `0.3.0-rc.3` 系列未验证）与 OpenHands `1.71.1` 两个叶级 adapter；幂等表、事件与结果都在 adapter 实例的进程内存（进程内幂等，不是跨进程/跨重启持久幂等），进程重启或新建实例（包括切换 backend）后不持久；adapter 无 `close()`/`shutdown()`，run 与事件历史在实例生命周期内无上限驻留内存；只用本地 stub 模型，无真实模型凭据；两个 adapter 都不执行 `deadline_unix_s`，DSH 不读取 `budget_usd`，OpenHands 仅把 `budget_usd` 透传为 SDK `Conversation(max_budget_per_run=...)` 单次 run 上限，不构成预算账本/lease/fencing/审批；没有多级调度器/控制面、在线重规划或交付时延基准。
+边界：adapter 仅实现并验证 DSH（已安装 `0.3.0-rc.2`；vendor 快照 `d87fa15e` 的 `0.3.0-rc.3` 系列未验证）与 OpenHands `1.71.1` 两个叶级 adapter；幂等表、事件与结果都在 adapter 实例的进程内存（进程内幂等，不是跨进程/跨重启持久幂等），进程重启或新建实例（包括切换 backend）后不持久；adapter 无 `close()`/`shutdown()`，run 与事件历史在实例生命周期内无上限驻留内存；只用本地 stub 模型，无真实模型凭据；两个 adapter 都不执行 `deadline_unix_s`，DSH 不读取 `budget_usd`，OpenHands 仅把 `budget_usd` 透传为 SDK `Conversation(max_budget_per_run=...)` 单次 run 上限，不构成预算账本/lease/fencing/审批；叶子 adapter 自身没有多级调度器/控制面、在线重规划或交付时延基准（P1 最小控制面另见 `ops/aihub-control-plane/`，仍非生产级多级调度器）。
+
+### P1 最小控制面离线测试
+
+`ops/aihub-control-plane/` 实现 P1 最小控制面参考层，包含 schema、调度、治理、验收/registry、证据、ExecutionEngine SPI 与 Temporal 适配器、最小控制面循环和 SQLite 持久恢复；详细规格、边界与引擎选型见 `ops/aihub-control-plane/README.md`。测试使用本地 fake harness、已安装 DSH + 本地 OpenAI-compatible stub，以及 3FS 上的单机 Temporal dev server/SQLite，无真实模型凭据、无外部网络/生产操作：
+
+```bash
+cd ops/aihub-control-plane
+python3 -B -m unittest discover -s tests -v
+```
+
+2026-12-17 最终复核（系统 Python 3.14.4，主机存在已安装 DSH CLI 与 3FS 上的 Temporal CLI/venv；18:11:23–18:13:45 +08:00，证据 `/hf3fs-jd/data/tmp/aihub-p1-20261217/P1_FINAL3_EVIDENCE.md`）：从仓库根执行 `python3 -B -m unittest discover -s ops/aihub-control-plane/tests -p 'test_*.py' -v`，`Ran 333 tests in 131.285s`、`OK`，无跳过（333 条结果全部 ok）。13 个测试文件分项：schema 52、scheduler 52、governance 38、acceptance+registry 39、evidence 46、engine 20、Temporal fake 10、Temporal real 1、Temporal durable 8、StateStore 25、control plane 27、durable recovery 14、control plane + DSH e2e 1。前置条件缺失时 Temporal/DSH 集成用例按测试内条件跳过。模块根的 `cd ops/aihub-control-plane && python3 -B -m unittest discover -s tests -v` 发现同一组 13 个模块。
+
+边界：执行引擎选用 Temporal，仅验证单机 `temporal server start-dev` + SQLite（无 Postgres/HA/多节点/TLS/认证或吞吐测试），且 `ExecutionEngine` 尚未接入 `ControlPlane`；Hatchet 因本机无 Docker/Postgres 且无远端 server 未运行（见 preflight）；AGT 未集成；没有 P2 HEFT/oracle 配对交付时延基准。最终复核覆盖的修复与限制：恢复层可对账追加式证据领先快照（仅已有前缀按规范化 JSON 逐条相等时补齐并持久化，不是原始字节比对；分歧/游标回退/快照领先证据均 fail-closed）与治理快照落后于 attempt 日志 outcome（以日志为准补记预算结算/释放与 lease release/cancel）；Temporal 审批决策持久在 workflow history：对已完成/已拒绝/冲突路径，重启后同决策重放幂等、冲突重放 `EngineConflictError`、进行中的 workflow 在审批后收到冲突 signal 会 fail-closed；已知限制 R1：已批准后被取消的 workflow 在全新 engine 上丢失持久审批决定（`query` 的 `approval_decision=None`，同决策/冲突重放均抛 `EngineStateError` 而非幂等 no-op/`EngineConflictError`），持久全局 idempotency-key 绑定仅在同一 Temporal 命名空间内有效且受 workflow retention 限制；预算账本按币种/最小单位精确校验（profile 与 subtask 必须一致，不做汇率换算），`require_budget_cap=False` 时零/未设预算可通过硬过滤；执行时对已设预算的 subtask，若 profile 单次成本 >0 且预占超过可用额度仍 fail-closed（未设预算不预占）。公开 AIHub 页面已更新为 P1 离线验证状态，§4.8 完整生产级多级调度与配对交付时延仍未实现/未证明。证据路径见 `ops/aihub-control-plane/README.md` 第 10.2 节与 `/hf3fs-jd/data/tmp/aihub-p1-20261217/`（`P1_FINAL3_EVIDENCE.md`、`p1-final3-results.json`、`p1-final3-logs/`；前一轮 `P1_FINAL2_EVIDENCE.md` 等保留）。
 
 生成器会校验 front matter（title/lead 必填，description/asof 可选且 asof 为日期）、Markdown 子集、输入大小与控制字符；原始 HTML 一律转义，生成页审计拒绝 script/iframe/object/embed/link/img 等标签与外部资源；外部链接只允许 https 且拒绝内嵌凭据，拒绝绝对、越界、百分号编码的本地路径，并校验本地链接目标与锚点存在。**这些是结构与安全校验，不校验事实、价格、许可证或法律结论的正确性**；内容变更仍需人工核对来源。
 
@@ -115,7 +130,7 @@ bash ops/aihub-adapters/run_offline_tests.sh   # 依次运行系统 Python 与 P
 
 **统一口径**：
 
-- 三页主入口及 AIHub 五个详细子页均为公开证据快照：AIHub 的第 4、7 章按 2026-12-05 资料集成更新，2026-12-16 在 4.8 节追加模块级验证段、增加第 17 章交接入口，2026-12-17 将主页面压为 2 页 A4 总览、详细章节拆入五个子页（不改变“设计 N”状态）；harness 与 model 两页仍为 2026-12-04 快照；`asof` 明确写在 front matter，页面不是实时数据库，数字会随外部页面变化而过期。
+- 三页主入口及 AIHub 五个详细子页均为公开证据快照：AIHub 的第 4、7 章按 2026-12-05 资料集成更新，2026-12-16 在 4.8 节追加模块级验证段、增加第 17 章交接入口，2026-12-17 将主页面压为 2 页 A4 总览、详细章节拆入五个子页，并同步 P1 最小控制面离线验证状态（AIHub 第 4.8 节的完整生产级多级调度器、在线重规划与配对交付时延仍为设计 N（未实现/未测量）；P1 最小控制面已实现并离线验证，页面明确其不是 §4.8 完整多级调度器或交付时延证据）；harness 与 model 两页仍为 2026-12-04 快照；`asof` 明确写在 front matter，页面不是实时数据库，数字会随外部页面变化而过期。
 - 每张表必须有名称和编号（“表 N：…”），标题或表注写清统计口径、时点与来源性质；每个数字可追到公开来源或明确标注为规划假设。
 - 外部事实只引用公开可访问的 https 页面；禁止内部路径、内部服务地址、凭据、token、私网信息或未公开数据进入内容。引用来源不等于背书，来源冲突时取官方原文/官方文档并标注差异。
 - 未取得证据的单元格写“未核验”，保留首轮失败记录；更新时补充访问时间与新来源，不把失败改写成成功，不把近似值写成精确值。
