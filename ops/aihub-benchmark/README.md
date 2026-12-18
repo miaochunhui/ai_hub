@@ -1,15 +1,16 @@
 # aihub-benchmark: fast 30-minute harness-of-harnesses benchmark
 
-Implementation of the `aihub-fast-30min-v1` baseline benchmark: **8 tasks x 8 repeats = 64 episodes** with **DSH headless / deepseek-flash (provider: modelhub)** as the baseline harness. It is a fast, repeatable regression baseline for harness quality and latency, not a full statistical SOTA gate.
+Implementation of the `aihub-fast-30min-v1` baseline benchmark: **64 distinct tasks x 1 repeat = 64 episodes** (8 categories x 8 tasks) with **DSH headless / deepseek-flash (provider: modelhub)** as the baseline harness. It is a fast, repeatable regression baseline for harness quality and latency, not a full statistical SOTA gate.
 
 ## Design
 
-- **Scope**: 8 small coding/agentic tasks, each with a fixture repo, prompt, visible tests, hidden tests, `allowed_paths`, and `protected_paths`.
-- **Episodes**: `tasks x repeats`; defaults are 8 tasks x 8 repeats = 64 episodes, executed sequentially on one machine.
+- **Scope**: 64 distinct small coding/agentic tasks across 8 categories (bugfix, feature, migration, algorithm, data-processing, config-migration, data-structures, cli-tool; 8 tasks each), each with a fixture repo, prompt, visible tests, hidden tests, `allowed_paths`, and `protected_paths`.
+- **Episodes**: `64 distinct tasks x 1 repeat = 64 episodes`, executed sequentially on one machine. One run per task maximizes task coverage within the 30-minute budget; same-task repetitions would only measure variance/pass^k on a tiny task sample.
 - **Baseline harness**: `dsh --profile headless --json -`; the prompt is passed on stdin. The `headless` profile is expected to be configured for provider `modelhub` and model `deepseek-flash` (the manifest baseline is recorded in run metadata; the runner does not override model flags).
 - **Per-episode timeout**: 120 s (from manifest `baseline.per_episode_timeout_s`). A timed-out process group is killed and recorded.
 - **Global wall cap**: 1800 s (30 min hard cap). The effective cap is the minimum of the CLI value, the manifest cap, and 1800 s. Episodes that cannot start before the cap are recorded as `skipped` with reason `global_wall_cap`, and verification is also budget-aware.
-- **Expected wall time**: 15-25 min for the full 64-episode run when the baseline behaves normally (average ~14-23 s per episode). Worst case is bounded by the 30 min global cap.
+- **Expected wall time**: 15-25 min for the full 64-distinct-task run when the baseline behaves normally (average ~14-23 s per episode). Worst case is bounded by the 30 min global cap.
+- **Why 64 tasks x 1 repeat instead of 8 tasks x 8 repeats**: task coverage and generalization are primary for judging quality-first delivery; repeats of the same 8 tasks add little coverage and rely on an unrealistic i.i.d. assumption. Reliability/pass^k/variance belong to a separate longer statistical benchmark/track (with k>=3 repeats per task); this 30-minute fast benchmark uses one run per distinct task.
 - **Quality-first gate**: quality is evaluated before speed. A run passes the quality gate only when every planned episode executes and passes integrity, visible tests, and hidden tests with `quality_score == 5.0`, `verdict == pass`, no timeout, and `dsh` exit code 0. Speed metrics (p50/p95/DHR/makespan) are comparable only when the gate passes.
 - **No cost/compliance gating**: neither the runner nor the verifier gates on cost, token usage, or compliance signals.
 - **Data/code separation**: this repository contains only code (`run_benchmark.py`, `verify.py`, this README). All task data (manifest, fixtures, prompts, hidden tests, runs, logs, results) lives under the 3FS data root, default:
@@ -138,7 +139,7 @@ python3 ops/aihub-benchmark/run_benchmark.py --selftest
 # Validate the 3FS manifest and print the 64-episode plan (no writes)
 python3 ops/aihub-benchmark/run_benchmark.py --dry-run
 
-# Full baseline: 8 tasks x 8 repeats = 64 episodes, 120 s per episode, 1800 s wall cap
+# Full baseline: 64 distinct tasks x 1 repeat = 64 episodes, 120 s per episode, 1800 s wall cap
 python3 ops/aihub-benchmark/run_benchmark.py
 
 # Explicit data root / env var, subset of tasks, lower cap
@@ -182,7 +183,7 @@ The selftest removes its temporary data and passes with `SELFTEST PASSED`.
 
 ## Limitations
 
-- **Fast regression baseline, not a full statistical SOTA gate**: 8 tasks x 8 repeats (64 episodes) gives useful directional and regression signal but small-sample confidence intervals; do not use it alone for SOTA claims. A full statistical benchmark needs more tasks, repeats, and variance analysis.
+- **Fast regression baseline, not a full statistical SOTA gate**: 64 distinct tasks x 1 repeat (64 episodes) improves task coverage but gives one run per task (no within-task pass^k/variance); do not use it alone for SOTA claims. A full statistical benchmark needs repeats per task and variance analysis; the fast benchmark can be extended with a separate reliability track.
 - **Fixed baseline scope**: only DSH headless/deepseek-flash is measured; the runner does not provision or verify the served model beyond the `headless` profile configuration and recorded manifest metadata.
 - **Sequential single-machine run**: latency metrics include machine load and model serving noise; p50/p95 with 64 episodes are approximate.
 - **Wall-cap truncation**: if 30 minutes is reached, remaining episodes are marked skipped and the run is partial (`status=partial_wall_cap`, exit 1); metrics exclude skipped episodes.
@@ -194,6 +195,6 @@ The selftest removes its temporary data and passes with `SELFTEST PASSED`.
 
 The repository contains only `ops/aihub-benchmark/run_benchmark.py`, `ops/aihub-benchmark/verify.py`, and `ops/aihub-benchmark/README.md`. The manifest, fixtures, prompts, hidden tests, and all run artifacts live under the data root (`/hf3fs-jd/data/tmp/aihub-benchmark-30min-v1/` by default, overridable with `--data-dir` or `AIHUB_BENCHMARK_DATA`).
 
-## Pilot calibration (2026-12-18, `runs/pilot-1`)
+## Pilot calibration
 
-One repeat of all 8 tasks: 8/8 episodes passed quality gate (`quality_score=5.0`, integrity intact, no timeouts), makespan **147.775s** (~2.46 min), per-episode mean ~18.47s, p50 **14.317s**, p95 **28.386s**, DHR(120s)=100%; 0 skipped, 0 errors. Projected full 8 repeats (64 episodes) ~19.7 min, inside the 1800s hard cap. Pilot uses the same 3FS runner/manifest; full 64-episode baseline is reproducible with `python3 ops/aihub-benchmark/run_benchmark.py`.
+**Sample pilot (2026-12-18, 8 new tasks, one per category, 1 run each):** 8/8 passed the quality gate; makespan 156.908s (~2.62 min), p50 16.916s, p95 30.353s, DHR(120s)=100%; 0 timeouts/skipped/integrity violations. Projected full 64-task run ~20.9 min, inside the 1800s cap. Earlier 8-task seed pilot: 8/8 pass, 147.775s. Full 64-task run is reproducible with `run_benchmark.py` (not run in this revision).
