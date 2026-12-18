@@ -28,7 +28,7 @@ asof: 2026-12-18
 
 汇总：**384/384 episodes 全部执行**；**380/384 通过（98.96%）**；0 run error / 0 verifier error；总墙钟 **733.559s（12.23 分钟）**，由最慢臂 codex 决定（臂跨度 731.468s），在 1800s 硬上限内。
 
-**失败明细。** `opencode` 与 `claude-code` 的 `json-to-env` 隐藏测试失败（quality 4.5，可见测试通过）；`dsh` 的 `algorithm-04` 超时 120s 且可见/隐藏测试失败（quality 0.86）；`codex` 的 `migration-08` 超时 120s（verifier 通过、quality 5.0，但按严格规则超时计失败）。`pi` 与 `antigravity` 64/64 全部通过。
+**失败明细。** `opencode` 与 `claude-code` 的 `json-to-env` 隐藏测试失败（quality 4.5，可见测试通过）；`dsh` 的 `algorithm-04` 超时 120s 且可见/隐藏测试失败（quality 0.86）；`codex` 的 `migration-08` 超时 120s（verifier 通过、quality 5.0，但按严格规则超时计失败）。`pi` 与 `antigravity` 64/64 全部通过。交叉验证发现：`claude-code` 的 `json-to-env` 失败源于隐藏测试对 `#` 注释行过严（已修复并重校验 64/64，定向重跑 `sixarm-json-to-env-fix2-20261218` 六臂在该题全部通过；原始完整 run 保留）；`codex` 的慢速/超时受每 episode 临时 `CODEX_HOME` 缺少插件缓存、启动时同步 GitHub 插件影响。完整对比见 [六臂交叉验证](./crossvalidation/index.html)（含与 harness.html v032 的原始数据核验与差异原因）。
 
 **数据与代码。** 运行产物在 3FS `/hf3fs-jd/data/tmp/aihub-benchmark-30min-v1/runs/sixarm-parallel-20261218/`（`summary.json`、`results.jsonl`、逐 episode 日志与 `verify.json`）；汇总报告 `sixarm-report.json/.md`；代码在 GitLab `ops/aihub-benchmark/run_sixarm.py`（含 `run_benchmark.py`、`verify.py`、`validate_dataset.py`）。
 

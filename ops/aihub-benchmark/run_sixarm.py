@@ -9,7 +9,7 @@ No API keys are written to logs/argv/summary; models use ModelHub deepseek-flash
 from __future__ import annotations
 
 import argparse, concurrent.futures, hashlib, json, os, shutil, signal, subprocess, sys, time
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -248,7 +248,7 @@ def main() -> int:
             c = r.get('category') or 'unknown'; cats.setdefault(c, {'planned': 0, 'passed': 0, 'failed': 0}); cats[c]['planned'] += 1; cats[c]['passed' if r.get('passed') else 'failed'] += 1
         qs = [float(r['quality_score']) for r in rs if r.get('quality_score') is not None]
         starts=[datetime.fromisoformat(r['started_at'].replace('Z','+00:00')) for r in rs if r.get('started_at')]
-        ends=[datetime.fromisoformat(r['started_at'].replace('Z','+00:00'))+datetime.timedelta(seconds=float(r.get('harness_wall_s') or 0)) for r in rs if r.get('started_at')]
+        ends=[datetime.fromisoformat(r['started_at'].replace('Z','+00:00'))+timedelta(seconds=float(r.get('harness_wall_s') or 0)) for r in rs if r.get('started_at')]
         arm_makespan = round((max(ends)-min(starts)).total_seconds(), 3) if starts else None
         arm_summaries[arm] = {'harness_version': versions.get(arm), 'arm_makespan_s': arm_makespan, 'planned': len(tasks), 'executed': len(rs), 'passed': len(passed), 'failed': len(rs)-len(passed), 'timeouts': sum(1 for r in rs if r.get('timed_out')), 'run_errors': sum(1 for r in rs if r.get('run_error')), 'verify_errors': sum(1 for r in rs if r.get('verify_error')), 'pass_rate': round(len(passed)/len(rs), 4) if rs else 0, 'quality_mean': round(sum(qs)/len(qs), 4) if qs else None, 'p50_s': round(pctl(walls, 0.5), 3), 'p95_s': round(pctl(walls, 0.95), 3), 'dhr_120s_rate': round(sum(1 for w in walls if w <= 120)/len(walls), 4) if walls else 0, 'arm_wall_s': round(max((r.get('harness_wall_s') or 0) for r in rs), 3) if rs else 0, 'categories': cats, 'quality_gate_passed': bool(len(rs)==len(tasks) and len(passed)==len(tasks) and all(not r.get('timed_out') and not r.get('run_error') and not r.get('verify_error') for r in rs))}
     summary = {'schema_version': 'aihub.benchmark30.sixarm-summary.v1', 'benchmark_id': manifest.get('benchmark_id'), 'run_id': args.run_id, 'started_at': started_at, 'ended_at': ended_at, 'total_wall_s': total_wall, 'max_wall_seconds': max_wall, 'parallel': {'arms_concurrent': True, 'workers_per_arm': args.workers_per_arm, 'arms': arms}, 'episode_timeout_s': episode_timeout, 'model': MODEL, 'provider': 'modelhub', 'harness_versions': versions, 'tasks_planned': len(tasks), 'episodes_planned': len(tasks)*len(arms), 'episodes_executed': len(results), 'arms': arm_summaries}
