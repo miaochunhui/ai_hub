@@ -11,7 +11,7 @@ asof: 2026-12-18
 
 ### 7.5 与 AIHub 的关系：集成、采纳与不复制
 
-**层级关系先于产品竞争。** AIHub 是模型×harness 的中立评测与治理控制面，四产品是工作空间、任务或公司治理的上游控制面；前者回答“哪个组合在什么约束下可靠、便宜、合规并可替换”，后者回答“人和 agent 在哪里一起工作”。两者可以在同一客户共存：AIHub 不取代 IDE、看板或公司 OS，而是把这些产品的任务、会话、审批与预算事件归一为可验证证据（设计判断 N）。
+**层级关系先于产品竞争。** AIHub 是模型×harness 的中立评测与路由控制面，四产品是工作空间、任务或公司治理的上游控制面；前者回答“在给定任务与约束下，哪个组合能最快、最好地完成任务，并可替换、可复现”，后者回答“人和 agent 在哪里一起工作”。两者可以在同一客户共存：AIHub 不取代 IDE、看板或公司 OS，而是把这些产品的任务、会话、审批与预算事件归一为可验证证据（设计判断 N）。
 
 1. **Adopt：采用协议与外部标准，不重造轮子。** MCP 2026-07-28、A2A、ACP、AG-UI、Agent Skills、OIDC/OAuth 等作为 adapter 与一致性测试输入（[MCP 规范](https://modelcontextprotocol.io/specification/2026-07-28)、[Agent Skills](https://agentskills.io/specification)、[ACP 仓库](https://github.com/zed-industries/agent-client-protocol)）。产品文档是声明，版本化规范与固定夹具才是 conformance 依据。
 2. **Integrate：把四产品当上游控制面，不当执行内核。** Orca 提供 IDE/工作空间入口；T3 Code 提供事件状态与 HITL 样本；Multica 提供 issue/run 任务与通知模型；Paperclip 提供组织、审批、预算与连接器治理模式。集成通过公开 API/adapter 与事件映射实现；某产品没有公开 REST/OpenAPI（如 Orca 本轮未发现，N）时不假设可远程编排，先按公开能力做适配评估。许可、商标与第三方声明以第 7.4 节原文链接和法务确认为准，不复制未明确授权代码、UI 或 EE。

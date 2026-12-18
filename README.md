@@ -1,16 +1,16 @@
 # AIHub（ai_hub）
 
-**定位**：本仓库是 AIHub 计划与其 model×harness 生态研究的公开资料与页面工程仓，包含三份长篇中文研究报告、一个零依赖的确定性静态页生成器，以及面向公开站点发布系统的页面元数据。AIHub 在材料中被定义为一个独立第三方的 model×harness 评测与治理控制面（能力护照、条件组合评测、审计证据、主权部署，以及受测矩阵与合同 SLA 内的可验证替换、导出和回滚）；**本仓库不包含可投产的 AIHub 产品实现、在线服务、SDK、模型权重或生产部署**；`ops/` 下包含离线验证的 P0 叶子 adapter 与 P1 最小控制面参考实现（非生产级调度器）。文中的路线图、市场、客户、价格与财务数字均为规划假设，不构成承诺、报价或投资建议。
+**定位**：本仓库是 AIHub 计划与其 model×harness 生态研究的公开资料与页面工程仓，包含三份长篇中文研究报告、一个零依赖的确定性静态页生成器，以及面向公开站点发布系统的页面元数据。AIHub 在材料中被定义为一个独立第三方的 model×harness 任务完成评测与路由控制面（能力护照、组合评测、路由调度与复现证据，以及受测矩阵与合同 SLA 内的可验证替换、导出和回滚）；核心问题是“在给定任务与真实约束下，哪个组合能最快、最好地完成任务”；AI 费用相对交付成果价值可忽略，合规不作为核心约束（相关许可/合规资料仅作背景附录）；**本仓库不包含可投产的 AIHub 产品实现、在线服务、SDK、模型权重或生产部署**；`ops/` 下包含离线验证的 P0 叶子 adapter 与 P1 最小控制面参考实现（非生产级调度器）。文中的路线图、市场、客户、价格与财务数字均为规划假设，不构成承诺、报价或投资建议。
 
 **关键词**：AIHub、model×harness、模型×运行框架、模型网关、模型路由、推理引擎、智能体运行框架（harness）、编码 Agent、沙箱、评测治理、能力护照、模型许可合规、数据主权、私有化部署、开源生态调研、竞品分析、商业计划；English: AIHub, model×harness, LLM gateway, model router, inference serving, agent harness, coding agent, sandbox, evaluation and governance, capability passport, licensing compliance, sovereign deployment, open-source ecosystem research, competitive analysis, business plan.
 
 ## 三页
 
-表 1：三页内容与生成结果（口径：AI 主页面与 AIHub 六个详细子页合计按 2026-12-05 仓库内容统计，2026-12-18 新增《竞品分析》子页与 OpenWorker 实测；AIHub 于 2026-12-16 追加模块级验证段与第 17 章交接，2026-12-17 将 AIHub 主页面压为 2 页 A4 总览并把详细章节拆到五个子页，2026-12-18 将第 7 章竞品分析拆到独立的《竞品分析》子页并新增第 18 章 OpenWorker 实测（表 38），随后将《竞品分析》拆为 1 个导读 + 27 个子页，并将战略、架构、商业、治理、交接全部按 ≤2 页 A4 拆为子页（AIHub 共 115 页；全部 AIHub 页面经 Chrome print-to-PDF 实测 ≤2 页 A4，module.json 升至 2026-12-18.3），同步 P1 最小控制面离线验证状态与 §4.8 未实现边界；harness 与 model 两页仍为 2026-12-04；AIHub front matter 的 asof 为 2026-12-18）
+表 1：三页内容与生成结果（口径：AI 主页面与 AIHub 六个详细子页合计按 2026-12-05 仓库内容统计，2026-12-18 新增《竞品分析》子页与 OpenWorker 实测；AIHub 于 2026-12-16 追加模块级验证段与第 17 章交接，2026-12-17 将 AIHub 主页面压为 2 页 A4 总览并把详细章节拆到五个子页，2026-12-18 将第 7 章竞品分析拆到独立的《竞品分析》子页并新增第 18 章 OpenWorker 实测（表 38），随后将《竞品分析》拆为 1 个导读 + 27 个子页，并将战略、架构、商业、治理、交接全部按 ≤2 页 A4 拆为子页（AIHub 共 115 页；全部 AIHub 页面经 Chrome print-to-PDF 实测 ≤2 页 A4，module.json 升至 2026-12-18.4），并修正 AIHub 价值主张：以最快最好完成任务为核心，成本与合规不作为核心约束，同步 P1 最小控制面离线验证状态与 §4.8 未实现边界；harness 与 model 两页仍为 2026-12-04；AIHub front matter 的 asof 为 2026-12-18）
 
 | 页面 | Markdown 唯一源 | 生成结果 | 内容与规模 |
 | --- | --- | --- | --- |
-| AIHub 商业计划 | `ops/opensource-deploy/ai-content/aihub.md` | `docs/opensource/aihub/index.html` | 独立第三方 model×harness 评测与治理控制面的商业与技术计划：定位与边界、参考架构与资源禀赋感知的子任务调度、产品矩阵与版本门、客群（toG/toM/toB/toC）、竞品、定价与单位经济、GTM、开源与许可策略、合规与数据主权、组织与财务情景、风险与退出；AIHub 共 115 页：1 个总览 + 6 个一级详细子页（战略、架构、商业、治理、竞品分析、交接）及其全部子页（战略 12、架构 32、商业 19、治理 15、交接 3；竞品分析 1 导读 + 27 子页）；所有页面均按 ≤2 页 A4 组织并经 Chrome 实测；合计 18 个章节、38 张命名表（部分表跨续页展示） |
+| AIHub 商业计划 | `ops/opensource-deploy/ai-content/aihub.md` | `docs/opensource/aihub/index.html` | 独立第三方 model×harness 任务完成评测与路由控制面的商业与技术计划：核心问题是在给定任务与真实约束下哪个组合能最快、最好地完成任务；AI 成本相对交付成果价值可忽略，合规不作为核心约束（相关许可/合规资料仅作背景附录）；定位与边界、参考架构与资源禀赋感知的子任务调度、产品矩阵与版本门、客群（toG/toM/toB/toC）、竞品、定价与单位经济、GTM、开源与许可策略、合规与数据主权背景资料、组织与财务情景、风险与退出；AIHub 共 115 页：1 个总览 + 6 个一级详细子页（战略、架构、商业、治理、竞品分析、交接）及其全部子页（战略 12、架构 32、商业 19、治理 15、交接 3；竞品分析 1 导读 + 27 子页）；所有页面均按 ≤2 页 A4 组织并经 Chrome 实测；合计 18 个章节、38 张命名表（部分表跨续页展示） |
 | harness 深度调研 | `ops/opensource-deploy/ai-content/harness.md` | `docs/opensource/ai/harness/index.html` | 60 个去重开源项目矩阵与分层对比：编码 Agent CLI/IDE、通用框架、平台、编排、沙箱、协议、观测评测、模型接入数据面；12 个架构深拆、评测证据与可复现性、商业化与许可、安全供应链、AIHub 的 build/partner/integrate/compete 与适配器策略；8 个章节、18 张命名表 |
 | model 深度调研 | `ops/opensource-deploy/ai-content/model.md` | `docs/opensource/ai/model/index.html` | 61 个去重项目：模型网关与路由、推理引擎与 serving、集群编排与 KV、模型仓库与制品格式、SDK 兼容层、评测与可观测、embedding/rerank、开源与国产模型生态；协议兼容矩阵、路由与成本、推理部署与显存、权重许可与供应链、市场与资本、AIHub 标准建议；13 个章节、28 张命名表 |
 
