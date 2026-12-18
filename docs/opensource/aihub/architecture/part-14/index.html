@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIHub 详细：参考架构与产品 · 表 6：协议与工具适配矩阵（口径：版本与能力以 2026-12-05 公开规范与官方文档为准；A 为规范、固定提交或官方原文证据，B 为官方文档自述，N 为未核验；同一格内按断言分别标注等级；适配需 · 开源项目</title>
+<meta name="description" content="表 6：协议与工具适配矩阵（口径：版本与能力以 2026-12-05 公开规范与官方文档为准；A 为规范、固定提交或官方原文证据，B 为官方文档自述，N 为未核验；同一格内按断言分">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2430;--ink2:#5b6472;--line:#dfe3e9;--accent:#1d4ed8;--code:#f2f4f7;--soft:#eef3ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,32px)}
+nav.topnav{max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,28px) clamp(16px,3vw,32px) 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.9rem}
+nav.topnav a{color:var(--accent);text-decoration:none;font-weight:700}
+nav.topnav .sep{color:var(--ink2)}
+nav.topnav span[aria-current]{color:var(--ink)}
+header.page,article.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.5vw,26px);margin:0 0 18px}
+header.page h1{margin:0 0 8px;font-size:clamp(1.5rem,3.2vw,2.05rem);line-height:1.25}
+.kicker{margin:0 0 8px;color:var(--ink2);font-size:.85rem;font-weight:700;letter-spacing:.02em}
+.sub{color:var(--ink2);margin:0;max-width:84ch}
+.ai-links{margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line);font-size:.9rem}
+.ai-links a{font-weight:700;text-decoration:none;margin-right:12px}
+.ai-links .current{font-weight:800;color:var(--ink)}
+h2{margin:1.5em 0 .5em;font-size:1.28rem;line-height:1.3;scroll-margin-top:12px}
+h3{margin:1.15em 0 .4em;font-size:1.08rem;scroll-margin-top:12px}
+h4{margin:1em 0 .35em;font-size:1rem}
+p,li{line-height:1.72;overflow-wrap:anywhere;word-break:normal}
+p{margin:.65em 0}
+ul,ol{margin:.45em 0;padding-left:1.4em}
+li{margin:.28em 0}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+code{background:var(--code);border-radius:4px;padding:1px 5px;word-break:break-word;font-size:.9em}
+pre{margin:.7em 0;padding:12px 14px;background:var(--code);border:1px solid var(--line);border-radius:8px;overflow-x:hidden;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.82rem;line-height:1.55}
+pre code{background:transparent;padding:0}
+blockquote{margin:.8em 0;padding:.6em 1em;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+blockquote p{margin:.3em 0}
+.table-wrap{overflow-x:auto;margin:.8em 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.86rem;min-width:680px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--code);font-weight:700;white-space:normal}
+tr:last-child td{border-bottom:0}
+td:last-child,th:last-child{border-right:0}
+td,th{overflow-wrap:anywhere}
+.toc{margin:14px 0 0;color:var(--ink2);font-size:.9rem}
+.toc summary{cursor:pointer;font-weight:700;color:var(--ink2)}
+.toc ol{margin:.5em 0 0;columns:2;column-gap:28px}
+@media(max-width:720px){.toc ol{columns:1}}
+footer.doc-updated{max-width:1080px;margin:0 auto;padding:14px clamp(16px,3vw,32px) 36px;border-top:1px solid var(--line);color:var(--ink2);font-size:.85rem}
+footer.doc-updated p{margin:0}
+
+@media print{
+@page{size:A4;margin:14mm}
+body{background:#fff;font-size:10.5pt;line-height:1.5}
+.wrap{max-width:none;padding:0}
+nav.topnav,.toc,.ai-links,footer.doc-updated{display:none}
+header.page,article.card{border:0;border-radius:0;padding:0;margin:0 0 8mm}
+header.page h1{font-size:18pt}
+.kicker{font-size:8pt}
+h2{font-size:13pt;margin:1em 0 .35em;break-after:avoid}
+h3{font-size:11.5pt;margin:.85em 0 .3em;break-after:avoid}
+p,li{line-height:1.5}
+pre,table,.table-wrap,blockquote{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="栏目路径">
+<a href="../../../index.html">开源项目</a><span class="sep">/</span><a href="../../../index.html#ai">AI</a><span class="sep">/</span><span aria-current="page">AIHub 详细：参考架构与产品 · 表 6：协议与工具适配矩阵（口径：版本与能力以 2026-12-05 公开规范与官方文档为准；A 为规范、固定提交或官方原文证据，B 为官方文档自述，N 为未核验；同一格内按断言分别标注等级；适配需</span>
+</nav>
+<main class="wrap">
+<header class="page">
+<p class="kicker">开源项目 · AI 板块 · 数据/调研截至 2026-12-18</p>
+<h1>AIHub 详细：参考架构与产品 · 表 6：协议与工具适配矩阵（口径：版本与能力以 2026-12-05 公开规范与官方文档为准；A 为规范、固定提交或官方原文证据，B 为官方文档自述，N 为未核验；同一格内按断言分别标注等级；适配需</h1>
+<p class="sub">表 6：协议与工具适配矩阵（口径：版本与能力以 2026-12-05 公开规范与官方文档为准；A 为规范、固定提交或官方原文证据，B 为官方文档自述，N 为未核验；同一格内按断言分</p>
+<p class="ai-links">AI 板块：<span class="current">AIHub</span> · <a href="../../../ai/harness/index.html">harness</a> · <a href="../../../ai/model/index.html">model</a></p>
+
+</header>
+<article class="card">
+<p><strong>所属总览。</strong> <a href="../../index.html">返回 AIHub 总览</a> · <a href="../index.html">本节目录</a></p>
+<ul>
+<li>传输与头部：单端点 POST，Accept 同时支持 JSON 与请求级 SSE，JSON 与 SSE 请求通知成功用 202；GET 与 DELETE 返回 405；不接受或外发 Mcp-Session-Id、Last-Event-ID 或 GET 长流；关闭请求级 SSE 即取消；同一 endpoint 校验必填头、Origin、版本与错误码；Base64 sentinel 与 x-mcp-header 仅 integer、string、boolean，数字类型拒绝并排除工具；notification 的头部策略在规范未定义处由网关显式配置。
+</li>
+<li>发现与多轮：server/discover 可缓存；resultType、capability 与错误码矩阵；MRTR 的 inputRequests/inputResponses/requestState、principal、TTL、新 id、重放与禁缓存；MRTR 仅限三种方法，输入请求不等于一定人工。
+</li>
+<li>任务与缓存：Tasks 五态、get/update/cancel、durability、TTL 与通知；缓存 ttlMs 与 cacheScope、分页 scope、失效通知、private 分区与无用户数据；缓存不能替代 ACL 或状态真源。
+</li>
+<li>授权：PRM、RFC 8707、issuer、audience、PKCE/S256、预注册优先于 CIMD 与 DCR、DCR 兼容、credentials 隔离、拒绝 token passthrough 与 cross-AS 重放。
+</li>
+<li>订阅与兼容：subscriptions/listen 为显式 filter，首帧 ack 带 subscriptionId，不发送未订阅类型，关闭 HTTP 流即取消，stdio 重连必须重订阅并重新拉取；Modern 与 Legacy 两 era，dual-era 只是同时支持；stdio 是当前正式传输之一（newline-delimited JSON-RPC），HTTP+SSE 自 2025-03-26 弃用；Roots/Sampling/Logging/DCR 于 2026-07-28 弃用，具体移除窗口以规范为准。
+</li>
+<li>观测与信任：traceparent、tracestate 与 baggage 在 _meta 中贯通并脱敏，审计不依赖采样；工具描述、instructions 与结果都按不可信输入扫描（A/B/N，见表 6 与第 4.9 节公开验证要求）。
+</li></ul>
+<h3 id="sec-1">4.4 核心数据契约</h3>
+<p>核心契约采用“声明、观测、证据”三层，不要求所有产品使用同一种 wire schema；产品通过 adapter 映射到内部对象。任何字段未知时默认拒绝或按版本隔离；canonical 序列化后签名；所有事件只追加；秘密只允许 credential handle 或短时 lease；所有模型、工具与数据访问都带策略快照。表 7 中的全部对象除标准对齐列外都是 AIHub 设计稿（N），未发布为 schema，也未实现；标准对齐列的事实才使用 A 或 B。</p>
+<h3 id="sec-2">表 7：核心数据契约 v1（口径：AIHub 设计稿（N，未实现）；2026-12-05；Passport 与 Manifest 合并，身份资源、事件、上下文与 Skill 在同一词汇表；标准对齐列的事实为 A/B）</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">对象或契约</th><th scope="col">最小字段或语义</th><th scope="col">声明、观测与证据</th><th scope="col">约束、刷新与失败处理</th><th scope="col">标准或来源（证据）</th></tr></thead><tbody><tr><td>Passport 身份与版本</td><td><code>object_type</code>、<code>canonical_id</code> 与别名、发布者、版本或构建、digest、来源 URL、签名、许可与通知文件、生命周期</td><td>declared 来自发布者与目录；observed 来自制品哈希与签名；probe 来自一致性测试</td><td>发布时与每日校验；未签名、来源不明或 digest 不符则隔离；闭源模型无权重哈希标不适用，不伪造字段</td><td>AIHub 设计（N）；签名与许可标准见治理行</td></tr><tr><td>Passport 能力</td><td>上下文、模态、工具调用、结构化输出、reasoning、缓存；harness 的任务循环、工具权限、子智能体、审批与 checkpoint</td><td>文档声明为 declared，行为测试为 observed 或 probe；测试样本、环境 digest 与时间戳入证据</td><td>版本或升级时刷新；声明与探测不一致时以探测为准并标记；未测能力不作为承诺</td><td>AIHub 设计（N）；行为测试结果由 AIHub 生成</td></tr></tbody></table></div>
+</article>
+</main>
+<footer class="doc-updated">
+  <p>最后修改：2026-12-18 16:37:55 +08:00</p>
+</footer>
+</body>
+</html>

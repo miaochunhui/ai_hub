@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIHub 详细：参考架构与产品 · 4.6 事件、上下文与 Skill · 开源项目</title>
+<meta name="description" content="4.6 事件、上下文与 Skill">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2430;--ink2:#5b6472;--line:#dfe3e9;--accent:#1d4ed8;--code:#f2f4f7;--soft:#eef3ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,32px)}
+nav.topnav{max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,28px) clamp(16px,3vw,32px) 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.9rem}
+nav.topnav a{color:var(--accent);text-decoration:none;font-weight:700}
+nav.topnav .sep{color:var(--ink2)}
+nav.topnav span[aria-current]{color:var(--ink)}
+header.page,article.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.5vw,26px);margin:0 0 18px}
+header.page h1{margin:0 0 8px;font-size:clamp(1.5rem,3.2vw,2.05rem);line-height:1.25}
+.kicker{margin:0 0 8px;color:var(--ink2);font-size:.85rem;font-weight:700;letter-spacing:.02em}
+.sub{color:var(--ink2);margin:0;max-width:84ch}
+.ai-links{margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line);font-size:.9rem}
+.ai-links a{font-weight:700;text-decoration:none;margin-right:12px}
+.ai-links .current{font-weight:800;color:var(--ink)}
+h2{margin:1.5em 0 .5em;font-size:1.28rem;line-height:1.3;scroll-margin-top:12px}
+h3{margin:1.15em 0 .4em;font-size:1.08rem;scroll-margin-top:12px}
+h4{margin:1em 0 .35em;font-size:1rem}
+p,li{line-height:1.72;overflow-wrap:anywhere;word-break:normal}
+p{margin:.65em 0}
+ul,ol{margin:.45em 0;padding-left:1.4em}
+li{margin:.28em 0}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+code{background:var(--code);border-radius:4px;padding:1px 5px;word-break:break-word;font-size:.9em}
+pre{margin:.7em 0;padding:12px 14px;background:var(--code);border:1px solid var(--line);border-radius:8px;overflow-x:hidden;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.82rem;line-height:1.55}
+pre code{background:transparent;padding:0}
+blockquote{margin:.8em 0;padding:.6em 1em;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+blockquote p{margin:.3em 0}
+.table-wrap{overflow-x:auto;margin:.8em 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.86rem;min-width:680px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--code);font-weight:700;white-space:normal}
+tr:last-child td{border-bottom:0}
+td:last-child,th:last-child{border-right:0}
+td,th{overflow-wrap:anywhere}
+.toc{margin:14px 0 0;color:var(--ink2);font-size:.9rem}
+.toc summary{cursor:pointer;font-weight:700;color:var(--ink2)}
+.toc ol{margin:.5em 0 0;columns:2;column-gap:28px}
+@media(max-width:720px){.toc ol{columns:1}}
+footer.doc-updated{max-width:1080px;margin:0 auto;padding:14px clamp(16px,3vw,32px) 36px;border-top:1px solid var(--line);color:var(--ink2);font-size:.85rem}
+footer.doc-updated p{margin:0}
+
+@media print{
+@page{size:A4;margin:14mm}
+body{background:#fff;font-size:10.5pt;line-height:1.5}
+.wrap{max-width:none;padding:0}
+nav.topnav,.toc,.ai-links,footer.doc-updated{display:none}
+header.page,article.card{border:0;border-radius:0;padding:0;margin:0 0 8mm}
+header.page h1{font-size:18pt}
+.kicker{font-size:8pt}
+h2{font-size:13pt;margin:1em 0 .35em;break-after:avoid}
+h3{font-size:11.5pt;margin:.85em 0 .3em;break-after:avoid}
+p,li{line-height:1.5}
+pre,table,.table-wrap,blockquote{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="栏目路径">
+<a href="../../../index.html">开源项目</a><span class="sep">/</span><a href="../../../index.html#ai">AI</a><span class="sep">/</span><span aria-current="page">AIHub 详细：参考架构与产品 · 4.6 事件、上下文与 Skill</span>
+</nav>
+<main class="wrap">
+<header class="page">
+<p class="kicker">开源项目 · AI 板块 · 数据/调研截至 2026-12-18</p>
+<h1>AIHub 详细：参考架构与产品 · 4.6 事件、上下文与 Skill</h1>
+<p class="sub">4.6 事件、上下文与 Skill</p>
+<p class="ai-links">AI 板块：<span class="current">AIHub</span> · <a href="../../../ai/harness/index.html">harness</a> · <a href="../../../ai/model/index.html">model</a></p>
+
+</header>
+<article class="card">
+<p><strong>所属总览。</strong> <a href="../../index.html">返回 AIHub 总览</a> · <a href="../index.html">本节目录</a></p>
+<h3 id="sec-1">4.6 事件、上下文与 Skill</h3>
+<p><strong>事件是共享真源，模型上下文是可重建视图。</strong> RunEvent 只追加，每流单调 seq，配合投影、快照、replay 游标与 gaps 表示；事件、投影、命令收据与 outbox 在事务内提交，副作用在提交后执行；accepted、committed、completed 是不同状态，ack 不等于完成。消息与公告走持久事件日志，在线流只做唤醒与增量，断线按游标追赶；MCP subscriptions、AG-UI、SSE 或 WebSocket 不能当存储或审计。公告和持久 inbox 作为 V1 后条件 backlog，进入产品必须有 ACL、去重、过期、游标与内容隔离，MVP 不因此扩表。T3 的 command、event、projection、outbox 与 receipt 模式，Orca 的 Run 限域消息与 Dispatch 生命周期，Multica 的 issue 快照与通知去重，Paperclip 的任务、审批与执行锁，都支持“任务和事件是共享真源、上下文是视图”的判断（来源与等级见表 5）。</p>
+<p><strong>上下文与截断。</strong> 四类压缩分开标记：传输截断、事件视图压缩、LLM 摘要与长期记忆提取。ContextPack 用 URI、sha256、range 与媒体类型锚定不可变真源；记录 kept、dropped 及原因、摘要状态与 lossy、claims 与来源 span、rehydrate、token 预算和 headroom、生产模型与 prompt 版本。截断三态定义为：complete 完整读取且未截断；truncated 有继续句柄或源引用，必须回读才能作事实；unknown 生产者无法确认完整性，按 lossy 处理，不得作为完整事实源，需重取或失败关闭。摘要与 checkpoint 是派生视图，不能成为唯一事实源；必须先按权限脱敏再生成摘要，所有引用要能打开并校验 digest。</p>
+<p><strong>上下文预算与缓存失效。</strong> 固定与权威层优先于工作集、按需目录与归档层；固定事实溢出时转 anchors 而不是驱逐；权限、审批与安全策略由策略引擎和沙箱执行，不交给模型自判；上下文层冲突写 conflict record 或失败关闭；token 预算按 provider tokenizer 与窗口校准并为压缩请求预留 headroom。缓存失效矩阵覆盖模型与版本、effort、fast mode、工具定义集合与 schema hash、MCP 连接和清单版本、插件中的 MCP 组件、deny 与策略快照、compaction、图片与版本升级；技能/命令追加与文档编辑等不失效样例纳入测试，TTL 只表示新鲜度；工具与检索结果默认 data_only，注解不可信。</p>
+<p><strong>渐进发现与惰性加载。</strong> 上下文按权威层、工作集、按需目录与归档层分层，而不是把所有资料预装进提示。Agent Skills 规范推荐先加载 name、description 与 location 等目录元数据（约百 token 量级是建议），技能正文在激活时注入，scripts 按需执行而不把实现塞进提示，references 与 assets 在需要时读取；规范建议正文小于约五千 token 与五百行，但不是硬限制。MCP 的 tools/list 可缓存并带 TTL 与 scope，server/discover 提供版本化发现；工具 schema 可按客户端能力延迟或搜索加载，搜索结果只是候选，不是授权或事实。目录与工具清单快照带 schema hash、规范化排序与 manifest 版本，列表变化只 bump 版本并按版本替换，缓存 TTL 与版本号分开处理；失败时降级为名称列表并显式告知模型。Claude Code 的实现数字只作产品样本（B），不作为 AIHub 协议字段（A/B，<a href="https://agentskills.io/specification" target="_blank" rel="noopener noreferrer">Agent Skills</a>、<a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener noreferrer">Claude skills</a>）。</p>
+<p><strong>上下文评测与工程要求。</strong> 评测同时使用 without/with 渐进披露与全量 upfront 加载的配对基线，测量引用可打开率、事实与约束保留率、工具选择 precision/recall、rehydrate、缓存失效正确性、触发 precision/recall、额外轮次、token 成本与注入红队；引用/digest/序列化/注入存在性作为机器断言，事实保留率与任务成功率作为任务族统计阈值，阈值与触发评测切分预注册。缓存失效矩阵与截断三态在评测中逐项检查；阈值先用自身任务集建基线，不采用厂商数字作为 SLA（N，设计）。</p>
+<p><strong>相邻 SOTA 的共同模式。</strong> Claude Code 的团队/子代理、技能、worktree 与压缩说明“文件化指令 + 可重建上下文 + 运行时策略 + 人工介入”可行，但 Agent Teams 默认关闭且需实验开关，worktree 只防误改不是沙箱；OpenHands 的 condenser 文档展示事件视图分离，强调原事件可审计；LangGraph 与 Microsoft Agent Framework 展示 checkpoint、interrupt、state 与 durable workflow 语义；MCP 2026 把工具入口变成逐请求无会话的 HTTP 传输，但协议仍是 JSON-RPC，业务状态与 taskId 不等于无状态。AIHub 的共同抽象是 Passport、事件日志、ContextPack、Grant 与证据，不复制产品内部 thread、prompt 或工作流文件格式；厂商阈值、表结构与默认值只作样本并标 B/N（B，<a href="https://code.claude.com/docs/en/agent-teams" target="_blank" rel="noopener noreferrer">Agent Teams</a>、<a href="https://docs.openhands.dev/sdk/arch/condenser.md" target="_blank" rel="noopener noreferrer">OpenHands condenser</a>、<a href="https://docs.langchain.com/oss/python/langgraph/interrupts" target="_blank" rel="noopener noreferrer">LangGraph interrupts</a>、<a href="https://learn.microsoft.com/en-us/agent-framework/overview/agent-framework-overview" target="_blank" rel="noopener noreferrer">Agent Framework</a>）。</p>
+<p><strong>为什么分文件夹的纯文本 Skill 有效。</strong> 目录树提供命名空间、相对路径与局部读取，便于审阅、版本化、离线复用与按路径陈列；相对常驻全 prompt 或黑盒向量检索，它可审计、可引用、可测试并可跨客户端复用。元数据先进入目录，正文与资源按需加载，脚本以稳定 CLI 契约执行而不必把全部实现塞进提示；SKILL.md、scripts、references 与 assets 可分别版本化、测试与复用。目录本身不是权限边界，来源信任、allowed-tools、授权与脚本执行仍由 trust gate、Grant、运行时策略与沙箱决定。</p>
+<p><strong>Skill 的信任与来源边界。</strong> 规范没有正式版本号、强签名、签名验证或 security 字段，脚本是任意代码，allowed-tools 只是实验性预批准请求、不是 Grant，不限制未列工具且不跨消息继承；客户端指南的 project 覆盖 user 与 Claude Code 的 enterprise/personal/project 优先级冲突，不可默认为统一算法；项目与仓库来源按不可信处理，symlink 解析后限制允许根，展示来源与 hash；插件以用户权限执行任意代码，hooks、monitors、MCP 与 LSP 进程可能在沙箱外，自动更新会改变已审内容，远端包与更新需 digest/commit/sha256 pin 或审批与回滚。发布固定 validator 与规范快照、做 schema/路径/供应链校验、签名或摘要，clients 等展示页只列产品与厂商自述，不是字段级一致性认证；运行把脚本放进沙箱并与 Grant 取交集（A/B，<a href="https://agentskills.io/specification" target="_blank" rel="noopener noreferrer">Agent Skills spec</a>、<a href="https://agentskills.io/client-implementation/adding-skills-support.md" target="_blank" rel="noopener noreferrer">Agent Skills 客户端实现指南</a>、<a href="https://code.claude.com/docs/en/plugins/security" target="_blank" rel="noopener noreferrer">Claude plugins security</a>）。</p>
+</article>
+</main>
+<footer class="doc-updated">
+  <p>最后修改：2026-12-18 16:37:55 +08:00</p>
+</footer>
+</body>
+</html>

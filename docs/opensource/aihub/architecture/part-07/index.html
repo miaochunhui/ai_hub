@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIHub 详细：参考架构与产品 · 表 5：关键组件选型、控制面产品映射与替代方案（口径：2026-12-05 公开资料评估；证据等级 A/B/N 就近标注，同一格内不同断言可分别取等级；产品机制只作借鉴，不代表代码或 UI 复用；A · 开源项目</title>
+<meta name="description" content="表 5：关键组件选型、控制面产品映射与替代方案（口径：2026-12-05 公开资料评估；证据等级 A/B/N 就近标注，同一格内不同断言可分别取等级；产品机制只作借鉴，不代表代码">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2430;--ink2:#5b6472;--line:#dfe3e9;--accent:#1d4ed8;--code:#f2f4f7;--soft:#eef3ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,32px)}
+nav.topnav{max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,28px) clamp(16px,3vw,32px) 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.9rem}
+nav.topnav a{color:var(--accent);text-decoration:none;font-weight:700}
+nav.topnav .sep{color:var(--ink2)}
+nav.topnav span[aria-current]{color:var(--ink)}
+header.page,article.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.5vw,26px);margin:0 0 18px}
+header.page h1{margin:0 0 8px;font-size:clamp(1.5rem,3.2vw,2.05rem);line-height:1.25}
+.kicker{margin:0 0 8px;color:var(--ink2);font-size:.85rem;font-weight:700;letter-spacing:.02em}
+.sub{color:var(--ink2);margin:0;max-width:84ch}
+.ai-links{margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line);font-size:.9rem}
+.ai-links a{font-weight:700;text-decoration:none;margin-right:12px}
+.ai-links .current{font-weight:800;color:var(--ink)}
+h2{margin:1.5em 0 .5em;font-size:1.28rem;line-height:1.3;scroll-margin-top:12px}
+h3{margin:1.15em 0 .4em;font-size:1.08rem;scroll-margin-top:12px}
+h4{margin:1em 0 .35em;font-size:1rem}
+p,li{line-height:1.72;overflow-wrap:anywhere;word-break:normal}
+p{margin:.65em 0}
+ul,ol{margin:.45em 0;padding-left:1.4em}
+li{margin:.28em 0}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+code{background:var(--code);border-radius:4px;padding:1px 5px;word-break:break-word;font-size:.9em}
+pre{margin:.7em 0;padding:12px 14px;background:var(--code);border:1px solid var(--line);border-radius:8px;overflow-x:hidden;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.82rem;line-height:1.55}
+pre code{background:transparent;padding:0}
+blockquote{margin:.8em 0;padding:.6em 1em;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+blockquote p{margin:.3em 0}
+.table-wrap{overflow-x:auto;margin:.8em 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.86rem;min-width:680px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--code);font-weight:700;white-space:normal}
+tr:last-child td{border-bottom:0}
+td:last-child,th:last-child{border-right:0}
+td,th{overflow-wrap:anywhere}
+.toc{margin:14px 0 0;color:var(--ink2);font-size:.9rem}
+.toc summary{cursor:pointer;font-weight:700;color:var(--ink2)}
+.toc ol{margin:.5em 0 0;columns:2;column-gap:28px}
+@media(max-width:720px){.toc ol{columns:1}}
+footer.doc-updated{max-width:1080px;margin:0 auto;padding:14px clamp(16px,3vw,32px) 36px;border-top:1px solid var(--line);color:var(--ink2);font-size:.85rem}
+footer.doc-updated p{margin:0}
+
+@media print{
+@page{size:A4;margin:14mm}
+body{background:#fff;font-size:10.5pt;line-height:1.5}
+.wrap{max-width:none;padding:0}
+nav.topnav,.toc,.ai-links,footer.doc-updated{display:none}
+header.page,article.card{border:0;border-radius:0;padding:0;margin:0 0 8mm}
+header.page h1{font-size:18pt}
+.kicker{font-size:8pt}
+h2{font-size:13pt;margin:1em 0 .35em;break-after:avoid}
+h3{font-size:11.5pt;margin:.85em 0 .3em;break-after:avoid}
+p,li{line-height:1.5}
+pre,table,.table-wrap,blockquote{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="栏目路径">
+<a href="../../../index.html">开源项目</a><span class="sep">/</span><a href="../../../index.html#ai">AI</a><span class="sep">/</span><span aria-current="page">AIHub 详细：参考架构与产品 · 表 5：关键组件选型、控制面产品映射与替代方案（口径：2026-12-05 公开资料评估；证据等级 A/B/N 就近标注，同一格内不同断言可分别取等级；产品机制只作借鉴，不代表代码或 UI 复用；A</span>
+</nav>
+<main class="wrap">
+<header class="page">
+<p class="kicker">开源项目 · AI 板块 · 数据/调研截至 2026-12-18</p>
+<h1>AIHub 详细：参考架构与产品 · 表 5：关键组件选型、控制面产品映射与替代方案（口径：2026-12-05 公开资料评估；证据等级 A/B/N 就近标注，同一格内不同断言可分别取等级；产品机制只作借鉴，不代表代码或 UI 复用；A</h1>
+<p class="sub">表 5：关键组件选型、控制面产品映射与替代方案（口径：2026-12-05 公开资料评估；证据等级 A/B/N 就近标注，同一格内不同断言可分别取等级；产品机制只作借鉴，不代表代码</p>
+<p class="ai-links">AI 板块：<span class="current">AIHub</span> · <a href="../../../ai/harness/index.html">harness</a> · <a href="../../../ai/model/index.html">model</a></p>
+
+</header>
+<article class="card">
+<p><strong>所属总览。</strong> <a href="../../index.html">返回 AIHub 总览</a> · <a href="../index.html">本节目录</a></p>
+<p><strong>表 5（续）</strong></p>
+<div class="table-wrap"><table><thead><tr><th scope="col">组件或产品</th><th scope="col">决策</th><th scope="col">采用或借鉴（证据）</th><th scope="col">不照抄与反向设计</th><th scope="col">验证重点与退出控制</th></tr></thead><tbody><tr><td>资源禀赋调度策略</td><td>自建策略层（AIHub 设计 N，未实现），运行在既有持久执行引擎之上，不新增调度器产品</td><td>能力护照与探测统计给出时延、成功率、成本、上下文与工具画像；参考关键路径优先、硬约束过滤、预算/lease、审批 gate、在线重规划与评测校准</td><td>不把厂商速度自述当基线；不按单一星数、价格或模型名分配；不做不可回滚的抢占；不把计划当已实现性能</td><td>对照单一 harness、轮询、最快优先、能力匹配贪心、关键路径 HEFT 类基线与小图 oracle/下界；验证 makespan、质量非劣、单位成功成本、重试、人工等待与重复副作用；先离线回放再小流量</td></tr><tr><td>上下文与证据</td><td>自建契约与评测，集成现有存储</td><td>ContextPack 以 URI、sha256、range 与媒体类型锚定真源；摘要只作派生视图（N，设计）；事件视图分离参考固定提交的 T3 架构（<a href="https://github.com/pingdotgg/t3code/blob/31d0c2fb51335ffd52a1d36fb2c1c6f3e4d404ea/docs/internals/01_architecture.md" target="_blank" rel="noopener noreferrer">架构</a>）</td><td>不采用无来源黑盒摘要；不把 T3 的 handoff 预算等产品数字硬编码为协议字段</td><td>引用可打开、kept/dropped 保留率、rehydrate、截断三态、预算、缓存失效、注入红队；阈值先建基线（B/N）</td></tr><tr><td>Skill artifact 与 loader</td><td>采用 Agent Skills 格式，自建 registry artifact 与 validator；loader 放 V1</td><td>SKILL.md 目录、六字段 frontmatter、渐进披露与 scripts 执行约定（规范当前无版本号且 main 未 tag；<a href="https://agentskills.io/specification" target="_blank" rel="noopener noreferrer">规范</a>）</td><td>不把 allowed-tools 当 grant；不自动执行动态命令；项目/仓库来源按不可信处理；不把 MCP Skill 扩展字段当本地权限</td><td>发布严格校验、消费宽松兼容、固定 validator 与规范快照、签名 digest 与供应链扫描、路径/符号链接、脚本沙箱与超时输出上限、触发 precision/recall；复用代码与规范按 Apache-2.0（保留许可标识），文档（不含规范）按 CC-BY-4.0 署名，AGENTS.md 仓库内容按 MIT 核对（<a href="https://github.com/agentskills/agentskills/blob/83021e2be457a9b6679148719c1f6074f0ad975e/GOVERNANCE.md" target="_blank" rel="noopener noreferrer">治理</a>、<a href="https://github.com/agentskills/agentskills/blob/83021e2be457a9b6679148719c1f6074f0ad975e/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a>、<a href="https://github.com/agentskills/agentskills/blob/83021e2be457a9b6679148719c1f6074f0ad975e/docs/LICENSE" target="_blank" rel="noopener noreferrer">docs LICENSE</a>）</td></tr><tr><td>沙箱 runtime 与托管合作</td><td>采用多 runtime 加自建安全控制面；托管沙箱只合作</td><td>agent-sandbox 提供 Sandbox、Template、Claim、WarmPool 抽象（B；<a href="https://agent-sandbox.sigs.k8s.io/docs/use-cases/examples/quickstart/" target="_blank" rel="noopener noreferrer">文档</a>）；OpenSandbox 提供 egress 与 credential vault 设计（B；<a href="https://open-sandbox.ai/guides/credential-vault" target="_blank" rel="noopener noreferrer">文档</a>）；Firecracker 提供 microVM 隔离（B；<a href="https://github.com/firecracker-microvm/firecracker" target="_blank" rel="noopener noreferrer">仓库</a>）；E2B 提供 BYOC 与按秒计费（B；<a href="https://e2b.dev/pricing" target="_blank" rel="noopener noreferrer">价格</a>）</td><td>不重资产自建云；不以容器或裸 Wasm 作为不可信多租户边界</td><td>逃逸、默认出网、密钥进入快照、资源耗尽负测；合同要求数据可导出、运行时源码可用、补丁 SLA 与退出迁移</td></tr></tbody></table></div>
+</article>
+</main>
+<footer class="doc-updated">
+  <p>最后修改：2026-12-18 16:37:55 +08:00</p>
+</footer>
+</body>
+</html>

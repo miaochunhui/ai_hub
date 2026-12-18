@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIHub 详细：参考架构与产品 · 表 4：参考技术架构分层（口径：目标架构，2026-12-04 设计基线，2026-12-05 补充契约落点；产品能力按表 8 版本交付；新增契约为设计稿（N），协议细节见表 6）（续） · 开源项目</title>
+<meta name="description" content="表 4：参考技术架构分层（口径：目标架构，2026-12-04 设计基线，2026-12-05 补充契约落点；产品能力按表 8 版本交付；新增契约为设计稿（N），协议细节见表 6）">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2430;--ink2:#5b6472;--line:#dfe3e9;--accent:#1d4ed8;--code:#f2f4f7;--soft:#eef3ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,32px)}
+nav.topnav{max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,28px) clamp(16px,3vw,32px) 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.9rem}
+nav.topnav a{color:var(--accent);text-decoration:none;font-weight:700}
+nav.topnav .sep{color:var(--ink2)}
+nav.topnav span[aria-current]{color:var(--ink)}
+header.page,article.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.5vw,26px);margin:0 0 18px}
+header.page h1{margin:0 0 8px;font-size:clamp(1.5rem,3.2vw,2.05rem);line-height:1.25}
+.kicker{margin:0 0 8px;color:var(--ink2);font-size:.85rem;font-weight:700;letter-spacing:.02em}
+.sub{color:var(--ink2);margin:0;max-width:84ch}
+.ai-links{margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line);font-size:.9rem}
+.ai-links a{font-weight:700;text-decoration:none;margin-right:12px}
+.ai-links .current{font-weight:800;color:var(--ink)}
+h2{margin:1.5em 0 .5em;font-size:1.28rem;line-height:1.3;scroll-margin-top:12px}
+h3{margin:1.15em 0 .4em;font-size:1.08rem;scroll-margin-top:12px}
+h4{margin:1em 0 .35em;font-size:1rem}
+p,li{line-height:1.72;overflow-wrap:anywhere;word-break:normal}
+p{margin:.65em 0}
+ul,ol{margin:.45em 0;padding-left:1.4em}
+li{margin:.28em 0}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+code{background:var(--code);border-radius:4px;padding:1px 5px;word-break:break-word;font-size:.9em}
+pre{margin:.7em 0;padding:12px 14px;background:var(--code);border:1px solid var(--line);border-radius:8px;overflow-x:hidden;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.82rem;line-height:1.55}
+pre code{background:transparent;padding:0}
+blockquote{margin:.8em 0;padding:.6em 1em;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+blockquote p{margin:.3em 0}
+.table-wrap{overflow-x:auto;margin:.8em 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.86rem;min-width:680px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--code);font-weight:700;white-space:normal}
+tr:last-child td{border-bottom:0}
+td:last-child,th:last-child{border-right:0}
+td,th{overflow-wrap:anywhere}
+.toc{margin:14px 0 0;color:var(--ink2);font-size:.9rem}
+.toc summary{cursor:pointer;font-weight:700;color:var(--ink2)}
+.toc ol{margin:.5em 0 0;columns:2;column-gap:28px}
+@media(max-width:720px){.toc ol{columns:1}}
+footer.doc-updated{max-width:1080px;margin:0 auto;padding:14px clamp(16px,3vw,32px) 36px;border-top:1px solid var(--line);color:var(--ink2);font-size:.85rem}
+footer.doc-updated p{margin:0}
+
+@media print{
+@page{size:A4;margin:14mm}
+body{background:#fff;font-size:10.5pt;line-height:1.5}
+.wrap{max-width:none;padding:0}
+nav.topnav,.toc,.ai-links,footer.doc-updated{display:none}
+header.page,article.card{border:0;border-radius:0;padding:0;margin:0 0 8mm}
+header.page h1{font-size:18pt}
+.kicker{font-size:8pt}
+h2{font-size:13pt;margin:1em 0 .35em;break-after:avoid}
+h3{font-size:11.5pt;margin:.85em 0 .3em;break-after:avoid}
+p,li{line-height:1.5}
+pre,table,.table-wrap,blockquote{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="栏目路径">
+<a href="../../../index.html">开源项目</a><span class="sep">/</span><a href="../../../index.html#ai">AI</a><span class="sep">/</span><span aria-current="page">AIHub 详细：参考架构与产品 · 表 4：参考技术架构分层（口径：目标架构，2026-12-04 设计基线，2026-12-05 补充契约落点；产品能力按表 8 版本交付；新增契约为设计稿（N），协议细节见表 6）（续）</span>
+</nav>
+<main class="wrap">
+<header class="page">
+<p class="kicker">开源项目 · AI 板块 · 数据/调研截至 2026-12-18</p>
+<h1>AIHub 详细：参考架构与产品 · 表 4：参考技术架构分层（口径：目标架构，2026-12-04 设计基线，2026-12-05 补充契约落点；产品能力按表 8 版本交付；新增契约为设计稿（N），协议细节见表 6）（续）</h1>
+<p class="sub">表 4：参考技术架构分层（口径：目标架构，2026-12-04 设计基线，2026-12-05 补充契约落点；产品能力按表 8 版本交付；新增契约为设计稿（N），协议细节见表 6）</p>
+<p class="ai-links">AI 板块：<span class="current">AIHub</span> · <a href="../../../ai/harness/index.html">harness</a> · <a href="../../../ai/model/index.html">model</a></p>
+
+</header>
+<article class="card">
+<p><strong>所属总览。</strong> <a href="../../index.html">返回 AIHub 总览</a> · <a href="../index.html">本节目录</a></p>
+<p><strong>表 4（续）</strong></p>
+<div class="table-wrap"><table><thead><tr><th scope="col">分层</th><th scope="col">控制面职责与新增契约</th><th scope="col">数据面组件</th><th scope="col">关键接口与标准</th><th scope="col">故障隔离与降级</th><th scope="col">采用、自建与边界</th></tr></thead><tbody><tr><td>身份与策略</td><td>RBAC/ABAC、策略版本、审批；AgentIdentityCard、CapabilityGrant、ResourceLease、BudgetLedger、ApprovalEvent、委托链与 responsible owner</td><td>策略代理、令牌代理、预算账本、审计总线</td><td>OAuth 2.1、OIDC、RFC 8693、RFC 8707、RFC 9728、MCP 授权 profile、OPA、OSCAL</td><td>策略或身份失败默认拒绝；令牌过期或撤销立即失效；密钥只经代理</td><td>采用标准与 OPA、OIDC，自建账本与策略绑定；V1 补 SSO、SCIM 与多租户；不复制 owner 全权凭据</td></tr><tr><td>模型接入</td><td>模型注册、能力护照、价格与许可；served model 与条款快照</td><td>模型网关、协议适配器、密钥保管、缓存</td><td>OpenAI Chat/Responses、Anthropic Messages、Gemini、OpenAI-compatible</td><td>网关故障切换只允许生产模式，评测模式禁用回退</td><td>采用 LiteLLM 等为数据面，自建策略与证据；默认 BYOK 与客户直签，统一账单、转售与白标须 provider 书面授权；LGPL 组件按义务处理</td></tr><tr><td>harness 适配</td><td>harness 注册、版本与权限映射；HarnessAdapter SPI 含 capabilities、runtimePolicy、start、event、export、restore，恢复为有损时显式标记</td><td>适配器进程、ACP 与 MCP 桥、状态导出器</td><td>ACP v1 与 v2 Preview、MCP、AG-UI、A2A</td><td>适配器崩溃隔离在任务沙箱；恢复失败标 stale，不承诺跨 harness 无缝迁移</td><td>采用开源 harness，自建统一适配契约；Orca、T3 Code、Multica、Paperclip 只经 adapter 接入，不替换</td></tr><tr><td>任务图、事件与调度</td><td>任务模板、DAG、配额、优先级、审批；RunEvent、Message、HandoffEnvelope、outbox；事件日志与投影分离</td><td>持久执行引擎、worker、队列、检查点、事件日志</td><td>每流单调 seq、snapshot、replay 游标、幂等键、fencing token、OTel trace context</td><td>worker 被驱逐后可恢复；重复投递需幂等；在线流只做唤醒，断线按游标追赶</td><td>采用 Temporal 语义与 DBOS 或 Hatchet 备选，自建薄契约；不新增调度器、图 UI 或协调面</td></tr></tbody></table></div>
+</article>
+</main>
+<footer class="doc-updated">
+  <p>最后修改：2026-12-18 16:37:55 +08:00</p>
+</footer>
+</body>
+</html>

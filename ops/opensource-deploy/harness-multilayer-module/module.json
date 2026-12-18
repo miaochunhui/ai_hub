@@ -2,7 +2,7 @@
  "schema": 1,
  "id": "harness-multilayer",
  "owner": "opensource-site",
- "version": "2026-12-18.2",
+ "version": "2026-12-18.3",
  "pages": [
   {
    "path": "aihub/index.html",
@@ -119,6 +119,350 @@
   {
    "path": "aihub/handoff/index.html",
    "source": "../../../docs/opensource/aihub/handoff/index.html"
+  },
+  {
+   "path": "aihub/architecture/part-01/index.html",
+   "source": "../../../docs/opensource/aihub/architecture/part-01/index.html"
+  },
+  {
+   "path": "aihub/architecture/part-02/index.html",
+   "source": "../../../docs/opensource/aihub/architecture/part-02/index.html"
+  },
+  {
+   "path": "aihub/architecture/part-03/index.html",
+   "source": "../../../docs/opensource/aihub/architecture/part-03/index.html"
+  },
+  {
+   "path": "aihub/architecture/part-04/index.html",
+   "source": "../../../docs/opensource/aihub/architecture/part-04/index.html"
+  },
+  {
+   "path": "aihub/architecture/part-05/index.html",
+   "source": "../../../docs/opensource/aihub/architecture/part-05/index.html"
+  },
+  {
+   "path": "aihub/architecture/part-06/index.html",
+   "source": "../../../docs/opensource/aihub/architecture/part-06/index.html"
+  },
+  {
+   "path": "aihub/architecture/part-07/index.html",
+   "source": "../../../docs/opensource/aihub/architecture/part-07/index.html"
+  },
+  {
+   "path": "aihub/architecture/part-08/index.html",
+   "source": "../../../docs/opensource/aihub/architecture/part-08/index.html"
+  },
+  {
+   "path": "aihub/architecture/part-09/index.html",
+   "source": "../../../docs/opensource/aihub/architecture/part-09/index.html"
+  },
+  {
+   "path": "aihub/architecture/part-10/index.html",
+   "source": "../../../docs/opensource/aihub/architecture/part-10/index.html"
+  },
+  {
+   "path": "aihub/architecture/part-11/index.html",
+   "source": "../../../docs/opensource/aihub/architecture/part-11/index.html"
+  },
+  {
+   "path": "aihub/architecture/part-12/index.html",
+   "source": "../../../docs/opensource/aihub/architecture/part-12/index.html"
+  },
+  {
+   "path": "aihub/architecture/part-13/index.html",
+   "source": "../../../docs/opensource/aihub/architecture/part-13/index.html"
+  },
+  {
+   "path": "aihub/architecture/part-14/index.html",
+   "source": "../../../docs/opensource/aihub/architecture/part-14/index.html"
+  },
+  {
+   "path": "aihub/architecture/part-15/index.html",
+   "source": "../../../docs/opensource/aihub/architecture/part-15/index.html"
+  },
+  {
+   "path": "aihub/architecture/part-16/index.html",
+   "source": "../../../docs/opensource/aihub/architecture/part-16/index.html"
+  },
+  {
+   "path": "aihub/architecture/part-17/index.html",
+   "source": "../../../docs/opensource/aihub/architecture/part-17/index.html"
+  },
+  {
+   "path": "aihub/architecture/part-18/index.html",
+   "source": "../../../docs/opensource/aihub/architecture/part-18/index.html"
+  },
+  {
+   "path": "aihub/architecture/part-19/index.html",
+   "source": "../../../docs/opensource/aihub/architecture/part-19/index.html"
+  },
+  {
+   "path": "aihub/architecture/part-20/index.html",
+   "source": "../../../docs/opensource/aihub/architecture/part-20/index.html"
+  },
+  {
+   "path": "aihub/architecture/part-21/index.html",
+   "source": "../../../docs/opensource/aihub/architecture/part-21/index.html"
+  },
+  {
+   "path": "aihub/architecture/part-22/index.html",
+   "source": "../../../docs/opensource/aihub/architecture/part-22/index.html"
+  },
+  {
+   "path": "aihub/architecture/part-23/index.html",
+   "source": "../../../docs/opensource/aihub/architecture/part-23/index.html"
+  },
+  {
+   "path": "aihub/architecture/part-24/index.html",
+   "source": "../../../docs/opensource/aihub/architecture/part-24/index.html"
+  },
+  {
+   "path": "aihub/architecture/part-25/index.html",
+   "source": "../../../docs/opensource/aihub/architecture/part-25/index.html"
+  },
+  {
+   "path": "aihub/architecture/part-26/index.html",
+   "source": "../../../docs/opensource/aihub/architecture/part-26/index.html"
+  },
+  {
+   "path": "aihub/architecture/part-27/index.html",
+   "source": "../../../docs/opensource/aihub/architecture/part-27/index.html"
+  },
+  {
+   "path": "aihub/architecture/part-28/index.html",
+   "source": "../../../docs/opensource/aihub/architecture/part-28/index.html"
+  },
+  {
+   "path": "aihub/architecture/part-29/index.html",
+   "source": "../../../docs/opensource/aihub/architecture/part-29/index.html"
+  },
+  {
+   "path": "aihub/architecture/part-30/index.html",
+   "source": "../../../docs/opensource/aihub/architecture/part-30/index.html"
+  },
+  {
+   "path": "aihub/architecture/part-31/index.html",
+   "source": "../../../docs/opensource/aihub/architecture/part-31/index.html"
+  },
+  {
+   "path": "aihub/architecture/part-32/index.html",
+   "source": "../../../docs/opensource/aihub/architecture/part-32/index.html"
+  },
+  {
+   "path": "aihub/business/part-01/index.html",
+   "source": "../../../docs/opensource/aihub/business/part-01/index.html"
+  },
+  {
+   "path": "aihub/business/part-02/index.html",
+   "source": "../../../docs/opensource/aihub/business/part-02/index.html"
+  },
+  {
+   "path": "aihub/business/part-03/index.html",
+   "source": "../../../docs/opensource/aihub/business/part-03/index.html"
+  },
+  {
+   "path": "aihub/business/part-04/index.html",
+   "source": "../../../docs/opensource/aihub/business/part-04/index.html"
+  },
+  {
+   "path": "aihub/business/part-05/index.html",
+   "source": "../../../docs/opensource/aihub/business/part-05/index.html"
+  },
+  {
+   "path": "aihub/business/part-06/index.html",
+   "source": "../../../docs/opensource/aihub/business/part-06/index.html"
+  },
+  {
+   "path": "aihub/business/part-07/index.html",
+   "source": "../../../docs/opensource/aihub/business/part-07/index.html"
+  },
+  {
+   "path": "aihub/business/part-08/index.html",
+   "source": "../../../docs/opensource/aihub/business/part-08/index.html"
+  },
+  {
+   "path": "aihub/business/part-09/index.html",
+   "source": "../../../docs/opensource/aihub/business/part-09/index.html"
+  },
+  {
+   "path": "aihub/business/part-10/index.html",
+   "source": "../../../docs/opensource/aihub/business/part-10/index.html"
+  },
+  {
+   "path": "aihub/business/part-11/index.html",
+   "source": "../../../docs/opensource/aihub/business/part-11/index.html"
+  },
+  {
+   "path": "aihub/business/part-12/index.html",
+   "source": "../../../docs/opensource/aihub/business/part-12/index.html"
+  },
+  {
+   "path": "aihub/business/part-13/index.html",
+   "source": "../../../docs/opensource/aihub/business/part-13/index.html"
+  },
+  {
+   "path": "aihub/business/part-14/index.html",
+   "source": "../../../docs/opensource/aihub/business/part-14/index.html"
+  },
+  {
+   "path": "aihub/business/part-15/index.html",
+   "source": "../../../docs/opensource/aihub/business/part-15/index.html"
+  },
+  {
+   "path": "aihub/business/part-16/index.html",
+   "source": "../../../docs/opensource/aihub/business/part-16/index.html"
+  },
+  {
+   "path": "aihub/business/part-17/index.html",
+   "source": "../../../docs/opensource/aihub/business/part-17/index.html"
+  },
+  {
+   "path": "aihub/business/part-18/index.html",
+   "source": "../../../docs/opensource/aihub/business/part-18/index.html"
+  },
+  {
+   "path": "aihub/business/part-19/index.html",
+   "source": "../../../docs/opensource/aihub/business/part-19/index.html"
+  },
+  {
+   "path": "aihub/competitive/control-planes/matrix-2/part-2/index.html",
+   "source": "../../../docs/opensource/aihub/competitive/control-planes/matrix-2/part-2/index.html"
+  },
+  {
+   "path": "aihub/competitive/landscape/adjacent/part-2/index.html",
+   "source": "../../../docs/opensource/aihub/competitive/landscape/adjacent/part-2/index.html"
+  },
+  {
+   "path": "aihub/competitive/landscape/data/part-2/index.html",
+   "source": "../../../docs/opensource/aihub/competitive/landscape/data/part-2/index.html"
+  },
+  {
+   "path": "aihub/competitive/landscape/ecosystem/part-2/index.html",
+   "source": "../../../docs/opensource/aihub/competitive/landscape/ecosystem/part-2/index.html"
+  },
+  {
+   "path": "aihub/competitive/landscape/platforms/part-2/index.html",
+   "source": "../../../docs/opensource/aihub/competitive/landscape/platforms/part-2/index.html"
+  },
+  {
+   "path": "aihub/governance/part-01/index.html",
+   "source": "../../../docs/opensource/aihub/governance/part-01/index.html"
+  },
+  {
+   "path": "aihub/governance/part-02/index.html",
+   "source": "../../../docs/opensource/aihub/governance/part-02/index.html"
+  },
+  {
+   "path": "aihub/governance/part-03/index.html",
+   "source": "../../../docs/opensource/aihub/governance/part-03/index.html"
+  },
+  {
+   "path": "aihub/governance/part-04/index.html",
+   "source": "../../../docs/opensource/aihub/governance/part-04/index.html"
+  },
+  {
+   "path": "aihub/governance/part-05/index.html",
+   "source": "../../../docs/opensource/aihub/governance/part-05/index.html"
+  },
+  {
+   "path": "aihub/governance/part-06/index.html",
+   "source": "../../../docs/opensource/aihub/governance/part-06/index.html"
+  },
+  {
+   "path": "aihub/governance/part-07/index.html",
+   "source": "../../../docs/opensource/aihub/governance/part-07/index.html"
+  },
+  {
+   "path": "aihub/governance/part-08/index.html",
+   "source": "../../../docs/opensource/aihub/governance/part-08/index.html"
+  },
+  {
+   "path": "aihub/governance/part-09/index.html",
+   "source": "../../../docs/opensource/aihub/governance/part-09/index.html"
+  },
+  {
+   "path": "aihub/governance/part-10/index.html",
+   "source": "../../../docs/opensource/aihub/governance/part-10/index.html"
+  },
+  {
+   "path": "aihub/governance/part-11/index.html",
+   "source": "../../../docs/opensource/aihub/governance/part-11/index.html"
+  },
+  {
+   "path": "aihub/governance/part-12/index.html",
+   "source": "../../../docs/opensource/aihub/governance/part-12/index.html"
+  },
+  {
+   "path": "aihub/governance/part-13/index.html",
+   "source": "../../../docs/opensource/aihub/governance/part-13/index.html"
+  },
+  {
+   "path": "aihub/governance/part-14/index.html",
+   "source": "../../../docs/opensource/aihub/governance/part-14/index.html"
+  },
+  {
+   "path": "aihub/governance/part-15/index.html",
+   "source": "../../../docs/opensource/aihub/governance/part-15/index.html"
+  },
+  {
+   "path": "aihub/handoff/part-01/index.html",
+   "source": "../../../docs/opensource/aihub/handoff/part-01/index.html"
+  },
+  {
+   "path": "aihub/handoff/part-02/index.html",
+   "source": "../../../docs/opensource/aihub/handoff/part-02/index.html"
+  },
+  {
+   "path": "aihub/handoff/part-03/index.html",
+   "source": "../../../docs/opensource/aihub/handoff/part-03/index.html"
+  },
+  {
+   "path": "aihub/strategy/part-01/index.html",
+   "source": "../../../docs/opensource/aihub/strategy/part-01/index.html"
+  },
+  {
+   "path": "aihub/strategy/part-02/index.html",
+   "source": "../../../docs/opensource/aihub/strategy/part-02/index.html"
+  },
+  {
+   "path": "aihub/strategy/part-03/index.html",
+   "source": "../../../docs/opensource/aihub/strategy/part-03/index.html"
+  },
+  {
+   "path": "aihub/strategy/part-04/index.html",
+   "source": "../../../docs/opensource/aihub/strategy/part-04/index.html"
+  },
+  {
+   "path": "aihub/strategy/part-05/index.html",
+   "source": "../../../docs/opensource/aihub/strategy/part-05/index.html"
+  },
+  {
+   "path": "aihub/strategy/part-06/index.html",
+   "source": "../../../docs/opensource/aihub/strategy/part-06/index.html"
+  },
+  {
+   "path": "aihub/strategy/part-07/index.html",
+   "source": "../../../docs/opensource/aihub/strategy/part-07/index.html"
+  },
+  {
+   "path": "aihub/strategy/part-08/index.html",
+   "source": "../../../docs/opensource/aihub/strategy/part-08/index.html"
+  },
+  {
+   "path": "aihub/strategy/part-09/index.html",
+   "source": "../../../docs/opensource/aihub/strategy/part-09/index.html"
+  },
+  {
+   "path": "aihub/strategy/part-10/index.html",
+   "source": "../../../docs/opensource/aihub/strategy/part-10/index.html"
+  },
+  {
+   "path": "aihub/strategy/part-11/index.html",
+   "source": "../../../docs/opensource/aihub/strategy/part-11/index.html"
+  },
+  {
+   "path": "aihub/strategy/part-12/index.html",
+   "source": "../../../docs/opensource/aihub/strategy/part-12/index.html"
   }
  ],
  "registry": {

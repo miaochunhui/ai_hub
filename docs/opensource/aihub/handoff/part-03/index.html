@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIHub 详细：交接与继续开发 · 表 37：交接入口与数据位置（口径：2026-12-17/18 更新；验证数据保留在 3FS，代码以 GitLab 为唯一共享源）（续） · 开源项目</title>
+<meta name="description" content="表 37：交接入口与数据位置（口径：2026-12-17/18 更新；验证数据保留在 3FS，代码以 GitLab 为唯一共享源）（续）">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2430;--ink2:#5b6472;--line:#dfe3e9;--accent:#1d4ed8;--code:#f2f4f7;--soft:#eef3ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,32px)}
+nav.topnav{max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,28px) clamp(16px,3vw,32px) 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.9rem}
+nav.topnav a{color:var(--accent);text-decoration:none;font-weight:700}
+nav.topnav .sep{color:var(--ink2)}
+nav.topnav span[aria-current]{color:var(--ink)}
+header.page,article.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.5vw,26px);margin:0 0 18px}
+header.page h1{margin:0 0 8px;font-size:clamp(1.5rem,3.2vw,2.05rem);line-height:1.25}
+.kicker{margin:0 0 8px;color:var(--ink2);font-size:.85rem;font-weight:700;letter-spacing:.02em}
+.sub{color:var(--ink2);margin:0;max-width:84ch}
+.ai-links{margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line);font-size:.9rem}
+.ai-links a{font-weight:700;text-decoration:none;margin-right:12px}
+.ai-links .current{font-weight:800;color:var(--ink)}
+h2{margin:1.5em 0 .5em;font-size:1.28rem;line-height:1.3;scroll-margin-top:12px}
+h3{margin:1.15em 0 .4em;font-size:1.08rem;scroll-margin-top:12px}
+h4{margin:1em 0 .35em;font-size:1rem}
+p,li{line-height:1.72;overflow-wrap:anywhere;word-break:normal}
+p{margin:.65em 0}
+ul,ol{margin:.45em 0;padding-left:1.4em}
+li{margin:.28em 0}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+code{background:var(--code);border-radius:4px;padding:1px 5px;word-break:break-word;font-size:.9em}
+pre{margin:.7em 0;padding:12px 14px;background:var(--code);border:1px solid var(--line);border-radius:8px;overflow-x:hidden;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.82rem;line-height:1.55}
+pre code{background:transparent;padding:0}
+blockquote{margin:.8em 0;padding:.6em 1em;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+blockquote p{margin:.3em 0}
+.table-wrap{overflow-x:auto;margin:.8em 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.86rem;min-width:680px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--code);font-weight:700;white-space:normal}
+tr:last-child td{border-bottom:0}
+td:last-child,th:last-child{border-right:0}
+td,th{overflow-wrap:anywhere}
+.toc{margin:14px 0 0;color:var(--ink2);font-size:.9rem}
+.toc summary{cursor:pointer;font-weight:700;color:var(--ink2)}
+.toc ol{margin:.5em 0 0;columns:2;column-gap:28px}
+@media(max-width:720px){.toc ol{columns:1}}
+footer.doc-updated{max-width:1080px;margin:0 auto;padding:14px clamp(16px,3vw,32px) 36px;border-top:1px solid var(--line);color:var(--ink2);font-size:.85rem}
+footer.doc-updated p{margin:0}
+
+@media print{
+@page{size:A4;margin:14mm}
+body{background:#fff;font-size:10.5pt;line-height:1.5}
+.wrap{max-width:none;padding:0}
+nav.topnav,.toc,.ai-links,footer.doc-updated{display:none}
+header.page,article.card{border:0;border-radius:0;padding:0;margin:0 0 8mm}
+header.page h1{font-size:18pt}
+.kicker{font-size:8pt}
+h2{font-size:13pt;margin:1em 0 .35em;break-after:avoid}
+h3{font-size:11.5pt;margin:.85em 0 .3em;break-after:avoid}
+p,li{line-height:1.5}
+pre,table,.table-wrap,blockquote{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="栏目路径">
+<a href="../../../index.html">开源项目</a><span class="sep">/</span><a href="../../../index.html#ai">AI</a><span class="sep">/</span><span aria-current="page">AIHub 详细：交接与继续开发 · 表 37：交接入口与数据位置（口径：2026-12-17/18 更新；验证数据保留在 3FS，代码以 GitLab 为唯一共享源）（续）</span>
+</nav>
+<main class="wrap">
+<header class="page">
+<p class="kicker">开源项目 · AI 板块 · 数据/调研截至 2026-12-18</p>
+<h1>AIHub 详细：交接与继续开发 · 表 37：交接入口与数据位置（口径：2026-12-17/18 更新；验证数据保留在 3FS，代码以 GitLab 为唯一共享源）（续）</h1>
+<p class="sub">表 37：交接入口与数据位置（口径：2026-12-17/18 更新；验证数据保留在 3FS，代码以 GitLab 为唯一共享源）（续）</p>
+<p class="ai-links">AI 板块：<span class="current">AIHub</span> · <a href="../../../ai/harness/index.html">harness</a> · <a href="../../../ai/model/index.html">model</a></p>
+
+</header>
+<article class="card">
+<p><strong>所属总览。</strong> <a href="../../index.html">返回 AIHub 总览</a> · <a href="../index.html">本节目录</a></p>
+<p><strong>继续顺序。</strong> P0 adapter 已完成（固定源码版本/摘要，不在调度层 import provider SDK）；P1 最小控制面已实现并经离线测试（schema、预算/lease/审批、验收/registry、证据/本地 trace、引擎 SPI、Temporal 适配器、最小循环、SQLite 恢复），详见 <code>ops/aihub-control-plane/README.md</code> 与 <code>/hf3fs-jd/data/tmp/aihub-p1-20261217/P1_FINAL3_EVIDENCE.md</code>（首轮证据 <code>P1_EVIDENCE.md</code> 与 <code>P1_FINAL2_EVIDENCE.md</code> 保留）。下一步（如获授权）：将 <code>ExecutionEngine</code>/Temporal 接入 <code>ControlPlane</code>/<code>DurableControlPlane</code> 循环并补齐生产持久执行；在补齐在线重规划与必要治理后，再实现 §4.8 的完整生产级多级 AIHub 调度器；Hatchet 在具备 Docker 或可达 server 后再复评；AGT 的 fail-open 修复后再评估策略集成；最后做 P2 固定工作负载的 HEFT/round-robin/fastest/capability-greedy/oracle 配对交付时延实验。不要跳过契约测试直接写多级调度。</p>
+<p><strong>已知阻塞。</strong> 完整生产级多级调度器（§4.8）、在线重规划与 P2 交付时延基准未实现/未测量；<code>ExecutionEngine</code>/Temporal 适配器尚未接入 <code>ControlPlane</code> 循环，二者是并列组件；Temporal 只验证单机 <code>start-dev</code> + SQLite，无 Postgres/HA/多节点/TLS/认证或吞吐测试；Hatchet 未运行（主机无 Docker/Podman/containerd/Postgres，<code>hatchet server start</code> 依赖 Docker 容器，3FS 上镜像 tar 无法加载，也无远端 server；CLI 自定义端口自检缺陷需 SDK 显式配置）；AGT 未集成；无真实模型凭据。P1 恢复层仅单机 SQLite：证据对账只接受追加文件领先快照且已有前缀按规范化 JSON 逐条相等（非原始字节比对），前缀分歧/游标回退/快照领先证据 fail-closed；治理快照可依据已记录 outcome 对账，冲突则 fail-closed。P1 账本按币种/最小单位精确匹配，不做汇率换算；硬过滤仅在 <code>require_budget_cap=True</code> 或显式 <code>budget_cap_usd</code> 时要求正预算，零/未设预算可调度（执行时已设预算的 subtask 若单次成本预占超限仍 fail-closed；未设预算不预占）。Temporal 全局 idempotency-key 登记仅在同一命名空间内有效、受 workflow retention 限制；审批决策持久重放/冲突（覆盖已完成/已拒绝/冲突路径）与全局幂等键只在引擎组件层验证，未接入 ControlPlane；已知限制 R1：审批已批准后被取消的 workflow 在全新 engine 上丢失持久审批决定（query <code>approval_decision=None</code>；同决策/冲突重放均抛 <code>EngineStateError</code>，而非幂等 no-op/<code>EngineConflictError</code>）。P0 adapter 仅离线验证且仅支持本地工作区：DSH 已测 <code>0.3.0-rc.2</code>、OpenHands 已测 <code>1.71.1</code>；adapter 不产生 <code>approval_required</code> 事件；两个 adapter 都不执行 <code>deadline_unix_s</code>，DSH 不读取 <code>budget_usd</code>，OpenHands 仅将 <code>budget_usd</code> 透传为 SDK <code>Conversation(max_budget_per_run=...)</code> 的单次 run 上限（<code>&lt;=0</code> 映射为最小正数 <code>1e-9</code>）；adapter 无 <code>close()</code>/shutdown，run 与事件历史在实例内存无上限累积；DSH 的 <code>--approval-policy</code>/<code>--permission-mode</code> 只是 CLI 透传。P1 最小循环的 deadline 只在 checkpoint 检查（无后台定时器，无法抢占阻塞中的 harness 调用），审批仅 pre-dispatch，不执行 verifier 的 <code>entrypoint</code>。AGT 的未知策略名部分动作 fail-open 必须先修补；LoopForge Go 单测 18 失败且 Docker registry 受限；SWE-bench 真实镜像需要预加载或代理；Paperclip/Multica 仅静态检查；Arize Phoenix 为 ELv2，不进入核心默认依赖。</p>
+<p><strong>验证边界。</strong> 以上模块验证、P0 adapter 离线测试与 P1 最小控制面离线测试只证明模块级/最小控制面回路路径与单叶子 adapter 协议/生命周期/取消路径（含 <code>ControlPlane</code> + 真实 DSH adapter + 本地 stub 的离线 E2E），Temporal 仅单机 dev server + SQLite 的引擎层验证，未接真实模型 provider，未验证生产级多级调度、生产 HA/多节点、在线重规划或 P2 交付时延改善；不能作为 §4.8 完整多级调度已实现或交付时延已改善的证据。P1 证据在 <code>/hf3fs-jd/data/tmp/aihub-p1-20261217/</code>（<code>P1_FINAL3_EVIDENCE.md</code>、<code>p1-final3-results.json</code>、<code>p1-final3-logs/</code>、前一轮 <code>P1_FINAL2_EVIDENCE.md</code>/<code>p1-final2-results.json</code>/<code>p1-final2-logs/</code>、首轮 <code>P1_EVIDENCE.md</code>/<code>p1-results.json</code>/<code>p1-logs/</code>、<code>preflight-engine.md</code>、<code>temporal-smoke/</code>、<code>engine-e2e/</code>）；完整报告与已知限制见 <code>aihub-vendor@handoff-20261216</code> 的 <code>HANDOFF.md</code>、<code>verification/</code> 与 <code>research/</code>。</p>
+</article>
+</main>
+<footer class="doc-updated">
+  <p>最后修改：2026-12-18 16:37:55 +08:00</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIHub 详细：参考架构与产品 · 表 5：关键组件选型、控制面产品映射与替代方案（口径：2026-12-05 公开资料评估；证据等级 A/B/N 就近标注，同一格内不同断言可分别取等级；产品机制只作借鉴，不代表代码或 UI 复用；A · 开源项目</title>
+<meta name="description" content="表 5：关键组件选型、控制面产品映射与替代方案（口径：2026-12-05 公开资料评估；证据等级 A/B/N 就近标注，同一格内不同断言可分别取等级；产品机制只作借鉴，不代表代码">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2430;--ink2:#5b6472;--line:#dfe3e9;--accent:#1d4ed8;--code:#f2f4f7;--soft:#eef3ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,32px)}
+nav.topnav{max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,28px) clamp(16px,3vw,32px) 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.9rem}
+nav.topnav a{color:var(--accent);text-decoration:none;font-weight:700}
+nav.topnav .sep{color:var(--ink2)}
+nav.topnav span[aria-current]{color:var(--ink)}
+header.page,article.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.5vw,26px);margin:0 0 18px}
+header.page h1{margin:0 0 8px;font-size:clamp(1.5rem,3.2vw,2.05rem);line-height:1.25}
+.kicker{margin:0 0 8px;color:var(--ink2);font-size:.85rem;font-weight:700;letter-spacing:.02em}
+.sub{color:var(--ink2);margin:0;max-width:84ch}
+.ai-links{margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line);font-size:.9rem}
+.ai-links a{font-weight:700;text-decoration:none;margin-right:12px}
+.ai-links .current{font-weight:800;color:var(--ink)}
+h2{margin:1.5em 0 .5em;font-size:1.28rem;line-height:1.3;scroll-margin-top:12px}
+h3{margin:1.15em 0 .4em;font-size:1.08rem;scroll-margin-top:12px}
+h4{margin:1em 0 .35em;font-size:1rem}
+p,li{line-height:1.72;overflow-wrap:anywhere;word-break:normal}
+p{margin:.65em 0}
+ul,ol{margin:.45em 0;padding-left:1.4em}
+li{margin:.28em 0}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+code{background:var(--code);border-radius:4px;padding:1px 5px;word-break:break-word;font-size:.9em}
+pre{margin:.7em 0;padding:12px 14px;background:var(--code);border:1px solid var(--line);border-radius:8px;overflow-x:hidden;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.82rem;line-height:1.55}
+pre code{background:transparent;padding:0}
+blockquote{margin:.8em 0;padding:.6em 1em;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+blockquote p{margin:.3em 0}
+.table-wrap{overflow-x:auto;margin:.8em 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.86rem;min-width:680px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--code);font-weight:700;white-space:normal}
+tr:last-child td{border-bottom:0}
+td:last-child,th:last-child{border-right:0}
+td,th{overflow-wrap:anywhere}
+.toc{margin:14px 0 0;color:var(--ink2);font-size:.9rem}
+.toc summary{cursor:pointer;font-weight:700;color:var(--ink2)}
+.toc ol{margin:.5em 0 0;columns:2;column-gap:28px}
+@media(max-width:720px){.toc ol{columns:1}}
+footer.doc-updated{max-width:1080px;margin:0 auto;padding:14px clamp(16px,3vw,32px) 36px;border-top:1px solid var(--line);color:var(--ink2);font-size:.85rem}
+footer.doc-updated p{margin:0}
+
+@media print{
+@page{size:A4;margin:14mm}
+body{background:#fff;font-size:10.5pt;line-height:1.5}
+.wrap{max-width:none;padding:0}
+nav.topnav,.toc,.ai-links,footer.doc-updated{display:none}
+header.page,article.card{border:0;border-radius:0;padding:0;margin:0 0 8mm}
+header.page h1{font-size:18pt}
+.kicker{font-size:8pt}
+h2{font-size:13pt;margin:1em 0 .35em;break-after:avoid}
+h3{font-size:11.5pt;margin:.85em 0 .3em;break-after:avoid}
+p,li{line-height:1.5}
+pre,table,.table-wrap,blockquote{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="栏目路径">
+<a href="../../../index.html">开源项目</a><span class="sep">/</span><a href="../../../index.html#ai">AI</a><span class="sep">/</span><span aria-current="page">AIHub 详细：参考架构与产品 · 表 5：关键组件选型、控制面产品映射与替代方案（口径：2026-12-05 公开资料评估；证据等级 A/B/N 就近标注，同一格内不同断言可分别取等级；产品机制只作借鉴，不代表代码或 UI 复用；A</span>
+</nav>
+<main class="wrap">
+<header class="page">
+<p class="kicker">开源项目 · AI 板块 · 数据/调研截至 2026-12-18</p>
+<h1>AIHub 详细：参考架构与产品 · 表 5：关键组件选型、控制面产品映射与替代方案（口径：2026-12-05 公开资料评估；证据等级 A/B/N 就近标注，同一格内不同断言可分别取等级；产品机制只作借鉴，不代表代码或 UI 复用；A</h1>
+<p class="sub">表 5：关键组件选型、控制面产品映射与替代方案（口径：2026-12-05 公开资料评估；证据等级 A/B/N 就近标注，同一格内不同断言可分别取等级；产品机制只作借鉴，不代表代码</p>
+<p class="ai-links">AI 板块：<span class="current">AIHub</span> · <a href="../../../ai/harness/index.html">harness</a> · <a href="../../../ai/model/index.html">model</a></p>
+
+</header>
+<article class="card">
+<p><strong>所属总览。</strong> <a href="../../index.html">返回 AIHub 总览</a> · <a href="../index.html">本节目录</a></p>
+<p><strong>表 5（续）</strong></p>
+<div class="table-wrap"><table><thead><tr><th scope="col">组件或产品</th><th scope="col">决策</th><th scope="col">采用或借鉴（证据）</th><th scope="col">不照抄与反向设计</th><th scope="col">验证重点与退出控制</th></tr></thead><tbody><tr><td>Orca 控制面产品</td><td>Integrate：工作区、会话、插件上游 adapter；不替换其 UI 或 IDE</td><td>借鉴 session 身份与 provenance、Run 限域消息、Dispatch 生命周期、provider compaction 与 hook 能力、worktree 与远端资源亲和、插件信任分级（B；机制详见第 7 章）</td><td>不照抄 bot 使用 owner 全权、提示规则当强制策略、默认 Full access、worktree 当沙箱、明文环境凭据、Cloud 当唯一消息源</td><td>身份 scope、重放、webhook 与事件授权、沙箱与密钥负测；固定版本与来源；许可名称见表 17，官方文件入口见第 7.4 节，复用条件由原文与法务确认</td></tr><tr><td>T3 Code 控制面产品</td><td>Integrate：任务、线程、审批与运行事件 adapter；作为控制面模式参考，不替换</td><td>借鉴 command/event/projection/outbox/receipt、provider capability 与 runtimePolicy、handoff 预算、per-RPC scope、DPoP、audience 与 link fence（A/B，固定提交；机制详见第 7 章）</td><td>不照抄默认 Full access、OS 用户当沙箱、settings 明文 secret、Labs 当稳定、调试 activity 当审计</td><td>ack 不等于完成、有限 replay 窗口配快照、scope 只收窄、崩溃与重放测试；许可与 TRADEMARK 文件分列，以原文和法务确认（官方入口见第 7.4 节）</td></tr><tr><td>Multica 协作工作区</td><td>Integrate：issue、run、review 与通知事件 adapter；不替换协作 UI 或公司 OS</td><td>借鉴 Issue 与 Run 分离、review 闸门、陈旧写 409、per-run 短 token 与最小角色交集、通知去重、squad 与 wakeup 熔断、Skill receipt（B/A；机制详见第 7 章）</td><td>不照抄 daemon 继承用户权限或无沙箱、bypass 与 danger 默认、cloud bridge 当 HA；不复制未明确授权代码/UI/EE</td><td>最小权限交集、离场级联、尝试与重试分开、供应链扫描、许可元数据检查与人工确认；许可原文与 EE 占位状态见表 17 与第 7.4 节</td></tr><tr><td>Paperclip 治理控制面</td><td>Integrate：公司、任务、审批与成本事件 adapter；不自建公司 OS</td><td>借鉴 company 硬租户、board 与 agent 双主体、responsible user、execution policy 与 typed approval、三 scope 预算、connector 四闸、low-trust/quarantine、Ed25519、配置 revision 与 CAS（B/A；机制详见第 7 章）</td><td>不照抄 org chart 当 IAM、local_trusted 进程归因失败开放、审批未绑定 payload 哈希/无策略版本与到期、grant 只增不减、永久日志无防篡改；recorded spend 不能当唯一硬停</td><td>预算竞态、崩溃回收、审批重放、跨租户与 secret 负测；审批 payload 哈希与策略版本；许可名称与主体差异见表 17，原文链接见第 7.4 节</td></tr></tbody></table></div>
+<h3 id="sec-1">4.3 协议与工具适配</h3>
+<p>协议只解决互操作，不提供授权、沙箱或持久业务状态。适配层以 canonical 内部契约为主，协议字段映射到 Passport、RunEvent、ContextPack 与证据信封；不认识的字段或事件要保留到扩展区或显式告警，已知字段非法则失败，有损降级必须告警。所有外部网页、工具描述、注解、Skill 与摘要都是数据，不是指令，也不能作为权限来源；协议可以定义 OAuth 授权 profile 与资源约束，但不执行授权决策、不提供沙箱或持久业务状态。</p>
+</article>
+</main>
+<footer class="doc-updated">
+  <p>最后修改：2026-12-18 16:37:55 +08:00</p>
+</footer>
+</body>
+</html>

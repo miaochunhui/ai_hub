@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIHub 详细：战略与市场 · 3 AIHub 的定义、边界与条件交互模型 · 开源项目</title>
+<meta name="description" content="3 AIHub 的定义、边界与条件交互模型">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2430;--ink2:#5b6472;--line:#dfe3e9;--accent:#1d4ed8;--code:#f2f4f7;--soft:#eef3ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,32px)}
+nav.topnav{max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,28px) clamp(16px,3vw,32px) 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.9rem}
+nav.topnav a{color:var(--accent);text-decoration:none;font-weight:700}
+nav.topnav .sep{color:var(--ink2)}
+nav.topnav span[aria-current]{color:var(--ink)}
+header.page,article.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.5vw,26px);margin:0 0 18px}
+header.page h1{margin:0 0 8px;font-size:clamp(1.5rem,3.2vw,2.05rem);line-height:1.25}
+.kicker{margin:0 0 8px;color:var(--ink2);font-size:.85rem;font-weight:700;letter-spacing:.02em}
+.sub{color:var(--ink2);margin:0;max-width:84ch}
+.ai-links{margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line);font-size:.9rem}
+.ai-links a{font-weight:700;text-decoration:none;margin-right:12px}
+.ai-links .current{font-weight:800;color:var(--ink)}
+h2{margin:1.5em 0 .5em;font-size:1.28rem;line-height:1.3;scroll-margin-top:12px}
+h3{margin:1.15em 0 .4em;font-size:1.08rem;scroll-margin-top:12px}
+h4{margin:1em 0 .35em;font-size:1rem}
+p,li{line-height:1.72;overflow-wrap:anywhere;word-break:normal}
+p{margin:.65em 0}
+ul,ol{margin:.45em 0;padding-left:1.4em}
+li{margin:.28em 0}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+code{background:var(--code);border-radius:4px;padding:1px 5px;word-break:break-word;font-size:.9em}
+pre{margin:.7em 0;padding:12px 14px;background:var(--code);border:1px solid var(--line);border-radius:8px;overflow-x:hidden;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.82rem;line-height:1.55}
+pre code{background:transparent;padding:0}
+blockquote{margin:.8em 0;padding:.6em 1em;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+blockquote p{margin:.3em 0}
+.table-wrap{overflow-x:auto;margin:.8em 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.86rem;min-width:680px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--code);font-weight:700;white-space:normal}
+tr:last-child td{border-bottom:0}
+td:last-child,th:last-child{border-right:0}
+td,th{overflow-wrap:anywhere}
+.toc{margin:14px 0 0;color:var(--ink2);font-size:.9rem}
+.toc summary{cursor:pointer;font-weight:700;color:var(--ink2)}
+.toc ol{margin:.5em 0 0;columns:2;column-gap:28px}
+@media(max-width:720px){.toc ol{columns:1}}
+footer.doc-updated{max-width:1080px;margin:0 auto;padding:14px clamp(16px,3vw,32px) 36px;border-top:1px solid var(--line);color:var(--ink2);font-size:.85rem}
+footer.doc-updated p{margin:0}
+
+@media print{
+@page{size:A4;margin:14mm}
+body{background:#fff;font-size:10.5pt;line-height:1.5}
+.wrap{max-width:none;padding:0}
+nav.topnav,.toc,.ai-links,footer.doc-updated{display:none}
+header.page,article.card{border:0;border-radius:0;padding:0;margin:0 0 8mm}
+header.page h1{font-size:18pt}
+.kicker{font-size:8pt}
+h2{font-size:13pt;margin:1em 0 .35em;break-after:avoid}
+h3{font-size:11.5pt;margin:.85em 0 .3em;break-after:avoid}
+p,li{line-height:1.5}
+pre,table,.table-wrap,blockquote{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="栏目路径">
+<a href="../../../index.html">开源项目</a><span class="sep">/</span><a href="../../../index.html#ai">AI</a><span class="sep">/</span><span aria-current="page">AIHub 详细：战略与市场 · 3 AIHub 的定义、边界与条件交互模型</span>
+</nav>
+<main class="wrap">
+<header class="page">
+<p class="kicker">开源项目 · AI 板块 · 数据/调研截至 2026-12-18</p>
+<h1>AIHub 详细：战略与市场 · 3 AIHub 的定义、边界与条件交互模型</h1>
+<p class="sub">3 AIHub 的定义、边界与条件交互模型</p>
+<p class="ai-links">AI 板块：<span class="current">AIHub</span> · <a href="../../../ai/harness/index.html">harness</a> · <a href="../../../ai/model/index.html">model</a></p>
+<details class="toc" open><summary>本页目录</summary><ol><li><a href="#sec-1">3 AIHub 的定义、边界与条件交互模型</a></li></ol></details>
+</header>
+<article class="card">
+<p><strong>所属总览。</strong> <a href="../../index.html">返回 AIHub 总览</a> · <a href="../index.html">本节目录</a></p>
+<h2 id="sec-1">3 AIHub 的定义、边界与条件交互模型</h2>
+<h3 id="sec-2">3.1 AIHub 是什么，不是什么</h3>
+<p>AIHub 是模型×harness 的条件交互控制面：模型与 harness 各自独立演进，AIHub 不把任何一方的内部实现当作自身产品；它维护二者的能力护照、组合评测、运行调度与治理证据。用形式化语言表达，一次可审计运行可写成六元组 <code>run = model × harness × task × protocol × environment × policy</code>。AIHub 为每个因子建立机器可读身份与版本，为组合建立可复现证据，为运行建立身份、预算、权限、审计与回滚。所谓“条件交互”，不是堆叠模型数量，也不假设模型与 harness 可加或独立；AIHub 不承诺消除对模型或 harness 供应商的依赖，只承诺在受测矩阵与合同 SLA 内提供可替换、可导出、可回滚的退出路径。未覆盖组合和未复跑结论只作探索；评测以配对实验、置信区间和预注册方法报告条件交互项与质量-成本前沿。</p>
+<p><strong>AIHub 的四个核心功能。</strong></p>
+<ol>
+<li><strong>能力发现。</strong> 维护 canonical model ID 与 harness ID，记录版本、哈希、许可、协议能力、上下文、工具调用、推理模式、多模态、缓存、区域和价格；通过一致性探测验证声明，而不是相信模型卡或厂商营销。模型卡与权重许可经常不一致，必须逐制品归档 <a href="https://gemma.ai/resources/terms.md" target="_blank" rel="noopener noreferrer">来源</a>。
+</li>
+<li><strong>组合评测。</strong> 把模型、harness、任务、工具协议和环境绑定为可复现实验；评测模式禁用自动回退、路由与共享缓存，记录实际 served model、协议版本与 harness 版本；对评分器进行校准并保留原始样本、trace 与成本。RouterArena 同时评估准确率、成本、最优性、稳健性与延迟，说明单看准确率会误导路由决策 <a href="https://arxiv.org/html/2510.00202" target="_blank" rel="noopener noreferrer">来源</a>。
+</li>
+<li><strong>路由与调度。</strong> 按策略在质量、成本、延迟、区域、许可与安全约束下选择组合；区分“探索路由”和“钉选评测”两种模式；对长任务使用持久执行、检查点、人工审批、幂等与补偿；对不可信代码使用强隔离沙箱。路由决策必须可回放、可解释、可审计，而不是一个不可见的模型别名。
+</li>
+<li><strong>治理与证据。</strong> 统一身份、RBAC 与 ABAC、配额、密钥代理、内容与数据策略、审计日志、许可与 SBOM、模型卡与数据集卡、部署区域与认证证据；客户可以导出全部运行与评测证据，终止合同后仍可复核。
+</li></ol>
+<h3 id="sec-3">表 3：AIHub 定义与边界（口径：产品职责划分，2026-12-04 设定；不是对任何第三方的评价）</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">对象/层</th><th scope="col">AIHub 负责</th><th scope="col">AIHub 不承担</th><th scope="col">对外输出与证据</th><th scope="col">关键成功判据</th></tr></thead><tbody><tr><td>基础模型</td><td>模型注册、版本谱系、能力探测、许可与区域策略</td><td>训练基础模型、出售模型权重、承诺模型能力</td><td>能力护照、模型卡索引、版本退役提醒</td><td>在受测矩阵与合同 SLA 内替换不改受测接口；未测组合不承诺，闭源 API 哈希标 N/A</td></tr><tr><td>harness</td><td>适配器、运行契约、权限映射、状态导出、回归测试</td><td>自研通用编码 IDE、通用低代码画布、替代所有 harness</td><td>适配器一致性报告、运行 trace、状态与审批事件</td><td>切换至另一已验 harness 后任务成功率与成本可比较；不承诺跨 harness 状态迁移</td></tr><tr><td>模型网关</td><td>策略编排、评测钉选、成本归因、供应商治理</td><td>重写通用代理、价格战、基础 key 管理</td><td>路由决策日志、served model 证据、成本台账</td><td>不含 fallback 的评测模式可验证，成本可归因</td></tr></tbody></table></div>
+</article>
+</main>
+<footer class="doc-updated">
+  <p>最后修改：2026-12-18 16:37:55 +08:00</p>
+</footer>
+</body>
+</html>

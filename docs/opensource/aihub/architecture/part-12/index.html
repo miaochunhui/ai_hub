@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIHub 详细：参考架构与产品 · 表 6：协议与工具适配矩阵（口径：版本与能力以 2026-12-05 公开规范与官方文档为准；A 为规范、固定提交或官方原文证据，B 为官方文档自述，N 为未核验；同一格内按断言分别标注等级；适配需 · 开源项目</title>
+<meta name="description" content="表 6：协议与工具适配矩阵（口径：版本与能力以 2026-12-05 公开规范与官方文档为准；A 为规范、固定提交或官方原文证据，B 为官方文档自述，N 为未核验；同一格内按断言分">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2430;--ink2:#5b6472;--line:#dfe3e9;--accent:#1d4ed8;--code:#f2f4f7;--soft:#eef3ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,32px)}
+nav.topnav{max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,28px) clamp(16px,3vw,32px) 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.9rem}
+nav.topnav a{color:var(--accent);text-decoration:none;font-weight:700}
+nav.topnav .sep{color:var(--ink2)}
+nav.topnav span[aria-current]{color:var(--ink)}
+header.page,article.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.5vw,26px);margin:0 0 18px}
+header.page h1{margin:0 0 8px;font-size:clamp(1.5rem,3.2vw,2.05rem);line-height:1.25}
+.kicker{margin:0 0 8px;color:var(--ink2);font-size:.85rem;font-weight:700;letter-spacing:.02em}
+.sub{color:var(--ink2);margin:0;max-width:84ch}
+.ai-links{margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line);font-size:.9rem}
+.ai-links a{font-weight:700;text-decoration:none;margin-right:12px}
+.ai-links .current{font-weight:800;color:var(--ink)}
+h2{margin:1.5em 0 .5em;font-size:1.28rem;line-height:1.3;scroll-margin-top:12px}
+h3{margin:1.15em 0 .4em;font-size:1.08rem;scroll-margin-top:12px}
+h4{margin:1em 0 .35em;font-size:1rem}
+p,li{line-height:1.72;overflow-wrap:anywhere;word-break:normal}
+p{margin:.65em 0}
+ul,ol{margin:.45em 0;padding-left:1.4em}
+li{margin:.28em 0}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+code{background:var(--code);border-radius:4px;padding:1px 5px;word-break:break-word;font-size:.9em}
+pre{margin:.7em 0;padding:12px 14px;background:var(--code);border:1px solid var(--line);border-radius:8px;overflow-x:hidden;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.82rem;line-height:1.55}
+pre code{background:transparent;padding:0}
+blockquote{margin:.8em 0;padding:.6em 1em;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+blockquote p{margin:.3em 0}
+.table-wrap{overflow-x:auto;margin:.8em 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.86rem;min-width:680px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--code);font-weight:700;white-space:normal}
+tr:last-child td{border-bottom:0}
+td:last-child,th:last-child{border-right:0}
+td,th{overflow-wrap:anywhere}
+.toc{margin:14px 0 0;color:var(--ink2);font-size:.9rem}
+.toc summary{cursor:pointer;font-weight:700;color:var(--ink2)}
+.toc ol{margin:.5em 0 0;columns:2;column-gap:28px}
+@media(max-width:720px){.toc ol{columns:1}}
+footer.doc-updated{max-width:1080px;margin:0 auto;padding:14px clamp(16px,3vw,32px) 36px;border-top:1px solid var(--line);color:var(--ink2);font-size:.85rem}
+footer.doc-updated p{margin:0}
+
+@media print{
+@page{size:A4;margin:14mm}
+body{background:#fff;font-size:10.5pt;line-height:1.5}
+.wrap{max-width:none;padding:0}
+nav.topnav,.toc,.ai-links,footer.doc-updated{display:none}
+header.page,article.card{border:0;border-radius:0;padding:0;margin:0 0 8mm}
+header.page h1{font-size:18pt}
+.kicker{font-size:8pt}
+h2{font-size:13pt;margin:1em 0 .35em;break-after:avoid}
+h3{font-size:11.5pt;margin:.85em 0 .3em;break-after:avoid}
+p,li{line-height:1.5}
+pre,table,.table-wrap,blockquote{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="栏目路径">
+<a href="../../../index.html">开源项目</a><span class="sep">/</span><a href="../../../index.html#ai">AI</a><span class="sep">/</span><span aria-current="page">AIHub 详细：参考架构与产品 · 表 6：协议与工具适配矩阵（口径：版本与能力以 2026-12-05 公开规范与官方文档为准；A 为规范、固定提交或官方原文证据，B 为官方文档自述，N 为未核验；同一格内按断言分别标注等级；适配需</span>
+</nav>
+<main class="wrap">
+<header class="page">
+<p class="kicker">开源项目 · AI 板块 · 数据/调研截至 2026-12-18</p>
+<h1>AIHub 详细：参考架构与产品 · 表 6：协议与工具适配矩阵（口径：版本与能力以 2026-12-05 公开规范与官方文档为准；A 为规范、固定提交或官方原文证据，B 为官方文档自述，N 为未核验；同一格内按断言分别标注等级；适配需</h1>
+<p class="sub">表 6：协议与工具适配矩阵（口径：版本与能力以 2026-12-05 公开规范与官方文档为准；A 为规范、固定提交或官方原文证据，B 为官方文档自述，N 为未核验；同一格内按断言分</p>
+<p class="ai-links">AI 板块：<span class="current">AIHub</span> · <a href="../../../ai/harness/index.html">harness</a> · <a href="../../../ai/model/index.html">model</a></p>
+
+</header>
+<article class="card">
+<p><strong>所属总览。</strong> <a href="../../index.html">返回 AIHub 总览</a> · <a href="../index.html">本节目录</a></p>
+<p><strong>表 6（续）</strong></p>
+<div class="table-wrap"><table><thead><tr><th scope="col">标准或协议</th><th scope="col">版本与状态（证据）</th><th scope="col">角色与边界</th><th scope="col">AIHub 使用方式与测试重点</th><th scope="col">主要风险与不能假设</th><th scope="col">来源</th></tr></thead><tbody><tr><td>委托令牌交换</td><td>RFC 8693 语义（A）</td><td>用户或服务把有限权限委托给 agent 实例</td><td>记录 issuer、subject、actor、scope 交集、audience、resource、expiry 与 jti；拒绝重放；每次工具或模型调用绑定策略快照；不得转发他源 token</td><td>只做 scope 交集不够，还要资源、受众与签发者校验；不能把用户 token 直接交给 agent 长期持有</td><td><a href="https://www.rfc-editor.org/rfc/rfc8693.txt" target="_blank" rel="noopener noreferrer">RFC 8693</a></td></tr><tr><td>AP2</td><td>v0.2，agent 支付与授权凭证（B）</td><td>支付与商务授权场景</td><td>仅观察，不进入核心路径；若接入，只作为审批与支付证据的 adapter</td><td>版本早期、治理迁移；不能替代 AIHub 审批与账本</td><td><a href="https://ap2-protocol.org/" target="_blank" rel="noopener noreferrer">项目</a></td></tr><tr><td>AGENTS.md 与 Agent Skills</td><td>AGENTS.md 为纯 Markdown，无必填 schema；Agent Skills 规范当前无版本号、main 未钉 tag（A 仅限所读快照）</td><td>指令与可复用流程知识；都是内容数据，不是权限来源</td><td>AGENTS.md 的 closest-wins 只作候选规则，必须按客户端声明或探测其解析并展示来源，冲突记录；Skill discovery 注入 name、description 与 location，正文激活时注入，scripts 按需执行、resources 按需读取；发布端严格校验必填字段、字符集、长度、目录名与 name，固定规范快照与 validator commit；来源优先级矩阵展示；allowed-tools 只是实验性预批准请求，与 Grant 取交集；MCP 提供的 Skill 忽略扩展字段、不展开动态命令、无 grant，权限取 server 与 Grant 交集</td><td>来源优先级与解析在不同客户端不一致；规范无版本号、无强签名；脚本是任意代码，插件/hooks/MCP 进程可能在沙箱外，自动更新会改变已审内容；路径与符号链接逃逸、隐藏指令、动态命令与自动授权风险</td><td><a href="https://agentskills.io/specification" target="_blank" rel="noopener noreferrer">Agent Skills</a>、<a href="https://agents.md/" target="_blank" rel="noopener noreferrer">AGENTS.md</a>、<a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener noreferrer">Claude skills</a></td></tr></tbody></table></div>
+<p><strong>MCP 2026-07-28：结构性成本、HTTP 化边界与一致性基线。</strong></p>
+<p><strong>旧版结构性成本（推断 N，无一手故障率测量）。</strong> 2024-11-05 初版以 initialize/initialized 握手、协议会话以及 stdio 与 HTTP+SSE 两种传输为核心，没有独立的授权页；2025-03-26 引入 OAuth 2.1 授权框架并引入 Streamable HTTP、弃用 HTTP+SSE（保留 dual-era 回退），握手与会话仍保留；2025-06 加入受保护资源元数据与 resource indicators，2025-11 加入 OIDC 与 CIMD，2026-07 才删除 initialize 与协议会话并强化 issuer 校验。</p>
+<p><strong>旧版运维与交互成本（推断 N）。</strong> 远程部署需要处理长连接、会话粘滞、代理或 CDN 缓冲、扩容与状态恢复的推断性运维成本；工具发现没有现代缓存与发现语义，客户端容易把大量工具 schema 塞进上下文；受众不清、token 转发与动态注册风险逐步修补；旧版 server 到 client 的 sampling、elicitation 与 roots 依赖连接上的 server-initiated request，2026 改走 MRTR，其中只有 elicitation 明确涉及用户 UI，Roots/Sampling/Logging 已进入弃用表。HTTP 化不消除请求级 SSE 的代理缓冲与断流问题，仍需按规范关闭缓冲、发送 keep-alive comment，断流时以新请求 id 重发（A/B/N，<a href="https://modelcontextprotocol.io/specification/2025-03-26/basic/transports" target="_blank" rel="noopener noreferrer">2025-03-26 transport</a>、<a href="https://modelcontextprotocol.io/specification/2026-07-28/changelog" target="_blank" rel="noopener noreferrer">2026-07-28 changelog</a>）。</p>
+</article>
+</main>
+<footer class="doc-updated">
+  <p>最后修改：2026-12-18 16:37:55 +08:00</p>
+</footer>
+</body>
+</html>

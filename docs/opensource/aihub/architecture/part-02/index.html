@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIHub 详细：参考架构与产品 · 4.1 控制面与数据面（续） · 开源项目</title>
+<meta name="description" content="4.1 控制面与数据面（续）">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2430;--ink2:#5b6472;--line:#dfe3e9;--accent:#1d4ed8;--code:#f2f4f7;--soft:#eef3ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,32px)}
+nav.topnav{max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,28px) clamp(16px,3vw,32px) 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.9rem}
+nav.topnav a{color:var(--accent);text-decoration:none;font-weight:700}
+nav.topnav .sep{color:var(--ink2)}
+nav.topnav span[aria-current]{color:var(--ink)}
+header.page,article.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.5vw,26px);margin:0 0 18px}
+header.page h1{margin:0 0 8px;font-size:clamp(1.5rem,3.2vw,2.05rem);line-height:1.25}
+.kicker{margin:0 0 8px;color:var(--ink2);font-size:.85rem;font-weight:700;letter-spacing:.02em}
+.sub{color:var(--ink2);margin:0;max-width:84ch}
+.ai-links{margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line);font-size:.9rem}
+.ai-links a{font-weight:700;text-decoration:none;margin-right:12px}
+.ai-links .current{font-weight:800;color:var(--ink)}
+h2{margin:1.5em 0 .5em;font-size:1.28rem;line-height:1.3;scroll-margin-top:12px}
+h3{margin:1.15em 0 .4em;font-size:1.08rem;scroll-margin-top:12px}
+h4{margin:1em 0 .35em;font-size:1rem}
+p,li{line-height:1.72;overflow-wrap:anywhere;word-break:normal}
+p{margin:.65em 0}
+ul,ol{margin:.45em 0;padding-left:1.4em}
+li{margin:.28em 0}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+code{background:var(--code);border-radius:4px;padding:1px 5px;word-break:break-word;font-size:.9em}
+pre{margin:.7em 0;padding:12px 14px;background:var(--code);border:1px solid var(--line);border-radius:8px;overflow-x:hidden;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.82rem;line-height:1.55}
+pre code{background:transparent;padding:0}
+blockquote{margin:.8em 0;padding:.6em 1em;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+blockquote p{margin:.3em 0}
+.table-wrap{overflow-x:auto;margin:.8em 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.86rem;min-width:680px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--code);font-weight:700;white-space:normal}
+tr:last-child td{border-bottom:0}
+td:last-child,th:last-child{border-right:0}
+td,th{overflow-wrap:anywhere}
+.toc{margin:14px 0 0;color:var(--ink2);font-size:.9rem}
+.toc summary{cursor:pointer;font-weight:700;color:var(--ink2)}
+.toc ol{margin:.5em 0 0;columns:2;column-gap:28px}
+@media(max-width:720px){.toc ol{columns:1}}
+footer.doc-updated{max-width:1080px;margin:0 auto;padding:14px clamp(16px,3vw,32px) 36px;border-top:1px solid var(--line);color:var(--ink2);font-size:.85rem}
+footer.doc-updated p{margin:0}
+
+@media print{
+@page{size:A4;margin:14mm}
+body{background:#fff;font-size:10.5pt;line-height:1.5}
+.wrap{max-width:none;padding:0}
+nav.topnav,.toc,.ai-links,footer.doc-updated{display:none}
+header.page,article.card{border:0;border-radius:0;padding:0;margin:0 0 8mm}
+header.page h1{font-size:18pt}
+.kicker{font-size:8pt}
+h2{font-size:13pt;margin:1em 0 .35em;break-after:avoid}
+h3{font-size:11.5pt;margin:.85em 0 .3em;break-after:avoid}
+p,li{line-height:1.5}
+pre,table,.table-wrap,blockquote{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="栏目路径">
+<a href="../../../index.html">开源项目</a><span class="sep">/</span><a href="../../../index.html#ai">AI</a><span class="sep">/</span><span aria-current="page">AIHub 详细：参考架构与产品 · 4.1 控制面与数据面（续）</span>
+</nav>
+<main class="wrap">
+<header class="page">
+<p class="kicker">开源项目 · AI 板块 · 数据/调研截至 2026-12-18</p>
+<h1>AIHub 详细：参考架构与产品 · 4.1 控制面与数据面（续）</h1>
+<p class="sub">4.1 控制面与数据面（续）</p>
+<p class="ai-links">AI 板块：<span class="current">AIHub</span> · <a href="../../../ai/harness/index.html">harness</a> · <a href="../../../ai/model/index.html">model</a></p>
+
+</header>
+<article class="card">
+<p><strong>所属总览。</strong> <a href="../../index.html">返回 AIHub 总览</a> · <a href="../index.html">本节目录</a></p>
+<p>采用标准（MCP、A2A、ACP、AG-UI、Agent Skills、OAuth/OIDC、OTel、OPA 等），集成产品（Orca、T3 Code、Multica、Paperclip 作为工作区、任务、审批与治理上游），自建中立缺失层（身份资源账本、上下文与证据契约、一致性测试、策略与审计），拒绝重复建设（harness、IDE、画布、独立调度器产品、通用 MCP 代理、公司管理 UI）；任务图调度只作为既有 Orchestrate/Govern 的版本化策略层。静态声明与动态授权严格分离：Passport 与 Agent Card 只说明“是什么、能做什么”，Grant、Lease 与 Ledger 决定“此刻被允许做什么、消耗什么”；写操作、资金、权限与发布默认失败关闭；跨租户硬隔离；真实密钥只以引用或短期代理方式出现，不进入 prompt、环境变量、命令行或日志。MVP 仍按第 5 章范围收敛，身份服务、审批、SSO 与持久上下文按 V1 交付，公告、技能市场、联邦等只在有设计伙伴需求时后置。</p>
+<p><strong>端到端运行链。</strong> 第一阶段注册：接入模型、harness、工具、Skill 与数据源，生成 Passport/Manifest v1 初稿；身份、版本、digest、许可、来源和声明能力写入 declared 层，闭源 API 无法提供的权重哈希标为不适用；未签名或来源不明制品进入隔离目录，不进入运行候选。第二阶段探测：在隔离沙箱执行协议、工具、权限、模板、错误语义与行为测试，把结果写入 observed 与 probe 层；MCP 走 modern、legacy 与 dual-era 夹具，版本固定，失败只记未核验，不用厂商声明补全。第三阶段组合评测：在私有任务集上运行模型与 harness 组合，绑定 served model、协议版本、harness digest、环境 digest、策略快照与随机种子；保存 trace、成本、失败分类和上下文保真指标；评测模式禁用自动回退、探索路由与共享缓存。</p>
+<p>第四阶段发布策略：把评测结论转为路由、配额、审批、数据驻留与工具允许列表策略，按版本签名发布；Grant 由策略派生且只能收窄，人工复核绑定 payload 哈希、策略版本与到期时间。第五阶段运行：任务图与调度策略按策略选择组合；网关在客户 BYOK 授权与 provider 条款约束下签发短期模型凭证；沙箱通过密钥代理访问外部系统；工具调用经既有 MCP 网关；每步写入事件日志、outbox、上下文包与审批记录，预算按预占与账本准入；审计事件不采样。第六阶段数据飞轮：在客户授权、脱敏和 opt-in 前提下，把生产失败样本转为新评测集，重新校准路由与阈值；每次更新保留版本、来源、签名与失效期，形成可回滚闭环。</p>
+<h3 id="sec-1">表 4：参考技术架构分层（口径：目标架构，2026-12-04 设计基线，2026-12-05 补充契约落点；产品能力按表 8 版本交付；新增契约为设计稿（N），协议细节见表 6）</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">分层</th><th scope="col">控制面职责与新增契约</th><th scope="col">数据面组件</th><th scope="col">关键接口与标准</th><th scope="col">故障隔离与降级</th><th scope="col">采用、自建与边界</th></tr></thead><tbody><tr><td>注册与护照（Registry）</td><td>统一 Passport/Manifest v1；身份、版本、digest、协议 profile、能力、环境、许可、证据与生命周期；declared、observed、probe 分层；合并既有护照字段，禁止第四套词汇</td><td>注册表、目录连接器、制品与证据存储</td><td>Passport schema（N）、Agent Skills、SPDX/CycloneDX、Sigstore</td><td>未签名或未观测字段标 N 并隔离；目录不可用只影响发现</td><td>自建单一 schema 与 validator；采用现有目录与签名工具；不做公司 OS</td></tr><tr><td>入口与体验</td><td>租户、项目、权限、审计；可选的控制面产品 adapter</td><td>Web 控制台、CLI、REST、SDK、MCP 服务端</td><td>OpenAPI、OIDC、SCIM、MCP 2026-07-28</td><td>控制台不可用不影响已签发任务</td><td>自建前端与 SDK，采用 OIDC；不替换 IDE、工作板或协作 UI</td></tr></tbody></table></div>
+</article>
+</main>
+<footer class="doc-updated">
+  <p>最后修改：2026-12-18 16:37:55 +08:00</p>
+</footer>
+</body>
+</html>

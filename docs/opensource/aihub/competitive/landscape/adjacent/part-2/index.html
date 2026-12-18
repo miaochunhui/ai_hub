@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIHub 详细：竞品分析 · 表 15（5/5） · 续 · 开源项目</title>
+<meta name="description" content="相邻控制面：Orca、T3 Code、Multica、Paperclip；附表 15 价格口径。（续）">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2430;--ink2:#5b6472;--line:#dfe3e9;--accent:#1d4ed8;--code:#f2f4f7;--soft:#eef3ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,32px)}
+nav.topnav{max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,28px) clamp(16px,3vw,32px) 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.9rem}
+nav.topnav a{color:var(--accent);text-decoration:none;font-weight:700}
+nav.topnav .sep{color:var(--ink2)}
+nav.topnav span[aria-current]{color:var(--ink)}
+header.page,article.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.5vw,26px);margin:0 0 18px}
+header.page h1{margin:0 0 8px;font-size:clamp(1.5rem,3.2vw,2.05rem);line-height:1.25}
+.kicker{margin:0 0 8px;color:var(--ink2);font-size:.85rem;font-weight:700;letter-spacing:.02em}
+.sub{color:var(--ink2);margin:0;max-width:84ch}
+.ai-links{margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line);font-size:.9rem}
+.ai-links a{font-weight:700;text-decoration:none;margin-right:12px}
+.ai-links .current{font-weight:800;color:var(--ink)}
+h2{margin:1.5em 0 .5em;font-size:1.28rem;line-height:1.3;scroll-margin-top:12px}
+h3{margin:1.15em 0 .4em;font-size:1.08rem;scroll-margin-top:12px}
+h4{margin:1em 0 .35em;font-size:1rem}
+p,li{line-height:1.72;overflow-wrap:anywhere;word-break:normal}
+p{margin:.65em 0}
+ul,ol{margin:.45em 0;padding-left:1.4em}
+li{margin:.28em 0}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+code{background:var(--code);border-radius:4px;padding:1px 5px;word-break:break-word;font-size:.9em}
+pre{margin:.7em 0;padding:12px 14px;background:var(--code);border:1px solid var(--line);border-radius:8px;overflow-x:hidden;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.82rem;line-height:1.55}
+pre code{background:transparent;padding:0}
+blockquote{margin:.8em 0;padding:.6em 1em;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+blockquote p{margin:.3em 0}
+.table-wrap{overflow-x:auto;margin:.8em 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.86rem;min-width:680px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--code);font-weight:700;white-space:normal}
+tr:last-child td{border-bottom:0}
+td:last-child,th:last-child{border-right:0}
+td,th{overflow-wrap:anywhere}
+.toc{margin:14px 0 0;color:var(--ink2);font-size:.9rem}
+.toc summary{cursor:pointer;font-weight:700;color:var(--ink2)}
+.toc ol{margin:.5em 0 0;columns:2;column-gap:28px}
+@media(max-width:720px){.toc ol{columns:1}}
+footer.doc-updated{max-width:1080px;margin:0 auto;padding:14px clamp(16px,3vw,32px) 36px;border-top:1px solid var(--line);color:var(--ink2);font-size:.85rem}
+footer.doc-updated p{margin:0}
+
+@media print{
+@page{size:A4;margin:14mm}
+body{background:#fff;font-size:10.5pt;line-height:1.5}
+.wrap{max-width:none;padding:0}
+nav.topnav,.toc,.ai-links,footer.doc-updated{display:none}
+header.page,article.card{border:0;border-radius:0;padding:0;margin:0 0 8mm}
+header.page h1{font-size:18pt}
+.kicker{font-size:8pt}
+h2{font-size:13pt;margin:1em 0 .35em;break-after:avoid}
+h3{font-size:11.5pt;margin:.85em 0 .3em;break-after:avoid}
+p,li{line-height:1.5}
+pre,table,.table-wrap,blockquote{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="栏目路径">
+<a href="../../../../../index.html">开源项目</a><span class="sep">/</span><a href="../../../../../index.html#ai">AI</a><span class="sep">/</span><span aria-current="page">AIHub 详细：竞品分析 · 表 15（5/5） · 续</span>
+</nav>
+<main class="wrap">
+<header class="page">
+<p class="kicker">开源项目 · AI 板块 · 数据/调研截至 2026-12-18</p>
+<h1>AIHub 详细：竞品分析 · 表 15（5/5） · 续</h1>
+<p class="sub">相邻控制面：Orca、T3 Code、Multica、Paperclip；附表 15 价格口径。（续）</p>
+<p class="ai-links">AI 板块：<span class="current">AIHub</span> · <a href="../../../../../ai/harness/index.html">harness</a> · <a href="../../../../../ai/model/index.html">model</a></p>
+
+</header>
+<article class="card">
+<p><strong>所属总览。</strong> <a href="../../../../index.html">返回 AIHub 总览</a> · <a href="../../../index.html">竞品分析</a> · <a href="../../index.html">本表目录</a></p>
+<h3 id="sec-1">表（续）（续）</h3>
+<h3 id="sec-2">表 15（5/5）：竞品格局</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">类型</th><th scope="col">代表</th><th scope="col">能力定位</th><th scope="col">公开价格锚</th><th scope="col">优势</th><th scope="col">劣势或结构风险</th><th scope="col">AIHub 关系</th><th scope="col">来源</th></tr></thead><tbody><tr><td>相邻控制面</td><td>T3 Code</td><td>编码智能体的控制面，不是 harness；通过 provider adapter 驱动已安装 agent</td><td>未见公开订阅价格数字；provider 与云费用另计（B/N）</td><td>事件溯源与 outbox、逐 RPC scope、DPoP/audience、handoff 预算、link fence（A/B）</td><td>默认 Full access；环境隔离是 OS 用户不是沙箱；0.x 与 nightly、Labs 快速演进（A/B）</td><td>作为会话/控制面 adapter 与 HITL 样本；采用事件与权限契约，不复制产品 schema 与 UI</td><td><a href="https://t3.codes/docs/faq.md" target="_blank" rel="noopener noreferrer">FAQ</a> <a href="https://github.com/pingdotgg/t3code/blob/31d0c2fb51335ffd52a1d36fb2c1c6f3e4d404ea/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a></td></tr><tr><td>相邻控制面</td><td>Multica</td><td>人和 agent 共用的 issue/run 协作工作区，本机 daemon 或自托管/cloud</td><td>无公开数字；pricing 页面无可读价格内容（soft-404），托管/嵌入与商业许可另议（B/N）</td><td>Issue/Run 分离、review 闸门、per-run 短 token、最小角色、通知去重与熔断（B/A）</td><td>daemon 继承用户权限、无 filesystem sandbox；默认 bypass/danger-full-access；不复制未明确授权代码/UI/EE（B/A）</td><td>作为任务/通知/runtime adapter 集成；许可与 EE 原文见表 17，不复制看板与 UI</td><td><a href="https://www.multica.ai/docs/how-multica-works" target="_blank" rel="noopener noreferrer">docs</a> <a href="https://github.com/multica-ai/multica/blob/dc72cd3d831ce8348d38f0d42db7fe4ab1fef7a5/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a></td></tr><tr><td>相邻控制面</td><td>Paperclip</td><td>公司级组织、任务、预算、审批与连接器治理控制面</td><td>自托管且无需账号（<a href="https://github.com/paperclipai/paperclip/blob/c5a705ce9282fdbc99244ff7c0b68aca3f82a9ed/README.md" target="_blank" rel="noopener noreferrer">README</a> 自述，B）；Cloud waitlist；无公开价格数字（B/N）</td><td>company 硬租户、responsible user、Ed25519 身份、execution policy、approval 状态机、三 scope 预算、connector 四闸、low-trust（A/B）</td><td>预算按 recorded spend 判定、in-flight 可短暂超支；审批不见 payload hash/到期字段；企业 SSO/MFA/SCIM 当前文档未见；日志无防篡改证明（B/N）</td><td>通过 REST/适配器集成任务、审批与预算证据；采用治理模式，不复制公司 OS；补预占/lease/fencing 与审批绑定</td><td><a href="https://docs.paperclip.ing/" target="_blank" rel="noopener noreferrer">docs</a> <a href="https://github.com/paperclipai/paperclip/blob/c5a705ce9282fdbc99244ff7c0b68aca3f82a9ed/README.md" target="_blank" rel="noopener noreferrer">README</a> <a href="https://paperclip.ing/terms/" target="_blank" rel="noopener noreferrer">Terms</a> <a href="https://github.com/paperclipai/paperclip/blob/c5a705ce9282fdbc99244ff7c0b68aca3f82a9ed/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a></td></tr></tbody></table></div>
+<p><strong>表 15 价格口径。</strong> 存量行价格为 2026-12-04 公开页面或官方索引的标价；Orca、T3 Code、Multica、Paperclip 四个控制面产品为 2026-12-05 公开页面快照且无公开价格数字；均未含税，成交价以合同为准；AWS 按 us-east-1 区域和代际区分，Dify 页面提示 2026-12-14 调整，OpenRouter 费率来自其自身与 provider 的协议，不构成 AIHub 直接收费或转售的依据。 <strong>相邻竞品说明。</strong> TensorZero、NadirClaw、vLLM Semantic Router 等细分路由或评测项目归入模型路由或观测相邻层，不与本表模型数据面混同；能力与许可详见模型页引用来源。</p>
+<p><strong>返回：</strong> <a href="../../index.html">本表首页</a></p>
+</article>
+</main>
+<footer class="doc-updated">
+  <p>最后修改：2026-12-18 16:37:55 +08:00</p>
+</footer>
+</body>
+</html>
