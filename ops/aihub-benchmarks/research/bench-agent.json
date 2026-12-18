@@ -1,0 +1,743 @@
+{
+  "schema_version": "1.0",
+  "access_date": "2026-12-18",
+  "title": "SOTA agent and tool-use benchmarks beyond pure coding: evidence for a harness-of-harnesses",
+  "scope": "OSWorld/OSWorld-Verified and OSWorld 2.0; WebArena/VisualWebArena/BrowserGym/AgentLab and WebArena-Infinity listing; GAIA and GAIA-2 check; tau-bench/tau2-bench; BFCL V4; MCP/tool-use (MCP-Universe, ToolSandbox); AppWorld/AppWorld-UL; ScienceAgentBench; AgentBench; MultiAgentBench; TheAgentCompany; BrowseComp.",
+  "methodology": "Primary-source web fetches on 2026-12-18: arXiv abstract pages, official benchmark/leaderboard pages, official blogs and official pages. Sources were preferred over secondary summaries. Live JS-rendered leaderboard tables, timed-out pages, full paper PDFs and unavailable hosts are explicitly marked unverified. Paper-reported dated numbers are separated from current-leaderboard claims.",
+  "source_health": [
+    {
+      "id": "S1",
+      "url": "https://arxiv.org/abs/2404.07972",
+      "access_date": "2026-12-18",
+      "status": "verified",
+      "note": "OSWorld paper abstract and dates fetched."
+    },
+    {
+      "id": "S2",
+      "url": "https://osworld-v1.xlang.ai/",
+      "access_date": "2026-12-18",
+      "status": "verified-with-caveat",
+      "note": "OSWorld official page; redirected from os-world.github.io; live leaderboard table not extracted; 8 Google Drive tasks may be excluded."
+    },
+    {
+      "id": "S3",
+      "url": "https://xlang.ai/blog/osworld-verified",
+      "access_date": "2026-12-18",
+      "status": "verified",
+      "note": "OSWorld-Verified blog, 2025-07-28; dated re-evaluation results."
+    },
+    {
+      "id": "S4",
+      "url": "https://osworld-v2.xlang.ai/",
+      "access_date": "2026-12-18",
+      "status": "verified",
+      "note": "OSWorld 2.0 official site; 108 tasks, 500 steps, scores, tokens, horizon claims."
+    },
+    {
+      "id": "S5",
+      "url": "https://arxiv.org/abs/2606.29537",
+      "access_date": "2026-12-18",
+      "status": "cited-not-fetched",
+      "note": "OSWorld 2.0 paper URL cited on S4; not separately fetched; PDF download timed out."
+    },
+    {
+      "id": "S6",
+      "url": "https://arxiv.org/abs/2307.13854",
+      "access_date": "2026-12-18",
+      "status": "verified",
+      "note": "WebArena paper abstract; n=812 not in abstract."
+    },
+    {
+      "id": "S7",
+      "url": "https://webarena.dev/",
+      "access_date": "2026-12-18",
+      "status": "verified",
+      "note": "WebArena-x hub; lists WebArena-Infinity and TheAgentCompany."
+    },
+    {
+      "id": "S8",
+      "url": "https://webarena.dev/og/",
+      "access_date": "2026-12-18",
+      "status": "verified",
+      "note": "Original WebArena page."
+    },
+    {
+      "id": "S9",
+      "url": "https://arxiv.org/abs/2401.13649",
+      "access_date": "2026-12-18",
+      "status": "verified",
+      "note": "VisualWebArena paper abstract."
+    },
+    {
+      "id": "S10",
+      "url": "https://jykoh.com/vwa",
+      "access_date": "2026-12-18",
+      "status": "verified",
+      "note": "VisualWebArena official page; baseline table and human 88.70%."
+    },
+    {
+      "id": "S11",
+      "url": "https://arxiv.org/abs/2412.05467",
+      "access_date": "2026-12-18",
+      "status": "verified",
+      "note": "BrowserGym ecosystem paper v4 (2025-02-28)."
+    },
+    {
+      "id": "S12",
+      "url": "https://arxiv.org/abs/2311.12983",
+      "access_date": "2026-12-18",
+      "status": "verified",
+      "note": "GAIA paper abstract."
+    },
+    {
+      "id": "S13",
+      "url": "https://arxiv.org/abs/2406.12045",
+      "access_date": "2026-12-18",
+      "status": "verified",
+      "note": "tau-bench paper abstract; pass^k result."
+    },
+    {
+      "id": "S14",
+      "url": "https://arxiv.org/abs/2506.07982",
+      "access_date": "2026-12-18",
+      "status": "verified",
+      "note": "tau2-bench paper abstract; full text timed out."
+    },
+    {
+      "id": "S15",
+      "url": "https://gorilla.cs.berkeley.edu/leaderboard.html",
+      "access_date": "2026-12-18",
+      "status": "verified",
+      "note": "BFCL V4 leaderboard; last updated 2026-04-12; table JS-rendered so scores not extracted."
+    },
+    {
+      "id": "S16",
+      "url": "https://arxiv.org/abs/2408.04682",
+      "access_date": "2026-12-18",
+      "status": "verified",
+      "note": "ToolSandbox paper abstract."
+    },
+    {
+      "id": "S17",
+      "url": "https://arxiv.org/abs/2508.14704",
+      "access_date": "2026-12-18",
+      "status": "verified",
+      "note": "MCP-Universe paper abstract."
+    },
+    {
+      "id": "S18",
+      "url": "https://mcp-universe.github.io/",
+      "access_date": "2026-12-18",
+      "status": "verified",
+      "note": "MCP-Universe current leaderboard; scores and avg steps extracted."
+    },
+    {
+      "id": "S19",
+      "url": "https://arxiv.org/abs/2407.18901",
+      "access_date": "2026-12-18",
+      "status": "verified",
+      "note": "AppWorld paper abstract."
+    },
+    {
+      "id": "S20",
+      "url": "https://appworld.dev/appworld",
+      "access_date": "2026-12-18",
+      "status": "verified",
+      "note": "AppWorld official page; 750 tasks, 9 apps, 457 APIs."
+    },
+    {
+      "id": "S21",
+      "url": "https://appworld.dev/appworld/leaderboard",
+      "access_date": "2026-12-18",
+      "status": "partial",
+      "note": "Leaderboard JS-rendered; TGC/SGC definitions verified; ranked scores not extracted."
+    },
+    {
+      "id": "S22",
+      "url": "https://appworld.dev/appworld-ul",
+      "access_date": "2026-12-18",
+      "status": "verified",
+      "note": "AppWorld-UL official page; ICML 2026; 516 tasks."
+    },
+    {
+      "id": "S23",
+      "url": "https://arxiv.org/abs/2410.05080",
+      "access_date": "2026-12-18",
+      "status": "verified",
+      "note": "ScienceAgentBench paper abstract v3."
+    },
+    {
+      "id": "S24",
+      "url": "https://arxiv.org/abs/2308.03688",
+      "access_date": "2026-12-18",
+      "status": "verified",
+      "note": "AgentBench paper abstract v3."
+    },
+    {
+      "id": "S25",
+      "url": "https://arxiv.org/abs/2503.01935",
+      "access_date": "2026-12-18",
+      "status": "verified",
+      "note": "MultiAgentBench paper abstract v2 (2026-11-18)."
+    },
+    {
+      "id": "S26",
+      "url": "https://arxiv.org/abs/2412.14161",
+      "access_date": "2026-12-18",
+      "status": "verified",
+      "note": "TheAgentCompany paper abstract v3."
+    },
+    {
+      "id": "S27",
+      "url": "https://arxiv.org/abs/2504.12516",
+      "access_date": "2026-12-18",
+      "status": "verified",
+      "note": "BrowseComp paper abstract."
+    },
+    {
+      "id": "S28",
+      "url": "https://llmbench.ai/agent",
+      "access_date": "2026-12-18",
+      "status": "broken-redirect",
+      "note": "AgentBench leaderboard URL redirected to parked bolddomains.com; not usable."
+    },
+    {
+      "id": "S29",
+      "url": "https://webarena.dev/webarena-infinity",
+      "access_date": "2026-12-18",
+      "status": "unreachable",
+      "note": "Redirects to trailing-slash URL then timed out against GitHub Pages; no metrics verified."
+    },
+    {
+      "id": "S30",
+      "url": "https://huggingface.co/spaces/gaia-benchmark/leaderboard",
+      "access_date": "2026-12-18",
+      "status": "unreachable",
+      "note": "Connection timed out; current GAIA leaderboard not verified."
+    },
+    {
+      "id": "S31",
+      "url": "https://github.com/xlang-ai/OSWorld-V2",
+      "access_date": "2026-12-18",
+      "status": "cited-not-fetched",
+      "note": "OSWorld 2.0 code repo cited on S4; not fetched."
+    }
+  ],
+  "benchmarks": [
+    {
+      "id": "osworld-verified",
+      "name": "OSWorld / OSWorld-Verified",
+      "category": "computer-use / desktop",
+      "sources": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "status": "Original benchmark 2024; OSWorld-Verified in-place upgrade 2025-07-28",
+      "task_environment": "Real desktop VMs (Ubuntu, Windows, macOS), web and desktop apps, OS file I/O, cross-app workflows; executable setup and evaluation.",
+      "sample_size": "369 tasks in original/verified suite; 8 Google Drive tasks may require manual setup or be excluded, giving 361 tasks, per official page as of access.",
+      "quality": "Dated official blog result: best CoACT-1 60.76% (84.4% of human capability); tiers: agentic frameworks 45-61%, foundation models 35-44%, specialized models 25-40%; human ~72%. Original 2024 paper: best model 12.24%, human >72.36%.",
+      "quality_date_scope": "Blog 2025-07-28; live leaderboard table not extracted on 2026-12-18. Not guaranteed current SOTA in 2026.",
+      "reliability": "No pass^k or variance reported in fetched blog; scores are single-run; blog says repeated validation/calibration was done but repeat statistics are not published.",
+      "time_cost": "AWS public evaluation platform and 50x parallelization; evaluation infrastructure 10+ hours to minutes and within 1 hour. No per-task dollar or wall-clock in fetched text. Step budget strongly affects scores: o3 9.1% to 23.0% vs GPT-4o 5%.",
+      "scaffold_confounds": "Agentic framework tier vs base model; step budget; self-reported vs verified submissions (verified results require running on maintainers side, or trusted monitoring/trajectories); 8-task exclusion changes denominator; authors attribute leading success primarily to extensive human trajectory data.",
+      "delivery_implication": "At the dated 60.76% single-attempt ceiling, quality guarantees above about 0.6 need retries or fallback. The 25-40% specialized vs 45-61% agentic tier gap is a routing/scaffold signal. Do not use the 2024 12.24% figure as current SOTA. Step and horizon caps dominate wall-clock.",
+      "verification": "Verified: S1-S3 fetched. Not verified: live leaderboard values for 2026."
+    },
+    {
+      "id": "osworld-2",
+      "name": "OSWorld 2.0",
+      "category": "computer-use / long-horizon desktop",
+      "sources": [
+        "S4",
+        "S5",
+        "S32"
+      ],
+      "status": "Current successor; announced 2026-06-26; paper arXiv 2606.29537",
+      "task_environment": "108 long-horizon end-to-end workflows across 7 professional domains and 21 sub-categories, 31 self-hosted websites, real input artifacts and stateful user profiles; 500-step primary metric; safety reports.",
+      "sample_size": "108 tasks; >250 average agent steps; 27.25 average scoring checkpoints; median human operation time about 1.6 hours; 69.6% of tasks take skilled users >1 hour; average 318 tool calls with Claude Opus 4.7 max thinking vs about 30 in OSWorld 1.0.",
+      "quality": "Claude Opus 4.8 with max thinking and batched tool calls: 20.6% binary completion, 54.8% partial score; GPT-5.5 about 14% binary with 39K output tokens; Opus 4.7 18.2% at 150K tokens; Opus 4.8 20.6% at 244K tokens. No model exceeds 10% binary in the 137-163 minute human-time bin; above 163 minutes, binary completion falls to 0% for every retained model.",
+      "quality_date_scope": "Official site and paper, June 2026; reported as current on site at access. Live interactive leaderboard values not extracted.",
+      "reliability": "No pass^k or variance reported in fetched site or abstract.",
+      "time_cost": "500-step limit; interactive tokens/cost/turns/actions axes; average >250 agent steps and 318 tool calls; human median 1.6 hours; success collapses with horizon.",
+      "scaffold_confounds": "Max thinking, batched tool calls, 500-step budget, binary vs partial reward, Full set vs Offline set controls, 108-task sample, model effort setting.",
+      "delivery_implication": "Cannot certify long-horizon desktop work at high quality guarantee. At p=0.206, an at-least-one guarantee needs about 10 parallel attempts for q=0.90 and 13 for q=0.95 under independence. Enforce horizon cutoffs, decomposition and human handoff. 108 tasks give about 0.93pp per task and roughly +/-8pp approximate 95% CI at p=.206.",
+      "verification": "Verified: S4 site and S5 paper link cited on site; S5 page not separately fetched; 500-step, binary/partial and token figures from S4 abstract. Full paper text download timed out."
+    },
+    {
+      "id": "webarena",
+      "name": "WebArena / WebArena-x / WebArena-Infinity",
+      "category": "web agents",
+      "sources": [
+        "S6",
+        "S7",
+        "S8",
+        "S11",
+        "S29"
+      ],
+      "status": "Original 2024; WebArena-x hub now lists WebArena-Infinity successor (page unavailable this pass)",
+      "task_environment": "Self-hosted web apps (e-commerce, social forum, GitLab-like development, content management) plus tools, maps and wiki; high-level natural-language web tasks; executable functional evaluation; 4 domains.",
+      "sample_size": "812 tasks per paper body (not shown in fetched abstract, marked unverified).",
+      "quality": "Paper baseline: best GPT-4 agent 14.41% vs human 78.24% (2023/24; stale baseline, not current SOTA). Current leaderboard not extracted on 2026-12-18.",
+      "quality_date_scope": "Paper v4 2024-04-16; current leaderboard status unverified.",
+      "reliability": "No pass^k or variance in fetched abstract; single-run official scoring.",
+      "time_cost": "Not reported in fetched abstract; BrowserGym/AgentLab ecosystem unifies evaluation.",
+      "scaffold_confounds": "Self-hosted website state and snapshot; action/observation representation; agent scaffold; BrowserGym paper explicitly cites fragmentation and inconsistent evaluation; original paper vs current hub versions.",
+      "delivery_implication": "Use as capability and regression gate, not an SLA benchmark. Pin website snapshots and rerun repeats. Do not quote 14.41% as current SOTA.",
+      "verification": "Verified: S6, S7, S8, S11. Unverified: n=812 and current leaderboard. S29 (WebArena-Infinity) redirects but page timed out."
+    },
+    {
+      "id": "visualwebarena",
+      "name": "VisualWebArena",
+      "category": "visual web agents",
+      "sources": [
+        "S9",
+        "S10"
+      ],
+      "status": "2024 benchmark",
+      "task_environment": "910 visually grounded web tasks on Classifieds, Shopping and Reddit; image+text inputs; execution-based visual evaluation; requires visual comprehension.",
+      "sample_size": "910 tasks (official page).",
+      "quality": "Official page: GPT-4o 19.78%, GPT-4V 15.05%, GPT-4V+SoM 16.37%, GPT-4 text-only 7.25%; human 88.70%. These are 2024 baselines and stale for 2026.",
+      "quality_date_scope": "2024 page/paper.",
+      "reliability": "No pass^k or variance in fetched page/abstract.",
+      "time_cost": "None verified.",
+      "scaffold_confounds": "Visual input representation and Set-of-Marks; vision backbone; multimodal vs text-only; web environment drift; agent scaffold.",
+      "delivery_implication": "Visual scaffolding yields only small gains in reported baselines (GPT-4V 15.05% to 16.37% with SoM); low success and no reliability data mean not suitable for a high-quality SLA. Use as vision/regression gate.",
+      "verification": "Verified: S9, S10. Human 88.70% is webpage human performance per S10."
+    },
+    {
+      "id": "browsergym-agentlab",
+      "name": "BrowserGym + AgentLab",
+      "category": "web-agent harness ecosystem",
+      "sources": [
+        "S11"
+      ],
+      "status": "BrowserGym ecosystem paper v4, 2025-02-28; official repos not fetched this pass",
+      "task_environment": "Unified gym-like observation/action space and evaluation across 6 popular web agent benchmarks; AgentLab supports agent creation, testing and analysis.",
+      "sample_size": "First large-scale experiment: 6 state-of-the-art LLMs across 6 benchmarks; per-benchmark task counts not extracted.",
+      "quality": "Paper reports Claude-3.5-Sonnet leading on almost all benchmarks except vision-related tasks where GPT-4o is superior; exact aggregated scores not extracted. Paper emphasizes fragmentation and reproducibility problems in prior evaluation.",
+      "quality_date_scope": "v4 2025-02-28.",
+      "reliability": "Focus on reproducibility and consistent evaluation; no pass^k in abstract.",
+      "time_cost": "Experiment management; no quantitative cost/time values fetched. AgentLab cost telemetry not verified.",
+      "scaffold_confounds": "Benchmark integration; observation/action space; LLM and agent wrapper; prior literature inconsistencies.",
+      "delivery_implication": "Best available integration substrate for comparing web harnesses under one protocol. Must add pass^k, p95 wall-clock and dollar/token accounting before using it to certify delivery-time guarantees.",
+      "verification": "Verified: abstract only. GitHub raw fetches timed out; repo and AgentLab telemetry unverified."
+    },
+    {
+      "id": "gaia",
+      "name": "GAIA",
+      "category": "general assistant / tool use",
+      "sources": [
+        "S12",
+        "S30"
+      ],
+      "status": "2023 benchmark; no GAIA-2 agent benchmark verified",
+      "task_environment": "466 real-world questions needing reasoning, multi-modality, web browsing and tool use; answers to 300 questions withheld to power the leaderboard.",
+      "sample_size": "466 total questions; 300 held-out answers for leaderboard.",
+      "quality": "Paper: human 92% vs GPT-4 with plugins 15% (2023; stale). Current leaderboard timed out on 2026-12-18 and is unverified.",
+      "quality_date_scope": "Paper 2023-11-21; current leaderboard not retrieved.",
+      "reliability": "No pass^k or variance in paper abstract.",
+      "time_cost": "No wall-clock or monetary budget in abstract.",
+      "scaffold_confounds": "Tool/plugin set, browsing capability, model; open vs withheld answers; leaderboard submission rules; no standardized scaffold.",
+      "delivery_implication": "Capability screen for general tool use, not an operational SLA. Single-attempt score with no time/cost constraint provides no delivery-time guarantee. Test-set contamination/withholding rules matter.",
+      "verification": "Verified: S12. Unverified: current leaderboard (S30 timeout)."
+    },
+    {
+      "id": "browsecomp",
+      "name": "BrowseComp",
+      "category": "web research / long-horizon browsing",
+      "sources": [
+        "S27"
+      ],
+      "status": "2025 successor-adjacent browsing benchmark",
+      "task_environment": "1,266 questions requiring persistent navigation and hard-to-find entangled information; short, easily verifiable reference answers.",
+      "sample_size": "1,266 questions.",
+      "quality": "No aggregated scores in fetched abstract; paper 2025-04-16. Paper acknowledges it sidesteps some true user-query challenges.",
+      "quality_date_scope": "2025-04 paper only.",
+      "reliability": "No pass^k or variance in abstract.",
+      "time_cost": "No time or cost reported in abstract.",
+      "scaffold_confounds": "Search engine/tool access; browsing persistence; question distribution; no standard scaffold.",
+      "delivery_implication": "Use as a browsing persistence capability gate; no reliability or latency data, so not sufficient for delivery-time guarantees.",
+      "verification": "Verified: abstract only."
+    },
+    {
+      "id": "tau-bench",
+      "name": "tau-bench",
+      "category": "tool-agent-user interaction",
+      "sources": [
+        "S13"
+      ],
+      "status": "2024 benchmark; pass^k origin",
+      "task_environment": "Retail and airline domains; domain APIs and policy guidelines; LLM-simulated user; final database state compared with annotated goal.",
+      "sample_size": "Two domains; exact task counts not in fetched abstract. Widely cited 115 retail + 50 airline = 165 (not re-verified this pass).",
+      "quality": "GPT-4o succeeds on <50% of tasks (pass^1); pass^8 <25% in retail (2024 paper; dated baseline).",
+      "quality_date_scope": "Paper 2024-06-17; no current leaderboard extracted.",
+      "reliability": "Explicitly proposes pass^k; pass^8 result quantifies inconsistency across trials. This is the strongest reliability-first design in the surveyed set.",
+      "time_cost": "Multi-turn interaction with simulated user; no time or cost in abstract.",
+      "scaffold_confounds": "LLM user simulator is part of the benchmark; policy guidelines; agent scaffold; number of trials; domain.",
+      "delivery_implication": "Directly supports reliability planning. Under independence pass^k=p^k. A model with pass^1 <50% is far from high-reliability guarantees; budget k trials and simulated-user latency. Do not compare only pass^1.",
+      "verification": "Verified: abstract. Unverified: task counts and current scores."
+    },
+    {
+      "id": "tau2-bench",
+      "name": "tau2-bench",
+      "category": "dual-control tool-agent-user interaction",
+      "sources": [
+        "S14"
+      ],
+      "status": "2025 successor; arXiv 2506.07982",
+      "task_environment": "Novel Telecom dual-control Dec-POMDP where agent and user both use tools in a shared dynamic environment; compositional task generator; user simulator constrained by tools and observable state; ablations separate reasoning vs communication/coordination errors.",
+      "sample_size": "Not verified; full text unavailable due fetch timeouts.",
+      "quality": "Exact scores not extracted. Abstract reports significant drops when shifting from no-user to dual-control (2025-06-09).",
+      "quality_date_scope": "Paper 2025-06-09.",
+      "reliability": "Inherits reliability-focused evaluation context but no pass^k numbers verified.",
+      "time_cost": "User actions add turns; not quantified in fetched abstract.",
+      "scaffold_confounds": "User-simulator policy and observability; dual-control protocol; task generator; communication/coordination split.",
+      "delivery_implication": "User-in-the-loop latency and coordination must be included in shortest-delivery models. Quality guarantees must cover asking/guiding the user, not only agent tool calls.",
+      "verification": "Verified: abstract. Unverified: task counts, pass^k scores, cost/time."
+    },
+    {
+      "id": "bfcl",
+      "name": "Berkeley Function Calling Leaderboard (BFCL) V4",
+      "category": "function calling / tool use",
+      "sources": [
+        "S15"
+      ],
+      "status": "V4; leaderboard last updated 2026-04-12",
+      "task_environment": "Function-calling and tool-use benchmark; V4 adds holistic agentic evaluation; sub-categories aggregated as unweighted average; real-world data with periodic updates.",
+      "sample_size": "Not extracted; leaderboard table is JS-rendered. Not verified.",
+      "quality": "Current leaderboard page verified, exact scores not extracted. Native function-calling vs prompt walk-around columns; format-sensitivity cases only for prompt models. Models evaluated at commit f7cf735; reproduce with bfcl-eval==2025.12.17.",
+      "quality_date_scope": "Leaderboard last updated 2026-04-12; page fetched 2026-12-18.",
+      "reliability": "No pass^k or variance stated; single-run; format sensitivity emphasized.",
+      "time_cost": "Leaderboard reports estimated USD cost for the entire benchmark and latency in seconds (verified text); exact values not extracted.",
+      "scaffold_confounds": "Native function calling vs prompt; format sensitivity; evaluation commit and package version; unweighted sub-category average; provider pricing and latency.",
+      "delivery_implication": "Excellent cheap, fast pre-deployment gate for tool/schema selection. Tool-calling accuracy is not a guarantee for multi-step or long-horizon delivery. Pin commit f7cf735 and bfcl-eval==2025.12.17; compare only same-version runs.",
+      "verification": "Verified: S15 page. Unverified: scores, sample size, per-model cost/latency."
+    },
+    {
+      "id": "toolsandbox",
+      "name": "ToolSandbox",
+      "category": "stateful tool use",
+      "sources": [
+        "S16"
+      ],
+      "status": "2024; v2 2025-04-16",
+      "task_environment": "Stateful tool execution with implicit state dependencies between tools, built-in user simulator for on-policy conversational evaluation, dynamic intermediate and final milestone evals over arbitrary trajectories.",
+      "sample_size": "Not verified.",
+      "quality": "No numeric scores extracted. Abstract reports significant open-source vs proprietary gap; state dependency, canonicalization and insufficient information are hard even for capable models.",
+      "quality_date_scope": "v2 2025-04-16.",
+      "reliability": "Milestone-based dynamic evaluation; no pass^k in abstract.",
+      "time_cost": "None verified.",
+      "scaffold_confounds": "User simulator; stateful tool environment; milestone definitions; model.",
+      "delivery_implication": "Use as a stateful tool-use regression gate; no wall-clock, dollar or reliability data, so not sufficient for a delivery-time guarantee.",
+      "verification": "Verified: abstract only."
+    },
+    {
+      "id": "mcp-universe",
+      "name": "MCP-Universe",
+      "category": "MCP / tool use",
+      "sources": [
+        "S17",
+        "S18"
+      ],
+      "status": "2025 benchmark; current leaderboard fetched 2026-12-18",
+      "task_environment": "11 real MCP servers across 6 domains: location navigation, repository management, financial analysis, 3D design, browser automation, web search. Execution-based format, static and dynamic evaluators (dynamic retrieves real-time ground truth for temporally sensitive tasks).",
+      "sample_size": "Not verified; task count not extracted.",
+      "quality": "Current leaderboard: GPT-5-High 44.16% overall success, GPT-5-Medium 43.72%, Grok-4 33.33%, Claude-4.0-Sonnet-Thinking 30.30%, Claude-4.1-Opus 29.44%. Average evaluator scores: 60.23 for GPT-5-Medium, 49.01 for Grok-4, etc. Paper cites GPT-5 43.72%, Grok-4 33.33%, Claude-4.0-Sonnet 29.44%.",
+      "quality_date_scope": "Leaderboard fetched 2026-12-18; paper 2025-08-20.",
+      "reliability": "No pass^k or variance; average steps 6.84-8.22; separate ReAct and Function Calling tracks.",
+      "time_cost": "Average steps reported; no wall-clock or USD in fetched leaderboard. Paper reports rapidly growing input tokens with steps and long-context/unknown-tools challenges.",
+      "scaffold_confounds": "ReAct vs Function Calling track; paper reports enterprise agents such as Cursor did not beat standard ReAct; real MCP servers change; evaluator type; long context.",
+      "delivery_implication": "Current ~44% ceiling requires fallback; choose FC vs ReAct using quality and step latency; step/token budgets matter; no reliability data means run repeats. Tool retrieval/schema context can shorten long-context loops.",
+      "verification": "Verified: S17, S18. Unverified: task count, latency, dollar cost."
+    },
+    {
+      "id": "appworld",
+      "name": "AppWorld",
+      "category": "app / interactive coding tool use",
+      "sources": [
+        "S19",
+        "S20",
+        "S21"
+      ],
+      "status": "2024 benchmark; leaderboard dynamic; AppWorld-UL successor 2026",
+      "task_environment": "9 day-to-day apps, 457 APIs, about 106 fictitious users; 750 natural tasks requiring rich interactive code; state-based unit tests and collateral-damage checks; Test-Normal and Test-Challenge splits; Levels 1-3; TGC and SGC; each scenario has three task variants.",
+      "sample_size": "750 tasks; three variants per scenario; about 106 simulated users (paper says about 100).",
+      "quality": "2024 paper: GPT-4o about 49% on normal and about 30% on challenge tasks; other models solve at least 16% fewer. Current leaderboard page (fetched 2026-12-18) says it is being updated with many new LLMs; ranked scores not extracted. Baseline is stale.",
+      "quality_date_scope": "Paper 2024-07-26; leaderboard status as of 2026-12-18 but values unverified.",
+      "reliability": "SGC measures whether all tests pass for every task across the three variants in a scenario: a consistency signal, not pass^k. No pass^k in fetched sources.",
+      "time_cost": "Leaderboard has an Interactions column; no wall-clock or dollar values extracted.",
+      "scaffold_confounds": "TGC vs SGC; leaderboard exclusion policy; code-generation scaffold; test split; app/API version; three variants; level.",
+      "delivery_implication": "SGC is the closest available scenario-level consistency metric; require SGC alongside TGC for quality guarantees. 750 tasks provide reasonable resolution. Iterative API/code interactions dominate time; no official pass^k.",
+      "verification": "Verified: S19, S20, S21 pages. Unverified: current ranked scores and interaction values."
+    },
+    {
+      "id": "appworld-ul",
+      "name": "AppWorld-UL",
+      "category": "user-in-the-loop tool use",
+      "sources": [
+        "S22"
+      ],
+      "status": "2026 successor; ICML 2026; 516 tasks",
+      "task_environment": "User-in-the-loop tool-use tasks built on AppWorld 9-app environment; agents must ask clarifying questions, seek confirmation, and handle infeasible instructions.",
+      "sample_size": "516 tasks (official page).",
+      "quality": "Exact scores/leaderboard not extracted; official page and abstract snippet verified.",
+      "quality_date_scope": "ICML 2026 per official page.",
+      "reliability": "Not extracted.",
+      "time_cost": "Not extracted; user interaction is inherent.",
+      "scaffold_confounds": "User simulator and interaction policy; inherited AppWorld apps; new benchmark version.",
+      "delivery_implication": "Adds user-response latency and interaction-policy quality to shortest delivery. Clarification/confirmation correctness must be part of the guarantee; requires interaction-aware repeats.",
+      "verification": "Verified: S22 page. Unverified: paper URL, scores, task counts beyond 516."
+    },
+    {
+      "id": "scienceagentbench",
+      "name": "ScienceAgentBench",
+      "category": "data-driven scientific discovery",
+      "sources": [
+        "S23"
+      ],
+      "status": "2024; v3 2025-03-31",
+      "task_environment": "102 tasks from 44 peer-reviewed publications in four disciplines, validated by nine subject-matter experts; output is a self-contained Python program; five open/proprietary LLMs each with direct prompting, OpenHands CodeAct and self-debug; three attempts per task; data-contamination mitigations.",
+      "sample_size": "102 tasks; 3 attempts per task.",
+      "quality": "Best agent solves 32.4% independently and 34.3% with expert-provided knowledge. OpenAI o1-preview with direct prompting and self-debug reaches 42.2% at more than 10x the cost of other LLMs (v3 2025-03-31).",
+      "quality_date_scope": "v3 2025-03-31; not current SOTA.",
+      "reliability": "Three attempts per task (pass@3-style success across attempts); not pass^k; no variance extracted.",
+      "time_cost": "Costs evaluated; o1-preview >10x cost. Wall-clock not extracted.",
+      "scaffold_confounds": "Framework (direct, OpenHands CodeAct, self-debug); expert knowledge; number of attempts; inference-time compute; Python execution environment.",
+      "delivery_implication": "Small n=102 gives about +/-9pp approximate 95% CI at p=.324. Inference compute buys quality at >10x cost; shortest path should try cheap models first plus verification/self-debug. Do not interpret 3-attempt solve rate as pass^3 reliability.",
+      "verification": "Verified: S23 abstract. Unverified: leaderboard/current scores, exact pass@k definition."
+    },
+    {
+      "id": "agentbench",
+      "name": "AgentBench",
+      "category": "multi-environment agent benchmark",
+      "sources": [
+        "S24",
+        "S2",
+        "S28"
+      ],
+      "status": "2023 benchmark; v3 updated 2025-10-04",
+      "task_environment": "8 distinct interactive environments: OS, database, knowledge graph, digital card game, lateral thinking, house-holding, web shopping, web browsing; evaluates API-based and open-source LLMs.",
+      "sample_size": "1,091 tasks/instances per OSWorld comparison table (S2); abstract states 8 environments and gives no count.",
+      "quality": "No score extracted; original paper 2023 and v3 2025-10-04. Broad diagnostic, not modern SOTA.",
+      "quality_date_scope": "2025-10-04 update; current leaderboard unavailable.",
+      "reliability": "No pass^k in abstract.",
+      "time_cost": "None verified.",
+      "scaffold_confounds": "Eight heterogeneous environments; prompt/scaffold; API vs open-source models; older benchmark design.",
+      "delivery_implication": "Broad sanity check only, not a basis for current SOTA or SLA. Official leaderboard host llmbench.ai/agent redirects to a parked domain (bolddomains.com) as of access; use the paper and project repo instead.",
+      "verification": "Verified: S24 and S28 redirect; count only from S2. No current leaderboard."
+    },
+    {
+      "id": "multiagentbench",
+      "name": "MultiAgentBench",
+      "category": "multi-agent collaboration/competition",
+      "sources": [
+        "S25"
+      ],
+      "status": "v1 2025-03-03; v2 updated 2026-11-18",
+      "task_environment": "Interactive multi-agent scenarios for collaboration and competition; milestone-based KPIs; coordination protocols including star, chain, tree and graph; group discussion and cognitive planning strategies.",
+      "sample_size": "Not verified; scenario/task counts not in fetched abstract.",
+      "quality": "v2 abstract: gpt-4o-mini reaches highest average task score; graph structure performs best in the research scenario; cognitive planning improves milestone achievement by 3%. No numeric mean score extracted.",
+      "quality_date_scope": "v2 2026-11-18.",
+      "reliability": "No pass^k; milestone KPIs; team-level rather than single-agent.",
+      "time_cost": "Token consumption and time not in fetched abstract; likely reported in paper but unverified.",
+      "scaffold_confounds": "Coordination topology; planning strategy; team composition; base model; 2026 v2 revision.",
+      "delivery_implication": "Adopt multi-agent only if team-level pass^k gain offsets added tokens and latency. Topology and planning are confounds; a 3% milestone gain may not justify wall-clock cost.",
+      "verification": "Verified: S25 abstract. Unverified: sample size, token/time, numeric scores."
+    },
+    {
+      "id": "theagentcompany",
+      "name": "TheAgentCompany",
+      "category": "realistic workplace agent team benchmark",
+      "sources": [
+        "S26",
+        "S7"
+      ],
+      "status": "ICML 2025 per WebArena-x hub; paper v3 2025-09-10",
+      "task_environment": "Self-contained simulated small software company; agents browse the web, write code, run programs and communicate with coworkers; extensible long-horizon professional tasks.",
+      "sample_size": "Not in fetched abstract; 175 tasks commonly cited but unverified this pass.",
+      "quality": "Most competitive agent can complete 30% of tasks autonomously (v3 2025-09-10 abstract).",
+      "quality_date_scope": "v3 2025-09-10; not current SOTA.",
+      "reliability": "No pass^k or variance in abstract.",
+      "time_cost": "None verified.",
+      "scaffold_confounds": "Closed vs open-weight models; agent scaffold; long-horizon workplace tasks; coworker communication; task mix.",
+      "delivery_implication": "A 30% autonomous ceiling means high-automation guarantees are unavailable; human-in-the-loop is required. Use as a long-horizon workplace stress test.",
+      "verification": "Verified: S26 abstract and S7 ICML 2025 listing. Unverified: task count and current scores."
+    }
+  ],
+  "delivery_math": {
+    "assumptions": "Constant per-attempt success probability p on the same task, independent attempts, and a harness whose latency per attempt is T. Real benchmark task heterogeneity and correlated failures violate independence; prefer empirical pass^k over the formula.",
+    "pass_k_formula": "If attempts are independent, P(all k trials succeed) = p^k. This is the reliability notion in tau-bench pass^k and differs from pass@k (at least one of k succeeds).",
+    "attempts_for_at_least_one": "m = ceil( ln(1-q) / ln(1-p) ); expected sequential attempts = 1/p; wall-clock with m parallel clones is about T at m-times the compute/cost.",
+    "examples": [
+      {
+        "benchmark": "OSWorld 2.0 (2026 SOTA claim)",
+        "p": 0.206,
+        "q_at_least_one_90": 10,
+        "q_at_least_one_95": 13,
+        "pass_3": 0.00874,
+        "note": "500-step binary completion; p^3 is below 1%; 10 parallel attempts raises at-least-one success to about 90% only under independence."
+      },
+      {
+        "benchmark": "OSWorld-Verified (dated 2025-07 best)",
+        "p": 0.6076,
+        "q_at_least_one_90": 3,
+        "q_at_least_one_95": 4,
+        "pass_3": 0.224,
+        "note": "Dated blog result; 3 attempts for ~90% at-least-one, 4 for ~95%; still assumes independence and same task."
+      },
+      {
+        "benchmark": "TheAgentCompany (paper best)",
+        "p": 0.3,
+        "q_at_least_one_90": 7,
+        "q_at_least_one_95": 9,
+        "pass_3": 0.027,
+        "note": "Paper baseline; 30% autonomous completion."
+      }
+    ],
+    "confidence_interval_examples": [
+      {
+        "n": 108,
+        "p": 0.206,
+        "approx_95ci_pp": 8,
+        "note": "OSWorld 2.0; one task is about 0.93pp. Normal approximation, ignores task-sampling and clustering."
+      },
+      {
+        "n": 102,
+        "p": 0.324,
+        "approx_95ci_pp": 9,
+        "note": "ScienceAgentBench."
+      },
+      {
+        "n": 300,
+        "p": 0.92,
+        "approx_95ci_pp": 3,
+        "note": "GAIA human baseline test set; approximate."
+      },
+      {
+        "n": 750,
+        "p": 0.49,
+        "approx_95ci_pp": 4,
+        "note": "AppWorld paper baseline; approximate."
+      },
+      {
+        "n": 369,
+        "p": 0.5,
+        "approx_95ci_pp": 5,
+        "note": "OSWorld full suite; approximate."
+      }
+    ]
+  },
+  "cross_cutting_findings": [
+    "Reliability is the biggest measurement gap: only tau-bench explicitly formalizes pass^k in this set. Most 2024-2026 benchmarks report single-run pass@1 or pass@k. ScienceAgentBench uses 3 attempts but that is at-least-one success, not pass^k. AppWorld SGC gives a three-variant consistency check.",
+    "Long-horizon performance collapses: OSWorld 2.0 SOTA is 20.6% binary at 500 steps on 108 tasks, with 0% above 163 minutes human time; TheAgentCompany best is 30%; OSWorld-Verified dated best is 60.76%. Shortest-delivery claims must be horizon-scoped.",
+    "Harness/scaffold and budget are first-order effects: OSWorld-Verified agentic 45-61% vs foundation 35-44% vs specialized 25-40%; o3 9.1% to 23.0% with step budget; MCP-Universe ReAct vs FC tracks; BFCL FC vs prompt; BrowserGym addresses fragmented evaluation.",
+    "Verified current SOTA figures are scarce: MCP-Universe current leaderboard 44.16% (GPT-5-High); OSWorld 2.0 20.6% (2026); dated OSWorld-Verified 60.76% (2025-07); most other current leaderboard values could not be extracted on 2026-12-18.",
+    "Time and dollar cost are underreported: BFCL provides cost/latency; MCP-Universe provides steps; OSWorld 2.0 provides token/cost axes; ScienceAgentBench reports costs (>10x for o1-preview); most others do not report standardized wall-clock or USD.",
+    "Leaderboard/host fragility: AgentBench host redirects to a parked domain; WebArena-Infinity and GAIA HF leaderboard timed out; multiple tables are JS-only. Source health must be part of reproducibility."
+  ],
+  "successors_2025_2026": [
+    {
+      "name": "OSWorld-Verified",
+      "date": "2025-07-28",
+      "status": "verified",
+      "note": "In-place upgrade, 300+ fixes, AWS public eval, 60.76% dated leaderboard result."
+    },
+    {
+      "name": "OSWorld 2.0",
+      "date": "2026-06",
+      "status": "verified",
+      "note": "108 long-horizon tasks, 500 steps, 20.6% SOTA claim, median human 1.6h."
+    },
+    {
+      "name": "AppWorld-UL",
+      "date": "ICML 2026",
+      "status": "verified",
+      "note": "516 user-in-the-loop tasks."
+    },
+    {
+      "name": "tau2-bench",
+      "date": "2025-06-09",
+      "status": "verified",
+      "note": "Dual-control telecom domain; no verified numeric scores in this pass."
+    },
+    {
+      "name": "BFCL V4",
+      "date": "leaderboard updated 2026-04-12",
+      "status": "verified",
+      "note": "Holistic agentic evaluation, cost and latency columns."
+    },
+    {
+      "name": "WebArena-Infinity",
+      "date": "listed on WebArena-x hub in 2026",
+      "status": "unverified",
+      "note": "Page timed out; no metrics."
+    },
+    {
+      "name": "MultiAgentBench v2",
+      "date": "2026-11-18",
+      "status": "verified",
+      "note": "v2 abstract; milestone KPIs, planning +3%."
+    },
+    {
+      "name": "BrowserGym ecosystem v4",
+      "date": "2025-02-28",
+      "status": "verified",
+      "note": "Unified web-agent ecosystem and AgentLab."
+    },
+    {
+      "name": "TheAgentCompany",
+      "date": "ICML 2025; v3 2025-09-10",
+      "status": "verified",
+      "note": "Workplace agent benchmark; best 30% in abstract."
+    },
+    {
+      "name": "BrowseComp",
+      "date": "2025-04-16",
+      "status": "verified",
+      "note": "1,266 hard browsing questions; no scores extracted."
+    },
+    {
+      "name": "GAIA-2",
+      "date": "searched 2026-12-18",
+      "status": "not-found",
+      "note": "No GAIA-2 agent benchmark verified."
+    }
+  ],
+  "coverage_gaps": [
+    "No primary benchmark named AgentTeams was verified in this pass. The nearest verified multi-agent/agent-team evaluations are MultiAgentBench and TheAgentCompany.",
+    "GAIA-2: an arXiv all-fields search for GAIA-2 plus agent benchmark returned no results on 2026-12-18; no GAIA-2 agent benchmark was verified. A same-named Wayve GAIA-2 autonomous-driving world model exists outside this scope and was not fetched here.",
+    "MCPEval and MCP-Bench were not verified this pass and are deliberately omitted from claims; MCP-Universe is the verified MCP-native benchmark in this report.",
+    "WebArena-Infinity metrics and GAIA current leaderboard metrics could not be retrieved; do not treat the URLs as evidence of a specific score.",
+    "Full paper bodies for tau2-bench, MultiAgentBench, MCP-Universe and OSWorld 2.0 were not successfully downloaded; figures beyond fetched abstracts/sites are marked unverified."
+  ],
+  "stale_or_unverified_claims": [
+    "OSWorld 12.24% and human 72.36% are 2024 paper baselines; the 2025-07 Verified blog reports 60.76% best. The 2026 live leaderboard was not extracted.",
+    "WebArena 14.41%, VisualWebArena 19.78%, GAIA 15%, AppWorld 49%/30%, ScienceAgentBench 32.4%/42.2% and TheAgentCompany 30% are dated paper baselines, not verified 2026 SOTA.",
+    "WebArena n=812, tau-bench task counts, AgentBench 1,091 tasks (from OSWorld comparison table), TheAgentCompany 175 tasks (commonly cited), MultiAgentBench scenario/task counts and token/time values, MCP-Universe task count, BFCL scores/sample size, and AppWorld ranked scores were not verified in this pass.",
+    "OSWorld-Verified 60.76% is from a 2025-07-28 blog and may be superseded; label it as dated.",
+    "AgentBench leaderboard is unusable via llmbench.ai/agent (redirects to parked bolddomains.com) at access time.",
+    "No current leaderboard values were extracted for WebArena, VisualWebArena, GAIA, BFCL, AppWorld ranked entries, TheAgentCompany or ScienceAgentBench."
+  ],
+  "recommendations": [
+    "Portfolio gating: use a fast deterministic gate every candidate (BFCL V4 subset with commit f7cf735 and bfcl-eval 2025.12.17, plus selected stateful tool-use tests), a medium gate every release candidate (tau-bench/tau2 with pass^k, MCP-Universe subset, BrowserGym/AgentLab web subset, AppWorld scenario-level SGC), and a heavy gate for launch (OSWorld-Verified/OSWorld 2.0 horizon-stratified subsets, TheAgentCompany, ScienceAgentBench, AppWorld-UL, full suites).",
+    "Record per-task, not only per-benchmark: benchmark version/date, environment image/snapshot digest, model snapshot, scaffold commit, step/token/dollar budgets, user-simulator model/policy, evaluator version, n, pass^1, pass^k (k=3-8), variance, p50/p95 wall-clock, tool calls, tokens and human interventions.",
+    "Quality guarantee should mean a lower confidence bound on pass^k (or on at-least-one success across a declared budget), not a mean score. Report confidence intervals and stratify by horizon, domain and benchmark; never convert pass@k (at-least-one) into pass^k reliability.",
+    "Shortest-delivery routing: estimate (quality, wall-clock, cost) per harness per task family. Choose the lowest p95 wall-clock harness whose quality lower bound meets q; route fast-to-heavy, early-abort on failed preconditions, and fan out parallel attempts only when a single attempt cannot meet q. Parallelism shortens wall-clock but multiplies compute/cost.",
+    "Use benchmark evidence of horizon collapse: OSWorld 2.0 shows no model above 10% in the 137-163 minute human-time bin and 0% above 163 minutes at SOTA. Set hard horizon cutoffs, decompose long tasks, and escalate to humans instead of claiming guarantees beyond the demonstrated horizon.",
+    "Treat scaffold tier and step budget as first-class variables: OSWorld-Verified reports agentic frameworks at 45-61% vs foundation 35-44% vs specialized 25-40%, and o3 changing 9.1% to 23.0% with step budget. Never compare a new scaffold against a dated single-baseline number without rerunning under identical budgets.",
+    "Version pinning and benchmark hygiene: pin environment snapshots, website images, evaluator code and package versions; use held-out/offline splits where available; record access date and raw leaderboard snapshots; rerun baselines when sites or leaderboards change. OSWorld fixed 300+ issues and still notes 8 optional Google Drive tasks; dynamic web environments drift.",
+    "Cost/time telemetry is mandatory because benchmarks do not provide it consistently: BFCL V4 reports estimated dollar cost and latency; ScienceAgentBench reports costs and a >10x cost for o1-preview; MCP-Universe reports average steps; OSWorld 2.0 exposes token/cost axes. Other benchmark reports in this survey provide little or no time/cost.",
+    "For multi-agent/team harnesses, require team-level pass^k and total tokens/time. MultiAgentBench reports a 3% milestone gain for cognitive planning and topology effects; do not deploy a team topology unless its quality gain over single-agent/other topologies justifies added latency and cost.",
+    "Do not mix tracks: BFCL native FC vs prompt, MCP-Universe ReAct vs FC, AppWorld TGC vs SGC, OSWorld 2.0 binary vs partial, ScienceAgentBench framework variants. Compare only same-track, same-budget, same-version results.",
+    "Refresh the successor watchlist and re-verify before production use: OSWorld 2.0 (2026), AppWorld-UL (2026), tau2-bench (2025), BFCL V4 (updated 2026-04-12), WebArena-Infinity (listed, page unreachable), MultiAgentBench v2 (2026-11-18), TheAgentCompany (2025), BrowseComp (2025). No GAIA-2 agent benchmark was verified.",
+    "Maintain a source-health register: as of 2026-12-18, AgentBench leaderboard host redirects to a parked domain; WebArena-Infinity and GAIA Hugging Face leaderboard timed out; many leaderboards are JS-rendered and not machine-readable. Treat unavailable leaderboards as unverified rather than substituting secondary numbers."
+  ],
+  "limitations": [
+    "Time-boxed research: web fetches were prioritized; several full paper bodies and JS leaderboard tables could not be extracted. Unverified items are explicitly flagged.",
+    "Access date is 2026-12-18; live leaderboards can change after this date.",
+    "Accuracy of independent-attempt formulas depends on independence and stationarity across tasks/trials; real benchmarks have heterogeneity and correlated errors. Use empirical pass^k.",
+    "The recommendations are a synthesis of fetched evidence, not an empirically validated deployment policy.",
+    "No secrets, credentials or private data were accessed; no modifications were made to /home/mch/ai_hub or aihub-vendor."
+  ]
+}

@@ -2,7 +2,7 @@
  "schema": 1,
  "id": "harness-multilayer",
  "owner": "opensource-site",
- "version": "2026-12-18.5",
+ "version": "2026-12-18.6",
  "pages": [
   {
    "path": "aihub/index.html",
@@ -111,6 +111,10 @@
   {
    "path": "aihub/architecture/baseline/index.html",
    "source": "../../../docs/opensource/aihub/architecture/baseline/index.html"
+  },
+  {
+   "path": "aihub/architecture/benchmarks/index.html",
+   "source": "../../../docs/opensource/aihub/architecture/benchmarks/index.html"
   },
   {
    "path": "aihub/business/index.html",
@@ -499,7 +503,7 @@
  },
  "name": "AIHub · 模型×harness 任务完成评测与路由控制面",
  "subtitle": "独立第三方的 model×harness 任务完成评测与路由控制面：在给定任务与真实约束下找出最快、最好完成任务的组合，并验证替换、导出与回滚。",
- "summary": "AIHub 是独立第三方的 model×harness 任务完成评测与路由控制面：以能力护照、条件组合评测、路由调度与复现证据，回答在给定任务与真实约束下哪个组合能最快、最好地完成任务。AI 费用相对交付成果价值可忽略，成本最小化与合规不作为核心约束（许可/合规资料仅作背景附录）；结论只覆盖已测矩阵并带失效期。首版 DSH 评测基线（2026-12-18）已测 3 个编码任务：3/3 通过，总墙钟 38.672s（均值 12.891s）；这是参考臂，不构成更快/更好结论。资源禀赋感知的完整子任务编排与在线重规划为设计稿（未实现、未实测），不构成时延或性能承诺；许可/商标及法律摘要不是法律意见。",
+ "summary": "AIHub 是独立第三方的 model×harness 任务完成评测与路由控制面：以能力护照、条件组合评测、路由调度与复现证据，回答在给定任务与真实约束下哪个组合能最快、最好地完成任务。AI 费用相对交付成果价值可忽略，成本最小化与合规不作为核心约束（许可/合规资料仅作背景附录）；结论只覆盖已测矩阵并带失效期。首版 DSH 评测基线（2026-12-18）已测 3 个编码任务：3/3 通过，总墙钟 38.672s（均值 12.891s）；这是 E1 参考臂，不构成更快/更好结论。SOTA benchmark 调研与质量标准 v1 提出质量硬门 + 配对质量非劣 + 质量条件化最短交付 T* 的判据。资源禀赋感知的完整子任务编排与在线重规划为设计稿（未实现、未实测），不构成时延或性能承诺；许可/商标及法律摘要不是法律意见。",
  "tags": [
   "AIHub",
   "model×harness",
@@ -507,6 +511,8 @@
   "最快最好",
   "路由调度",
   "DSH 评测基线",
+  "SOTA benchmark 调研",
+  "质量门控最短交付",
   "资源禀赋调度（设计 N）",
   "完整子任务编排（设计 N）",
   "AI 评测",
@@ -515,6 +521,7 @@
  "tagline": "独立第三方 model×harness 任务完成评测与路由控制面",
  "highlights": [
   "给定任务与约束下的最快/最好组合",
+  "SOTA benchmark 调研与质量门控最短交付标准 v1",
   "DSH 评测基线：3/3 编码任务通过（总墙钟 38.672s）",
   "能力护照 · 组合评测 · 路由调度",
   "受测矩阵内的替换/导出/回滚"

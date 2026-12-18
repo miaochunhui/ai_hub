@@ -1,0 +1,654 @@
+{
+  "schema": "bench-harness.research.v1",
+  "access_date": "2026-12-18",
+  "worker_unit": "bench-harness",
+  "root_task": "sota-harness-eval",
+  "status": "complete",
+  "statement": "Public-evidence survey plus proposed quality-first shortest-delivery evaluation protocol and acceptance criteria for a harness-of-harnesses. Facts and proposals are separated.",
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Terminal-Bench 2.0 paper",
+      "url": "https://arxiv.org/abs/2601.11868",
+      "published": "2026-01-17",
+      "accessed": "2026-12-18",
+      "type": "paper",
+      "verification": "abstract"
+    },
+    {
+      "id": "S2",
+      "title": "Terminal-Bench leaderboard (Terminal-Bench 4.1 page)",
+      "url": "https://www.tbench.ai/leaderboard",
+      "accessed": "2026-12-18",
+      "type": "official-site",
+      "verification": "page text: columns, footer, 95% CI; individual rows not extracted"
+    },
+    {
+      "id": "S3",
+      "title": "Terminal-Bench 2.1 announcement",
+      "url": "https://www.tbench.ai/news/terminal-bench-2-1",
+      "published": "2026-05-06",
+      "accessed": "2026-12-18",
+      "type": "official-blog",
+      "verification": "full text"
+    },
+    {
+      "id": "S4",
+      "title": "Terminal-Bench 4.0 announcement",
+      "url": "https://www.tbench.ai/news/terminal-bench-4-0",
+      "published": "2026-08-28",
+      "accessed": "2026-12-18",
+      "type": "official-blog",
+      "verification": "full text"
+    },
+    {
+      "id": "S5",
+      "title": "Terminal-Bench 4.1 announcement",
+      "url": "https://www.tbench.ai/news/terminal-bench-4-1",
+      "published": "2026-11-09",
+      "accessed": "2026-12-18",
+      "type": "official-blog",
+      "verification": "full text"
+    },
+    {
+      "id": "S6",
+      "title": "Leaderboard Integrity and Timeouts",
+      "url": "https://www.tbench.ai/news/leaderboard-integrity-and-timeouts",
+      "published": "2025-09-09",
+      "accessed": "2026-12-18",
+      "type": "official-blog",
+      "verification": "full text"
+    },
+    {
+      "id": "S7",
+      "title": "Leaderboard Integrity Update",
+      "url": "https://www.tbench.ai/news/leaderboard-integrity-update",
+      "published": "2026-04-19",
+      "accessed": "2026-12-18",
+      "type": "official-blog",
+      "verification": "full text"
+    },
+    {
+      "id": "S8",
+      "title": "Terminal-Bench 2.0 and Harbor",
+      "url": "https://www.tbench.ai/news/announcement-2-0",
+      "published": "2025-11-07",
+      "accessed": "2026-12-18",
+      "type": "official-blog",
+      "verification": "full text"
+    },
+    {
+      "id": "S9",
+      "title": "Harbor-Index",
+      "url": "https://www.tbench.ai/news/harbor-index",
+      "published": "2026-06-29",
+      "accessed": "2026-12-18",
+      "type": "official-blog",
+      "verification": "full text; project-reported"
+    },
+    {
+      "id": "S10",
+      "title": "Terminal-Bench 3.0",
+      "url": "https://www.tbench.ai/news/terminal-bench-3-0",
+      "published": "2026-07-30",
+      "accessed": "2026-12-18",
+      "type": "official-blog",
+      "verification": "full text"
+    },
+    {
+      "id": "S12",
+      "title": "SWE-bench paper",
+      "url": "https://arxiv.org/abs/2310.06770",
+      "published": "2023-10-10 v1; v3 2024-11-11",
+      "accessed": "2026-12-18",
+      "type": "paper",
+      "verification": "abstract"
+    },
+    {
+      "id": "S13",
+      "title": "SWE-agent",
+      "url": "https://arxiv.org/abs/2405.15793",
+      "published": "2024-05-06 v1; v3 2024-11-11",
+      "accessed": "2026-12-18",
+      "type": "paper",
+      "verification": "abstract"
+    },
+    {
+      "id": "S14",
+      "title": "Agentless",
+      "url": "https://arxiv.org/abs/2407.01489",
+      "published": "2024-07-01 v1; v2 2024-10-29",
+      "accessed": "2026-12-18",
+      "type": "paper",
+      "verification": "abstract"
+    },
+    {
+      "id": "S15",
+      "title": "SWE-bench experiments repository README",
+      "url": "https://github.com/SWE-bench/experiments",
+      "mirror_url": "https://cdn.jsdelivr.net/gh/SWE-bench/experiments@main/README.md",
+      "accessed": "2026-12-18",
+      "type": "repo",
+      "verification": "README verified via jsDelivr mirror; GitHub direct timed out/rate-limited"
+    },
+    {
+      "id": "S16",
+      "title": "Does SWE-Bench-Verified Test Agent Ability or Model Memory?",
+      "url": "https://arxiv.org/abs/2512.10218",
+      "published": "2025-12-22 v2",
+      "accessed": "2026-12-18",
+      "type": "paper",
+      "verification": "abstract"
+    },
+    {
+      "id": "S17",
+      "title": "Quantifying infrastructure noise in agentic coding evals",
+      "url": "https://www.anthropic.com/engineering/infrastructure-noise",
+      "published": "2026-02-05",
+      "accessed": "2026-12-18",
+      "type": "engineering-blog",
+      "verification": "full text"
+    },
+    {
+      "id": "S18",
+      "title": "MultiAgentBench",
+      "url": "https://arxiv.org/abs/2503.01935",
+      "published": "2025-03-03 v2",
+      "accessed": "2026-12-18",
+      "type": "paper",
+      "verification": "abstract"
+    },
+    {
+      "id": "S19",
+      "title": "Why Do Multi-Agent LLM Systems Fail? (MAST)",
+      "url": "https://arxiv.org/abs/2503.13657",
+      "published": "2025-03-17 v3",
+      "accessed": "2026-12-18",
+      "type": "paper",
+      "verification": "abstract"
+    },
+    {
+      "id": "S20",
+      "title": "MetaGPT",
+      "url": "https://arxiv.org/abs/2308.00352",
+      "accessed": "2026-12-18",
+      "type": "paper",
+      "verification": "abstract"
+    },
+    {
+      "id": "S21",
+      "title": "AgentBench",
+      "url": "https://arxiv.org/abs/2308.03688",
+      "accessed": "2026-12-18",
+      "type": "paper",
+      "verification": "abstract"
+    },
+    {
+      "id": "S22",
+      "title": "RouteLLM",
+      "url": "https://arxiv.org/abs/2406.18665",
+      "accessed": "2026-12-18",
+      "type": "paper",
+      "verification": "abstract"
+    },
+    {
+      "id": "S23",
+      "title": "FrugalGPT",
+      "url": "https://arxiv.org/abs/2305.05176",
+      "accessed": "2026-12-18",
+      "type": "paper",
+      "verification": "abstract"
+    },
+    {
+      "id": "S24",
+      "title": "AutoMix",
+      "url": "https://arxiv.org/abs/2310.12963",
+      "accessed": "2026-12-18",
+      "type": "paper",
+      "verification": "abstract"
+    },
+    {
+      "id": "S25",
+      "title": "RouterBench",
+      "url": "https://arxiv.org/abs/2403.12031",
+      "accessed": "2026-12-18",
+      "type": "paper",
+      "verification": "abstract"
+    },
+    {
+      "id": "S26",
+      "title": "LLM-Blender",
+      "url": "https://arxiv.org/abs/2306.02561",
+      "accessed": "2026-12-18",
+      "type": "paper",
+      "verification": "abstract"
+    },
+    {
+      "id": "S27",
+      "title": "Mixture-of-Agents",
+      "url": "https://arxiv.org/abs/2406.04692",
+      "accessed": "2026-12-18",
+      "type": "paper",
+      "verification": "abstract"
+    },
+    {
+      "id": "S28",
+      "title": "Budget-Aware Agentic Routing via Boundary-Guided Training",
+      "url": "https://arxiv.org/abs/2602.21227",
+      "published": "2026-02-04",
+      "accessed": "2026-12-18",
+      "type": "preprint",
+      "verification": "abstract only; not independently replicated"
+    },
+    {
+      "id": "S29",
+      "title": "Agentic Routing: The Harness-Native Data Flywheel",
+      "url": "https://arxiv.org/abs/2607.11399",
+      "published": "2026-07-13",
+      "accessed": "2026-12-18",
+      "type": "preprint",
+      "verification": "abstract only; not independently replicated"
+    },
+    {
+      "id": "S30",
+      "title": "Speculative Interaction Agents: Building Real-Time Agents with Asynchronous I/O and Speculative Tool Calling",
+      "url": "https://arxiv.org/abs/2605.13360",
+      "published": "2026-05-13",
+      "accessed": "2026-12-18",
+      "type": "preprint",
+      "verification": "abstract only; not independently replicated"
+    },
+    {
+      "id": "S31",
+      "title": "The Tail at Scale",
+      "url": "https://doi.org/10.1145/2408776.2408794",
+      "published": "2013-02",
+      "accessed": "2026-12-18",
+      "type": "journal-article",
+      "verification": "metadata via OpenAlex; full text paywalled"
+    },
+    {
+      "id": "S32",
+      "title": "DistServe",
+      "url": "https://arxiv.org/abs/2401.09670",
+      "accessed": "2026-12-18",
+      "type": "paper",
+      "verification": "abstract"
+    },
+    {
+      "id": "S33",
+      "title": "Llumnix",
+      "url": "https://arxiv.org/abs/2406.03243",
+      "accessed": "2026-12-18",
+      "type": "paper",
+      "verification": "abstract"
+    },
+    {
+      "id": "S34",
+      "title": "Sarathi-Serve",
+      "url": "https://arxiv.org/abs/2403.02310",
+      "accessed": "2026-12-18",
+      "type": "paper",
+      "verification": "abstract"
+    },
+    {
+      "id": "S35",
+      "title": "Scorpio",
+      "url": "https://arxiv.org/abs/2505.23022",
+      "accessed": "2026-12-18",
+      "type": "paper",
+      "verification": "abstract"
+    },
+    {
+      "id": "S41",
+      "title": "AgentTeams search (no exact match verified)",
+      "url": "https://api.openalex.org/works?search=AgentTeams%20benchmark",
+      "accessed": "2026-12-18",
+      "type": "search",
+      "verification": "OpenAlex result review; arXiv title query returned no exact benchmark"
+    }
+  ],
+  "verified_facts": [
+    {
+      "id": "F1",
+      "source_ids": [
+        "S1"
+      ],
+      "claim": "Terminal-Bench 2.0 paper describes 89 terminal tasks; frontier models and agents scored below 65%."
+    },
+    {
+      "id": "F2",
+      "source_ids": [
+        "S2"
+      ],
+      "claim": "Terminal-Bench 4.1 leaderboard columns are RANK, MODEL, AGENT, RESOLUTION RATE, COST, TOKENS; resolution-rate whiskers are 95% CIs; individual row values were not extracted.",
+      "numbers": {
+        "columns": 6,
+        "ci": "95%"
+      }
+    },
+    {
+      "id": "F3",
+      "source_ids": [
+        "S3"
+      ],
+      "claim": "Terminal-Bench 2.1 same-model agent deltas: GPT-5.4 mini Codex CLI 66.1% vs Terminus 2 36.9% (29.2 pp); GPT-5.4 Codex CLI 77.3% vs Terminus 2 54.8% (22.5 pp); GPT-5.3-Codex Codex CLI 79.1% vs Terminus 2 68.5% (10.6 pp); Sonnet 4.6 Claude Code 58.5% vs Terminus 2 51.5% (7.0 pp); Opus 4.6 Claude Code 70.1% vs Terminus 2 63.8% (6.3 pp)."
+    },
+    {
+      "id": "F4",
+      "source_ids": [
+        "S6"
+      ],
+      "claim": "In September 2025, a submission changing timeouts to 30 minutes/task was treated as non-comparable; most tasks then had a 5-minute limit; 75 task timeouts were increased, 2 unchanged, 3 reduced."
+    },
+    {
+      "id": "F5",
+      "source_ids": [
+        "S4"
+      ],
+      "claim": "Terminal-Bench 4.0 set all tasks to a flat 8-hour agent timeout; removed 8 tasks and fixed 19; saturation defined as 5/5 solves across latest-generation classes/families."
+    },
+    {
+      "id": "F6",
+      "source_ids": [
+        "S5"
+      ],
+      "claim": "Terminal-Bench 4.1 regrading changed 162 trials: 134 expected (89 false negatives, 45 false positives), 28 measurement discrepancies retained original scores; all scores remained within previously reported 95% CIs."
+    },
+    {
+      "id": "F7",
+      "source_ids": [
+        "S7"
+      ],
+      "claim": "Terminal-Bench requires ATIF trajectories for all passing trials, agent-judges all passing trials, scores reward hacking as 0 for the trial, and can remove submissions for cheating."
+    },
+    {
+      "id": "F8",
+      "source_ids": [
+        "S8",
+        "S9"
+      ],
+      "claim": "Harbor was released with Terminal-Bench 2.0; Harbor-Index 1.0 reports 82 tasks from 6,627 candidates across 54 adapters/29 benchmarks, no agent-model pair above 30%, leader GPT-5.5 on Codex CLI at 25.6%, seeding 226B tokens and over $300K. Project-reported."
+    },
+    {
+      "id": "F9",
+      "source_ids": [
+        "S10"
+      ],
+      "claim": "Terminal-Bench 2.1 to 3.0 pass rates dropped from 83.8% to 33.8% for Fable 5 and from 78.9% to 21.1% for Opus 4.8."
+    },
+    {
+      "id": "F10",
+      "source_ids": [
+        "S12"
+      ],
+      "claim": "SWE-bench contains 2,294 GitHub issues from 12 Python repositories; original best model Claude 2 resolved 1.96%."
+    },
+    {
+      "id": "F11",
+      "source_ids": [
+        "S13"
+      ],
+      "claim": "SWE-agent's ACI design affects agent behavior/performance; it reports 12.5% pass@1 on SWE-bench and 87.7% on HumanEvalFix."
+    },
+    {
+      "id": "F12",
+      "source_ids": [
+        "S14"
+      ],
+      "claim": "Agentless uses a simple three-phase pipeline and reports 32.00% (96 fixes) on SWE-bench Lite at $0.70, described as highest among existing open-source software agents; not a same-model causal comparison."
+    },
+    {
+      "id": "F13",
+      "source_ids": [
+        "S15"
+      ],
+      "claim": "SWE-bench requires reasoning traces since 2024-07-29; best@k systems must supply all rollouts and the selection mechanism; verified marks use random-subset re-execution; regrade recomputes verdicts from recorded test output; Verified/Multilingual submissions restricted to academic/research institutions with open-source methods and peer-reviewed publication as of 2025-11-18."
+    },
+    {
+      "id": "F14",
+      "source_ids": [
+        "S16"
+      ],
+      "claim": "A 2025-12 paper reports models performed 3x better on SWE-Bench-Verified than BeetleBox/SWE-rebench and 6x better at finding edited files, suggesting overlap/training-memory risk."
+    },
+    {
+      "id": "F15",
+      "source_ids": [
+        "S17"
+      ],
+      "claim": "Anthropic reports a 6 percentage-point success-rate difference on Terminal-Bench 2.0 between least and most resourced configurations with the same model, harness, and tasks (p<0.01); infrastructure errors fell from 5.8% at strict enforcement to 0.5% uncapped; recommends specifying guaranteed allocation and hard kill threshold, calibrating headroom, and running across multiple times/days."
+    },
+    {
+      "id": "F16",
+      "source_ids": [
+        "S18"
+      ],
+      "claim": "MultiAgentBench uses milestone-based collaboration/competition KPIs and evaluates star, chain, tree, graph protocols; gpt-4o-mini highest average task score, graph best in research scenario, cognitive planning improves milestone achievement by 3%."
+    },
+    {
+      "id": "F17",
+      "source_ids": [
+        "S19"
+      ],
+      "claim": "MAST-Data has 1600+ annotated traces from 7 MAS frameworks; 14 failure modes in 3 categories; human kappa 0.88; MAS performance gains on popular benchmarks are often minimal."
+    },
+    {
+      "id": "F18",
+      "source_ids": [
+        "S22",
+        "S23",
+        "S24",
+        "S25",
+        "S26",
+        "S27"
+      ],
+      "claim": "RouteLLM reports over 2x cost reduction in some cases without quality compromise; FrugalGPT reports up to 98% cost reduction matching GPT-4 or +4% accuracy at same cost; AutoMix reports over 50% cost reduction for comparable performance; RouterBench provides 405k inference outcomes; LLM-Blender and MoA report quality gains; these abstracts do not quantify end-to-end agent delivery time, and MoA/LLM-Blender use multiple calls."
+    },
+    {
+      "id": "F19",
+      "source_ids": [
+        "S28",
+        "S29",
+        "S30"
+      ],
+      "claim": "Agentic routing preprints frame step-level sequential model selection under per-task budgets; speculative interaction agents report 1.3-1.7x speedups for cloud models with minor accuracy loss and 1.6-2.2x with small models; abstracts only, not independently replicated."
+    },
+    {
+      "id": "F20",
+      "source_ids": [
+        "S31",
+        "S32",
+        "S33",
+        "S34",
+        "S35"
+      ],
+      "claim": "Tail at Scale is canonical for tail latency/hedging; DistServe uses TTFT, TPOT, goodput and reports 7.4x more requests or 12.6x tighter SLO while meeting constraints for >90% of requests; Llumnix reports order-of-magnitude tail-latency improvement; Sarathi-Serve reports 2.6x-5.6x capacity under tail constraints; Scorpio reports up to 14.4x goodput and 46.5% SLO adherence using least-deadline-first/admission control."
+    }
+  ],
+  "derived_observations": [
+    "Harness/model selection effects can be tens of points on the same benchmark, while benchmark version and infrastructure effects are also large; single-harness, uncontrolled leaderboard comparisons are not sufficient to evaluate a harness-of-harnesses.",
+    "Quality must be a non-inferiority gate before delivery time is compared; cost-focused routing/cascade results are not delivery-time wins.",
+    "Agent benchmarks currently under-report end-to-end p50/p95 delivery time, deadline attainment, retries, and orchestration overhead; serving metrics provide the right analogues but must be combined with task-level verifiers.",
+    "No verified evidence shows that more agents or more complex scaffolds reliably improve quality; MAST failures and Agentless's simple pipeline argue for ablations and overhead measurement.",
+    "Speculation can reduce latency but may sacrifice accuracy; strict quality-first evaluation requires verification of the final artifact and counting all branches."
+  ],
+  "proposed_protocol": {
+    "objective": {
+      "order": [
+        "validity_compliance_cost_gates",
+        "quality_non_inferiority",
+        "minimize_delivery_time_or_makespan"
+      ],
+      "quality_rule": "Observed paired pass rate >= baseline; paired 95% CI lower bound >= -2.0 pp; no task-family point drop > 3.0 pp.",
+      "speed_rule": "Among quality-qualified arms, minimize p95 end-to-end time-to-quality-pass (single-task claim) or batch makespan (batch claim), with deadline attainment not worse than baseline.",
+      "cost_rule": "Cost and tokens are telemetry and budget gates; they are not ranking objectives."
+    },
+    "definitions": {
+      "trial": "One full arm execution on one task with a fresh environment, including all internal routing, retries, fallbacks, speculation, and verification; not one model call.",
+      "quality_pass": "Official task verifier passes the final artifact and an independent regrade is possible; harness self-grading is not ground truth.",
+      "delivery_time": "Wall-clock from dispatch to the consumer receiving the verifier-passing artifact; includes queue wait, routing, all model/tool calls, retries, fallbacks, speculation, handoffs, and verification; excludes harness development and external human review.",
+      "deadline": "Pre-registered per-task target D_task identical for all arms, measured from dispatch; official benchmark timeout is a separate immutable hard cap.",
+      "deadline_attainment": "Fraction of all scheduled trials that pass and finish within D_task.",
+      "pass_at_1": "Pass rate over independent trials of the whole arm policy; internal best-of-k is disclosed, all attempts counted, and is not a substitute for pass@1.",
+      "orchestration_overhead": "Coordinator/queue/routing/serialization/handoff/retry-bookkeeping time not in model inference or task tool execution; report seconds and share of delivery time.",
+      "cost_gate": "Pre-registered total and per-task budget cap; compliance is binary."
+    },
+    "steps": [
+      "Pre-register endpoints, margins, power/sample size, deadline derivation, retry/fallback/speculation rules, concurrency/load, model pool, cost/compliance caps, and analysis code before running the candidate; record deviations.",
+      "Pin benchmark semantic version, dataset hash/commit, task IDs, verifier version, and scoring code; use the full suite or a pre-registered stratified sample of at least 80 tasks; for multi-benchmark adapters run a fixed-model parity check against the official harness and require agreement within CI.",
+      "Use paired arms: incumbent baseline harness/orchestrator, each constituent harness alone, and the candidate harness-of-harnesses; pair on (task, model, trial index); include at least a strong anchor model and one other model class; same allowed model pool and per-task budget caps; log every routing decision.",
+      "Control environment and resources: identical container image digests, CPU/RAM/GPU, network policy, model snapshots, rate limits, worker counts, and concurrency; publish guaranteed allocation and hard kill threshold; calibrate headroom so scores at floor/ceiling are within noise; keep benchmark timeout unchanged (Terminal-Bench 4.x flat 8h if used).",
+      "Set deadlines: official timeout is the hard cap; derive operational D_task from a baseline pilot (proposed formula: min(official_timeout, max(15 min, 1.5 x baseline p95 completion time))) or the application SLA; keep identical across arms; count timeout/failure/rejection/drop as non-attainment; do not reset deadlines across internal attempts.",
+      "Run repeated paired trials: minimum 5, preferably 10 per task/arm/model; at least 80 tasks or full suite; at least 2 model classes; at least 3 independent days/time windows; randomized balanced order; for batch claims use fixed concurrency/offered load and at least 30 randomized batch replicates per arm.",
+      "Pre-declare retry/fallback/speculation: max attempts, retryable categories, fallback chain/models, backoff, artifact retention, speculative fan-out/token budget; all attempts inside the task deadline and counted in T and token/cost telemetry; separate infrastructure-error retries from quality-failure retries and report both raw and post-infrastructure-retry results; speculation accepted only if the final artifact passes the same official verifier and all branches are logged.",
+      "Instrument end-to-end time with monotonic timestamps for dispatch, queue entry/exit, routing, each model/tool call, each retry/fallback/speculative branch, verification, and acceptance; store raw per-trial records and report queue wait, service time, orchestration overhead, and total T separately; do not use TTFT or single-call latency as a proxy.",
+      "Verify and audit: official verifier in a separate container with sanitized artifacts; harness judge never sole ground truth; trajectories for 100% of passing trials; independent regrade of a random 10% sample (or all if feasible) with >=98% exact agreement; reward-hacking/cheating audit; report infrastructure errors separately; intention-to-treat over all scheduled trials.",
+      "Analyze paired task-clustered data with paired bootstrap over tasks; report paired differences and 95% CIs for quality, p50/p95/p99 delivery time, deadline attainment, and makespan; pre-specify one primary anchor model/task set; correct for multiple comparisons if stratifying; report first-pass and final quality, retry/escalation rates, and rejected/dropped trials.",
+      "Decide and publish all arms, including negative results: apply gates in order; infrastructure error rate >5% makes a study invalid; 2-5% requires sensitivity analysis and no acceptance claim; publish raw data, configs, deadlines, analysis code, traces/regrade coverage, and pre-registration/deviations."
+    ],
+    "metrics": [
+      {
+        "metric": "paired_quality_pass_rate",
+        "role": "gate",
+        "threshold": "point estimate >= baseline; paired 95% CI lower bound >= -2.0 pp; no family point drop > 3.0 pp"
+      },
+      {
+        "metric": "deadline_attainment",
+        "role": "guardrail",
+        "threshold": "not worse than baseline (paired CI lower >= -1.0 pp); target SLO >= 90% for excellent tier; rejected/dropped tasks count as failures"
+      },
+      {
+        "metric": "delivery_time_p50_p95_p99",
+        "role": "primary_speed",
+        "threshold": "p95 ratio <= 0.90 with 95% CI upper bound < 1.0; p50 ratio <= 1.0; p99 only with adequate tail sample"
+      },
+      {
+        "metric": "batch_makespan",
+        "role": "primary_speed_batch",
+        "threshold": "ratio <= 0.90 with 95% CI upper bound < 1.0 at matched load/resources"
+      },
+      {
+        "metric": "queue_wait_offered_load",
+        "role": "diagnostic",
+        "threshold": "matched across arms; report p50/p95 wait, utilization, offered tasks/min"
+      },
+      {
+        "metric": "retry_fallback_speculation",
+        "role": "diagnostic_guardrail",
+        "threshold": "all attempts counted; no hidden retries; flag >10pp or >10% of p95 increases"
+      },
+      {
+        "metric": "orchestration_overhead",
+        "role": "diagnostic_excellent_guardrail",
+        "threshold": "report always; excellent tier <= 10% of p95 and no more than baseline + 5 pp"
+      },
+      {
+        "metric": "infrastructure_errors_timeouts",
+        "role": "validity_gate",
+        "threshold": "<= 2% per arm; > 5% invalid; 2-5% inconclusive"
+      },
+      {
+        "metric": "trace_coverage",
+        "role": "validity_gate",
+        "threshold": "100% of passing trials"
+      },
+      {
+        "metric": "independent_regrade_agreement",
+        "role": "validity_gate",
+        "threshold": ">= 98% exact agreement on random 10% sample or all"
+      },
+      {
+        "metric": "cost_tokens",
+        "role": "telemetry_and_budget_gate",
+        "threshold": "within pre-registered cap; not a quality/time ranking metric"
+      }
+    ],
+    "reporting": [
+      "Per-arm/per-model results with benchmark version/date, task IDs, model snapshots, harness commits, container digests, resource allocation and kill thresholds, timeout and D_task derivation, concurrency/offered load, retry/fallback/speculation policy, config, and analysis code.",
+      "Per-trial raw data, failure-taxonomy summary, trajectories, independent regrade report, 95% CIs and paired differences, pre-registration and deviations.",
+      "Never report only the best run; include negative results."
+    ]
+  },
+  "acceptance_criteria": {
+    "decision_rule": "Pass G0 then G1 before considering speed; among qualified arms choose lower p95 delivery time (or batch makespan), never lower cost.",
+    "gates": [
+      {
+        "id": "G0",
+        "name": "validity_compliance_cost",
+        "type": "pass_fail",
+        "criteria": [
+          "Exact benchmark/task/verifier/harness/model versions pinned; same task set, model pool, resources, timeout, concurrency/load, and verifier across arms; candidate gets no extra time or compute.",
+          "No cheating/reward hacking; 100% trajectories for passing trials; all internal rollouts/retries/fallbacks/speculation disclosed; independent regrade agreement >= 98%; infrastructure error <= 2% per arm (2-5% inconclusive; > 5% invalid).",
+          "Within pre-registered cost cap and all compliance obligations; cost/compliance are binary gates, not score components."
+        ]
+      },
+      {
+        "id": "G1",
+        "name": "quality",
+        "type": "non_inferiority_gate",
+        "criteria": [
+          "Primary quality = paired official-verifier pass rate over all scheduled trials with all arm-internal attempts counted.",
+          "Observed point estimate >= baseline; paired 95% CI lower bound >= -2.0 pp; no pre-registered task-family point drop > 3.0 pp.",
+          "If point estimate < baseline, label non-inferior but not better and do not claim quality improvement; if not adequately powered, no acceptance.",
+          "Report first-pass and final quality separately; quality gate applies to final delivered artifact, with all retry/fallback/speculation counts disclosed."
+        ]
+      },
+      {
+        "id": "G2",
+        "name": "delivery_time",
+        "type": "conditional_on_G0_G1",
+        "criteria": [
+          "Single-task claim: candidate/baseline p95 delivery-time ratio <= 0.90 (>=10% faster) with 95% CI upper bound < 1.0; p50 ratio <= 1.0; deadline attainment not worse than baseline (paired CI lower >= -1.0 pp) and SLO >= 90%.",
+          "Batch claim: candidate/baseline makespan ratio <= 0.90 with 95% CI upper bound < 1.0 at matched load/resources; p95 completion time and deadline attainment have the same guardrails.",
+          "Report p99 and worst-case with appropriate CIs; label exploratory if sample inadequate."
+        ]
+      },
+      {
+        "id": "G3",
+        "name": "generality_robustness",
+        "type": "excellent_tier_requirement",
+        "criteria": [
+          "Quality non-inferiority in direction on at least two model classes and two task families; speed direction consistent; single-model/single-family wins are not called excellent.",
+          "No unlogged retries/fallback/speculation; report retry/escalation rates; orchestration overhead <= 10% of p95 and no more than baseline + 5 pp for excellent tier.",
+          "Zero reward-hacking findings in audited passing trials; report failure taxonomy and rejected/dropped task counts; admission-control rejection counts against quality and deadline attainment."
+        ]
+      }
+    ],
+    "excellent_tier": {
+      "requires": "G0-G3 plus: p95 ratio <= 0.75 (>=25% faster); p50 ratio <= 0.80; deadline attainment >= 90% and at least +5 pp over baseline; p99 not worse than baseline; quality point estimate >= baseline and paired CI lower bound >= -1.5 pp; improvement direction replicated on two model classes and two task families; orchestration overhead <= 10% of p95; infrastructure error <= 2%; regrade agreement >= 98%; cost within cap."
+    }
+  },
+  "what_not_to_count": [
+    "Token savings, lower dollar cost, or lower cost per resolved task as a primary quality/speed outcome; cost and tokens are telemetry and budget gates.",
+    "Model-only latency, TTFT, TPOT, or single-call throughput as a substitute for end-to-end time-to-quality-pass.",
+    "Best-of-k/pass@k, ensembling, routing, or retry gains without counting all attempts, branches, and selection mechanisms; hidden retries or silent fallback.",
+    "Timeout or resource-budget extensions; changing timeouts, CPU/RAM/GPU, network policy, or concurrency for one arm; mismatched days/infrastructure presented as harness effect.",
+    "Excluding failures, timeouts, rejections, or dropped tasks; censoring without reporting; choosing only solved tasks; retired or changed benchmark versions.",
+    "Human intervention, benchmark-specific hints, test/solution access, internet solution retrieval, reward hacking, or modifying benchmark files/tests/timeouts.",
+    "A single winning run or unpaired model/leaderboard comparison.",
+    "Cost or compliance traded into a composite score; quality is first, delivery time second, and both cost and compliance are gates."
+  ],
+  "harness_excellence_criteria": [
+    "Quality contract first: official verifier and non-inferiority gate; no speed win that fails quality; no self-grading.",
+    "Measure time-to-quality, not model speed: end-to-end T including queue, routing, retries, fallback, speculation, handoff, and verification; report p50/p95, deadline attainment, and batch makespan.",
+    "Deterministic budget envelope: one task deadline, one resource envelope, one hard timeout; all internal attempts consume the same budget; no per-attempt deadline resets.",
+    "Pair and pin everything that can confound: tasks, models, resources, timeouts, concurrency, network, verifier, benchmark/harness versions; document environment enforcement; run across multiple days.",
+    "Auditable orchestration: log every routing decision, handoff, retry, fallback, speculative branch, and selection; require trajectories and independent regrade, following SWE-bench best@k and Terminal-Bench pass-audit controls.",
+    "Adaptive routing is an optimization, not a quality guarantee: routes/cascades/ensembles may reduce cost or improve some quality metrics, but agentic routing is early and speculation may lose accuracy; use only with final-artifact quality gate.",
+    "Respect the multi-agent failure surface: MAST's 14 failure modes and Agentless's simple-scaffold result argue for ablations, failure taxonomy, and overhead budgets rather than assuming more agents/hierarchy is better.",
+    "Adopt benchmark hygiene: semantic versioning, regrading cached artifacts when verifiers change, task changelogs, and reward-hacking audits; Terminal-Bench 4.1 and SWE-bench policies are precedents.",
+    "Keep cost and compliance as gates: an excellent harness is not the cheapest or most compliant; it is the fastest among those that first guarantee quality."
+  ],
+  "limitations_unverified": [
+    "SWE-bench live leaderboard could not be retrieved (swebench.com timed out; GitHub API/raw routes rate-limited or timed out); SWE-bench experiments README was verified via jsDelivr; current per-scaffold leaderboard values are unverified.",
+    "No exact primary benchmark named AgentTeams was found via arXiv title search or OpenAlex; treat as unverified and use MultiAgentBench/AgentBench/MetaGPT/MAST.",
+    "Terminal-Bench leaderboard row values were not extracted because the page is client-loaded; only column structure/footer were verified; same-model deltas are from the published TB 2.1 table.",
+    "Terminal-Bench and Harbor-Index numbers are project-reported and not independently replicated.",
+    "Budget-Aware Agentic Routing, Harness-Native Agentic Routing, and Speculative Interaction Agents are 2026 preprints; only abstracts were verified and they are not independently replicated.",
+    "The Tail at Scale metadata was verified via OpenAlex but full text is paywalled; no exact numeric claim from it is used.",
+    "The 2.0 pp quality margin, 10%/25% speed thresholds, -1.5 pp excellent-tier margin, deadline formula, and sample-size defaults are proposals, not validated constants; calibrate with pilot variance and application SLAs.",
+    "Terminal-Bench model labels were not independently mapped to immutable model snapshot IDs; provider aliases may drift.",
+    "SWE-bench original scores (2023) are historical setup evidence, not current leaderboard values."
+  ]
+}

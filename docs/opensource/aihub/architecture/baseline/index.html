@@ -86,11 +86,11 @@ pre,table,.table-wrap,blockquote{break-inside:avoid}
 <div class="table-wrap"><table><thead><tr><th scope="col">任务</th><th scope="col">类型</th><th scope="col">墙钟</th><th scope="col">仓库测试</th><th scope="col">隐藏测试</th><th scope="col">质量</th><th scope="col">修改</th></tr></thead><tbody><tr><td><code>task1-bugfix-intervals</code></td><td>带单元测试的 bug 修复</td><td>7.046s</td><td>9/9 PASS</td><td>13/13 PASS</td><td>5/5</td><td><code>intervals.py</code></td></tr><tr><td><code>task2-feature-csvstats</code></td><td>带验收测试的小功能</td><td>15.137s</td><td>4/4 PASS</td><td>8/8 PASS</td><td>5/5</td><td><code>csvstats.py</code></td></tr><tr><td><code>task3-migration-config</code></td><td>INI → TOML 迁移与文档更新</td><td>16.489s</td><td>6/6 PASS</td><td>5/5 PASS</td><td>5/5</td><td><code>app/config.py</code>、<code>docs/configuration.md</code>、<code>README.md</code>、配置迁移</td></tr></tbody></table></div>
 <p><strong>汇总。</strong> 总墙钟 <strong>38.672s</strong>，均值 <strong>12.891s</strong>，中位数 <strong>15.137s</strong>（最短 7.046s，最长 16.489s）；31 次工具调用；token 观测：input 10,102 / output 8,145 / total 199,751（cache-read 181,504），仅作非门控观测。</p>
 <p><strong>限制。</strong> n=3 的小型合成单次任务，仅测一个模型/配置（<code>modelhub/deepseek-flash</code>、<code>reasoningEffort=max</code>）；DSH 包未嵌入源码 commit，仅记录版本与 package-lock 完整性；headless 继承宿主机 <code>danger-full-access</code> preset，适用范围由 git diff/路径检查约束；可见测试对 agent 可见，隐藏测试与 protected 校验用于降低篡改风险；墙钟不含事后验收；未测 GUI、多轮交互、真实 AIHub 控制面集成与成本/合规维度。</p>
-<p><strong>复现与证据。</strong> 任务、prompt、隐藏测试与运行脚本在仓库 <code>ops/aihub-baseline/</code>；完整报告、逐任务 NDJSON 事件、验收结果、git diff 与 run-meta 在 <code>/hf3fs-jd/data/tmp/aihub-dsh-baseline-20261218/</code>（<code>dsh-baseline-report.md</code> / <code>.json</code>）。</p>
+<p><strong>复现与证据。</strong> 任务、prompt、隐藏测试、运行脚本与结果摘要见仓库 <code>ops/aihub-baseline/</code>；研究口径与质量判据见 <a href="../benchmarks/index.html">SOTA Benchmark 与质量标准（v1）</a>；原始 NDJSON/验收日志/session 由内部证据目录归档，不在公开页展开。</p>
 </article>
 </main>
 <footer class="doc-updated">
-  <p>最后修改：2026-12-18 17:13:05 +08:00</p>
+  <p>最后修改：2026-12-18 18:19:03 +08:00</p>
 </footer>
 </body>
 </html>
