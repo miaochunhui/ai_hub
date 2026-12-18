@@ -195,6 +195,6 @@ The selftest removes its temporary data and passes with `SELFTEST PASSED`.
 
 The repository contains only `ops/aihub-benchmark/run_benchmark.py`, `ops/aihub-benchmark/verify.py`, and `ops/aihub-benchmark/README.md`. The manifest, fixtures, prompts, hidden tests, and all run artifacts live under the data root (`/hf3fs-jd/data/tmp/aihub-benchmark-30min-v1/` by default, overridable with `--data-dir` or `AIHUB_BENCHMARK_DATA`).
 
-## Pilot calibration
+## DSH full-run result (2026-12-18, run `baseline-64-20261218`)
 
-**Sample pilot (2026-12-18, 8 new tasks, one per category, 1 run each):** 8/8 passed the quality gate; makespan 156.908s (~2.62 min), p50 16.916s, p95 30.353s, DHR(120s)=100%; 0 timeouts/skipped/integrity violations. Projected full 64-task run ~20.9 min, inside the 1800s cap. Earlier 8-task seed pilot: 8/8 pass, 147.775s. Full 64-task run is reproducible with `run_benchmark.py` (not run in this revision).
+All 64 planned episodes executed (64/64); 63/64 passed quality gate (98.44%); makespan **1685.517s** (~28.09 min) within the 1800s cap; total DSH 1585.414s; Q 4.995/5; p50 16.33s; p95 72.125s; DHR(120s)=100%; 0 timeouts, 0 skipped, 0 integrity violations. Quality gate **failed** on one task, `migration-04` (visible 4/4, hidden 8/9; hidden `test_source_declares_new_names` requires literal `SERVICE_HOST` in source, while DSH used dynamic `f"SERVICE_{name}"`; quality 4.67). Per quality-first policy speed metrics are diagnostic only when the gate fails. Per-category: all categories 8/8 except migration 7/8. Evidence: `runs/baseline-64-20261218/`, `baseline-64-report.md/.json`. Earlier 8-task seed pilot: 8/8 pass, 147.775s; earlier sample pilot: 8/8 pass, 156.908s, ~20.9 min projection; the actual full run is above.

@@ -1,7 +1,7 @@
 ---
 title: AIHub 详细：参考架构与产品 · 30 分钟快速基准（v1）
 lead: 8 类 × 8 个去重任务（64 个任务、每任务 1 次）的快速基准：基线 DSH headless/deepseek-flash，30 分钟硬上限，质量优先门控。
-description: aihub-fast-30min-v1：64 个去重任务×1 次=64 episodes、120s/1800s 超时、参考解 64/64 通过、样本 pilot 8/8、预计约 21 分钟完成。
+description: aihub-fast-30min-v1：64 个去重任务×1 次=64 episodes；DSH 实测 63/64 通过（98.44%）、makespan 1685.517s（28.09 分钟），质量门因 migration-04 隐藏测试失败。
 asof: 2026-12-18
 ---
 
@@ -17,7 +17,7 @@ asof: 2026-12-18
 
 **任务集。** 8 类各 8 个任务：bugfix、feature、migration、algorithm、data-processing、config-migration、data-structures、cli-tool。保留 8 个基础任务，新增 56 个任务；全部任务均为确定性 Python 小任务（无网络/第三方依赖），参考解验证 **64/64**：参考解可见+隐藏测试通过，原始 fixture 可见/隐藏测试按预期失败，protected 未改，改动均在 allowed_paths 内。
 
-**样本 Pilot（2026-12-18，8 个新任务、每类 1 个，1 次/任务）。** 8/8 通过质量门；makespan **156.908s**（约 2.62 分钟），p50 **16.916s**，p95 **30.353s**，DHR(120s)=100%；0 超时、0 跳过、0 完整性违规。按该样本外推，完整 64 个任务约 **20.9 分钟**，落在 30 分钟硬上限内；完整 64 个任务可用一条命令复现（本轮未跑完整 64 个任务）。
+**DSH 实测（2026-12-18，run `baseline-64-20261218`，64 个去重任务 ×1 次）。** 64/64 episodes 全部执行；**63/64 通过（98.44%）**；makespan **1685.517s（约 28.09 分钟）**，在 1800s 硬上限内；total DSH 1585.414s；Q **4.995/5**；p50 **16.33s**，p95 **72.125s**，DHR(120s)=100%；0 超时、0 跳过、0 完整性违规。**质量门未通过**：唯一失败为 `migration-04`（可见 4/4 通过，隐藏 8/9 失败；隐藏测试 `test_source_declares_new_names` 要求源码字面出现 `SERVICE_HOST`，DSH 用动态 `f"SERVICE_{name}"` 实现、功能行为通过但字符串断言失败；quality 4.67），按质量优先策略其速度指标仅作诊断，不能作为质量通过声明。分类：bugfix、feature、algorithm、data-processing、config-migration、data-structures、cli-tool 各 8/8；migration 7/8。完整证据见 3FS `runs/baseline-64-20261218/` 与 `baseline-64-report.md/.json`。
 
 **数据与代码分工。**
 
