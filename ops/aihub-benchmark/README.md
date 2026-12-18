@@ -193,3 +193,7 @@ The selftest removes its temporary data and passes with `SELFTEST PASSED`.
 ## No task data in GitLab
 
 The repository contains only `ops/aihub-benchmark/run_benchmark.py`, `ops/aihub-benchmark/verify.py`, and `ops/aihub-benchmark/README.md`. The manifest, fixtures, prompts, hidden tests, and all run artifacts live under the data root (`/hf3fs-jd/data/tmp/aihub-benchmark-30min-v1/` by default, overridable with `--data-dir` or `AIHUB_BENCHMARK_DATA`).
+
+## Pilot calibration (2026-12-18, `runs/pilot-1`)
+
+One repeat of all 8 tasks: 8/8 episodes passed quality gate (`quality_score=5.0`, integrity intact, no timeouts), makespan **147.775s** (~2.46 min), per-episode mean ~18.47s, p50 **14.317s**, p95 **28.386s**, DHR(120s)=100%; 0 skipped, 0 errors. Projected full 8 repeats (64 episodes) ~19.7 min, inside the 1800s hard cap. Pilot uses the same 3FS runner/manifest; full 64-episode baseline is reproducible with `python3 ops/aihub-benchmark/run_benchmark.py`.

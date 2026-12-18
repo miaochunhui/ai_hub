@@ -6,10 +6,11 @@ case "$TASK" in
   task1-bugfix-intervals|task2-feature-csvstats|task3-migration-config) ;;
   *) echo "unknown task: $TASK" >&2; exit 2 ;;
 esac
-OUT_ROOT="${AIHUB_BASELINE_OUT_ROOT:-$BASE/run}"
+OUT_ROOT="${AIHUB_BASELINE_OUT_ROOT:-$DATA_ROOT/run}"
 RUN="$OUT_ROOT/$TASK"
-TEMPLATE="$BASE/tasks/$TASK"
-PROMPT="$BASE/prompts/$TASK.txt"
+DATA_ROOT="${AIHUB_BASELINE_DATA:-/hf3fs-jd/data/tmp/aihub-dsh-baseline-20261218}"
+TEMPLATE="$DATA_ROOT/tasks/$TASK"
+PROMPT="$DATA_ROOT/prompts/$TASK.txt"
 [ -f "$PROMPT" ] || { echo "missing prompt $PROMPT" >&2; exit 2; }
 [ -d "$TEMPLATE" ] || { echo "missing template $TEMPLATE" >&2; exit 2; }
 mkdir -p "$OUT_ROOT" || exit 2

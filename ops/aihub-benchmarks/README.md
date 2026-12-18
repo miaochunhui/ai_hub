@@ -1,6 +1,6 @@
 # SOTA benchmark 调研与 harness-of-harnesses 质量标准（v1）
 
-日期：2026-12-18（Asia/Shanghai）。本目录是调研主文档与原始结构化报告；公开摘要页为 `docs/opensource/aihub/architecture/benchmarks/index.html`（2 页 A4）。
+日期：2026-12-18（Asia/Shanghai）。本目录是调研方法/索引与标准文档（GitLab 只放代码/设计）；原始调研报告、来源快照与结构化数据存档在 3FS：`/hf3fs-jd/data/tmp/aihub-benchmark-research-20261218/sota-reports/`（含 SHA256SUMS）。公开摘要页为 `docs/opensource/aihub/architecture/benchmarks/index.html`（2 页 A4）。
 
 ## 结论摘要
 
@@ -18,13 +18,13 @@
 | 长时程/可靠性 | METR HCAST/RE-Bench；Anthropic 自主性遥测；PaperBench；评测统计/污染研究 | 50% horizon 是人类任务时长而非 agent 墙钟；Claude 3.7 Sonnet≈50min（2025-03），TH1.1 翻倍约 196.5 天；RE-Bench 2h/8h/32h 下 AI 与人类排名变化；Anthropic 区分 turn 时长与任务 horizon | 时限是操作点而非普适排名；报多 deadline、质量条件化分布、pass^k、删失和配对比较 |
 | 编排/路由 | TB per-agent/per-model 榜；RouteLLM/FrugalGPT/AutoMix/RouterBench；LLM-Blender/MoA；LLM serving 指标 | 路由/级联/集成多为成本-质量结果；speculative agents 报 1.3–2.2× 加速但可能精度损失；serving 的 TTFT/TPOT/goodput/tail/deadline 可类比 | 质量优先下，除非最终产物过 verifier，否则精度损失不可接受；计量编排开销、排队、重试、fallback、验证与尾部延迟 |
 
-详细表、来源、数值与未核验项见 `research/`：
+详细表、来源、数值与未核验项见 3FS `sota-reports/`（文件可从 `/hf3fs-jd/data/tmp/aihub-benchmark-research-20261218/sota-reports/` 读取）：
 
-- `research/bench-coding.md` / `.json`：编码/软件工程 benchmark、harness/scaffold 研究（Terminal-Bench、SWE-bench、SWE-Lancer、Aider、HarnessTax、LHTB 等）。
-- `research/bench-agent.md` / `.json`：OSWorld/OSWorld 2.0、WebArena/BrowserGym、GAIA、tau-bench/tau2、BFCL、MCP-Universe、AppWorld、ScienceAgentBench、AgentBench、MultiAgentBench 等。
-- `research/bench-longhorizon.md` / `.json`：METR HCAST/RE-Bench、Anthropic/OpenAI/Google 公共工作、pass^k、统计/样本量/删失、deadline 指标与评分细则。
-- `research/bench-harness.md` / `.json`：Terminal-Bench/SWE-bench harness 效应、多 Agent/路由/级联/推测执行、serving/queueing 指标与协议。
-- `research/bench-audit.md` / `.json`：对 AIHub 现有 benchmark 引用与 DSH 基线的 gap matrix、证据等级与下一步。
+- `sota-reports/bench-coding.md` / `.json`：编码/软件工程 benchmark、harness/scaffold 研究（Terminal-Bench、SWE-bench、SWE-Lancer、Aider、HarnessTax、LHTB 等）。
+- `sota-reports/bench-agent.md` / `.json`：OSWorld/OSWorld 2.0、WebArena/BrowserGym、GAIA、tau-bench/tau2、BFCL、MCP-Universe、AppWorld、ScienceAgentBench、AgentBench、MultiAgentBench 等。
+- `sota-reports/bench-longhorizon.md` / `.json`：METR HCAST/RE-Bench、Anthropic/OpenAI/Google 公共工作、pass^k、统计/样本量/删失、deadline 指标与评分细则。
+- `sota-reports/bench-harness.md` / `.json`：Terminal-Bench/SWE-bench harness 效应、多 Agent/路由/级联/推测执行、serving/queueing 指标与协议。
+- `sota-reports/bench-audit.md` / `.json`：对 AIHub 现有 benchmark 引用与 DSH 基线的 gap matrix、证据等级与下一步。
 
 ## 判断标准（质量优先的最短交付）
 
@@ -73,4 +73,4 @@
 - OSWorld-Verified / OSWorld 2.0；WebArena/BrowserGym；tau-bench (arXiv 2406.12045) / tau2-bench；MCP-Universe；AppWorld；BFCL；MultiAgentBench；MAST (arXiv 2503.13657)。
 - METR HCAST / RE-Bench / time-horizons；Anthropic autonomy telemetry；OpenAI PaperBench；pass^k 与评测统计/污染研究。
 - RouteLLM、FrugalGPT、AutoMix、RouterBench、LLM-Blender、MoA、RouterArena、serving 调度（TTFT/TPOT/goodput/tail latency）。
-- 全量来源见 `research/bench-*.md/.json` 的 Source 列表与 audit 报告。
+- 全量来源见 3FS `sota-reports/bench-*.md/.json` 的 Source 列表与 audit 报告。

@@ -11,8 +11,9 @@ import time
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
-TASKS = BASE / "tasks"
-HIDDEN = BASE / "hidden_tests"
+DATA_ROOT = Path(os.environ.get("AIHUB_BASELINE_DATA", "/hf3fs-jd/data/tmp/aihub-dsh-baseline-20261218"))
+TASKS = DATA_ROOT / "tasks"
+HIDDEN = DATA_ROOT / "hidden_tests"
 
 SPECS = {
     "task1-bugfix-intervals": {
@@ -108,7 +109,7 @@ def main():
 
     task = args.task
     spec = SPECS[task]
-    run_dir = Path(args.run_dir) if args.run_dir else BASE / "run" / task
+    run_dir = Path(args.run_dir) if args.run_dir else DATA_ROOT / "run" / task
     repo = Path(args.repo) if args.repo else run_dir / "repo"
     template = TASKS / task
     logs = run_dir / "logs"

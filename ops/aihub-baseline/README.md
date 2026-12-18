@@ -1,12 +1,12 @@
 # AIHub DSH 评测基线（首版）
 
-本目录是 AIHub 的首版 **评测基线（evaluation baseline / reference arm）**：冻结单一 `model × harness × protocol × environment × constraints` 配置，在固定任务集上测量墙钟时间与独立验收质量。它是后续模型、harness 与调度方案对照的参考臂，不是“更快/更好”的结论；成本与合规不作为门控，token/费用只作非门控观测。
+本目录只放首版 DSH 基线的代码（runner/验收/汇总）与说明；任务模板、prompt、隐藏测试、原始结果与运行产物在 3FS 数据目录 `/hf3fs-jd/data/tmp/aihub-dsh-baseline-20261218/`（默认 `AIHUB_BASELINE_DATA`）。本基线是 AIHub 的 **评测基线（evaluation baseline / reference arm）**：冻结单一 `model × harness × protocol × environment × constraints` 配置，在固定任务集上测量墙钟时间与独立验收质量。它是后续模型、harness 与调度方案对照的参考臂，不是“更快/更好”的结论；成本与合规不作为门控，token/费用只作非门控观测。
 
 ## 2026-12-18 首版结果
 
 - DSH：`@deepseek-ai/dsh` **0.3.0-rc.2**，profile `headless`，Node v24.23.0；provider `modelhub`，model `deepseek-flash`，API `openai-responses`，`reasoningEffort=max`。
 - 3 个小型 Python 编码任务（bug fix、feature、INI→TOML migration）均退出 0；仓库测试与独立隐藏测试全部通过；质量均为 5/5；总墙钟 **38.672s**（均值 12.891s，中位数 15.137s）。
-- 详见 [dsh-baseline-report.md](/hf3fs-jd/data/tmp/aihub-dsh-baseline-20261218/dsh-baseline-report.md)（完整报告与 NDJSON/diff/验收证据）和 `results/dsh-baseline-2026-12-18.json`（摘要）。
+- 详见 3FS 数据目录中的 `dsh-baseline-report.md`（完整报告与 NDJSON/diff/验收证据）和 `results/dsh-baseline-2026-12-18.json`（摘要）。
 - 公开页面：[aihub/architecture/baseline/index.html](../../docs/opensource/aihub/architecture/baseline/index.html)。
 
 ## 任务与验收
@@ -28,7 +28,7 @@ AIHUB_BASELINE_OUT_ROOT=/tmp/aihub-dsh-baseline-replay bash ops/aihub-baseline/r
 AIHUB_BASELINE_OUT_ROOT=/tmp/aihub-dsh-baseline-replay bash ops/aihub-baseline/run_task.sh task1-bugfix-intervals
 ```
 
-`run_task.sh` 会从 `tasks/<task>/` 复制全新工作区、git commit 后执行 `dsh --profile headless --json - < prompts/<task>.txt`，再运行 `acceptance.py` 并保存 `run-meta.json`、事件、git diff 与验收结果。默认超时 600s。
+`run_task.sh` 会从数据目录 `tasks/<task>/` 复制全新工作区、git commit 后执行 `dsh --profile headless --json - < prompts/<task>.txt`，再运行 `acceptance.py` 并保存 `run-meta.json`、事件、git diff 与验收结果。默认超时 600s；数据目录默认 `/hf3fs-jd/data/tmp/aihub-dsh-baseline-20261218/`，可用 `AIHUB_BASELINE_DATA` 覆盖。
 
 ## 限制
 

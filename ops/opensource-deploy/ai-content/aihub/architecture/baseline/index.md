@@ -25,4 +25,4 @@ asof: 2026-12-18
 
 **限制。** n=3 的小型合成单次任务，仅测一个模型/配置（`modelhub/deepseek-flash`、`reasoningEffort=max`）；DSH 包未嵌入源码 commit，仅记录版本与 package-lock 完整性；headless 继承宿主机 `danger-full-access` preset，适用范围由 git diff/路径检查约束；可见测试对 agent 可见，隐藏测试与 protected 校验用于降低篡改风险；墙钟不含事后验收；未测 GUI、多轮交互、真实 AIHub 控制面集成与成本/合规维度。
 
-**复现与证据。** 任务、prompt、隐藏测试、运行脚本与结果摘要见仓库 `ops/aihub-baseline/`；研究口径与质量判据见 [SOTA Benchmark 与质量标准（v1）](../benchmarks/index.html)；原始 NDJSON/验收日志/session 由内部证据目录归档，不在公开页展开。
+**复现与证据。** 代码见仓库 `ops/aihub-baseline/`；任务、prompt、隐藏测试与原始结果存内部 3FS 数据目录；研究口径与质量判据见 [SOTA Benchmark 与质量标准（v1）](../benchmarks/index.html)；新的 30 分钟快速基准见 [30 分钟快速基准（v1）](../benchmark-30min/index.html)。
