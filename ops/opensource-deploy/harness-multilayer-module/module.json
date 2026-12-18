@@ -2,7 +2,7 @@
  "schema": 1,
  "id": "harness-multilayer",
  "owner": "opensource-site",
- "version": "2026-12-18.1",
+ "version": "2026-12-18.2",
  "pages": [
   {
    "path": "aihub/index.html",
@@ -15,6 +15,94 @@
   {
    "path": "aihub/competitive/index.html",
    "source": "../../../docs/opensource/aihub/competitive/index.html"
+  },
+  {
+   "path": "aihub/competitive/control-planes/index.html",
+   "source": "../../../docs/opensource/aihub/competitive/control-planes/index.html"
+  },
+  {
+   "path": "aihub/competitive/control-planes/integration/index.html",
+   "source": "../../../docs/opensource/aihub/competitive/control-planes/integration/index.html"
+  },
+  {
+   "path": "aihub/competitive/control-planes/license/index.html",
+   "source": "../../../docs/opensource/aihub/competitive/control-planes/license/index.html"
+  },
+  {
+   "path": "aihub/competitive/control-planes/license/table/index.html",
+   "source": "../../../docs/opensource/aihub/competitive/control-planes/license/table/index.html"
+  },
+  {
+   "path": "aihub/competitive/control-planes/matrix-1/index.html",
+   "source": "../../../docs/opensource/aihub/competitive/control-planes/matrix-1/index.html"
+  },
+  {
+   "path": "aihub/competitive/control-planes/matrix-2/index.html",
+   "source": "../../../docs/opensource/aihub/competitive/control-planes/matrix-2/index.html"
+  },
+  {
+   "path": "aihub/competitive/control-planes/mechanisms/index.html",
+   "source": "../../../docs/opensource/aihub/competitive/control-planes/mechanisms/index.html"
+  },
+  {
+   "path": "aihub/competitive/control-planes/moat/index.html",
+   "source": "../../../docs/opensource/aihub/competitive/control-planes/moat/index.html"
+  },
+  {
+   "path": "aihub/competitive/control-planes/multica/index.html",
+   "source": "../../../docs/opensource/aihub/competitive/control-planes/multica/index.html"
+  },
+  {
+   "path": "aihub/competitive/control-planes/orca/index.html",
+   "source": "../../../docs/opensource/aihub/competitive/control-planes/orca/index.html"
+  },
+  {
+   "path": "aihub/competitive/control-planes/paperclip/index.html",
+   "source": "../../../docs/opensource/aihub/competitive/control-planes/paperclip/index.html"
+  },
+  {
+   "path": "aihub/competitive/control-planes/positioning/index.html",
+   "source": "../../../docs/opensource/aihub/competitive/control-planes/positioning/index.html"
+  },
+  {
+   "path": "aihub/competitive/control-planes/t3code/index.html",
+   "source": "../../../docs/opensource/aihub/competitive/control-planes/t3code/index.html"
+  },
+  {
+   "path": "aihub/competitive/landscape/adjacent/index.html",
+   "source": "../../../docs/opensource/aihub/competitive/landscape/adjacent/index.html"
+  },
+  {
+   "path": "aihub/competitive/landscape/data/index.html",
+   "source": "../../../docs/opensource/aihub/competitive/landscape/data/index.html"
+  },
+  {
+   "path": "aihub/competitive/landscape/ecosystem/index.html",
+   "source": "../../../docs/opensource/aihub/competitive/landscape/ecosystem/index.html"
+  },
+  {
+   "path": "aihub/competitive/landscape/execution/index.html",
+   "source": "../../../docs/opensource/aihub/competitive/landscape/execution/index.html"
+  },
+  {
+   "path": "aihub/competitive/landscape/index.html",
+   "source": "../../../docs/opensource/aihub/competitive/landscape/index.html"
+  },
+  {
+   "path": "aihub/competitive/landscape/platforms/index.html",
+   "source": "../../../docs/opensource/aihub/competitive/landscape/platforms/index.html"
+  },
+  {
+   "path": "aihub/competitive/openworker/agent-teams/index.html",
+   "source": "../../../docs/opensource/aihub/competitive/openworker/agent-teams/index.html"
+  },
+  {
+   "path": "aihub/competitive/openworker/index.html",
+   "source": "../../../docs/opensource/aihub/competitive/openworker/index.html"
+  },
+  {
+   "path": "aihub/competitive/openworker/sdk-skill/index.html",
+   "source": "../../../docs/opensource/aihub/competitive/openworker/sdk-skill/index.html"
   },
   {
    "path": "aihub/architecture/index.html",

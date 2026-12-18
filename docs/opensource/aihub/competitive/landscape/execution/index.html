@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIHub 详细：竞品分析 · 表 15（4/5） · 开源项目</title>
+<meta name="description" content="间接执行与治理：E2B/OpenSandbox/Cloudflare、Temporal/Argo/Kueue、OpenHands/OpenCode/Cline/Goose/Qwen Code、Claude Code/Codex CLI/Gemini CLI/GitHub Copilot、企业自建与开源拼装。">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2430;--ink2:#5b6472;--line:#dfe3e9;--accent:#1d4ed8;--code:#f2f4f7;--soft:#eef3ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,32px)}
+nav.topnav{max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,28px) clamp(16px,3vw,32px) 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.9rem}
+nav.topnav a{color:var(--accent);text-decoration:none;font-weight:700}
+nav.topnav .sep{color:var(--ink2)}
+nav.topnav span[aria-current]{color:var(--ink)}
+header.page,article.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.5vw,26px);margin:0 0 18px}
+header.page h1{margin:0 0 8px;font-size:clamp(1.5rem,3.2vw,2.05rem);line-height:1.25}
+.kicker{margin:0 0 8px;color:var(--ink2);font-size:.85rem;font-weight:700;letter-spacing:.02em}
+.sub{color:var(--ink2);margin:0;max-width:84ch}
+.ai-links{margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line);font-size:.9rem}
+.ai-links a{font-weight:700;text-decoration:none;margin-right:12px}
+.ai-links .current{font-weight:800;color:var(--ink)}
+h2{margin:1.5em 0 .5em;font-size:1.28rem;line-height:1.3;scroll-margin-top:12px}
+h3{margin:1.15em 0 .4em;font-size:1.08rem;scroll-margin-top:12px}
+h4{margin:1em 0 .35em;font-size:1rem}
+p,li{line-height:1.72;overflow-wrap:anywhere;word-break:normal}
+p{margin:.65em 0}
+ul,ol{margin:.45em 0;padding-left:1.4em}
+li{margin:.28em 0}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+code{background:var(--code);border-radius:4px;padding:1px 5px;word-break:break-word;font-size:.9em}
+pre{margin:.7em 0;padding:12px 14px;background:var(--code);border:1px solid var(--line);border-radius:8px;overflow-x:hidden;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.82rem;line-height:1.55}
+pre code{background:transparent;padding:0}
+blockquote{margin:.8em 0;padding:.6em 1em;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+blockquote p{margin:.3em 0}
+.table-wrap{overflow-x:auto;margin:.8em 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.86rem;min-width:680px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--code);font-weight:700;white-space:normal}
+tr:last-child td{border-bottom:0}
+td:last-child,th:last-child{border-right:0}
+td,th{overflow-wrap:anywhere}
+.toc{margin:14px 0 0;color:var(--ink2);font-size:.9rem}
+.toc summary{cursor:pointer;font-weight:700;color:var(--ink2)}
+.toc ol{margin:.5em 0 0;columns:2;column-gap:28px}
+@media(max-width:720px){.toc ol{columns:1}}
+footer.doc-updated{max-width:1080px;margin:0 auto;padding:14px clamp(16px,3vw,32px) 36px;border-top:1px solid var(--line);color:var(--ink2);font-size:.85rem}
+footer.doc-updated p{margin:0}
+
+@media print{
+@page{size:A4;margin:14mm}
+body{background:#fff;font-size:10.5pt;line-height:1.5}
+.wrap{max-width:none;padding:0}
+nav.topnav,.toc,.ai-links,footer.doc-updated{display:none}
+header.page,article.card{border:0;border-radius:0;padding:0;margin:0 0 8mm}
+header.page h1{font-size:18pt}
+.kicker{font-size:8pt}
+h2{font-size:13pt;margin:1em 0 .35em;break-after:avoid}
+h3{font-size:11.5pt;margin:.85em 0 .3em;break-after:avoid}
+p,li{line-height:1.5}
+pre,table,.table-wrap,blockquote{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="栏目路径">
+<a href="../../../../index.html">开源项目</a><span class="sep">/</span><a href="../../../../index.html#ai">AI</a><span class="sep">/</span><span aria-current="page">AIHub 详细：竞品分析 · 表 15（4/5）</span>
+</nav>
+<main class="wrap">
+<header class="page">
+<p class="kicker">开源项目 · AI 板块 · 数据/调研截至 2026-12-18</p>
+<h1>AIHub 详细：竞品分析 · 表 15（4/5）</h1>
+<p class="sub">间接执行与治理：E2B/OpenSandbox/Cloudflare、Temporal/Argo/Kueue、OpenHands/OpenCode/Cline/Goose/Qwen Code、Claude Code/Codex CLI/Gemini CLI/GitHub Copilot、企业自建与开源拼装。</p>
+<p class="ai-links">AI 板块：<span class="current">AIHub</span> · <a href="../../../../ai/harness/index.html">harness</a> · <a href="../../../../ai/model/index.html">model</a></p>
+
+</header>
+<article class="card">
+<p><strong>所属总览。</strong> <a href="../../../index.html">返回 AIHub 总览</a> · <a href="../../index.html">竞品分析</a></p>
+<p><a href="../index.html">返回竞品格局总览</a> · <a href="../../index.html">竞品分析</a></p>
+<h3 id="sec-1">表 15（4/5）：竞品格局</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">类型</th><th scope="col">代表</th><th scope="col">能力定位</th><th scope="col">公开价格锚</th><th scope="col">优势</th><th scope="col">劣势或结构风险</th><th scope="col">AIHub 关系</th><th scope="col">来源</th></tr></thead><tbody><tr><td>间接</td><td>E2B、OpenSandbox 与 Cloudflare Sandbox</td><td>Agent 沙箱运行时与控制面，microVM、隔离、BYOC 或边缘</td><td>E2B Pro 150 美元每月加按秒用量 <a href="https://e2b.dev/pricing" target="_blank" rel="noopener noreferrer">来源</a>；Cloudflare Workers Paid 5 美元每月加容器用量 <a href="https://developers.cloudflare.com/containers/platform/pricing/index.md" target="_blank" rel="noopener noreferrer">来源</a>；OpenSandbox 开源免费 <a href="https://www.linuxfoundation.org/press/agentic-ai-foundation-announces-four-new-projects-agent-skills-open-responses-openenv-and-opensandbox" target="_blank" rel="noopener noreferrer">来源</a></td><td>隔离与容量能力成熟</td><td>缺评测路由与多租户治理；平台或锁定风险</td><td>作为运行后端与标准，安全控制面自建</td><td><a href="https://agent-sandbox.sigs.k8s.io/docs/use-cases/examples/quickstart/" target="_blank" rel="noopener noreferrer">来源</a></td></tr><tr><td>间接</td><td>Temporal、Argo 与 Kueue</td><td>Temporal 持久执行；Argo 与 Kueue 仅作 K8s 外部可选集成</td><td>Temporal Cloud 每百万 actions 50 美元起 <a href="https://temporal.io/pricing" target="_blank" rel="noopener noreferrer">来源</a></td><td>可靠性语义成熟</td><td>Argo 与 Kueue 不是 AIHub 交付项；仅参考集成</td><td>仅采用 Temporal 作为可选内核；其他不交付</td><td><a href="https://temporal.io/blog/temporal-raises-usd550m-series-e-at-usd12-55b-valuation-ai" target="_blank" rel="noopener noreferrer">来源</a></td></tr><tr><td>间接</td><td>OpenHands、OpenCode、Cline、Goose、Qwen Code</td><td>开源编码与通用 harness，含权限、MCP、子代理与部分沙箱</td><td>OpenHands Teams 500 美元每月含 10 席，额外 50 美元每席 <a href="https://www.openhands.dev/pricing" target="_blank" rel="noopener noreferrer">来源</a>；OpenCode Go 10 美元、Go Plus 40 美元每月 <a href="https://opencode.ai/console/go.md" target="_blank" rel="noopener noreferrer">来源</a>；ClinePass 9.99 美元每月 <a href="https://docs.cline.bot/getting-started/clinepass.md" target="_blank" rel="noopener noreferrer">来源</a></td><td>开源、迭代快、开发者体验强</td><td>薄 harness 商业难，安全边界不一致，能力碎片化</td><td>作为适配对象与执行引擎，治理层统一</td><td><a href="https://docs.openhands.dev/sdk/guides/security.md" target="_blank" rel="noopener noreferrer">来源</a></td></tr><tr><td>间接</td><td>Claude Code、Codex CLI、Gemini CLI 与 GitHub Copilot</td><td>模型厂商垂直整合的编码 agent，模型加订阅加云闭环</td><td>Claude 订阅与 API 按官网；Codex 包含在 ChatGPT 付费计划与 API 中 <a href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer">来源</a></td><td>模型、harness、分发一体化，体验强</td><td>模型锁定，权限与沙箱边界不一，企业跨供应商治理弱</td><td>作为首选 harness 适配对象，同时保持替代与审计</td><td><a href="https://code.claude.com/docs/en/sandboxing.md" target="_blank" rel="noopener noreferrer">来源</a></td></tr><tr><td>间接</td><td>企业自建与开源拼装</td><td>用开源评估、观测、网关与沙箱自行拼装控制面</td><td>主要是人力与云成本</td><td>可完全自控、可定制</td><td>维护成本高、证据不统一、难通过独立审计</td><td>AIHub 提供预集成治理与证据，而非要求替换现有组件</td><td><a href="https://docs.litellm.ai/docs/enterprise" target="_blank" rel="noopener noreferrer">来源</a></td></tr></tbody></table></div>
+<p><strong>表注：</strong> 本页为表 15 分页展示；完整证据等级、价格口径与四控制面产品补充口径见<a href="../index.html">竞品格局总览</a>；各单元格来源链接随行保留。</p>
+</article>
+</main>
+<footer class="doc-updated">
+  <p>最后修改：2026-12-18 11:49:34 +08:00</p>
+</footer>
+</body>
+</html>
