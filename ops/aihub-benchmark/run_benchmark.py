@@ -29,6 +29,8 @@ import traceback
 from pathlib import Path
 from typing import Any
 
+import tier_registry
+
 DEFAULT_DATA_DIR = "/hf3fs-jd/data/tmp/aihub-benchmark-30min-v1"
 DEFAULT_DSH_BIN = "dsh"
 DEFAULT_PROFILE = "headless"
@@ -210,7 +212,14 @@ def build_config(args: argparse.Namespace) -> dict[str, Any]:
     data_dir = Path(args.data_dir).expanduser().resolve()
     manifest, manifest_path, data_dir, resolved = load_manifest(data_dir, args.manifest)
     baseline = manifest.get("baseline") or {}
-    repeats_value: Any = args.repeats if args.repeats is not None else baseline.get("repeats", DEFAULT_REPEATS)
+    tier = None
+    if getattr(args, "tier", None):
+        try:
+            tier = tier_registry.find_tier(args.tier)
+            tier_registry.require_available(tier)
+        except tier_registry.TierError as exc:
+            raise BenchmarkError(str(exc)) from None
+    repeats_value: Any = args.repeats if args.repeats is not None else ((tier or {}).get("repeats", baseline.get("repeats", DEFAULT_REPEATS)))
     if isinstance(repeats_value, bool):
         raise BenchmarkError("repeats must be a positive integer")
     try:
@@ -226,7 +235,7 @@ def build_config(args: argparse.Namespace) -> dict[str, Any]:
         raise BenchmarkError("baseline.global_wall_cap_s must be a number") from None
     if manifest_cap <= 0:
         raise BenchmarkError("baseline.global_wall_cap_s must be positive")
-    requested_cap = float(args.max_wall_seconds) if args.max_wall_seconds is not None else manifest_cap
+    requested_cap = float(args.max_wall_seconds) if args.max_wall_seconds is not None else float((tier or {}).get("global_wall_cap_s", manifest_cap))
     if requested_cap <= 0:
         raise BenchmarkError("--max-wall-seconds must be positive")
     max_wall_seconds = min(requested_cap, manifest_cap, HARD_WALL_CAP_S)
@@ -237,13 +246,15 @@ def build_config(args: argparse.Namespace) -> dict[str, Any]:
         raise BenchmarkError("baseline.per_episode_timeout_s must be a number") from None
     if manifest_timeout <= 0:
         raise BenchmarkError("baseline.per_episode_timeout_s must be positive")
-    episode_timeout_s = float(args.episode_timeout) if args.episode_timeout is not None else manifest_timeout
+    episode_timeout_s = float(args.episode_timeout) if args.episode_timeout is not None else float((tier or {}).get("per_episode_timeout_s", manifest_timeout))
     if episode_timeout_s <= 0:
         raise BenchmarkError("--episode-timeout must be positive")
     test_timeout_s = float(args.test_timeout)
     if test_timeout_s <= 0:
         raise BenchmarkError("--test-timeout must be positive")
     selected_ids = parse_tasks_arg(args.tasks)
+    if not selected_ids and tier and tier.get("task_ids"):
+        selected_ids = list(tier["task_ids"])
     selected_tasks = select_tasks(manifest, selected_ids)
     plan = build_plan(selected_tasks, repeats)
     if args.run_id is not None:
@@ -267,6 +278,7 @@ def build_config(args: argparse.Namespace) -> dict[str, Any]:
         "profile": args.profile,
         "dsh_command": dsh_command,
         "dry_run": bool(args.dry_run),
+        "tier": ({"name": tier.get("name"), "level": tier.get("level"), "benchmark_id": tier.get("benchmark_id")} if tier else None),
     }
 
 
@@ -976,6 +988,7 @@ def run_from_args(args: argparse.Namespace) -> int:
     if config["dry_run"]:
         dry = {
             "dry_run": True,
+            "tier": config.get("tier"),
             "data_dir": str(config["data_dir"]),
             "manifest_path": str(config["manifest_path"]),
             "benchmark_id": config["manifest"].get("benchmark_id"),
@@ -1277,6 +1290,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--dsh-bin", default=DEFAULT_DSH_BIN, help="dsh executable (default: dsh)")
     parser.add_argument("--profile", default=DEFAULT_PROFILE, help="dsh profile (default: headless)")
     parser.add_argument("--test-timeout", type=float, default=DEFAULT_TEST_TIMEOUT_S, help="Per-phase visible/hidden test timeout in seconds (default: 60), further clamped by remaining global wall budget")
+    parser.add_argument("--tier", default=None, help="Benchmark tier short name: smoke (L0), fast (L1), hard (L2 planned), sota (L3 planned)")
+    parser.add_argument("--list-tiers", action="store_true", help="Print benchmark tier names/status and exit")
     parser.add_argument("--dry-run", action="store_true", help="Validate manifest and print the episode plan without running anything")
     parser.add_argument("--selftest", action="store_true", help="Run the built-in end-to-end selftest using a temporary manifest/tasks in /tmp")
     return parser
@@ -1287,6 +1302,9 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.selftest:
         return run_selftest()
+    if args.list_tiers:
+        tier_registry.print_tiers()
+        return 0
     try:
         return run_from_args(args)
     except BenchmarkError as exc:

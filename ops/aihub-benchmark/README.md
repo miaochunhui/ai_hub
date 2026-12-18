@@ -2,6 +2,19 @@
 
 Implementation of the `aihub-fast-30min-v1` baseline benchmark: **64 distinct tasks x 1 repeat = 64 episodes** (8 categories x 8 tasks) with **DSH headless / deepseek-flash (provider: modelhub)** as the baseline harness. It is a fast, repeatable regression baseline for harness quality and latency, not a full statistical SOTA gate.
 
+## Benchmark tiers (short names)
+
+Family: `aihub-bench`. Canonical tier names are short lowercase keywords; `L0`–`L3` are aliases. Registry: `tiers.json`; lookup: `tier_registry.py`; inspect with `--list-tiers`.
+
+| Tier | Level | Status | Scope / purpose | Runner use |
+| --- | --- | --- | --- | --- |
+| `smoke` | L0 | available | 8 base tasks (one per category) x1; 120s/episode, 600s cap; expected ~2–4 min single harness; plumbing/tool/verifier smoke | `run_benchmark.py --tier smoke` / `run_sixarm.py --tier smoke` |
+| `fast` | L1 | available | 64 distinct tasks (8 categories x 8) x1; 120s/episode, 1800s cap; fast regression/triage; current `aihub-fast-30min-v1`; not a discriminative ranking | `--tier fast` |
+| `hard` | L2 | planned | 24–32 multi-file/multi-step tasks; k>=2; 1800s timeout; calibrate baseline pass rate ~40–80%; discriminative | not yet available (`--tier hard` fails closed) |
+| `sota` | L3 | planned | Public/SOTA-anchored tier (e.g. Terminal-Bench-style 24 tasks); pinned task/harness versions, aligned single/multi-agent protocol, k>=2, 1800s | not yet available |
+
+Names are used in `--tier <name>` and run IDs; aliases `l0`/`l1`/`l2`/`l3` are accepted. The existing six-arm parallel run uses `fast`; `smoke` is a subset of the same 3FS data and needs no separate dataset.
+
 ## Design
 
 - **Scope**: 64 distinct small coding/agentic tasks across 8 categories (bugfix, feature, migration, algorithm, data-processing, config-migration, data-structures, cli-tool; 8 tasks each), each with a fixture repo, prompt, visible tests, hidden tests, `allowed_paths`, and `protected_paths`.
@@ -210,3 +223,5 @@ Actual full run (2026-12-18, `sixarm-parallel-20261218`): 384/384 episodes execu
 ## Cross-validation vs harness.html v032 (2026-12-18)
 
 See `CROSS_VALIDATION.md` and public page aihub/architecture/benchmark/sixarm/crossvalidation/index.html. Raw reference stats (`sixarm-k2-stats.json`) and AIHub `results.jsonl` were both re-verified. Rankings differ because task sets (24 hard Terminal-Bench multi-step vs 64 small synthetic), protocols (Collab16 multi-agent team vs single-shot CLI), timeout/penalty/metrics (1800s job reward/penalty vs 120s strict episode + quality 0-5 + harness-only p50/p95), harness version drift (opencode 2.3.2 vs 2.5.1; dsh 0.2.2-rc.5 vs 0.3.0-rc.2), measurement artifacts (json-to-env hidden-test comment-line bug fixed; codex per-episode CODEX_HOME plugin sync), and statistical fragility (reference n=24 k=2 cannot rank; AIHub n=64 k=1 four-way tie). Do not treat AIHub six-arm results and harness.html v032 as contradictory or directly comparable; neither supports a ranking.
+
+Smoke tier validation (2026-12-18, run `tier-smoke-20261218`): 8/8 passed, Q 5.0, makespan 149.469s (~2.49 min), p50 14.643s, p95 26.402s, 0 timeout/skip.

@@ -1,0 +1,98 @@
+{
+  "schema_version": "aihub.benchmark-tiers.v1",
+  "family": "aihub-bench",
+  "updated": "2026-12-18",
+  "convention": "tier names are short lowercase keywords; L0-L3 are accepted aliases",
+  "tiers": [
+    {
+      "name": "smoke",
+      "level": "L0",
+      "aliases": [
+        "smoke",
+        "l0"
+      ],
+      "benchmark_id": "aihub-smoke-v1",
+      "status": "available",
+      "title": "smoke",
+      "description": "8 base tasks (one per category), x1; plumbing/tool/verifier smoke; expected ~2-4 min single harness.",
+      "task_ids": [
+        "task1-bugfix-intervals",
+        "task2-feature-csvstats",
+        "task3-migration-config",
+        "dedupe-events",
+        "gradebook",
+        "json-to-env",
+        "lru-cache",
+        "log-summary"
+      ],
+      "task_selection": "explicit_8",
+      "repeats": 1,
+      "per_episode_timeout_s": 120,
+      "global_wall_cap_s": 600
+    },
+    {
+      "name": "fast",
+      "level": "L1",
+      "aliases": [
+        "fast",
+        "l1"
+      ],
+      "benchmark_id": "aihub-fast-30min-v1",
+      "status": "available",
+      "title": "fast",
+      "description": "64 distinct tasks (8 categories x 8), x1; fast regression/triage; <=30 min single harness, six-arm parallel ~12 min.",
+      "task_ids": null,
+      "task_selection": "all_manifest_tasks",
+      "repeats": 1,
+      "per_episode_timeout_s": 120,
+      "global_wall_cap_s": 1800
+    },
+    {
+      "name": "hard",
+      "level": "L2",
+      "aliases": [
+        "hard",
+        "l2"
+      ],
+      "benchmark_id": "aihub-hard-v1",
+      "status": "planned",
+      "title": "hard",
+      "description": "Discriminative multi-step tasks (target 24-32 tasks, k>=2, 1800s timeout, baseline pass rate 40-80%); not yet built.",
+      "task_ids": null,
+      "task_selection": "future_dataset",
+      "repeats": 2,
+      "per_episode_timeout_s": 1800,
+      "global_wall_cap_s": 7200,
+      "planned_criteria": [
+        "24-32 multi-file/multi-step tasks (debug, feature, migration, terminal/tool workflows)",
+        "calibrate references so strong single-shot baselines land ~40-80% pass, avoiding ceiling",
+        "k>=2 independent repeats; paired task-level CIs; 1800s per-task timeout",
+        "fix and review hidden tests before publication; no white-box implementation assertions",
+        "report single-agent vs multi-agent protocol separately"
+      ]
+    },
+    {
+      "name": "sota",
+      "level": "L3",
+      "aliases": [
+        "sota",
+        "l3"
+      ],
+      "benchmark_id": "aihub-sota-v1",
+      "status": "planned",
+      "title": "sota",
+      "description": "Public/SOTA-anchored tier aligned with Terminal-Bench-style tasks and pinned harness versions; not yet built.",
+      "task_ids": null,
+      "task_selection": "future_public_anchor",
+      "repeats": 2,
+      "per_episode_timeout_s": 1800,
+      "global_wall_cap_s": 14400,
+      "planned_criteria": [
+        "pin task versions/hashes and harness versions; no cross-version mixing",
+        "align protocol (single-agent vs Collab16-style multi-agent) and timeout/penalty",
+        "k>=2 repeats, cluster bootstrap/paired CIs, report failure/timeout/missing policy",
+        "no ranking claim unless quality gate and uncertainty support it"
+      ]
+    }
+  ]
+}

@@ -16,6 +16,7 @@ from typing import Any
 SCRIPT_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPT_DIR))
 import verify as verifier
+import tier_registry
 
 DEFAULT_DATA_DIR = '/hf3fs-jd/data/tmp/aihub-benchmark-30min-v1'
 DEFAULT_ARMS = ('pi', 'opencode', 'claude-code', 'dsh', 'codex', 'antigravity')
@@ -191,12 +192,22 @@ def main() -> int:
     ap.add_argument('--workers-per-arm', type=int, default=4)
     ap.add_argument('--episode-timeout', type=float, default=None)
     ap.add_argument('--max-wall-seconds', type=float, default=None)
+    ap.add_argument('--tier', default=None, help='Benchmark tier short name: smoke (L0), fast (L1), hard (L2 planned), sota (L3 planned)')
+    ap.add_argument('--list-tiers', action='store_true')
     ap.add_argument('--dry-run', action='store_true')
     args = ap.parse_args()
+    if args.list_tiers:
+        tier_registry.print_tiers(); return 0
+    tier = None
+    if args.tier:
+        try:
+            tier = tier_registry.find_tier(args.tier); tier_registry.require_available(tier)
+        except tier_registry.TierError as exc:
+            print('run_sixarm error: ' + str(exc), file=sys.stderr); return 2
     data_dir = Path(args.data_dir); manifest = json.loads((data_dir/'manifest.json').read_text())
     baseline = manifest.get('baseline', {})
-    episode_timeout = float(args.episode_timeout or baseline.get('per_episode_timeout_s', 120))
-    max_wall = float(args.max_wall_seconds or baseline.get('global_wall_cap_s', 1800))
+    episode_timeout = float(args.episode_timeout if args.episode_timeout is not None else ((tier or {}).get('per_episode_timeout_s', baseline.get('per_episode_timeout_s', 120))))
+    max_wall = float(args.max_wall_seconds if args.max_wall_seconds is not None else ((tier or {}).get('global_wall_cap_s', baseline.get('global_wall_cap_s', 1800))))
     arms = [a.strip() for a in args.arms.split(',') if a.strip()]
     for a in arms:
         if a not in DEFAULT_ARMS: raise SystemExit('unknown arm ' + a)
@@ -205,9 +216,13 @@ def main() -> int:
         wanted = {x.strip() for x in args.tasks.split(',') if x.strip()}; tasks = [t for t in tasks if t['task_id'] in wanted]
         missing = wanted - {t['task_id'] for t in tasks}
         if missing: raise SystemExit('unknown tasks: ' + ','.join(sorted(missing)))
+    elif tier and tier.get('task_ids'):
+        wanted = set(tier['task_ids']); tasks = [t for t in tasks if t['task_id'] in wanted]
+        missing = wanted - {t['task_id'] for t in tasks}
+        if missing: raise SystemExit('unknown tasks in tier ' + str(tier.get('name')) + ': ' + ','.join(sorted(missing)))
     if not tasks: raise SystemExit('no tasks selected')
     if args.dry_run:
-        print(json.dumps({'arms': arms, 'tasks': len(tasks), 'workers_per_arm': args.workers_per_arm, 'episode_timeout_s': episode_timeout, 'max_wall_seconds': max_wall}, ensure_ascii=False, indent=2)); return 0
+        print(json.dumps({'tier': (tier or {}).get('name'), 'arms': arms, 'tasks': len(tasks), 'workers_per_arm': args.workers_per_arm, 'episode_timeout_s': episode_timeout, 'max_wall_seconds': max_wall}, ensure_ascii=False, indent=2)); return 0
     key = load_key()
     run_dir = data_dir / 'runs' / args.run_id
     if run_dir.exists(): raise SystemExit('run dir exists: ' + str(run_dir))

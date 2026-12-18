@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AIHub 详细：参考架构与产品 · Benchmark · 开源项目</title>
-<meta name="description" content="AIHub Benchmark 入口：SOTA 调研与质量标准、30 分钟快速基准、DSH 首版评测基线。">
+<meta name="description" content="AIHub Benchmark 入口：短名分级 smoke/fast/hard/sota（L0–L3）、SOTA 调研与标准、30 分钟基准、六臂并行测试与交叉验证。">
 <style>
 :root{--bg:#f6f7f9;--card:#fff;--ink:#1f2430;--ink2:#5b6472;--line:#dfe3e9;--accent:#1d4ed8;--code:#f2f4f7;--soft:#eef3ff}
 *{box-sizing:border-box}
@@ -73,13 +73,18 @@ pre,table,.table-wrap,blockquote{break-inside:avoid}
 <header class="page">
 <p class="kicker">开源项目 · AI 板块 · 数据/调研截至 2026-12-18</p>
 <h1>AIHub 详细：参考架构与产品 · Benchmark</h1>
-<p class="sub">SOTA benchmark 调研、质量标准、30 分钟快速基准与 DSH 评测基线的统一入口。</p>
+<p class="sub">分级基准（smoke / fast / hard / sota）与 SOTA 标准、30 分钟快速基准、六臂并行测试、DSH 评测基线的统一入口。</p>
 <p class="ai-links">AI 板块：<span class="current">AIHub</span> · <a href="../../../ai/harness/index.html">harness</a> · <a href="../../../ai/model/index.html">model</a></p>
-<details class="toc" open><summary>本页目录</summary><ol><li><a href="#sec-1">Benchmark</a></li></ol></details>
+<details class="toc" open><summary>本页目录</summary><ol><li><a href="#sec-1">Benchmark</a></li><li><a href="#sec-2">分级与短名</a></li></ol></details>
 </header>
 <article class="card">
 <p><strong>所属总览。</strong> <a href="../../index.html">返回 AIHub 总览</a> · <a href="../index.html">参考架构与产品</a></p>
 <h2 id="sec-1">Benchmark</h2>
+<h2 id="sec-2">分级与短名</h2>
+<p>族名 <code>aihub-bench</code>。短名为小写单词，<code>L0–L3</code> 可作别名；注册表在 <code>ops/aihub-benchmark/tiers.json</code>，用 <code>--list-tiers</code> 查看。</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">短名</th><th scope="col">级别</th><th scope="col">状态</th><th scope="col">规模与用途</th><th scope="col">用法</th></tr></thead><tbody><tr><td><code>smoke</code></td><td>L0</td><td>可用</td><td>8 个基础任务（每类 1 个）×1；120s/episode、600s 上限；快速冒烟/管线验证（约 2–4 分钟/单臂）</td><td><code>run_benchmark.py --tier smoke</code>；六臂 <code>run_sixarm.py --tier smoke</code></td></tr><tr><td><code>fast</code></td><td>L1</td><td>可用</td><td>64 个去重任务（8 类×8）×1；120s/episode、1800s 上限；快速回归/分诊，<strong>不作区分度排名</strong></td><td><code>--tier fast</code>（即当前 <code>aihub-fast-30min-v1</code>）</td></tr><tr><td><code>hard</code></td><td>L2</td><td>规划中</td><td>目标 24–32 个多文件/多步任务，k≥2，1800s，基线通过率约 40–80%，有区分度</td><td>尚未构建；<code>--tier hard</code> 会报错</td></tr><tr><td><code>sota</code></td><td>L3</td><td>规划中</td><td>公开/SOTA 锚点（如 24 个 Terminal-Bench 类难题），固定版本与协议，k≥2</td><td>尚未构建</td></tr></tbody></table></div>
+<p><code>smoke</code> 已用 DSH 实测：8/8 通过、Q 5.0、makespan 149.469s（约 2.49 分钟，run <code>tier-smoke-20261218</code>）；<code>fast</code> 即 64 任务快速基准（六臂并行 733.559s）。</p>
+<p>短名直接用于 <code>--tier &lt;name&gt;</code> 和 run id；<code>smoke</code> 与 <code>fast</code> 复用同一 3FS 数据根（<code>smoke</code> 取 8 个基础任务子集），<code>hard</code>/<code>sota</code> 名称已预留，后续数据就绪后无需改名。</p>
 <p>本页是 AIHub 评测基准的统一入口，详细内容按下列子页展开。调研/任务/原始结果数据存放在 3FS；runner、verifier 与标准文档代码在 GitLab（<code>ops/aihub-benchmark/</code>、<code>ops/aihub-baseline/</code>、<code>ops/aihub-benchmarks/</code>）。</p>
 <ul>
 <li><a href="../benchmarks/index.html">SOTA Benchmark 与质量标准（v1）</a>：SOTA agent benchmark 地图与 harness-of-harnesses 判据——质量硬门 + 配对质量非劣 + 最短交付 T\*；含证据等级 E0–E5。
@@ -96,7 +101,7 @@ pre,table,.table-wrap,blockquote{break-inside:avoid}
 </article>
 </main>
 <footer class="doc-updated">
-  <p>最后修改：2026-12-18 21:20:03 +08:00</p>
+  <p>最后修改：2026-12-18 21:50:44 +08:00</p>
 </footer>
 </body>
 </html>
