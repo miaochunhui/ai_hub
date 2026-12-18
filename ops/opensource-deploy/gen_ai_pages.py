@@ -66,6 +66,7 @@ PAGES = (
     {"out": "aihub/architecture/benchmark/index.html", "source": "aihub/architecture/benchmark/index.md", "section": "aihub"},
     {"out": "aihub/architecture/benchmarks/index.html", "source": "aihub/architecture/benchmarks/index.md", "section": "aihub"},
     {"out": "aihub/architecture/benchmark-30min/index.html", "source": "aihub/architecture/benchmark-30min/index.md", "section": "aihub"},
+    {"out": "aihub/architecture/benchmark/sixarm/index.html", "source": "aihub/architecture/benchmark/sixarm/index.md", "section": "aihub"},
     {"out": "aihub/business/index.html", "source": "aihub/business.md", "section": "aihub"},
     {"out": "aihub/governance/index.html", "source": "aihub/governance.md", "section": "aihub"},
     {"out": "aihub/handoff/index.html", "source": "aihub/handoff.md", "section": "aihub"},
@@ -726,6 +727,7 @@ AI_PAGE_SET = frozenset((
     "aihub/architecture/benchmarks/index.html",
     "aihub/architecture/benchmark-30min/index.html",
     "aihub/architecture/benchmark/index.html",
+    "aihub/architecture/benchmark/sixarm/index.html",
     "ai/harness/index.html", "ai/model/index.html",
 ))
 

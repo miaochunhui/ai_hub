@@ -19,6 +19,8 @@ asof: 2026-12-18
 
 **DSH 实测（2026-12-18，run `baseline-64-20261218`，64 个去重任务 ×1 次）。** 64/64 episodes 全部执行；**63/64 通过（98.44%）**；makespan **1685.517s（约 28.09 分钟）**，在 1800s 硬上限内；total DSH 1585.414s；Q **4.995/5**；p50 **16.33s**，p95 **72.125s**，DHR(120s)=100%；0 超时、0 跳过、0 完整性违规。唯一失败 `migration-04` 经查为**隐藏测试缺陷**：`test_source_declares_new_names` 要求源码字面出现 `SERVICE_HOST`，但 prompt 只要求行为迁移；DSH 用动态 `f"SERVICE_{name}"` 实现并通过全部行为测试（可见 4/4、隐藏 8/9，quality 4.67）。已移除该白盒断言并重新校验 **64/64** 任务；定向重跑 `migration-04`（run `migration-04-fix-20261218`，1/1）通过质量门（Q 5.0，DSH 15.829s，makespan 17.189s）。原始完整 run 的 63/64 与质量门失败记录保留在 `runs/baseline-64-20261218/`；本轮未重新跑完整 64 任务。分类（原始 run）：bugfix、feature、algorithm、data-processing、config-migration、data-structures、cli-tool 各 8/8；migration 7/8。证据：3FS `runs/baseline-64-20261218/`、`runs/migration-04-fix-20261218/`、`baseline-64-report.md/.json`。
 
+**六臂并行测试。** 参考 harness.html 的六臂在相同 64 个任务上的并行实测结果见 [六臂并行测试（v1）](../benchmark/sixarm/index.html)（6 臂×64 任务，384 episodes，总墙钟 733.559s，380/384 通过）。
+
 **数据与代码分工。**
 
 - **数据在 3FS**：`/hf3fs-jd/data/tmp/aihub-benchmark-30min-v1/`（`manifest.json`、64 个任务 fixture/prompt/隐藏测试/reference、`validation-report.json`、`data-manifest.json`、pilot/样本运行结果）；SOTA 调研数据与来源快照在 `/hf3fs-jd/data/tmp/aihub-benchmark-research-20261218/sota-reports/`（含 SHA256SUMS）。GitLab 不存任务数据、prompt、隐藏测试或原始结果。
