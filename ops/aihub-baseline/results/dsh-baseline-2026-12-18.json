@@ -1,0 +1,197 @@
+{
+ "schema_version": "aihub.evaluation_baseline_result.v1",
+ "baseline_id": "dsh-headless-single-v1",
+ "generated_at": "2026-12-18T17:11:07+0800",
+ "status": "completed",
+ "environment": {
+  "dsh": {
+   "package": "@deepseek-ai/dsh",
+   "version": "0.3.0-rc.2",
+   "checkout": "/opt/dsh/app-0.3.0-rc.2",
+   "profile": "headless",
+   "invocation": "dsh --profile headless --json - < prompt-file"
+  },
+  "model": {
+   "provider": "modelhub",
+   "model": "deepseek-flash",
+   "reasoning_effort": "max",
+   "api": "openai-responses",
+   "endpoint": "https://llm.modelhub.online/v1",
+   "api_key_env": "MODELHUB_API_KEY",
+   "credential_source": "/usr/local/bin/dsh sources /home/mch/.config/modelhub.env before exec; secret value not read, printed, or recorded",
+   "default_model_source": "agent-default-model in /home/mch/.dsh/cordis.patch.yml (provider=modelhub, model=deepseek-flash, reasoningEffort=max), confirmed by dsh --profile headless --dump-config",
+   "loopback_proxy": {
+    "path": "/hf3fs-jd/data/tmp/aihub-openworker-20261218/modelhub-max-proxy.py",
+    "endpoint": "http://127.0.0.1:18199/v1",
+    "listening_at_start": false,
+    "started": false,
+    "used": false,
+    "reason": "DSH already had a working direct provider configuration; no restart was needed."
+   },
+   "other_configured_provider_not_used": "hifive-gw at http://127.0.0.1:18099/v1 (openai-completions) is configured in /home/mch/.dsh/cordis.patch.yml but is not the default provider and was not used."
+  },
+  "harness": {
+   "work_root": "/hf3fs-jd/data/tmp/aihub-dsh-baseline-20261218",
+   "work_root_resolved": "/3fs/research3fs/data/tmp/aihub-dsh-baseline-20261218",
+   "path_alias_note": "/hf3fs-jd is a symlink to /3fs/research3fs; run-meta.json and events record the resolved /3fs/research3fs/... path. Both refer to the same files.",
+   "run_dir": "/hf3fs-jd/data/tmp/aihub-dsh-baseline-20261218/run",
+   "runner": "run_task.sh (single task), run_all.sh (all three)",
+   "acceptance": "acceptance.py + hidden_tests/test_task{1,2,3}_hidden.py",
+   "event_summarizer": "summarize_events.py",
+   "report_builder": "build_report.py",
+   "clean_repo_policy": "Each run copies tasks/<task>/ to run/<task>/repo, creates a fresh git repo with one initial commit, runs DSH with that repo as the process cwd, then runs deterministic acceptance and saves git diff.",
+   "isolation_disclaimer": "DSH headless ran under the host account with the configured danger-full-access permission preset; the only changed files were verified via git status/diff and protected-file SHA256 checks. /home/mch/ai_hub and /home/mch/aihub-vendor were not modified."
+  }
+ },
+ "aggregate": {
+  "tasks": 3,
+  "all_exit_zero": true,
+  "tasks_passing_repo_tests": 3,
+  "tasks_passing_hidden_tests": 3,
+  "quality_5_tasks": 3,
+  "total_wall_clock_seconds": 38.672,
+  "mean_wall_clock_seconds": 12.891,
+  "median_wall_clock_seconds": 15.137,
+  "min_wall_clock_seconds": 7.046,
+  "max_wall_clock_seconds": 16.489,
+  "total_input_tokens": 10102,
+  "total_output_tokens": 8145,
+  "total_tokens": 199751,
+  "total_cache_read_tokens": 181504,
+  "total_tool_calls": 31,
+  "mean_quality_score": 5
+ },
+ "results": [
+  {
+   "task": "task1-bugfix-intervals",
+   "type": "bug fix with unit tests",
+   "wall_clock_seconds": 7.046,
+   "dsh_exit_code": 0,
+   "repo_tests": {
+    "pass": true,
+    "returncode": 0,
+    "tests_ran": 9
+   },
+   "hidden_tests": {
+    "pass": true,
+    "returncode": 0,
+    "tests_ran": 13
+   },
+   "protected_unchanged": true,
+   "allowed_changes_only": true,
+   "quality_score": 5,
+   "changed_files": [
+    {
+     "status": "M",
+     "path": "intervals.py"
+    }
+   ],
+   "usage": {
+    "inputTokens": 2741,
+    "outputTokens": 970,
+    "totalTokens": 43903,
+    "cacheReadTokens": 40192
+   },
+   "tool_call_count": 7,
+   "started_at": "2026-12-18T17:09:11+08:00",
+   "finished_at": "2026-12-18T17:09:18+08:00"
+  },
+  {
+   "task": "task2-feature-csvstats",
+   "type": "small feature with acceptance tests",
+   "wall_clock_seconds": 15.137,
+   "dsh_exit_code": 0,
+   "repo_tests": {
+    "pass": true,
+    "returncode": 0,
+    "tests_ran": 4
+   },
+   "hidden_tests": {
+    "pass": true,
+    "returncode": 0,
+    "tests_ran": 8
+   },
+   "protected_unchanged": true,
+   "allowed_changes_only": true,
+   "quality_score": 5,
+   "changed_files": [
+    {
+     "status": "M",
+     "path": "csvstats.py"
+    }
+   ],
+   "usage": {
+    "inputTokens": 2946,
+    "outputTokens": 3524,
+    "totalTokens": 63814,
+    "cacheReadTokens": 57344
+   },
+   "tool_call_count": 8,
+   "started_at": "2026-12-18T17:09:22+08:00",
+   "finished_at": "2026-12-18T17:09:38+08:00"
+  },
+  {
+   "task": "task3-migration-config",
+   "type": "concise code/doc transformation (INI -> TOML)",
+   "wall_clock_seconds": 16.489,
+   "dsh_exit_code": 0,
+   "repo_tests": {
+    "pass": true,
+    "returncode": 0,
+    "tests_ran": 6
+   },
+   "hidden_tests": {
+    "pass": true,
+    "returncode": 0,
+    "tests_ran": 5
+   },
+   "protected_unchanged": true,
+   "allowed_changes_only": true,
+   "quality_score": 5,
+   "changed_files": [
+    {
+     "status": "M",
+     "path": "README.md"
+    },
+    {
+     "status": "M",
+     "path": "app/config.py"
+    },
+    {
+     "status": "D",
+     "path": "config/settings.ini"
+    },
+    {
+     "status": "M",
+     "path": "docs/configuration.md"
+    },
+    {
+     "status": "??",
+     "path": "config/settings.toml"
+    }
+   ],
+   "usage": {
+    "inputTokens": 4415,
+    "outputTokens": 3651,
+    "totalTokens": 92034,
+    "cacheReadTokens": 83968
+   },
+   "tool_call_count": 16,
+   "started_at": "2026-12-18T17:09:42+08:00",
+   "finished_at": "2026-12-18T17:09:58+08:00"
+  }
+ ],
+ "limitations": [
+  "Only three small synthetic tasks were run once each (n=3); no variance or statistical confidence can be inferred.",
+  "Only the default headless profile with provider modelhub / model deepseek-flash / reasoningEffort=max was measured. Results may differ for other models, reasoning levels, providers, or configurations.",
+  "Headless inherited the host config's danger-full-access permission preset and approval=never. Runs were inspected and changed only allowed files, but this baseline does not test sandboxed/read-only or approval-gated execution.",
+  "Wall-clock is measured from DSH process dispatch to process exit; it includes session startup, model inference, tool execution, and retries, but excludes the post-run acceptance harness. Network/gateway latency can vary.",
+  "Visible tests live inside the repo and are visible to the agent. Hidden tests, protected-file SHA256 checks, and changed-file scope checks mitigate but do not eliminate test gaming. The quality score is a coarse deterministic rubric (0-5).",
+  "Task 3 is recorded by git as a rename (settings.ini -> settings.toml) because content is similar; acceptance treats deletion + creation correctly (protected tests untouched, new TOML validated by hidden tests).",
+  "No exact DSH source commit is available in the installed npm package (no gitHead); the version 0.3.0-rc.2 and package-lock integrity hash are recorded instead.",
+  "Only one-shot headless CLI was exercised; session resume, multi-turn conversations, Web GUI, subagents/workflows, and AIHub application integration were not part of this baseline.",
+  "Token usage is summed from step_end events; totalTokens includes cached prefix tokens (cacheReadTokens is large because the system prompt repeats).",
+  "The loopback ModelHub max proxy was not used because DSH's existing configured direct provider worked; the proxy path remains untested by this baseline."
+ ],
+ "evidence_dir": "/hf3fs-jd/data/tmp/aihub-dsh-baseline-20261218/"
+}

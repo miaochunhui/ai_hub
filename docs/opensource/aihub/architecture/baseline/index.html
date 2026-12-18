@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIHub 详细：参考架构与产品 · DSH 评测基线（首版） · 开源项目</title>
+<meta name="description" content="DSH 首版评测基线：3 个编码任务的墙钟时间与独立验收质量，含配置、证据与限制。">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2430;--ink2:#5b6472;--line:#dfe3e9;--accent:#1d4ed8;--code:#f2f4f7;--soft:#eef3ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,32px)}
+nav.topnav{max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,28px) clamp(16px,3vw,32px) 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.9rem}
+nav.topnav a{color:var(--accent);text-decoration:none;font-weight:700}
+nav.topnav .sep{color:var(--ink2)}
+nav.topnav span[aria-current]{color:var(--ink)}
+header.page,article.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.5vw,26px);margin:0 0 18px}
+header.page h1{margin:0 0 8px;font-size:clamp(1.5rem,3.2vw,2.05rem);line-height:1.25}
+.kicker{margin:0 0 8px;color:var(--ink2);font-size:.85rem;font-weight:700;letter-spacing:.02em}
+.sub{color:var(--ink2);margin:0;max-width:84ch}
+.ai-links{margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line);font-size:.9rem}
+.ai-links a{font-weight:700;text-decoration:none;margin-right:12px}
+.ai-links .current{font-weight:800;color:var(--ink)}
+h2{margin:1.5em 0 .5em;font-size:1.28rem;line-height:1.3;scroll-margin-top:12px}
+h3{margin:1.15em 0 .4em;font-size:1.08rem;scroll-margin-top:12px}
+h4{margin:1em 0 .35em;font-size:1rem}
+p,li{line-height:1.72;overflow-wrap:anywhere;word-break:normal}
+p{margin:.65em 0}
+ul,ol{margin:.45em 0;padding-left:1.4em}
+li{margin:.28em 0}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+code{background:var(--code);border-radius:4px;padding:1px 5px;word-break:break-word;font-size:.9em}
+pre{margin:.7em 0;padding:12px 14px;background:var(--code);border:1px solid var(--line);border-radius:8px;overflow-x:hidden;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.82rem;line-height:1.55}
+pre code{background:transparent;padding:0}
+blockquote{margin:.8em 0;padding:.6em 1em;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+blockquote p{margin:.3em 0}
+.table-wrap{overflow-x:auto;margin:.8em 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.86rem;min-width:680px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--code);font-weight:700;white-space:normal}
+tr:last-child td{border-bottom:0}
+td:last-child,th:last-child{border-right:0}
+td,th{overflow-wrap:anywhere}
+.toc{margin:14px 0 0;color:var(--ink2);font-size:.9rem}
+.toc summary{cursor:pointer;font-weight:700;color:var(--ink2)}
+.toc ol{margin:.5em 0 0;columns:2;column-gap:28px}
+@media(max-width:720px){.toc ol{columns:1}}
+footer.doc-updated{max-width:1080px;margin:0 auto;padding:14px clamp(16px,3vw,32px) 36px;border-top:1px solid var(--line);color:var(--ink2);font-size:.85rem}
+footer.doc-updated p{margin:0}
+
+@media print{
+@page{size:A4;margin:14mm}
+body{background:#fff;font-size:10.5pt;line-height:1.5}
+.wrap{max-width:none;padding:0}
+nav.topnav,.toc,.ai-links,footer.doc-updated{display:none}
+header.page,article.card{border:0;border-radius:0;padding:0;margin:0 0 8mm}
+header.page h1{font-size:18pt}
+.kicker{font-size:8pt}
+h2{font-size:13pt;margin:1em 0 .35em;break-after:avoid}
+h3{font-size:11.5pt;margin:.85em 0 .3em;break-after:avoid}
+p,li{line-height:1.5}
+pre,table,.table-wrap,blockquote{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="栏目路径">
+<a href="../../../index.html">开源项目</a><span class="sep">/</span><a href="../../../index.html#ai">AI</a><span class="sep">/</span><span aria-current="page">AIHub 详细：参考架构与产品 · DSH 评测基线（首版）</span>
+</nav>
+<main class="wrap">
+<header class="page">
+<p class="kicker">开源项目 · AI 板块 · 数据/调研截至 2026-12-18</p>
+<h1>AIHub 详细：参考架构与产品 · DSH 评测基线（首版）</h1>
+<p class="sub">DSH 单一固定配置在 3 个编码任务上的首版评测基线：墙钟时间、独立验收质量与限制。</p>
+<p class="ai-links">AI 板块：<span class="current">AIHub</span> · <a href="../../../ai/harness/index.html">harness</a> · <a href="../../../ai/model/index.html">model</a></p>
+<details class="toc" open><summary>本页目录</summary><ol><li><a href="#sec-1">DSH 评测基线（首版，2026-12-18）</a></li></ol></details>
+</header>
+<article class="card">
+<p><strong>所属总览。</strong> <a href="../../index.html">返回 AIHub 总览</a> · <a href="../index.html">参考架构与产品</a></p>
+<h2 id="sec-1">DSH 评测基线（首版，2026-12-18）</h2>
+<p><strong>定义。</strong> 评测基线（evaluation baseline / reference arm）是在冻结的单一 <code>model × harness × protocol × environment × constraints</code> 配置下，对固定任务集执行并以独立验收判定的质量与墙钟时间测量。它是后续模型、harness 与调度方案对照的参考臂，不构成“更快/更好”的结论；成本与合规不作为门控，token/费用仅作非门控观测。</p>
+<p><strong>配置。</strong> <code>@deepseek-ai/dsh</code> <strong>0.3.0-rc.2</strong>（profile <code>headless</code>，Node v24.23.0）；provider <code>modelhub</code>、model <code>deepseek-flash</code>、API <code>openai-responses</code>、<code>reasoningEffort=max</code>；每次在全新 git 工作区执行；命令 <code>dsh --profile headless --json - &lt; prompts/&lt;task&gt;.txt</code>。单任务墙钟从 DSH 进程派发到退出（不含事后验收），超时 600s；验收由仓库测试、独立隐藏测试、protected 文件 SHA256 校验与允许修改路径检查组成；质量分 0–5。</p>
+<p><strong>结果。</strong> 3/3 任务退出 0、仓库测试与隐藏测试全部通过、修改范围均在允许路径内、质量均为 5/5。</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">任务</th><th scope="col">类型</th><th scope="col">墙钟</th><th scope="col">仓库测试</th><th scope="col">隐藏测试</th><th scope="col">质量</th><th scope="col">修改</th></tr></thead><tbody><tr><td><code>task1-bugfix-intervals</code></td><td>带单元测试的 bug 修复</td><td>7.046s</td><td>9/9 PASS</td><td>13/13 PASS</td><td>5/5</td><td><code>intervals.py</code></td></tr><tr><td><code>task2-feature-csvstats</code></td><td>带验收测试的小功能</td><td>15.137s</td><td>4/4 PASS</td><td>8/8 PASS</td><td>5/5</td><td><code>csvstats.py</code></td></tr><tr><td><code>task3-migration-config</code></td><td>INI → TOML 迁移与文档更新</td><td>16.489s</td><td>6/6 PASS</td><td>5/5 PASS</td><td>5/5</td><td><code>app/config.py</code>、<code>docs/configuration.md</code>、<code>README.md</code>、配置迁移</td></tr></tbody></table></div>
+<p><strong>汇总。</strong> 总墙钟 <strong>38.672s</strong>，均值 <strong>12.891s</strong>，中位数 <strong>15.137s</strong>（最短 7.046s，最长 16.489s）；31 次工具调用；token 观测：input 10,102 / output 8,145 / total 199,751（cache-read 181,504），仅作非门控观测。</p>
+<p><strong>限制。</strong> n=3 的小型合成单次任务，仅测一个模型/配置（<code>modelhub/deepseek-flash</code>、<code>reasoningEffort=max</code>）；DSH 包未嵌入源码 commit，仅记录版本与 package-lock 完整性；headless 继承宿主机 <code>danger-full-access</code> preset，适用范围由 git diff/路径检查约束；可见测试对 agent 可见，隐藏测试与 protected 校验用于降低篡改风险；墙钟不含事后验收；未测 GUI、多轮交互、真实 AIHub 控制面集成与成本/合规维度。</p>
+<p><strong>复现与证据。</strong> 任务、prompt、隐藏测试与运行脚本在仓库 <code>ops/aihub-baseline/</code>；完整报告、逐任务 NDJSON 事件、验收结果、git diff 与 run-meta 在 <code>/hf3fs-jd/data/tmp/aihub-dsh-baseline-20261218/</code>（<code>dsh-baseline-report.md</code> / <code>.json</code>）。</p>
+</article>
+</main>
+<footer class="doc-updated">
+  <p>最后修改：2026-12-18 17:13:05 +08:00</p>
+</footer>
+</body>
+</html>

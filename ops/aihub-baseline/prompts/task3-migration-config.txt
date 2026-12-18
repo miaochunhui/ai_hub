@@ -1,0 +1,9 @@
+Migrate the demo application configuration from INI to TOML.
+
+Required changes:
+1. Replace config/settings.ini with config/settings.toml containing the same sections and values, using real TOML types (strings quoted, port/pool_size integers, debug boolean). Remove the old INI file.
+2. Update app/config.py to load config/settings.toml using Python's standard-library tomllib. Keep CONFIG_PATH pointing at the new file and load_settings(path=None) accepting an optional path. Keep the returned dict shape and typed values the same. Do not use configparser.
+3. Update README.md and docs/configuration.md to reference config/settings.toml and TOML syntax instead of settings.ini/configparser.
+4. Do not edit files under tests/. Keep the change minimal.
+5. Do not use subagents or workflows.
+6. Make `python3 -m unittest discover -s tests -v` pass and report the result.

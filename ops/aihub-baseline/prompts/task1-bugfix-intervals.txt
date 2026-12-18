@@ -1,0 +1,11 @@
+You are working in a small Python repository in the current directory.
+
+Bug: merge_intervals in intervals.py returns wrong results when the input intervals are not sorted. Fix the bug while preserving the documented behavior in README.md and the docstrings:
+- merge_intervals accepts any iterable of (start, end) integer pairs, merges overlapping or adjacent (touching) closed intervals, returns a list of (start, end) tuples sorted by start, allows degenerate intervals (start == end), raises ValueError when a pair has start > end, and must not mutate the input.
+- total_length returns the number of integers covered by the merged intervals, endpoints inclusive.
+
+Constraints:
+- Edit only intervals.py. Do not edit tests/ or any other file. Do not add dependencies.
+- Do not use subagents or workflows.
+- Run `python3 -m unittest discover -s tests -v` and make all tests pass.
+- Finish with a one-paragraph summary of the change and the test result.
