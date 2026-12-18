@@ -13,9 +13,7 @@ asof: 2026-12-18
 
 ## 本页导航
 
-- [DSH 评测基线（首版）](./baseline/index.html)：DSH headless 单一配置在 3 个编码任务上的墙钟/质量基线（2026-12-18）。
-- [SOTA Benchmark 与质量标准（v1）](./benchmarks/index.html)：SOTA benchmark 调研与 harness-of-harnesses 判据（质量硬门 + 质量非劣 + 最短交付 T*，2026-12-18）。
-- [30 分钟快速基准（v1）](./benchmark-30min/index.html)：8 任务×8 重复=64 episodes，30 分钟硬上限；pilot 8/8、约 2.46 分钟/重复。
+- [Benchmark：SOTA 基准、质量标准与基线](./benchmark/index.html)：SOTA benchmark 调研与质量标准、30 分钟快速基准、DSH 首版基线的统一入口。
 - [第 01 部分：4 参考技术架构](./part-01/index.html)
 - [第 02 部分：4.1 控制面与数据面（续）](./part-02/index.html)
 - [第 03 部分：表 4：参考技术架构分层（口径：目标架构，2026-12-04 设计基线，2026-12-05 补充契约落点；产品能力按表 8 版本交付；新增契约为设计稿（N），协议细节见表 6）（续）](./part-03/index.html)

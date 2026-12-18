@@ -13,11 +13,11 @@ asof: 2026-12-18
 
 **子页导航（每页 ≤2 页 A4，细节从这里展开）。**
 
-- [战略与市场](./strategy/index.html)：执行摘要、定义与边界、市场窗口、四类客群（第 1–3、6 章；表 1–3、13–14）。
-- [竞品分析](./competitive/index.html)：竞争分层、四个控制面产品、差异化与护城河、OpenWorker 实测（第 7、18 章；表 15–17、38）。
-- [参考架构与产品](./architecture/index.html)：参考架构、§4.8 资源禀赋感知调度、产品矩阵、版本与质量门（第 4–5 章；表 4–12）；含 [SOTA Benchmark 与质量标准](./architecture/benchmarks/index.html)、[30 分钟快速基准](./architecture/benchmark-30min/index.html) 与 [DSH 评测基线（首版）](./architecture/baseline/index.html)。
-- [商业、运营与财务](./business/index.html)：商业模式、定价与单位经济、GTM、运营、团队、财务情景与风险退出（第 8–9、12–15 章；表 18–20、24–33）。
-- [开源、许可与背景资料](./governance/index.html)：开源与许可、方法、来源与术语；合规/安全/供应链/数据主权仅作背景附录保留（第 10–11、16 章；表 21–23、34–36）。
-- [交接与继续开发](./handoff/index.html)：代码入口、数据位置、已完成/未完成事项与下一步（第 17 章；表 37）。
+- [战略与市场](./strategy/index.html)：定位、市场窗口与四类客群。
+- [竞品分析](./competitive/index.html)：竞品格局、控制面产品与 OpenWorker 实测。
+- [参考架构与产品](./architecture/index.html)：架构、资源调度、产品矩阵与质量门；含 [Benchmark](./architecture/benchmark/index.html) 入口。
+- [商业、运营与财务](./business/index.html)：商业模式、定价、GTM、财务与风险。
+- [开源、许可与背景资料](./governance/index.html)：开源许可、合规背景与来源术语。
+- [交接与继续开发](./handoff/index.html)：代码入口、数据位置与下一步。
 
 **口径与边界。** 市场、客户、价格、财务、融资与里程碑数字均为规划假设或情景推演，不是合同、收入指引或投资建议；许可、合规、认证与出口资料仅作为背景研究保留，不构成法律意见，也不作为 AIHub 的价值约束或核心卖点。除明确标注的模块级验证与 P1 最小控制面离线测试外，AIHub 产品、完整多级调度、真实模型端到端、生产 HA/多节点与交付时延基准尚未实现或未验证。OpenWorker 实测为单机、本地 CLI 与 `deepseek-flash` 模型代理的工程验证，不是安全审计、性能 benchmark 或真实 vendor 账号/模型验证。
