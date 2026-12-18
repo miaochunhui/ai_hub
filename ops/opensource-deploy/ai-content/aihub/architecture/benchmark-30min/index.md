@@ -17,7 +17,7 @@ asof: 2026-12-18
 
 **任务集。** 8 类各 8 个任务：bugfix、feature、migration、algorithm、data-processing、config-migration、data-structures、cli-tool。保留 8 个基础任务，新增 56 个任务；全部任务均为确定性 Python 小任务（无网络/第三方依赖），参考解验证 **64/64**：参考解可见+隐藏测试通过，原始 fixture 可见/隐藏测试按预期失败，protected 未改，改动均在 allowed_paths 内。
 
-**DSH 实测（2026-12-18，run `baseline-64-20261218`，64 个去重任务 ×1 次）。** 64/64 episodes 全部执行；**63/64 通过（98.44%）**；makespan **1685.517s（约 28.09 分钟）**，在 1800s 硬上限内；total DSH 1585.414s；Q **4.995/5**；p50 **16.33s**，p95 **72.125s**，DHR(120s)=100%；0 超时、0 跳过、0 完整性违规。**质量门未通过**：唯一失败为 `migration-04`（可见 4/4 通过，隐藏 8/9 失败；隐藏测试 `test_source_declares_new_names` 要求源码字面出现 `SERVICE_HOST`，DSH 用动态 `f"SERVICE_{name}"` 实现、功能行为通过但字符串断言失败；quality 4.67），按质量优先策略其速度指标仅作诊断，不能作为质量通过声明。分类：bugfix、feature、algorithm、data-processing、config-migration、data-structures、cli-tool 各 8/8；migration 7/8。完整证据见 3FS `runs/baseline-64-20261218/` 与 `baseline-64-report.md/.json`。
+**DSH 实测（2026-12-18，run `baseline-64-20261218`，64 个去重任务 ×1 次）。** 64/64 episodes 全部执行；**63/64 通过（98.44%）**；makespan **1685.517s（约 28.09 分钟）**，在 1800s 硬上限内；total DSH 1585.414s；Q **4.995/5**；p50 **16.33s**，p95 **72.125s**，DHR(120s)=100%；0 超时、0 跳过、0 完整性违规。唯一失败 `migration-04` 经查为**隐藏测试缺陷**：`test_source_declares_new_names` 要求源码字面出现 `SERVICE_HOST`，但 prompt 只要求行为迁移；DSH 用动态 `f"SERVICE_{name}"` 实现并通过全部行为测试（可见 4/4、隐藏 8/9，quality 4.67）。已移除该白盒断言并重新校验 **64/64** 任务；定向重跑 `migration-04`（run `migration-04-fix-20261218`，1/1）通过质量门（Q 5.0，DSH 15.829s，makespan 17.189s）。原始完整 run 的 63/64 与质量门失败记录保留在 `runs/baseline-64-20261218/`；本轮未重新跑完整 64 任务。分类（原始 run）：bugfix、feature、algorithm、data-processing、config-migration、data-structures、cli-tool 各 8/8；migration 7/8。证据：3FS `runs/baseline-64-20261218/`、`runs/migration-04-fix-20261218/`、`baseline-64-report.md/.json`。
 
 **数据与代码分工。**
 

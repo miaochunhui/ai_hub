@@ -84,7 +84,7 @@ pre,table,.table-wrap,blockquote{break-inside:avoid}
 <ul>
 <li><a href="../benchmarks/index.html">SOTA Benchmark 与质量标准（v1）</a>：SOTA agent benchmark 地图与 harness-of-harnesses 判据——质量硬门 + 配对质量非劣 + 最短交付 T\*；含证据等级 E0–E5。
 </li>
-<li><a href="../benchmark-30min/index.html">30 分钟快速基准（aihub-fast-30min-v1）</a>：8 类 × 8 个去重任务 = 64 个任务、每任务 1 次 = 64 episodes，单 episode 120s、全局 1800s 硬上限；DSH headless/deepseek-flash 基线：实测 64/64 执行、63/64 通过（98.44%）、makespan 1685.517s（28.09 分钟）、质量门因 migration-04 隐藏测试失败；参考解验证 64/64 通过。
+<li><a href="../benchmark-30min/index.html">30 分钟快速基准（aihub-fast-30min-v1）</a>：8 类 × 8 个去重任务 = 64 个任务、每任务 1 次 = 64 episodes，单 episode 120s、全局 1800s 硬上限；DSH headless/deepseek-flash 基线：原始完整 run 64/64 执行、63/64 通过（98.44%）、makespan 1685.517s（28.09 分钟）；唯一失败 migration-04 经查为隐藏测试字面 token 断言过严（已移除并重校验 64/64，定向重跑 migration-04 通过、Q 5.0）；原始 run 质量门记录保留为失败；参考解验证 64/64 通过。
 </li>
 <li><a href="../baseline/index.html">DSH 评测基线（首版）</a>：3 个编码任务的 E1 参考臂（总墙钟 38.672s，3/3 通过；不构成“最快/更好”结论）。
 </li></ul>
@@ -92,7 +92,7 @@ pre,table,.table-wrap,blockquote{break-inside:avoid}
 </article>
 </main>
 <footer class="doc-updated">
-  <p>最后修改：2026-12-18 20:10:26 +08:00</p>
+  <p>最后修改：2026-12-18 20:27:20 +08:00</p>
 </footer>
 </body>
 </html>

@@ -84,7 +84,7 @@ pre,table,.table-wrap,blockquote{break-inside:avoid}
 <p><strong>为什么是 64 个任务而不是 8 个任务重复 8 次。</strong> 重复同一批 8 个任务只增加同一任务的方差/pass^k 样本，不增加任务覆盖；对本基准“判断组合能否最快、最好完成任务”，任务多样性与覆盖优先。因此用 <strong>8 类×8 个去重任务、每任务 1 次</strong>：样本量从 8 个任务扩到 64 个任务。重复试验（pass^k、置信区间）应放到独立的更长统计评测轨道，而不是用重复替代 8 倍任务量。</p>
 <p><strong>质量优先门。</strong> 每个 episode 使用全新 git 工作区，执行后由独立 verifier 检查：可见测试、隐藏测试、protected 路径 SHA256 未变、只有 allowed_paths 被修改、<code>verdict=pass</code>、<code>quality_score=5.0</code>、无超时且 DSH exit 0。只有全部 64 个计划 episode 均通过质量门，速度指标才可比；成本与合规不设门。记录 Q、pass rate（每任务 1 次，不计算同任务 pass^k）、p50/p95、DHR(120s)、makespan，全部失败/超时/跳过计入分母。</p>
 <p><strong>任务集。</strong> 8 类各 8 个任务：bugfix、feature、migration、algorithm、data-processing、config-migration、data-structures、cli-tool。保留 8 个基础任务，新增 56 个任务；全部任务均为确定性 Python 小任务（无网络/第三方依赖），参考解验证 <strong>64/64</strong>：参考解可见+隐藏测试通过，原始 fixture 可见/隐藏测试按预期失败，protected 未改，改动均在 allowed_paths 内。</p>
-<p>**DSH 实测（2026-12-18，run <code>baseline-64-20261218</code>，64 个去重任务 ×1 次）。<strong> 64/64 episodes 全部执行；</strong>63/64 通过（98.44%）<strong>；makespan </strong>1685.517s（约 28.09 分钟）<strong>，在 1800s 硬上限内；total DSH 1585.414s；Q </strong>4.995/5<strong>；p50 </strong>16.33s<strong>，p95 </strong>72.125s<strong>，DHR(120s)=100%；0 超时、0 跳过、0 完整性违规。</strong>质量门未通过**：唯一失败为 <code>migration-04</code>（可见 4/4 通过，隐藏 8/9 失败；隐藏测试 <code>test_source_declares_new_names</code> 要求源码字面出现 <code>SERVICE_HOST</code>，DSH 用动态 <code>f&quot;SERVICE_{name}&quot;</code> 实现、功能行为通过但字符串断言失败；quality 4.67），按质量优先策略其速度指标仅作诊断，不能作为质量通过声明。分类：bugfix、feature、algorithm、data-processing、config-migration、data-structures、cli-tool 各 8/8；migration 7/8。完整证据见 3FS <code>runs/baseline-64-20261218/</code> 与 <code>baseline-64-report.md/.json</code>。</p>
+<p>**DSH 实测（2026-12-18，run <code>baseline-64-20261218</code>，64 个去重任务 ×1 次）。<strong> 64/64 episodes 全部执行；</strong>63/64 通过（98.44%）<strong>；makespan </strong>1685.517s（约 28.09 分钟）<strong>，在 1800s 硬上限内；total DSH 1585.414s；Q </strong>4.995/5<strong>；p50 </strong>16.33s<strong>，p95 </strong>72.125s**，DHR(120s)=100%；0 超时、0 跳过、0 完整性违规。唯一失败 <code>migration-04</code> 经查为<strong>隐藏测试缺陷</strong>：<code>test_source_declares_new_names</code> 要求源码字面出现 <code>SERVICE_HOST</code>，但 prompt 只要求行为迁移；DSH 用动态 <code>f&quot;SERVICE_{name}&quot;</code> 实现并通过全部行为测试（可见 4/4、隐藏 8/9，quality 4.67）。已移除该白盒断言并重新校验 <strong>64/64</strong> 任务；定向重跑 <code>migration-04</code>（run <code>migration-04-fix-20261218</code>，1/1）通过质量门（Q 5.0，DSH 15.829s，makespan 17.189s）。原始完整 run 的 63/64 与质量门失败记录保留在 <code>runs/baseline-64-20261218/</code>；本轮未重新跑完整 64 任务。分类（原始 run）：bugfix、feature、algorithm、data-processing、config-migration、data-structures、cli-tool 各 8/8；migration 7/8。证据：3FS <code>runs/baseline-64-20261218/</code>、<code>runs/migration-04-fix-20261218/</code>、<code>baseline-64-report.md/.json</code>。</p>
 <p><strong>数据与代码分工。</strong></p>
 <ul>
 <li><strong>数据在 3FS</strong>：<code>/hf3fs-jd/data/tmp/aihub-benchmark-30min-v1/</code>（<code>manifest.json</code>、64 个任务 fixture/prompt/隐藏测试/reference、<code>validation-report.json</code>、<code>data-manifest.json</code>、pilot/样本运行结果）；SOTA 调研数据与来源快照在 <code>/hf3fs-jd/data/tmp/aihub-benchmark-research-20261218/sota-reports/</code>（含 SHA256SUMS）。GitLab 不存任务数据、prompt、隐藏测试或原始结果。
@@ -96,7 +96,7 @@ pre,table,.table-wrap,blockquote{break-inside:avoid}
 </article>
 </main>
 <footer class="doc-updated">
-  <p>最后修改：2026-12-18 20:10:26 +08:00</p>
+  <p>最后修改：2026-12-18 20:27:20 +08:00</p>
 </footer>
 </body>
 </html>
