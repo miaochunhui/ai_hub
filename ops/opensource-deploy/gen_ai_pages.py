@@ -38,6 +38,7 @@ TABLE_SEP_RE = re.compile(r"^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$")
 PAGES = (
     {"out": "aihub/index.html", "source": "aihub.md", "section": "aihub"},
     {"out": "aihub/strategy/index.html", "source": "aihub/strategy.md", "section": "aihub"},
+    {"out": "aihub/competitive/index.html", "source": "aihub/competitive.md", "section": "aihub"},
     {"out": "aihub/architecture/index.html", "source": "aihub/architecture.md", "section": "aihub"},
     {"out": "aihub/business/index.html", "source": "aihub/business.md", "section": "aihub"},
     {"out": "aihub/governance/index.html", "source": "aihub/governance.md", "section": "aihub"},
@@ -499,7 +500,7 @@ def render_page(page, ts, content_dir=None):
 
 
 AI_PAGE_SET = frozenset((
-    "aihub/index.html", "aihub/strategy/index.html", "aihub/architecture/index.html",
+    "aihub/index.html", "aihub/strategy/index.html", "aihub/competitive/index.html", "aihub/architecture/index.html",
     "aihub/business/index.html", "aihub/governance/index.html", "aihub/handoff/index.html",
     "ai/harness/index.html", "ai/model/index.html",
 ))

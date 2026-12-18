@@ -20,6 +20,7 @@ asof: 2026-12-18
 | 3FS 验证数据（P0 模块与 adapter） | `/hf3fs-jd/data/tmp/aihub-module-tests-20261216/` | 模块验证证据、venv、日志、镜像 tar 与 Temporal CLI/SDK venv；新机器只读写 3FS，不复制到本机代码目录。 |
 | 3FS 验证数据（P1 控制面） | `/hf3fs-jd/data/tmp/aihub-p1-20261217/` | P1 首轮证据 `P1_EVIDENCE.md`、`p1-results.json`、`p1-logs/`；最终复核 `P1_FINAL3_EVIDENCE.md`、`p1-final3-results.json`、`p1-final3-logs/`（前一轮 `P1_FINAL2_EVIDENCE.md` 等保留）；执行引擎预检 `preflight-engine.md`、`temporal-smoke/`、`engine-e2e/`。 |
 | 3FS 调研数据 | `/hf3fs-jd/data/tmp/aihub-sota-20261216/` | SOTA 调研、模块清单、集成方案和原始检索数据。 |
+| 3FS 实测数据（OpenWorker 竞品） | `/hf3fs-jd/data/tmp/aihub-openworker-20261218/` | 2026-12-18 OpenWorker 下载与实测：源码 tarball、`OPENWORKER_TEST_SUMMARY.md`、Agent Teams/Claude Code+Codex/Harness SDK/Skill 报告、本地 CLI 安装与日志；结论与边界见[竞品分析](../competitive/index.html)第 18 章与表 38。 |
 | 交接指针 | `ai_hub/HANDOFF.md`、`aihub-vendor/HANDOFF.md` | 前者是公开入口；后者是包含原机细节、测试报告与继续顺序的完整交接。 |
 
 ```bash
