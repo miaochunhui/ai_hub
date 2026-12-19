@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AIHub 详细：参考架构与产品 · Benchmark · 开源项目</title>
-<meta name="description" content="AIHub Benchmark 入口：4 档 DSH 运行时间基准 3m/10m/30m/100m（L0–L3），SOTA 标准、30 分钟基准、六臂并行测试、hard 任务包与交叉验证。">
+<meta name="description" content="AIHub Benchmark：3m/10m/30m/100m 四档简介、SOTA 测试结果、复现命令。">
 <style>
 :root{--bg:#f6f7f9;--card:#fff;--ink:#1f2430;--ink2:#5b6472;--line:#dfe3e9;--accent:#1d4ed8;--code:#f2f4f7;--soft:#eef3ff}
 *{box-sizing:border-box}
@@ -73,34 +73,32 @@ pre,table,.table-wrap,blockquote{break-inside:avoid}
 <header class="page">
 <p class="kicker">开源项目 · AI 板块 · 数据/调研截至 2026-12-19</p>
 <h1>AIHub 详细：参考架构与产品 · Benchmark</h1>
-<p class="sub">4 档按 DSH 运行时间分级（3m / 10m / 30m / 100m）与 SOTA 标准、快速基准、六臂并行测试、DSH 评测基线的统一入口。</p>
+<p class="sub">四档按 DSH 运行时间分级：3m / 10m / 30m / 100m。当前 SOTA 实测结果与复现方式如下。</p>
 <p class="ai-links">AI 板块：<span class="current">AIHub</span> · <a href="../../../ai/harness/index.html">harness</a> · <a href="../../../ai/model/index.html">model</a></p>
-<details class="toc" open><summary>本页目录</summary><ol><li><a href="#sec-1">Benchmark</a></li><li><a href="#sec-2">分级与短名</a></li></ol></details>
+<details class="toc" open><summary>本页目录</summary><ol><li><a href="#sec-1">分级</a></li><li><a href="#sec-2">SOTA 测试结果（当前实测）</a></li><li><a href="#sec-3">如何复现</a></li></ol></details>
 </header>
 <article class="card">
-<p><strong>所属总览。</strong> <a href="../../index.html">返回 AIHub 总览</a> · <a href="../index.html">参考架构与产品</a></p>
-<h2 id="sec-1">Benchmark</h2>
-<h2 id="sec-2">分级与短名</h2>
-<p>族名 <code>aihub-bench</code>。4 档按 <strong>DSH 单臂顺序运行时间</strong> 命名：<code>3m</code> / <code>10m</code> / <code>30m</code> / <code>100m</code>（<code>L0–L3</code> 与 <code>smoke</code>/<code>quick</code>/<code>fast</code>/<code>deep</code> 为别名；旧 <code>hard</code> 24 题任务包已并入 <code>100m</code>）。注册表 <code>ops/aihub-benchmark/tiers.json</code>，用 <code>--list-tiers</code> 查看。</p>
-<div class="table-wrap"><table><thead><tr><th scope="col">短名</th><th scope="col">目标 DSH 时间</th><th scope="col">规模与协议</th><th scope="col">实测/估算</th><th scope="col">用法</th></tr></thead><tbody><tr><td><code>3m</code></td><td>3 分钟</td><td>8 个基础任务（每类 1 个）×1；120s/episode、180s 上限</td><td>DSH 实测 makespan <strong>149.469s（2.49 分钟）</strong></td><td><code>--tier 3m</code>（别名 <code>smoke</code>）</td></tr><tr><td><code>10m</code></td><td>10 分钟</td><td>24 个 fast 子集任务（8 类×3）×1；120s/episode、600s 上限</td><td>按历史 DSH 单题耗时合计 540s + 开销估算 <strong>≈578s（9.63 分钟）</strong></td><td><code>--tier 10m</code>（别名 <code>quick</code>）</td></tr><tr><td><code>30m</code></td><td>30 分钟</td><td>64 个 fast 任务（8 类×8）×1；120s/episode、1800s 上限</td><td>DSH 实测 makespan <strong>1685.517s（28.09 分钟）</strong></td><td><code>--tier 30m</code>（别名 <code>fast</code>/<code>standard</code>）</td></tr><tr><td><code>100m</code></td><td>100 分钟</td><td>88 个任务 = fast 64 + hard 24；1800s/episode、6000s 上限</td><td>分量实测合计 5651.8s（94.2 分钟），估算 makespan ≈95–99 分钟；<strong>未端到端实跑</strong></td><td><code>--tier 100m</code>（别名 <code>deep</code>）</td></tr></tbody></table></div>
-<p>数据根：<code>3m</code>/<code>10m</code>/<code>30m</code> 复用 <code>/hf3fs-jd/data/tmp/aihub-benchmark-30min-v1/</code>；<code>100m</code> 使用 <code>/hf3fs-jd/data/tmp/aihub-benchmark-100m-v1/</code>（由 fast 64 + hard 24 复制组成，参考解 88/88 校验通过）。<code>3m</code> 已在 DSH 实测 8/8、Q 5.0、149.469s；<code>30m</code> 为既有 DSH 28.09 分钟基线；<code>10m</code> 与 <code>100m</code> 时间来自实测分量校准/估算，尚未做完整单臂端到端 DSH 运行。原 L2 hard 24 题的 k=2 DSH 基线（44/48、91.67%）保留在 <a href="./hard/index.html">L2 Hard 与 DSH 实测</a>，该 24 题任务包现作为 <code>100m</code> 档组成部分。</p>
-<p>本页是 AIHub 评测基准的统一入口，详细内容按下列子页展开。调研/任务/原始结果数据存放在 3FS；runner、verifier 与标准文档代码在 GitLab（<code>ops/aihub-benchmark/</code>、<code>ops/aihub-baseline/</code>、<code>ops/aihub-benchmarks/</code>）。</p>
-<ul>
-<li><a href="../benchmarks/index.html">SOTA Benchmark 与质量标准（v1）</a>：SOTA agent benchmark 地图与 harness-of-harnesses 判据——质量硬门 + 配对质量非劣 + 最短交付 T\*；含证据等级 E0–E5。
-</li>
-<li><a href="../benchmark-30min/index.html">30 分钟快速基准（aihub-fast-30min-v1）</a>：8 类 × 8 个去重任务 = 64 个任务、每任务 1 次 = 64 episodes，单 episode 120s、全局 1800s 硬上限；DSH headless/deepseek-flash 基线：原始完整 run 64/64 执行、63/64 通过（98.44%）、makespan 1685.517s（28.09 分钟）；唯一失败 migration-04 经查为隐藏测试字面 token 断言过严（已移除并重校验 64/64，定向重跑 migration-04 通过、Q 5.0）；原始 run 质量门记录保留为失败；参考解验证 64/64 通过。
-</li>
-<li><a href="./sixarm/index.html">六臂并行测试（aihub-fast-30min-v1）</a>：pi、opencode、claude-code、dsh、codex、antigravity 并发跑 64 个去重任务；384 episodes，总墙钟 733.559s（12.23 分钟），380/384 通过。
-</li>
-<li><a href="./sixarm/crossvalidation/index.html">六臂交叉验证（AIHub vs harness.html v032）</a>：原始 JSON 核验与排序差异解释——任务集/协议/超时/版本/测量伪影；不作跨基准排名。
-</li>
-<li><a href="../baseline/index.html">DSH 评测基线（首版）</a>：3 个编码任务的 E1 参考臂（总墙钟 38.672s，3/3 通过；不构成“最快/更好”结论）。
-</li></ul>
-<p><strong>当前状态。</strong> 现有证据仍是快速参考臂（E1）；要声明“质量优先的最短交付”，需按质量标准补齐 E2–E4：固定公开 benchmark 锚点、≥2 harness 经 AIHub 控制面真实 provider 配对、独立 verifier 执行与配对交付时延试验。</p>
+<h2 id="sec-1">分级</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">档位</th><th scope="col">级别</th><th scope="col">大致内容</th><th scope="col">DSH 时间</th></tr></thead><tbody><tr><td><code>3m</code></td><td>L0</td><td>8 个基础任务（每类 1 个）×1；快速验证接入与管线</td><td>实测 2.49 分钟（149.469s）</td></tr><tr><td><code>10m</code></td><td>L1</td><td>24 个 fast 子集任务（8 类×3）×1；快速检查</td><td>校准约 9.6 分钟（未端到端实跑）</td></tr><tr><td><code>30m</code></td><td>L2</td><td>64 个 fast 任务（8 类×8）×1；标准回归</td><td>实测 28.09 分钟（1685.517s）</td></tr><tr><td><code>100m</code></td><td>L3</td><td>88 个任务 = fast 64 + hard 24，×1；长时综合</td><td>按分量估算约 95–99 分钟（未端到端实跑）</td></tr></tbody></table></div>
+<h2 id="sec-2">SOTA 测试结果（当前实测）</h2>
+<p>模型均为 <code>modelhub/deepseek-flash</code>、reasoning effort <code>max</code>。</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">档位/范围</th><th scope="col">系统与协议</th><th scope="col">结果</th><th scope="col">用时</th></tr></thead><tbody><tr><td><code>3m</code></td><td>DSH，单臂，8 题×1</td><td><strong>8/8 通过（100%）</strong>，Q 5.0</td><td>149.469s</td></tr><tr><td><code>10m</code></td><td>—</td><td>尚未端到端测试</td><td>—</td></tr><tr><td><code>30m</code></td><td>DSH，单臂，64 题×1</td><td><strong>63/64 通过（98.44%）</strong></td><td>1685.517s（28.09 分钟）</td></tr><tr><td><code>30m</code></td><td>六臂并行：pi / opencode / claude-code / dsh / codex / antigravity</td><td><strong>380/384 通过（98.96%）</strong>；pi、antigravity 64/64，其余四臂 63/64</td><td>733.559s（24 并发）</td></tr><tr><td><code>100m</code>（hard 24 题部分）</td><td>DSH，24 题×k=2</td><td><strong>44/48 通过（91.67%）</strong>；quality 均值 4.76</td><td>1182.022s（8 并发）</td></tr></tbody></table></div>
+<p><code>3m</code>、<code>30m</code> 为已完成的单臂实测；<code>30m</code> 六臂并行与 <code>100m</code> 的 hard 分量结果来自历史运行；<code>10m</code> 和 <code>100m</code> 完整档尚无端到端 SOTA 运行。</p>
+<h2 id="sec-3">如何复现</h2>
+<p>代码在 GitLab <code>ops/aihub-benchmark/</code>，任务与结果数据在 3FS，档位配置见 <code>ops/aihub-benchmark/tiers.json</code>。</p>
+<pre><code class="language-bash"># 查看四档与别名
+python3 ops/aihub-benchmark/run_benchmark.py --list-tiers
+
+# 单臂 DSH 复现（以 30m 为例，换 --tier 可选 3m/10m/30m/100m）
+python3 ops/aihub-benchmark/run_benchmark.py --tier 30m --run-id my-30m
+
+# 六臂并行复现（以 30m 为例）
+python3 ops/aihub-benchmark/run_sixarm.py --tier 30m --run-id my-sixarm</code></pre>
+<p>DSH 使用 <code>--profile headless</code>；每轮结果写入数据根 <code>runs/&lt;run-id&gt;/summary.json</code> 与 <code>results.jsonl</code>。<code>30m</code> 数据根为 <code>/hf3fs-jd/data/tmp/aihub-benchmark-30min-v1/</code>，<code>100m</code> 为 <code>/hf3fs-jd/data/tmp/aihub-benchmark-100m-v1/</code>。</p>
 </article>
 </main>
 <footer class="doc-updated">
-  <p>最后修改：2026-12-19 11:43:27 +08:00</p>
+  <p>最后修改：2026-12-19 12:09:24 +08:00</p>
 </footer>
 </body>
 </html>
