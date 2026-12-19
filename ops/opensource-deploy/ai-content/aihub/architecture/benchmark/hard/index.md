@@ -5,6 +5,8 @@ description: L2 hard 基准：24 个多文件/多步任务，DSH deepseek-flash 
 asof: 2026-12-19
 ---
 
+**说明（2026-12-19）。** 四档运行时基准已设为 `3m` / `10m` / `30m` / `100m`；本页 24 个 hard 任务包已并入 `100m` 档（与 64 个 fast 任务组成 88 题，k=1，估算约 95–99 分钟）。本页保留其历史 DSH k=2 基线（44/48、91.67%）；新命令请用 `--tier 100m`，旧 `--tier hard` 不再作为顶层 tier。
+
 **所属总览。** [返回 AIHub 总览](../../../index.html) · [参考架构与产品](../../index.html) · [Benchmark](../index.html)
 
 ## L2 Hard 基准与 DSH 实测（aihub-hard-v1）
@@ -34,6 +36,6 @@ asof: 2026-12-19
 
 **无效尝试。** 早期 run `dsh-hard-baseline-k2-20261219` 因 `run_sixarm.py` 的临时 HOME 未含 repeat、并发 k=2 重复共享 DSH_HOME 出现 MISSING_CREDENTIAL/ENOENT，已判定无效；已在 GitLab `run_sixarm.py` 修复 HOME 路径包含 repeat。`dsh-hard-baseline-k2-20261219-rerun` 中断仅 3 episodes。仅 `...-final` 有效。
 
-**数据与代码。** 运行产物：3FS `/hf3fs-jd/data/tmp/aihub-benchmark-hard-v1/runs/dsh-hard-baseline-k2-20261219-final/`；报告 `hard-baseline-k2-report.md/.json`；代码 GitLab `ops/aihub-benchmark/`；`python3 ops/aihub-benchmark/run_sixarm.py --arms dsh --tier hard --workers-per-arm 8`；`run_benchmark.py --tier hard`（顺序 k=2）。
+**数据与代码。** 运行产物：3FS `/hf3fs-jd/data/tmp/aihub-benchmark-hard-v1/runs/dsh-hard-baseline-k2-20261219-final/`；报告 `hard-baseline-k2-report.md/.json`；代码 GitLab `ops/aihub-benchmark/`；历史 hard 任务包运行命令：`--data-dir /hf3fs-jd/data/tmp/aihub-benchmark-hard-v1`；新四档见 [Benchmark 入口](../index.html)。
 
 **边界。** 单一模型/配置；8 并行 worker；k=2；24 任务；无置信区间/排名；质量门失败时速度仅诊断；成本/合规不设门；校准目标未达需加深。

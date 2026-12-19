@@ -1,8 +1,8 @@
 ---
 title: AIHub 详细：参考架构与产品 · Benchmark
-lead: 分级基准（smoke / fast / hard / sota）与 SOTA 标准、30 分钟快速基准、六臂并行测试、DSH 评测基线的统一入口。
-description: AIHub Benchmark 入口：短名分级 smoke/fast/hard/sota（L0–L3）、SOTA 调研与标准、30 分钟基准、六臂并行测试与交叉验证。
-asof: 2026-12-18
+lead: 4 档按 DSH 运行时间分级（3m / 10m / 30m / 100m）与 SOTA 标准、快速基准、六臂并行测试、DSH 评测基线的统一入口。
+description: AIHub Benchmark 入口：4 档 DSH 运行时间基准 3m/10m/30m/100m（L0–L3），SOTA 标准、30 分钟基准、六臂并行测试、hard 任务包与交叉验证。
+asof: 2026-12-19
 ---
 
 **所属总览。** [返回 AIHub 总览](../../index.html) · [参考架构与产品](../index.html)
@@ -11,18 +11,16 @@ asof: 2026-12-18
 
 ## 分级与短名
 
-族名 `aihub-bench`。短名为小写单词，`L0–L3` 可作别名；注册表在 `ops/aihub-benchmark/tiers.json`，用 `--list-tiers` 查看。
+族名 `aihub-bench`。4 档按 **DSH 单臂顺序运行时间** 命名：`3m` / `10m` / `30m` / `100m`（`L0–L3` 与 `smoke`/`quick`/`fast`/`deep` 为别名；旧 `hard` 24 题任务包已并入 `100m`）。注册表 `ops/aihub-benchmark/tiers.json`，用 `--list-tiers` 查看。
 
-| 短名 | 级别 | 状态 | 规模与用途 | 用法 |
+| 短名 | 目标 DSH 时间 | 规模与协议 | 实测/估算 | 用法 |
 | --- | --- | --- | --- | --- |
-| `smoke` | L0 | 可用 | 8 个基础任务（每类 1 个）×1；120s/episode、600s 上限；快速冒烟/管线验证（约 2–4 分钟/单臂） | `run_benchmark.py --tier smoke`；六臂 `run_sixarm.py --tier smoke` |
-| `fast` | L1 | 可用 | 64 个去重任务（8 类×8）×1；120s/episode、1800s 上限；快速回归/分诊，**不作区分度排名** | `--tier fast`（即当前 `aihub-fast-30min-v1`） |
-| `hard` | L2 | 可用 | 24 个多文件/多步任务（8 类×3）；k=2、1800s/episode、7200s 上限；参考解 24/24 验证；DSH deepseek-flash max k=2 实测 **44/48（91.67%）**，高于 40–80% 目标需加深 | `--tier hard`；详见 [L2 Hard 与 DSH 实测](./hard/index.html) |
-| `sota` | L3 | 规划中 | 公开/SOTA 锚点（如 24 个 Terminal-Bench 类难题），固定版本与协议，k≥2 | 尚未构建 |
+| `3m` | 3 分钟 | 8 个基础任务（每类 1 个）×1；120s/episode、180s 上限 | DSH 实测 makespan **149.469s（2.49 分钟）** | `--tier 3m`（别名 `smoke`） |
+| `10m` | 10 分钟 | 24 个 fast 子集任务（8 类×3）×1；120s/episode、600s 上限 | 按历史 DSH 单题耗时合计 540s + 开销估算 **≈578s（9.63 分钟）** | `--tier 10m`（别名 `quick`） |
+| `30m` | 30 分钟 | 64 个 fast 任务（8 类×8）×1；120s/episode、1800s 上限 | DSH 实测 makespan **1685.517s（28.09 分钟）** | `--tier 30m`（别名 `fast`/`standard`） |
+| `100m` | 100 分钟 | 88 个任务 = fast 64 + hard 24；1800s/episode、6000s 上限 | 分量实测合计 5651.8s（94.2 分钟），估算 makespan ≈95–99 分钟；**未端到端实跑** | `--tier 100m`（别名 `deep`） |
 
-`smoke` 已用 DSH 实测：8/8 通过、Q 5.0、makespan 149.469s（约 2.49 分钟，run `tier-smoke-20261218`）；`fast` 即 64 任务快速基准（六臂并行 733.559s）。
-
-短名直接用于 `--tier <name>` 和 run id；`smoke` 与 `fast` 复用 3FS 数据根 `/hf3fs-jd/data/tmp/aihub-benchmark-30min-v1/`（`smoke` 取 8 个基础任务子集），`hard` 使用 `/hf3fs-jd/data/tmp/aihub-benchmark-hard-v1/`，`hard`/`sota` 名称已预留，后续数据就绪后无需改名。
+数据根：`3m`/`10m`/`30m` 复用 `/hf3fs-jd/data/tmp/aihub-benchmark-30min-v1/`；`100m` 使用 `/hf3fs-jd/data/tmp/aihub-benchmark-100m-v1/`（由 fast 64 + hard 24 复制组成，参考解 88/88 校验通过）。`3m` 已在 DSH 实测 8/8、Q 5.0、149.469s；`30m` 为既有 DSH 28.09 分钟基线；`10m` 与 `100m` 时间来自实测分量校准/估算，尚未做完整单臂端到端 DSH 运行。原 L2 hard 24 题的 k=2 DSH 基线（44/48、91.67%）保留在 [L2 Hard 与 DSH 实测](./hard/index.html)，该 24 题任务包现作为 `100m` 档组成部分。
 
 本页是 AIHub 评测基准的统一入口，详细内容按下列子页展开。调研/任务/原始结果数据存放在 3FS；runner、verifier 与标准文档代码在 GitLab（`ops/aihub-benchmark/`、`ops/aihub-baseline/`、`ops/aihub-benchmarks/`）。
 

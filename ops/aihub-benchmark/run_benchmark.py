@@ -1295,7 +1295,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--dsh-bin", default=DEFAULT_DSH_BIN, help="dsh executable (default: dsh)")
     parser.add_argument("--profile", default=DEFAULT_PROFILE, help="dsh profile (default: headless)")
     parser.add_argument("--test-timeout", type=float, default=DEFAULT_TEST_TIMEOUT_S, help="Per-phase visible/hidden test timeout in seconds (default: 60), further clamped by remaining global wall budget")
-    parser.add_argument("--tier", default=None, help="Benchmark tier short name: smoke (L0), fast (L1), hard (L2), sota (L3 planned)")
+    parser.add_argument("--tier", default=None, help="Benchmark tier short name: 3m (L0), 10m (L1), 30m (L2), 100m (L3)")
     parser.add_argument("--list-tiers", action="store_true", help="Print benchmark tier names/status and exit")
     parser.add_argument("--dry-run", action="store_true", help="Validate manifest and print the episode plan without running anything")
     parser.add_argument("--selftest", action="store_true", help="Run the built-in end-to-end selftest using a temporary manifest/tasks in /tmp")

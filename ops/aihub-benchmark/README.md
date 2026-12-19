@@ -2,18 +2,18 @@
 
 Implementation of the `aihub-fast-30min-v1` baseline benchmark: **64 distinct tasks x 1 repeat = 64 episodes** (8 categories x 8 tasks) with **DSH headless / deepseek-flash (provider: modelhub)** as the baseline harness. It is a fast, repeatable regression baseline for harness quality and latency, not a full statistical SOTA gate.
 
-## Benchmark tiers (short names)
+## Benchmark tiers (four DSH-runtime tiers)
 
-Family: `aihub-bench`. Canonical tier names are short lowercase keywords; `L0`–`L3` are aliases. Registry: `tiers.json`; lookup: `tier_registry.py`; inspect with `--list-tiers`.
+Family: `aihub-bench`. Four tiers named by DSH single-arm sequential target runtime; aliases L0–L3 and semantic names accepted. Registry: `tiers.json`; inspect with `--list-tiers`.
 
-| Tier | Level | Status | Scope / purpose | Runner use |
-| --- | --- | --- | --- | --- |
-| `smoke` | L0 | available | 8 base tasks (one per category) x1; 120s/episode, 600s cap; expected ~2–4 min single harness; plumbing/tool/verifier smoke | `run_benchmark.py --tier smoke` / `run_sixarm.py --tier smoke` |
-| `fast` | L1 | available | 64 distinct tasks (8 categories x 8) x1; 120s/episode, 1800s cap; fast regression/triage; current `aihub-fast-30min-v1`; not a discriminative ranking | `--tier fast` |
-| `hard` | L2 | available | 24 validated multi-file/multi-step tasks (8 categories ×3); k=2; 1800s timeout; 7200s cap; data root `/hf3fs-jd/data/tmp/aihub-benchmark-hard-v1/`; DSH deepseek-flash max k=2 baseline 44/48 (91.67%), above 40–80% target; retune harder | `run_benchmark.py --tier hard` / `run_sixarm.py --tier hard` |
-| `sota` | L3 | planned | Public/SOTA-anchored tier (e.g. Terminal-Bench-style 24 tasks); pinned task/harness versions, aligned single/multi-agent protocol, k>=2, 1800s | not yet available |
+| Tier | Level | Aliases | Target DSH time | Scope / protocol | Runtime evidence |
+| --- | --- | --- | --- | --- | --- |
+| `3m` | L0 | smoke | 3 min | 8 base tasks x1; 120s/episode, 180s cap | measured 149.469s (2.49 min), smoke 8/8 Q5.0 |
+| `10m` | L1 | quick | 10 min | 24 fast subset tasks (8 categories x3) x1; 120s/episode, 600s cap | calibrated sum 540s + ~38s overhead -> ~578s; not full-run |
+| `30m` | L2 | fast, standard | 30 min | 64 fast tasks (8 categories x8) x1; 120s/episode, 1800s cap | measured makespan 1685.517s (28.09 min) |
+| `100m` | L3 | deep | 100 min | 88 tasks = fast 64 + hard 24; x1; 1800s/episode, 6000s cap | component sum 5651.8s (94.2 min), estimated ~95–99 min; not full-run |
 
-Names are used in `--tier <name>` and run IDs; aliases `l0`/`l1`/`l2`/`l3` are accepted. The existing six-arm parallel run uses `fast`; `smoke` is a subset of the same 3FS data and needs no separate dataset.
+Data roots: 3m/10m/30m use `/hf3fs-jd/data/tmp/aihub-benchmark-30min-v1/`; 100m uses `/hf3fs-jd/data/tmp/aihub-benchmark-100m-v1/` (88 tasks copied from fast+hard). Old `hard` 24-task pack is included in `100m`; historical hard k=2 baseline remains in the hard data root. `--tier hard` is removed as a top-level tier.
 
 ## Design
 
@@ -229,3 +229,11 @@ Smoke tier validation (2026-12-18, run `tier-smoke-20261218`): 8/8 passed, Q 5.0
 ## DSH hard baseline (2026-12-19)
 
 Run `dsh-hard-baseline-k2-20261219-final` (DSH 0.3.0-rc.4, profile headless, modelhub/deepseek-flash reasoning max; `run_sixarm.py --arms dsh --tier hard --workers-per-arm 8`): 24 tasks x k=2 = 48 episodes, 8 parallel workers; 44/48 passed (91.67%); quality mean 4.7604; total wall 1182.022s (19.70 min); p50 141.519s; p95 370.928s; 0 timeouts/errors; strict quality gate false (4 failed episodes). Failures: cli-tool-hard-02 x2 (hidden tests failed, quality 4.25), cli-tool-hard-03 x2 (visible+hidden failed, quality 0.0). Observed pass rate is above the 40-80% calibration target; retune harder before ranking. Note: run_sixarm.py HOME path now includes repeat (fixed concurrency bug); earlier run-ids invalid/aborted. Reports in 3FS hard root hard-baseline-k2-report.md/.json.
+
+## Four-tier runtime update (2026-12-19)
+
+Tiers are now 3m / 10m / 30m / 100m (DSH single-arm sequential target runtimes). See `TIERS.md` and `tiers.json`; old smoke/fast/hard/sota mapping is documented there. Hard 24-task pack is included in 100m (88 tasks total) with k=1; historical hard k=2 report remains.
+
+## Four-tier runtime update (2026-12-19)
+
+3m/10m/30m/100m tiers are wired. 100m composite root /hf3fs-jd/data/tmp/aihub-benchmark-100m-v1/ (88 tasks = fast 64 + hard 24; manifest repeats=1, timeout=1800, cap=6000). Reference validation: 88/88 passed; fixtures failed as expected; protected unchanged; allowed scope only. 3m measured 149.469s; 10m calibrated ~578s (not full-run); 30m measured 1685.517s; 100m component sum 5651.8s (~94.2min), estimated makespan ~95–99min (not end-to-end run). Old hard 24-task pack included in 100m; historical hard k=2 baseline preserved.

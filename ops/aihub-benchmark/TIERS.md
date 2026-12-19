@@ -1,20 +1,16 @@
-# AIHub benchmark tiers
+# AIHub benchmark tiers: four DSH-runtime tiers
 
-Family: `aihub-bench`. Short canonical names (aliases L0–L3 accepted):
+Family: `aihub-bench`. Canonical names are DSH **single-arm sequential** target runtimes in minutes; aliases L0–L3 and smoke/quick/fast/standard/deep accepted. Registry: `tiers.json`; inspect with `--list-tiers`.
 
-| Name | Level | Status | Dataset / protocol | Expected |
-| --- | --- | --- | --- | --- |
-| `smoke` | L0 | available | 8 base tasks (one per category), x1; 120s/episode, 600s cap | ~2–4 min single harness; plumbing/verifier smoke |
-| `fast` | L1 | available | 64 distinct tasks (8 categories x 8), x1; 120s/episode, 1800s cap; current `aihub-fast-30min-v1` | <=30 min single harness; six-arm parallel ~12 min; regression/triage, not ranking |
-| `hard` | L2 | available | 24 validated multi-file/multi-step tasks (8 categories ×3); k=2; 1800s/episode; 7200s cap; data root `/hf3fs-jd/data/tmp/aihub-benchmark-hard-v1/`; DSH deepseek-flash max k=2 baseline: 44/48 (91.67%), above 40–80% calibration target; retune harder | reference validation 24/24; baseline data in hard data root |
-| `sota` | L3 | planned | public/SOTA-anchored 24+ hard tasks (e.g. Terminal-Bench-style), pinned versions/protocol, k>=2 | external anchor; not built |
+| Tier | Level | Aliases | Target DSH time | Data / protocol | Runtime evidence |
+| --- | --- | --- | --- | --- | --- |
+| `3m` | L0 | smoke | 3 min | 8 base tasks x1; 120s/episode, 180s cap; fast data root | measured DSH makespan 149.469s (2.49 min), 8/8 passed, Q 5.0 (`tier-smoke-20261218`) |
+| `10m` | L1 | quick | 10 min | 24 fast tasks (8 categories x3) x1; 120s/episode, 600s cap; fast data root | calibrated: selected task DSH duration sum 540.0s + ~38s overhead estimate -> ~578s (9.63 min); full run not yet executed |
+| `30m` | L2 | fast, standard | 30 min | 64 fast tasks (8 categories x8) x1; 120s/episode, 1800s cap; fast data root (`aihub-fast-30min-v1`) | measured DSH makespan 1685.517s (28.09 min), k=1 (`baseline-64-20261218`) |
+| `100m` | L3 | deep | 100 min | 88 tasks = fast 64 + hard 24; x1; 1800s/episode, 6000s cap; composite root `/hf3fs-jd/data/tmp/aihub-benchmark-100m-v1/` | component DSH sums: fast 1585.41s + hard k=1 rep1 4066.4s = 5651.8s (94.2 min); expected makespan ~95–99 min; full end-to-end run not yet executed |
 
-Usage: `python3 ops/aihub-benchmark/run_benchmark.py --tier smoke`, `--tier fast`, `--list-tiers`; six-arm: `run_sixarm.py --tier smoke` etc. Data stays on 3FS; tier registry (`tiers.json`) and runner code are in GitLab.
+Mapping from prior tiers: old `smoke` -> `3m`; new `10m` is a calibrated 24-task fast subset; old `fast` (64 tasks, 28.09 min) -> `30m`; old `hard` 24-task pack is included in `100m` (alongside fast 64); old planned `sota` is superseded by this four-tier runtime scheme. `--tier hard` is no longer a top-level tier; historical hard k=2 results page remains `aihub/architecture/benchmark/hard/index.html`. Data stays on 3FS; code/registry in GitLab.
 
-Rules: planned tiers fail closed; `hard` and `sota` names are reserved so future datasets can be added without renaming. Do not treat `fast` (or six-arm on `fast`) as a discriminative harness ranking; use `hard`/`sota` once built and validated with uncertainty.
+Runtime definition: single DSH arm, sequential, k=1, per-episode 120s for 3m/10m/30m and 1800s for 100m. Time budgets are targets, not guarantees; full end-to-end verification pending for 10m and 100m. Do not use 30m/100m as a discriminative harness ranking without quality gate and uncertainty.
 
-Validation: smoke tier ran with DSH on 2026-12-18 (`tier-smoke-20261218`): 8/8 passed, Q 5.0, makespan 149.469s (~2.49 min; p50 14.643s, p95 26.402s, 0 timeout/skip).
-
-Hard tier validation: 24/24 reference solutions pass visible+hidden tests; fixtures fail as expected; protected paths unchanged; allowed scope only (validation-report.json in hard data root).
-
-DSH hard baseline (2026-12-19, dsh-hard-baseline-k2-20261219-final): DSH 0.3.0-rc.4, modelhub/deepseek-flash effort max, 24 tasks x k=2 = 48 episodes, 8 parallel workers; 44/48 passed (91.67%), quality mean 4.7604, total wall 1182.022s, p50 141.519s, p95 370.928s, 0 timeouts; failures: cli-tool-hard-02 x2 (hidden tests failed, quality 4.25), cli-tool-hard-03 x2 (visible+hidden failed, quality 0.0). Observed pass rate is above the 40-80% target -> hard tier should be retuned harder; results are baseline measurement, not ranking.
+100m reference validation (2026-12-19): 88/88 tasks passed; fixture visible/hidden failed as expected 88/88; protected unchanged 88/88; allowed scope only 88/88; category counts 11 each (validation-report.json in the 100m data root).

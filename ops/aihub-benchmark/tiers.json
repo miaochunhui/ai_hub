@@ -2,19 +2,21 @@
   "schema_version": "aihub.benchmark-tiers.v1",
   "family": "aihub-bench",
   "updated": "2026-12-19",
-  "convention": "tier names are short lowercase keywords; L0-L3 are accepted aliases",
+  "convention": "four runtime tiers, canonical names are DSH single-arm sequential target runtimes in minutes: 3m/10m/30m/100m; L0-L3 and semantic aliases accepted",
   "tiers": [
     {
-      "name": "smoke",
+      "name": "3m",
       "level": "L0",
       "aliases": [
-        "smoke",
-        "l0"
+        "3m",
+        "l0",
+        "smoke"
       ],
-      "benchmark_id": "aihub-smoke-v1",
+      "benchmark_id": "aihub-3m-v1",
       "status": "available",
-      "title": "smoke",
-      "description": "8 base tasks (one per category), x1; plumbing/tool/verifier smoke; expected ~2-4 min single harness.",
+      "title": "3m",
+      "time_budget_minutes": 3,
+      "description": "8 base tasks (one per category) x1; 120s/episode, 180s cap; DSH measured makespan 149.469s (2.49 min) in tier-smoke-20261218.",
       "task_ids": [
         "task1-bugfix-intervals",
         "task2-feature-csvstats",
@@ -28,99 +30,116 @@
       "task_selection": "explicit_8",
       "repeats": 1,
       "per_episode_timeout_s": 120,
-      "global_wall_cap_s": 600,
-      "data_root": "/hf3fs-jd/data/tmp/aihub-benchmark-30min-v1"
+      "global_wall_cap_s": 180,
+      "data_root": "/hf3fs-jd/data/tmp/aihub-benchmark-30min-v1",
+      "runtime_evidence": {
+        "measured_dsh_makespan_s": 149.469,
+        "basis": "DSH smoke run tier-smoke-20261218, k=1, sequential",
+        "status": "measured"
+      }
     },
     {
-      "name": "fast",
+      "name": "10m",
       "level": "L1",
       "aliases": [
+        "10m",
+        "l1",
+        "quick"
+      ],
+      "benchmark_id": "aihub-10m-v1",
+      "status": "available",
+      "title": "10m",
+      "time_budget_minutes": 10,
+      "description": "24 fast tasks (8 categories x3) calibrated by historical DSH durations to 540s sum; estimated makespan ~578s (9.63 min); 120s/episode, 600s cap.",
+      "task_ids": [
+        "algorithm-02",
+        "algorithm-03",
+        "algorithm-04",
+        "bugfix-02",
+        "bugfix-03",
+        "bugfix-04",
+        "cli-tool-02",
+        "cli-tool-03",
+        "cli-tool-04",
+        "config-migration-02",
+        "config-migration-03",
+        "config-migration-05",
+        "data-processing-02",
+        "data-processing-03",
+        "data-processing-04",
+        "data-structures-02",
+        "data-structures-05",
+        "lru-cache",
+        "feature-04",
+        "feature-05",
+        "feature-08",
+        "migration-02",
+        "migration-07",
+        "task3-migration-config"
+      ],
+      "task_selection": "explicit_24",
+      "repeats": 1,
+      "per_episode_timeout_s": 120,
+      "global_wall_cap_s": 600,
+      "data_root": "/hf3fs-jd/data/tmp/aihub-benchmark-30min-v1",
+      "runtime_evidence": {
+        "measured_dsh_duration_sum_s": 540.0,
+        "estimated_makespan_s": 578.0,
+        "basis": "sum of DSH duration_s from fast baseline-64-20261218 for selected 24 tasks (DSH 0.3.0-rc.2, k=1) + ~38s overhead estimate",
+        "status": "estimated_from_component_measurements"
+      }
+    },
+    {
+      "name": "30m",
+      "level": "L2",
+      "aliases": [
+        "30m",
+        "l2",
         "fast",
-        "l1"
+        "standard"
       ],
       "benchmark_id": "aihub-fast-30min-v1",
       "status": "available",
-      "title": "fast",
-      "description": "64 distinct tasks (8 categories x 8), x1; fast regression/triage; <=30 min single harness, six-arm parallel ~12 min.",
+      "title": "30m",
+      "time_budget_minutes": 30,
+      "description": "64 distinct fast tasks (8 categories x8) x1; 120s/episode, 1800s cap; DSH measured makespan 1685.517s (28.09 min).",
       "task_ids": null,
       "task_selection": "all_manifest_tasks",
       "repeats": 1,
       "per_episode_timeout_s": 120,
       "global_wall_cap_s": 1800,
-      "data_root": "/hf3fs-jd/data/tmp/aihub-benchmark-30min-v1"
-    },
-    {
-      "name": "hard",
-      "level": "L2",
-      "aliases": [
-        "hard",
-        "l2"
-      ],
-      "benchmark_id": "aihub-hard-v1",
-      "status": "available",
-      "title": "hard",
-      "description": "24 validated multi-file/multi-step tasks (8 categories x 3), k=2, 1800s timeout, 7200s cap; DSH 0.3.0-rc.4 + deepseek-flash max k=2 baseline: 44/48 episodes passed (91.67%), above 40-80% calibration target; retune harder before ranking",
-      "task_ids": null,
-      "task_selection": "all_manifest_tasks",
-      "repeats": 2,
-      "per_episode_timeout_s": 1800,
-      "global_wall_cap_s": 7200,
-      "planned_criteria": [
-        "24-32 multi-file/multi-step tasks (debug, feature, migration, terminal/tool workflows)",
-        "calibrate references so strong single-shot baselines land ~40-80% pass, avoiding ceiling",
-        "k>=2 independent repeats; paired task-level CIs; 1800s per-task timeout",
-        "fix and review hidden tests before publication; no white-box implementation assertions",
-        "report single-agent vs multi-agent protocol separately"
-      ],
-      "data_root": "/hf3fs-jd/data/tmp/aihub-benchmark-hard-v1",
-      "validation": {
-        "tasks_total": 24,
-        "tasks_passed": 24,
-        "categories": "8 x 3",
-        "reference_validation": "24/24",
-        "data_root": "/hf3fs-jd/data/tmp/aihub-benchmark-hard-v1"
-      },
-      "calibration": {
-        "baseline_harness": "dsh",
-        "model": "modelhub/deepseek-flash",
-        "effort": "max",
-        "repeats": 2,
-        "passed": 44,
-        "total": 48,
-        "pass_rate": 0.9167,
-        "quality_mean": 4.7604,
-        "total_wall_s": 1182.022,
-        "p50_s": 141.519,
-        "p95_s": 370.928,
-        "timeouts": 0,
-        "target_pass_rate": "40-80%",
-        "status": "above_target_retune_harder",
-        "run_id": "dsh-hard-baseline-k2-20261219-final"
+      "data_root": "/hf3fs-jd/data/tmp/aihub-benchmark-30min-v1",
+      "runtime_evidence": {
+        "measured_dsh_makespan_s": 1685.517,
+        "basis": "DSH fast baseline-64-20261218, k=1, sequential",
+        "status": "measured"
       }
     },
     {
-      "name": "sota",
+      "name": "100m",
       "level": "L3",
       "aliases": [
-        "sota",
-        "l3"
+        "100m",
+        "l3",
+        "deep"
       ],
-      "benchmark_id": "aihub-sota-v1",
-      "status": "planned",
-      "title": "sota",
-      "description": "Public/SOTA-anchored tier aligned with Terminal-Bench-style tasks and pinned harness versions; not yet built.",
+      "benchmark_id": "aihub-100m-v1",
+      "status": "available",
+      "title": "100m",
+      "time_budget_minutes": 100,
+      "description": "88 tasks = fast 64 + hard 24; x1; 1800s/episode, 6000s cap; component DSH sums 1585.41s (fast) + 4066.4s (hard k=1 rep1) = 5651.8s (94.2 min), estimated makespan ~97 min; full end-to-end run not yet executed.",
       "task_ids": null,
-      "task_selection": "future_public_anchor",
-      "repeats": 2,
+      "task_selection": "all_manifest_tasks",
+      "repeats": 1,
       "per_episode_timeout_s": 1800,
-      "global_wall_cap_s": 14400,
-      "planned_criteria": [
-        "pin task versions/hashes and harness versions; no cross-version mixing",
-        "align protocol (single-agent vs Collab16-style multi-agent) and timeout/penalty",
-        "k>=2 repeats, cluster bootstrap/paired CIs, report failure/timeout/missing policy",
-        "no ranking claim unless quality gate and uncertainty support it"
-      ],
-      "data_root": null
+      "global_wall_cap_s": 6000,
+      "data_root": "/hf3fs-jd/data/tmp/aihub-benchmark-100m-v1",
+      "runtime_evidence": {
+        "measured_component_duration_sum_s": 5651.8,
+        "estimated_makespan_s": 5800.0,
+        "basis": "fast baseline 64 tasks 1585.41s (DSH 0.3.0-rc.2) + hard k=1 rep1 4066.4s (DSH 0.3.0-rc.4) = 5651.8s; plus verifier/setup overhead estimate; not a full 100m run",
+        "status": "estimated_from_component_measurements"
+      }
     }
   ]
 }

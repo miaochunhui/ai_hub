@@ -193,7 +193,7 @@ def main() -> int:
     ap.add_argument('--repeats', type=int, default=None, help='Repeats per task (default: tier repeats or 1)')
     ap.add_argument('--episode-timeout', type=float, default=None)
     ap.add_argument('--max-wall-seconds', type=float, default=None)
-    ap.add_argument('--tier', default=None, help='Benchmark tier short name: smoke (L0), fast (L1), hard (L2), sota (L3 planned)')
+    ap.add_argument('--tier', default=None, help='Benchmark tier short name: 3m (L0), 10m (L1), 30m (L2), 100m (L3)')
     ap.add_argument('--list-tiers', action='store_true')
     ap.add_argument('--dry-run', action='store_true')
     args = ap.parse_args()
