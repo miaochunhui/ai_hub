@@ -71,7 +71,7 @@
         "version": "v5",
         "date": "2026-12-19",
         "reason": "重构为《Harness》《Skill》两个专栏；新增 Skill Top 10、GitLab 镜像路径与折叠 skills 明细",
-        "commit": "4f62e0f2f434517425b60c3f0e0fe89893586836"
+        "commit": "e6a4b0093aa188642ab3160639262ac656ab4cef"
       }
     ],
     "aihub/standards/index.html": [
@@ -1989,7 +1989,7 @@
         "version": "v4",
         "date": "2026-12-19",
         "reason": "补充 GPQA 解压、WebArena env/media、BFCL/SWE-bench Pro 等折叠题库镜像与边界更新",
-        "commit": "4f62e0f2f434517425b60c3f0e0fe89893586836"
+        "commit": "e6a4b0093aa188642ab3160639262ac656ab4cef"
       }
     ]
   }
