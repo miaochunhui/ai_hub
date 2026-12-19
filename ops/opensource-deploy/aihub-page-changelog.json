@@ -46,6 +46,11 @@
         "version": "v3",
         "date": "2026-12-19",
         "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      },
+      {
+        "version": "v4",
+        "date": "2026-12-19",
+        "reason": "重排竞品分析首页：按知名度与效果列出 Top 10 竞品并附简要分析；其余竞品、详细子页与 OpenWorker 实测折叠展示"
       }
     ],
     "aihub/standards/index.html": [

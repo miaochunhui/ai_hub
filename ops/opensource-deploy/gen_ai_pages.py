@@ -223,6 +223,10 @@ td,th{overflow-wrap:anywhere}
 .toc summary{cursor:pointer;font-weight:700;color:var(--ink2)}
 .toc ol{margin:.5em 0 0;columns:2;column-gap:28px}
 @media(max-width:720px){.toc ol{columns:1}}
+details.fold{margin:1em 0;border:1px solid var(--line);border-radius:8px;padding:.45em .8em;background:var(--card)}
+details.fold summary{cursor:pointer;font-weight:700;color:var(--ink)}
+details.fold[open] summary{margin-bottom:.35em}
+details.fold .fold-body{font-size:.95em}
 footer.doc-updated{max-width:1080px;margin:0 auto;padding:14px clamp(16px,3vw,32px) 36px;border-top:1px solid var(--line);color:var(--ink2);font-size:.85rem}
 footer.doc-updated p{margin:0}
 .page-changelog{max-width:1080px;margin:0 auto;padding:10px clamp(16px,3vw,32px) 30px;border-top:1px solid var(--line);color:var(--ink2);font-size:.78rem}
@@ -424,6 +428,19 @@ def render_markdown(md, label):
     while i < len(lines):
         line = lines[i]
         s = line.strip()
+        m = re.match(r"^:::\s*details\s+(.+?)\s*$", line)
+        if m:
+            flush(); close_lists()
+            title = m.group(1).strip()
+            j = i + 1
+            buf = []
+            while j < len(lines) and lines[j].strip() != ":::":
+                buf.append(lines[j]); j += 1
+            if j >= len(lines):
+                raise GenError("details_unclosed", label)
+            inner, _ = render_markdown("\n".join(buf), label + ":details")
+            out.append('<details class="fold"><summary>' + inline(title) + '</summary><div class="fold-body">' + inner + '</div></details>')
+            i = j + 1; continue
         if s.startswith(FENCE):
             flush(); close_lists()
             lang = s[len(FENCE):].strip()

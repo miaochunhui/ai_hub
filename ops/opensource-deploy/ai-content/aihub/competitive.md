@@ -1,29 +1,32 @@
 ---
 title: AIHub 详细：竞品分析
-lead: 竞品格局、四个控制面产品深拆、差异化定位与护城河，以及 OpenWorker 实测；详细内容经子页展开（第 7、18 章；表 15–17、38）。
-description: 竞品格局、四个控制面产品深拆、差异化定位与护城河，以及 OpenWorker 实测。
-asof: 2026-12-18
+lead: 按知名度与效果综合排序的 Top 10 竞品，每项附简要分析与 AIHub 关系；其余竞品和详细子页折叠展示。
+description: 竞品分析：Top 10 竞品排序与简要分析，其余竞品及详细子页折叠展开。
+asof: 2026-12-19
 ---
 
 **所属总览。** [返回 AIHub 总览](../index.html)
 
-## 竞品分析导读
+**排名口径。** 综合公开知名度与效果（优先本页实测；未测按公开能力/采用证据）的编辑判断，非统一 benchmark 或付费榜单；产品事实截至 2026-12-05，OpenWorker 实测 2026-12-18，benchmark 为 [测评结果](../results/index.html) 10m/30m × k=3（2026-12-19）。
 
-AIHub 的竞争格局不是单一赛道，而是模型与平台巨头、观测评测、模型网关、低代码平台、沙箱/持久执行、编码 harness 与控制面/协作产品的七层相邻竞争。前六层是 AIHub 的相邻竞争者与采用组件；第七层的 Orca、T3 Code、Multica、Paperclip 是本次深拆的控制面产品：Orca 做本地优先 agent 开发环境，T3 Code 做编码智能体控制面，Multica 做 issue/run 协作工作区，Paperclip 做公司级组织、任务、预算与审批控制面。AIHub 不与它们争夺入口，而是通过 adapter 将任务、身份、审批与预算事件归一为跨模型×harness 的证据与治理执行。
+| # | 竞品（类别） | 知名度、效果与 AIHub 关系 |
+| ---: | --- | --- |
+| 1 | **Microsoft Copilot Studio + Foundry**（企业 agent 平台） | 知名度极高；企业分发/身份/治理强，未测；云绑定、跨 harness 证据有限；AIHub 中立治理集成。 |
+| 2 | **Google Gemini Enterprise / ADK / Antigravity**（平台+编码 harness） | 知名度极高；Antigravity 30m 64/63/64 Q5、均值 183.7s；云绑定；AIHub 适配与可替换评测。 |
+| 3 | **Claude Code**（编码 harness） | 编码 agent 第一梯队；30m 唯一 3/3 次 64/64 Q5、均值 181.5s；模型/订阅绑定；首选适配/审计。 |
+| 4 | **OpenAI Codex CLI**（编码 harness） | 知名度高；30m 64/64/61 Q5、均值 732.6s 最慢；质量高时延高；对冲与时延对照。 |
+| 5 | **GitHub Copilot**（IDE/编码 agent） | 分发极高，未测；模型+订阅+云闭环、锁定强；生态入口/适配。 |
+| 6 | **OpenHands**（开源编码 agent/平台） | 开源知名度高，未测；Teams 500 美元/月含 10 席；权限边界不一；适配/执行引擎。 |
+| 7 | **OpenWorker**（Andrew Ng；Agent Teams/Harness SDK） | 近期知名度高；30m 64/62/61 Q5、均值 307.7s 第 5；Agent Teams 4/4 慢 10–13×；MIT、应用层权限、缺跨 harness 证据；上游集成。 |
+| 8 | **Dify（含 Flowise）**（低代码平台） | 社区/企业知名度高，未测；快搭、生态强；多租户许可限制/平台锁定；集成导入导出。 |
+| 9 | **LiteLLM**（开源模型网关） | 开发者部署广，未测；缺 harness 语义与评测治理；数据面采用/上层治理竞争。 |
+| 10 | **Orca**（本地 agent 开发环境/控制面） | 控制面深拆产品，未测；身份/provenance、worktree；默认 Full access、非 OS 沙箱；上游适配，不复制 IDE。 |
 
-OpenWorker（`andrewyng/openworker`，MIT，2026-12-18 实测）提供 Agent Teams、Harness SDK 与 Skill：native Lead + 真实 Claude Code/Codex worker 的本地流程、Harness SDK 文件整理示例与 Skill 安装器均验证通过；其审批/权限仍是应用层 scope，不是硬沙箱，也缺少跨模型×harness 的统一证据与治理交付能力。OpenWorker 可作为 Agent Teams / Harness SDK 类工具的上游对照与集成对象，而非被直接替换的同类控制面。
+::: details 其余竞品与详细子页（展开继续看）
+- **其余主要竞品：** T3 Code、Multica、Paperclip（控制面深拆）；Temporal、Argo、Kueue（持久执行/调度）；E2B、OpenSandbox、Cloudflare Sandbox；OpenRouter、Portkey/Palo Alto Prisma AIRS；Langfuse/ClickHouse、Braintrust、Promptfoo、Arize Phoenix；OpenCode、Cline、Goose、Qwen Code；Salesforce、ServiceNow、Palantir、AWS、Glean、Writer、Sierra、LangChain、Scale AI、Hugging Face/ModelScope 等（31 行明细见表 15 分页）。
+- **竞品格局：** [竞品格局（7.1 + 表 15）](./landscape/index.html)：七层竞争格局与 31 行竞品明细。
+- **控制面深拆：** [四个控制面产品深拆（7.2）](./control-planes/index.html)、[机制差异与能力矩阵（7.3 + 表 16）](./control-planes/mechanisms/index.html)、[许可、价格与成熟度（7.4 + 表 17）](./control-planes/license/index.html)、[与 AIHub 的关系（7.5）](./control-planes/integration/index.html)、[差异化定位（7.6）](./control-planes/positioning/index.html)、[护城河、证据与竞争边界（7.7）](./control-planes/moat/index.html)。
+- **OpenWorker 实测：** [OpenWorker 实测（第 18 章 + 表 38）](./openworker/index.html)：Agent Teams、真实 Claude Code → Codex、Harness SDK、Skill 安装器与限制。
+:::
 
-## 子页导航（所有页面按 ≤2 页 A4 组织，详细内容经链接展开）
-
-- [竞品格局（7.1 + 表 15）](./landscape/index.html)：七层竞争格局与 31 行竞品明细（表 15 按类别分页）。
-- [四个控制面产品深拆（7.2）](./control-planes/index.html)：Orca、T3 Code、Multica、Paperclip 的定位、机制、身份、预算、上下文与安全边界。
-- [机制差异与能力矩阵（7.3 + 表 16）](./control-planes/mechanisms/index.html)：状态、权限、上下文、协议与安全边界的横向对比。
-- [许可、价格与成熟度（7.4 + 表 17）](./control-planes/license/index.html)：四产品许可、官方文件、公开价格与版本线索。
-- [与 AIHub 的关系（7.5）](./control-planes/integration/index.html)：集成、采纳与不复制边界。
-- [差异化定位（7.6）](./control-planes/positioning/index.html)：AIHub 的八个差异化支点。
-- [护城河、证据与竞争边界（7.7）](./control-planes/moat/index.html)：中立性、数据飞轮、不竞争边界与证据纪律。
-- [OpenWorker 实测（第 18 章 + 表 38）](./openworker/index.html)：Agent Teams、真实 Claude Code → Codex、Harness SDK、Skill 安装器与限制。
-
-## 口径与边界
-
-竞品产品事实快照截至 2026-12-05（OpenWorker 实测为 2026-12-18）；A=官方规范、原始代码或固定提交、官方 API/release/LICENSE；B=官方文档、博客或厂商自述，AIHub 未独立复现；C=可靠二手；N=未核验或本轮未发现。四个控制面产品未安装实测；OpenWorker 实测为本机、本地 CLI 与 ModelHub `deepseek-flash` 代理验证（非真实 vendor 账号/模型），不是安全审计或性能 benchmark。详细证据与边界见各子页及 3FS `/hf3fs-jd/data/tmp/aihub-openworker-20261218/`。
+**边界。** 产品事实快照截至 2026-12-05；A/B/C/N 证据口径与来源见各子页；四个控制面产品未安装实测；OpenWorker 为本机 CLI 与 ModelHub `deepseek-flash` 代理验证，不是安全审计或性能 benchmark。
