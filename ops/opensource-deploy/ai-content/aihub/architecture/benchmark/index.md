@@ -23,8 +23,14 @@ asof: 2026-12-19
 | `3m` | DSH，单臂，8 题×1 | **8/8 通过（100%）**，Q 5.0 | 149.469s |
 | `10m` | — | 尚未端到端测试 | — |
 | `30m` | DSH，单臂，64 题×1 | **63/64 通过（98.44%）** | 1685.517s（28.09 分钟） |
+| `3m` | OpenWorker（A，单 Agent），8 题×1 | **8/8 通过（100%）**，Q 5.0 | 130.454s |
+| `30m` | OpenWorker（A，单 Agent），64 题×1 | **63/64 通过（98.44%）**，Q 4.995 | 1193.255s（19.89 分钟） |
 | `30m` | 六臂并行：pi / opencode / claude-code / dsh / codex / antigravity | **380/384 通过（98.96%）**；pi、antigravity 64/64，其余四臂 63/64 | 733.559s（24 并发） |
 | `100m`（hard 24 题部分） | DSH，24 题×k=2 | **44/48 通过（91.67%）**；quality 均值 4.76 | 1182.022s（8 并发） |
+| `3m`（4 题子集） | OpenWorker（B，原生 Agent Teams） | **4/4 通过（100%）**，Q 5.0 | 平均 156.5s/题（合计 626.091s） |
+
+
+OpenWorker A 使用 `owteams run` 单 Agent，经本机 loopback 代理注入 `reasoning_effort=max`；B 为原生 Agent Teams 4 题子集、600s/题、移除“Do not use subagents”约束、3 题并行，与 DSH 单 Agent 不等价；详见 `ops/aihub-benchmark/OPENWORKER_COMPARISON.md`。
 
 `3m`、`30m` 为已完成的单臂实测；`30m` 六臂并行与 `100m` 的 hard 分量结果来自历史运行；`10m` 和 `100m` 完整档尚无端到端 SOTA 运行。
 

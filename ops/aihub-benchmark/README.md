@@ -237,3 +237,7 @@ Tiers are now 3m / 10m / 30m / 100m (DSH single-arm sequential target runtimes).
 ## Four-tier runtime update (2026-12-19)
 
 3m/10m/30m/100m tiers are wired. 100m composite root /hf3fs-jd/data/tmp/aihub-benchmark-100m-v1/ (88 tasks = fast 64 + hard 24; manifest repeats=1, timeout=1800, cap=6000). Reference validation: 88/88 passed; fixtures failed as expected; protected unchanged; allowed scope only. 3m measured 149.469s; 10m calibrated ~578s (not full-run); 30m measured 1685.517s; 100m component sum 5651.8s (~94.2min), estimated makespan ~95–99min (not end-to-end run). Old hard 24-task pack included in 100m; historical hard k=2 baseline preserved.
+
+## OpenWorker comparison (2026-12-19)
+
+A (single-agent, same model/tasks): DSH 3m 8/8 Q5 149.469s vs OpenWorker A 8/8 Q5 130.454s; 30m DSH 63/64 Q4.995 1685.517s vs OpenWorker A 63/64 Q4.995 1193.255s. B (OpenWorker native Agent Teams, 4-task subset of 3m, 600s/episode, 3 of 4 tasks run concurrently): 4/4 Q5, durations 154.643/168.044/182.299/121.105s (sum 626.091s; same subset DSH 70.219s, OpenWorker A 61.261s). Protocol details, caveats and failures: ops/aihub-benchmark/OPENWORKER_COMPARISON.md; data/run artifacts in 3FS fast root (openworker-*-20261219) and openworker-comparison-report.md/.json. Shims: owteams_shim.py (A), owteams_team_shim.py (B); ModelHub max proxy at /hf3fs-jd/data/tmp/aihub-openworker-20261218/modelhub-max-proxy.py.
