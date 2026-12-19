@@ -1971,7 +1971,7 @@
         "version": "v2",
         "date": "2026-12-19",
         "reason": "补充 Top 10 benchmark 本地资产路径：GitLab 代码快照 + 3FS 数据，标注 gated/部分/未镜像边界",
-        "commit": "f6e5c727f293975ff7f919ac6a3a0df1b6d15eda"
+        "commit": "dd195c5b01a0ef8a9caffce56feb8f8dd548fd75"
       }
     ]
   }
