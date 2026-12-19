@@ -85,7 +85,7 @@
         "version": "v3",
         "date": "2026-12-19",
         "reason": "增加子网页《全量测试》链接：Top 10 benchmark 题库、简要分析与聚类映射",
-        "commit": "511648c6ba8f521420937d9f3b4d8b1399cd95ca"
+        "commit": "741e2fcffc30a34f06ccd6ee5a382cfad77cfbe8"
       }
     ],
     "aihub/results/index.html": [
@@ -1965,7 +1965,7 @@
         "version": "v1",
         "date": "2026-12-19",
         "reason": "新增《全量测试》子页：按知名度排序 Top 10 benchmark 题库、简要分析与聚类映射，其余折叠",
-        "commit": "511648c6ba8f521420937d9f3b4d8b1399cd95ca"
+        "commit": "741e2fcffc30a34f06ccd6ee5a382cfad77cfbe8"
       }
     ]
   }
