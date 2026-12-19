@@ -32,3 +32,7 @@ Same 4 tasks: DSH sum 70.219s (4/4), OpenWorker A sum 61.261s (4/4), OpenWorker 
 ## Limitations
 
 Single run k=1; DSH baselines from 2026-12-18 (current environment 0.3.0-rc.4; old run-meta lacks version); B is a 4-task subset with 600s/episode, prompt constraint removed, and 3 concurrent runs; no statistical ranking; 10m/100m not compared; OpenWorker tests use dummy local credentials and no real vendor accounts; only benchmark task execution, not full product feature comparison.
+
+## Significance check (2026-12-19)
+
+OpenWorker A is **not statistically significantly better** than DSH on pass/quality: 3m both 8/8 Q5.0; 30m both 63/64 Q4.995. On speed, OpenWorker A has lower total makespan (3m 130.454s vs 149.469s; 30m 1193.255s vs 1685.517s), but paired task-level analysis is inconclusive: 30m mean per-task difference (DSH - OpenWorker) = +7.753s (bootstrap 95% CI 2.47-13.90), median difference +0.641s (CI -1.556-3.657, crosses zero), 29 tasks DSH faster vs 35 OpenWorker faster, sign-test p=0.53. 3m mean CI (-2.402,7.707), sign-test p=1.0. Gains come from a few long-tail tasks; single run k=1, DSH baseline from 2026-12-18 vs OpenWorker proxy run 2026-12-19; no run-level repeats; failures differ (DSH migration-04 historical hidden-test defect vs OpenWorker log-summary real hidden-test mismatch). Therefore: descriptive speed advantage only, no significance/ranking claim.

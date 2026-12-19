@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AIHub · 开源项目</title>
-<meta name="description" content="AIHub 商业计划总览：回答哪个 model×harness 组合在什么约束下能最快、最好地完成任务；含定位、核心方案、当前状态与子页导航。">
+<meta name="description" content="AIHub 总览：产品定位、竞品分析、测评标准、测评结果、发展规划五个部分。">
 <style>
 :root{--bg:#f6f7f9;--card:#fff;--ink:#1f2430;--ink2:#5b6472;--line:#dfe3e9;--accent:#1d4ed8;--code:#f2f4f7;--soft:#eef3ff}
 *{box-sizing:border-box}
@@ -71,35 +71,30 @@ pre,table,.table-wrap,blockquote{break-inside:avoid}
 </nav>
 <main class="wrap">
 <header class="page">
-<p class="kicker">开源项目 · AI 板块 · 数据/调研截至 2026-12-18</p>
+<p class="kicker">开源项目 · AI 板块 · 数据/调研截至 2026-12-19</p>
 <h1>AIHub</h1>
-<p class="sub">独立第三方 model×harness 任务完成评测与路由控制面：在给定任务与真实约束下找出最快、最好完成任务的组合，用可复现证据、路由与调度持续验证替换、导出与回滚。AI 成本相对交付成果价值可忽略，合规不是本方案的约束。</p>
+<p class="sub">独立第三方 model×harness 任务完成评测与路由控制面：回答在给定任务与约束下哪个组合最快、最好完成任务，并用可复现证据持续验证。</p>
 <p class="ai-links">AI 板块：<span class="current">AIHub</span> · <a href="../ai/harness/index.html">harness</a> · <a href="../ai/model/index.html">model</a></p>
 
 </header>
 <article class="card">
-<p><strong>定位。</strong> AIHub 位于模型供应商与 harness 之上，提供独立、可迁移、可验证的控制面；不训练基础模型，不做重资产 GPU 云，不绑定单一模型或 harness。目标不是最便宜或最合规，而是在给定任务与真实约束下找到并持续验证最快、最好完成任务的组合。</p>
-<p><strong>问题与方案。</strong> 同名模型可能在版本、协议、工具接口、上下文与执行语义上不同，不同 harness 的子智能体、权限、审批、checkpoint 与遥测语义也不一致，同一任务在真实环境中的完成速度与结果质量差异很大。AIHub 把一次运行记录为 <code>model × harness × task × protocol × environment × constraints</code>，以能力发现、组合评测、路由与调度、证据复现四项能力，回答“在给定任务与约束下，哪个组合能最快、最好地完成任务”。AI 费用相对于交付成果的价值可忽略，成本最小化与合规不是本方案的优化目标或约束；约束指任务验收标准、时间预算、工具与环境可用性、可靠性及可复现性。</p>
-<p><strong>当前状态。</strong> 仓库已落地契约层、P0 叶级 DSH/OpenHands adapter、单级 DSH 策略闸门与 <strong>P1 最小控制面</strong>（七类 schema、DAG 编译与确定性基线调度、预算账本/lease fencing/审批/幂等、结构化验收、追加式证据、ExecutionEngine SPI 与单机 Temporal 适配器、submit/run 循环与 SQLite 恢复），并完成离线测试。<strong>尚未实现/测量：</strong> §4.8 完整生产级多级调度器、HEFT/CP-SAT/oracle 基线、在线重规划、生产 HA/多节点/TLS/认证、真实模型端到端与 P2 配对交付时延；Hatchet 因无 Docker/Postgres 阻塞，AGT 未集成。</p>
-<p><strong>子页导航（每页 ≤2 页 A4，细节从这里展开）。</strong></p>
+<p><strong>一句话定位。</strong> AIHub 位于模型供应商与 harness 之上，提供独立、可迁移、可验证的评测与路由控制面；不训练模型，不绑定单一模型或 harness。AI 费用相对于交付成果价值可忽略，合规不是本方案的约束；核心是给定任务与真实约束下最快、最好完成任务。</p>
+<p><strong>五个部分。</strong></p>
 <ul>
-<li><a href="./strategy/index.html">战略与市场</a>：定位、市场窗口与四类客群。
+<li><a href="./positioning/index.html">产品定位</a>：我们是谁、解决什么问题、不做什么、当前阶段与边界。
 </li>
-<li><a href="./competitive/index.html">竞品分析</a>：竞品格局、控制面产品与 OpenWorker 实测。
+<li><a href="./competitive/index.html">竞品分析</a>：七层竞争格局、四个控制面产品、OpenWorker 实测与 AIHub 差异化。
 </li>
-<li><a href="./architecture/index.html">参考架构与产品</a>：架构、资源调度、产品矩阵与质量门；含 <a href="./architecture/benchmark/index.html">Benchmark</a> 入口。
+<li><a href="./standards/index.html">测评标准</a>：3m / 10m / 30m / 100m 四档、质量门、验证协议、证据与复现要求。
 </li>
-<li><a href="./business/index.html">商业、运营与财务</a>：商业模式、定价、GTM、财务与风险。
+<li><a href="./results/index.html">测评结果</a>：DSH、OpenWorker A/B、六臂并行及其他五款 harness 的实测、分析与显著性判断。
 </li>
-<li><a href="./governance/index.html">开源、许可与背景资料</a>：开源许可、合规背景与来源术语。
-</li>
-<li><a href="./handoff/index.html">交接与继续开发</a>：代码入口、数据位置与下一步。
+<li><a href="./roadmap/index.html">发展规划</a>：当前已落地、近期校准与产品化、长期方向与边界。
 </li></ul>
-<p><strong>口径与边界。</strong> 市场、客户、价格、财务、融资与里程碑数字均为规划假设或情景推演，不是合同、收入指引或投资建议；许可、合规、认证与出口资料仅作为背景研究保留，不构成法律意见，也不作为 AIHub 的价值约束或核心卖点。除明确标注的模块级验证与 P1 最小控制面离线测试外，AIHub 产品、完整多级调度、真实模型端到端、生产 HA/多节点与交付时延基准尚未实现或未验证。OpenWorker 实测为单机、本地 CLI 与 <code>deepseek-flash</code> 模型代理的工程验证，不是安全审计、性能 benchmark 或真实 vendor 账号/模型验证。</p>
 </article>
 </main>
 <footer class="doc-updated">
-  <p>最后修改：2026-12-19 13:30:01 +08:00</p>
+  <p>最后修改：2026-12-19 13:41:54 +08:00</p>
 </footer>
 </body>
 </html>
