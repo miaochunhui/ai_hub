@@ -140,7 +140,7 @@ def run_episode(arm: str, task: dict[str, Any], data_dir: Path, run_dir: Path, k
     prompt = (data_dir / task['prompt_rel']).read_text(encoding='utf-8')
     (ep / 'prompt.txt').write_text(prompt, encoding='utf-8')
     verifier.snapshot_episode(ep, ep / 'baseline.json', task_id)
-    home = Path('/tmp') / 'aihub-sixarm-homes' / run_dir.name / arm / task_id
+    home = Path('/tmp') / 'aihub-sixarm-homes' / run_dir.name / arm / task_id / ('rep-%02d' % repeat)
     if home.exists(): shutil.rmtree(home)
     prepare_home(arm, home, key)
     env = os.environ.copy(); env['MODELHUB_API_KEY'] = key; env['MODELHUB_BASE_URL'] = BASE_URL; env['MODELHUB_MODEL'] = MODEL

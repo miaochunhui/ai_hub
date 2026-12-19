@@ -59,7 +59,7 @@
       "benchmark_id": "aihub-hard-v1",
       "status": "available",
       "title": "hard",
-      "description": "24 validated multi-file/multi-step tasks (8 categories x 3), k=2, 1800s timeout, 7200s cap; discriminative tier; baseline calibration target 40-80% (pilot/calibration status tracked separately)",
+      "description": "24 validated multi-file/multi-step tasks (8 categories x 3), k=2, 1800s timeout, 7200s cap; DSH 0.3.0-rc.4 + deepseek-flash max k=2 baseline: 44/48 episodes passed (91.67%), above 40-80% calibration target; retune harder before ranking",
       "task_ids": null,
       "task_selection": "all_manifest_tasks",
       "repeats": 2,
@@ -79,6 +79,23 @@
         "categories": "8 x 3",
         "reference_validation": "24/24",
         "data_root": "/hf3fs-jd/data/tmp/aihub-benchmark-hard-v1"
+      },
+      "calibration": {
+        "baseline_harness": "dsh",
+        "model": "modelhub/deepseek-flash",
+        "effort": "max",
+        "repeats": 2,
+        "passed": 44,
+        "total": 48,
+        "pass_rate": 0.9167,
+        "quality_mean": 4.7604,
+        "total_wall_s": 1182.022,
+        "p50_s": 141.519,
+        "p95_s": 370.928,
+        "timeouts": 0,
+        "target_pass_rate": "40-80%",
+        "status": "above_target_retune_harder",
+        "run_id": "dsh-hard-baseline-k2-20261219-final"
       }
     },
     {

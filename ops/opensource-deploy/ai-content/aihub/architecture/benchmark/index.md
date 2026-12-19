@@ -17,7 +17,7 @@ asof: 2026-12-18
 | --- | --- | --- | --- | --- |
 | `smoke` | L0 | 可用 | 8 个基础任务（每类 1 个）×1；120s/episode、600s 上限；快速冒烟/管线验证（约 2–4 分钟/单臂） | `run_benchmark.py --tier smoke`；六臂 `run_sixarm.py --tier smoke` |
 | `fast` | L1 | 可用 | 64 个去重任务（8 类×8）×1；120s/episode、1800s 上限；快速回归/分诊，**不作区分度排名** | `--tier fast`（即当前 `aihub-fast-30min-v1`） |
-| `hard` | L2 | 可用 | 24 个已验证的多文件/多步任务（8 类×3）；k=2、1800s/episode、7200s 上限；参考解 24/24 验证通过；用于区分度评测（基线校准目标 40–80%，完整校准待跑） | `--tier hard`（数据根 `/hf3fs-jd/data/tmp/aihub-benchmark-hard-v1/`） |
+| `hard` | L2 | 可用 | 24 个多文件/多步任务（8 类×3）；k=2、1800s/episode、7200s 上限；参考解 24/24 验证；DSH deepseek-flash max k=2 实测 **44/48（91.67%）**，高于 40–80% 目标需加深 | `--tier hard`；详见 [L2 Hard 与 DSH 实测](./hard/index.html) |
 | `sota` | L3 | 规划中 | 公开/SOTA 锚点（如 24 个 Terminal-Bench 类难题），固定版本与协议，k≥2 | 尚未构建 |
 
 `smoke` 已用 DSH 实测：8/8 通过、Q 5.0、makespan 149.469s（约 2.49 分钟，run `tier-smoke-20261218`）；`fast` 即 64 任务快速基准（六臂并行 733.559s）。
