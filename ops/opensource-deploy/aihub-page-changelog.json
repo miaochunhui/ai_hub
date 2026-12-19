@@ -66,6 +66,12 @@
         "date": "2026-12-19",
         "reason": "重排竞品分析首页：按知名度与效果列出 Top 10 竞品并附简要分析；其余竞品、详细子页与 OpenWorker 实测折叠展示",
         "commit": "4a95cdf2b42c8b1d4cccd5d021fd9f6915c66a19"
+      },
+      {
+        "version": "v5",
+        "date": "2026-12-19",
+        "reason": "重构为《Harness》《Skill》两个专栏；新增 Skill Top 10、GitLab 镜像路径与折叠 skills 明细",
+        "commit": "4f62e0f2f434517425b60c3f0e0fe89893586836"
       }
     ],
     "aihub/standards/index.html": [
@@ -1978,6 +1984,12 @@
         "date": "2026-12-19",
         "reason": "补充折叠题库 best-effort 镜像路径：BrowserGym/Aider Polyglot/DS-1000/MLE-bench/WorkArena 代码与 GSM8K/MATH-500/MBPP 数据；标注未镜像项",
         "commit": "e366f2e83802d634ab454ac68c58763539d6fe2d"
+      },
+      {
+        "version": "v4",
+        "date": "2026-12-19",
+        "reason": "补充 GPQA 解压、WebArena env/media、BFCL/SWE-bench Pro 等折叠题库镜像与边界更新",
+        "commit": "4f62e0f2f434517425b60c3f0e0fe89893586836"
       }
     ]
   }

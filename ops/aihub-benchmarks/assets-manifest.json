@@ -775,5 +775,19 @@
         }
       ]
     }
+  },
+  "update_20261219": {
+    "gpqa": "dataset.zip extracted with repo README password into data/gpqa/repo-data/dataset/; HF gated",
+    "webarena": "environment_docker and media copied to data/webarena/repo-data/",
+    "folded_hf": {
+      "bfcl": "data/folded/bfcl (51 files)",
+      "swe-bench-pro": "data/folded/swe-bench-pro (5 files)",
+      "mt-bench": "partial/README only (large downloads timed out)",
+      "bigbench": "data/folded/bigbench (2 files)",
+      "livecodebench": "README+code_generation_lite.py only (test.jsonl 1.25GB not mirrored)",
+      "repobench": "README only (large ~5.9GB skipped)",
+      "code-contests": "not completed (large 7.6GB; timed out)"
+    },
+    "skills": "see skills/skills-manifest.json"
   }
 }
