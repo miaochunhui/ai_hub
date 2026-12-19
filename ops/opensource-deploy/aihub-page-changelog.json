@@ -1,0 +1,1618 @@
+{
+  "schema": "aihub.page-changelog.v1",
+  "updated": "2026-12-19",
+  "pages": {
+    "aihub/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): consolidate benchmark hub and simplify index navigation"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "docs(aihub): restructure overview into five sections and record harness comparison"
+      },
+      {
+        "version": "v3",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/positioning/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-19",
+        "reason": "docs(aihub): restructure overview into five sections and record harness comparison"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/competitive/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): add competitive analysis subpage with OpenWorker test"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split competitive analysis into 2-page A4 subpages"
+      },
+      {
+        "version": "v3",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/standards/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-19",
+        "reason": "docs(aihub): restructure overview into five sections and record harness comparison"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/results/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-19",
+        "reason": "docs(aihub): restructure overview into five sections and record harness comparison"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      },
+      {
+        "version": "v3",
+        "date": "2026-12-19",
+        "reason": "重组为《单 Agent》《Agent Teams》两部分，将 OpenWorker 作为 harness 纳入六款对比"
+      }
+    ],
+    "aihub/roadmap/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-19",
+        "reason": "docs(aihub): restructure overview into five sections and record harness comparison"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/strategy/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): add competitive analysis subpage with OpenWorker test"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v3",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/competitive/control-planes/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split competitive analysis into 2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/competitive/control-planes/integration/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split competitive analysis into 2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): focus positioning on fastest/best task completion"
+      },
+      {
+        "version": "v3",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/competitive/control-planes/license/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split competitive analysis into 2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/competitive/control-planes/license/table/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split competitive analysis into 2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/competitive/control-planes/matrix-1/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split competitive analysis into 2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/competitive/control-planes/matrix-2/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split competitive analysis into 2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v3",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/competitive/control-planes/mechanisms/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split competitive analysis into 2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/competitive/control-planes/moat/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split competitive analysis into 2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/competitive/control-planes/multica/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split competitive analysis into 2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/competitive/control-planes/orca/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split competitive analysis into 2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/competitive/control-planes/paperclip/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split competitive analysis into 2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/competitive/control-planes/positioning/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split competitive analysis into 2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/competitive/control-planes/t3code/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split competitive analysis into 2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/competitive/landscape/adjacent/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split competitive analysis into 2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v3",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/competitive/landscape/data/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split competitive analysis into 2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v3",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/competitive/landscape/ecosystem/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split competitive analysis into 2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v3",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/competitive/landscape/execution/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split competitive analysis into 2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/competitive/landscape/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split competitive analysis into 2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/competitive/landscape/platforms/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split competitive analysis into 2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v3",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/competitive/openworker/agent-teams/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split competitive analysis into 2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/competitive/openworker/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split competitive analysis into 2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/competitive/openworker/sdk-skill/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split competitive analysis into 2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/architecture/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): add 30-minute fast benchmark design and move benchmark data to 3FS"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): consolidate benchmark hub and simplify index navigation"
+      },
+      {
+        "version": "v3",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/architecture/baseline/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): add SOTA benchmark survey and quality-gated delivery standard"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): add 30-minute fast benchmark design and move benchmark data to 3FS"
+      },
+      {
+        "version": "v3",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/architecture/benchmark/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-19",
+        "reason": "docs(aihub): simplify benchmark hub to levels SOTA results and reproduction"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "feat(aihub): compare DSH with OpenWorker on 3m/30m tiers and Agent Teams subset"
+      },
+      {
+        "version": "v3",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/architecture/benchmarks/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): add SOTA benchmark survey and quality-gated delivery standard"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/architecture/benchmark-30min/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): clarify migration-04 hidden-test defect and rerun"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): add six-harness parallel benchmark results"
+      },
+      {
+        "version": "v3",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/architecture/benchmark/sixarm/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): add six-harness parallel benchmark results"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): cross-validate six-harness results against harness v032"
+      },
+      {
+        "version": "v3",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/architecture/benchmark/hard/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-19",
+        "reason": "feat(aihub): add hard-tier DSH deepseek-flash max baseline and fix repeat home"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "feat(aihub): set four DSH-runtime tiers 3m 10m 30m 100m"
+      },
+      {
+        "version": "v3",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/architecture/benchmark/sixarm/crossvalidation/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): cross-validate six-harness results against harness v032"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/business/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-17",
+        "reason": "docs(aihub): compress overview to two A4 pages with detail subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v3",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/governance/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-17",
+        "reason": "docs(aihub): compress overview to two A4 pages with detail subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v3",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/handoff/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): add competitive analysis subpage with OpenWorker test"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v3",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/architecture/part-01/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/architecture/part-02/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/architecture/part-03/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/architecture/part-04/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/architecture/part-05/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/architecture/part-06/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/architecture/part-07/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/architecture/part-08/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/architecture/part-09/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/architecture/part-10/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/architecture/part-11/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/architecture/part-12/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/architecture/part-13/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/architecture/part-14/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/architecture/part-15/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/architecture/part-16/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/architecture/part-17/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/architecture/part-18/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/architecture/part-19/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/architecture/part-20/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/architecture/part-21/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/architecture/part-22/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/architecture/part-23/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/architecture/part-24/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/architecture/part-25/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/architecture/part-26/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/architecture/part-27/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/architecture/part-28/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/architecture/part-29/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/architecture/part-30/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/architecture/part-31/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/architecture/part-32/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/business/part-01/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/business/part-02/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/business/part-03/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/business/part-04/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/business/part-05/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/business/part-06/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/business/part-07/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/business/part-08/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/business/part-09/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/business/part-10/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/business/part-11/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/business/part-12/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/business/part-13/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/business/part-14/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/business/part-15/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/business/part-16/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/business/part-17/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/business/part-18/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/business/part-19/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/competitive/control-planes/matrix-2/part-2/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/competitive/landscape/adjacent/part-2/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/competitive/landscape/data/part-2/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/competitive/landscape/ecosystem/part-2/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/competitive/landscape/platforms/part-2/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/governance/part-01/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/governance/part-02/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/governance/part-03/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/governance/part-04/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/governance/part-05/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/governance/part-06/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/governance/part-07/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/governance/part-08/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/governance/part-09/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/governance/part-10/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/governance/part-11/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/governance/part-12/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/governance/part-13/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/governance/part-14/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/governance/part-15/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/handoff/part-01/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/handoff/part-02/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/handoff/part-03/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/strategy/part-01/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): focus positioning on fastest/best task completion"
+      },
+      {
+        "version": "v3",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/strategy/part-02/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/strategy/part-03/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/strategy/part-04/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/strategy/part-05/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/strategy/part-06/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/strategy/part-07/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/strategy/part-08/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/strategy/part-09/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/strategy/part-10/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/strategy/part-11/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/strategy/part-12/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-18",
+        "reason": "docs(aihub): split all AIHub sections into <=2-page A4 subpages"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ]
+  }
+}

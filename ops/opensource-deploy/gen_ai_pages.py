@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import html
+import json
 import pathlib
 import posixpath
 import re
@@ -22,6 +23,19 @@ from urllib.parse import unquote, urlsplit
 REPO = pathlib.Path(__file__).resolve().parents[2]
 CONTENT_DIR = REPO / "ops" / "opensource-deploy" / "ai-content"
 OUT_DIR_DEFAULT = REPO / "docs" / "opensource"
+PAGE_CHANGELOG_PATH = REPO / "ops" / "opensource-deploy" / "aihub-page-changelog.json"
+PRINT_HIDE_CHANGELOG = frozenset(("aihub/architecture/benchmarks/index.html", "aihub/architecture/part-15/index.html", "aihub/business/part-12/index.html", "aihub/competitive/control-planes/matrix-1/index.html"))
+_PAGE_CHANGELOG = None
+
+
+def page_changelog():
+    global _PAGE_CHANGELOG
+    if _PAGE_CHANGELOG is None:
+        data = json.loads(PAGE_CHANGELOG_PATH.read_text(encoding="utf-8"))
+        if data.get("schema") != "aihub.page-changelog.v1" or not isinstance(data.get("pages"), dict):
+            raise GenError("changelog_registry_invalid", str(PAGE_CHANGELOG_PATH))
+        _PAGE_CHANGELOG = data["pages"]
+    return _PAGE_CHANGELOG
 CST = timezone(timedelta(hours=8))
 FORMAT_TS = "%Y-%m-%d %H:%M:%S +08:00"
 TS_RE = re.compile(r"最后修改：\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2} \+08:00")
@@ -211,6 +225,11 @@ td,th{overflow-wrap:anywhere}
 @media(max-width:720px){.toc ol{columns:1}}
 footer.doc-updated{max-width:1080px;margin:0 auto;padding:14px clamp(16px,3vw,32px) 36px;border-top:1px solid var(--line);color:var(--ink2);font-size:.85rem}
 footer.doc-updated p{margin:0}
+.page-changelog{max-width:1080px;margin:0 auto;padding:10px clamp(16px,3vw,32px) 30px;border-top:1px solid var(--line);color:var(--ink2);font-size:.78rem}
+.page-changelog h2{font-size:.95rem;margin:.2em 0 .4em;color:var(--ink2)}
+.page-changelog-table{min-width:0;font-size:.74rem}
+.page-changelog-table td,.page-changelog-table th{padding:3px 6px}
+.page-changelog .pv-note{font-size:.7rem;margin:.35em 0 0}
 """
 
 AIHUB_PRINT_CSS = """
@@ -226,6 +245,14 @@ h2{font-size:13pt;margin:1em 0 .35em;break-after:avoid}
 h3{font-size:11.5pt;margin:.85em 0 .3em;break-after:avoid}
 p,li{line-height:1.5}
 pre,table,.table-wrap,blockquote{break-inside:avoid}
+.page-changelog{display:block;padding:.4mm 0 0;margin:0;font-size:5.6pt;line-height:1.1;border-top:1px solid #ddd;break-inside:auto}
+.page-changelog h2{display:inline;font-size:6.2pt;margin:0 .5em 0 0;line-height:1.1}
+.page-changelog-table{display:inline-table;width:auto;font-size:5.6pt;min-width:0;line-height:1.1}
+.page-changelog-table thead{display:none}
+.page-changelog-table td,.page-changelog-table th{padding:0 2px;border:0}
+.page-changelog tbody tr:nth-child(n+2){display:none}
+.page-changelog .pv-note{display:none}
+.page-changelog.no-print{display:none}
 }
 """
 
@@ -565,6 +592,26 @@ def render_page(page, ts, content_dir=None):
     meta, md = parse_front_matter(raw, page["source"])
     body, headings = render_markdown(md, page["source"])
     outrel = page["out"]
+    changelog_html = ""
+    footer_version = ""
+    if page["section"] == "aihub":
+        entries = page_changelog().get(outrel)
+        if not entries:
+            raise GenError("changelog_missing", outrel)
+        rows = "".join(
+            '<tr><td>' + esc(e.get("version", "")) + '</td><td>' + esc(e.get("date", "")) + '</td><td>' + esc(e.get("reason", "")) + '</td></tr>'
+            for e in reversed(entries)
+        )
+        changelog_html = (
+            '<section class="page-changelog' + (' no-print' if outrel in PRINT_HIDE_CHANGELOG else '') + '" id="page-changelog">\n'
+            '<h2>本页变更记录</h2>\n'
+            '<table class="page-changelog-table"><thead><tr><th>版本</th><th>日期</th><th>变更原因</th></tr></thead><tbody>'
+            + rows + '</tbody></table>\n'
+            '<p class="pv-note">版本号只增不减；每次修改正文须同步更新本表与页脚版本。历史版本见 GitLab 提交历史。</p>\n'
+            '</section>'
+        )
+        latest = entries[-1]
+        footer_version = '<p>本页版本：<strong>' + esc(latest.get("version", "")) + '</strong>（' + esc(latest.get("date", "")) + '，<a href="#page-changelog">变更记录</a>）</p>'
     root = rel_href(outrel, "index.html")
     crumbs = [("开源项目", root), ("AI", root + "#ai"), (meta["title"], None)]
     crumb_html = '<span class="sep">/</span>'.join(
@@ -610,10 +657,12 @@ def render_page(page, ts, content_dir=None):
 </main>
 <footer class="doc-updated">
   <p>最后修改：%s</p>
+  %s
 </footer>
+%s
 </body>
 </html>
-""" % (esc(meta["title"]), esc(desc), page_css, crumb_html, kicker, esc(meta["title"]), esc(meta["lead"]), " · ".join(peers), toc, body, esc(ts))
+""" % (esc(meta["title"]), esc(desc), page_css, crumb_html, kicker, esc(meta["title"]), esc(meta["lead"]), " · ".join(peers), toc, body, esc(ts), footer_version, changelog_html)
     audit_html(outrel, page_html)
     return page_html
 

@@ -49,6 +49,11 @@ td,th{overflow-wrap:anywhere}
 @media(max-width:720px){.toc ol{columns:1}}
 footer.doc-updated{max-width:1080px;margin:0 auto;padding:14px clamp(16px,3vw,32px) 36px;border-top:1px solid var(--line);color:var(--ink2);font-size:.85rem}
 footer.doc-updated p{margin:0}
+.page-changelog{max-width:1080px;margin:0 auto;padding:10px clamp(16px,3vw,32px) 30px;border-top:1px solid var(--line);color:var(--ink2);font-size:.78rem}
+.page-changelog h2{font-size:.95rem;margin:.2em 0 .4em;color:var(--ink2)}
+.page-changelog-table{min-width:0;font-size:.74rem}
+.page-changelog-table td,.page-changelog-table th{padding:3px 6px}
+.page-changelog .pv-note{font-size:.7rem;margin:.35em 0 0}
 
 @media print{
 @page{size:A4;margin:14mm}
@@ -62,6 +67,14 @@ h2{font-size:13pt;margin:1em 0 .35em;break-after:avoid}
 h3{font-size:11.5pt;margin:.85em 0 .3em;break-after:avoid}
 p,li{line-height:1.5}
 pre,table,.table-wrap,blockquote{break-inside:avoid}
+.page-changelog{display:block;padding:.4mm 0 0;margin:0;font-size:5.6pt;line-height:1.1;border-top:1px solid #ddd;break-inside:auto}
+.page-changelog h2{display:inline;font-size:6.2pt;margin:0 .5em 0 0;line-height:1.1}
+.page-changelog-table{display:inline-table;width:auto;font-size:5.6pt;min-width:0;line-height:1.1}
+.page-changelog-table thead{display:none}
+.page-changelog-table td,.page-changelog-table th{padding:0 2px;border:0}
+.page-changelog tbody tr:nth-child(n+2){display:none}
+.page-changelog .pv-note{display:none}
+.page-changelog.no-print{display:none}
 }
 </style>
 </head>
@@ -90,7 +103,13 @@ pre,table,.table-wrap,blockquote{break-inside:avoid}
 </article>
 </main>
 <footer class="doc-updated">
-  <p>最后修改：2026-12-19 13:41:54 +08:00</p>
+  <p>最后修改：2026-12-19 14:16:34 +08:00</p>
+  <p>本页版本：<strong>v2</strong>（2026-12-19，<a href="#page-changelog">变更记录</a>）</p>
 </footer>
+<section class="page-changelog" id="page-changelog">
+<h2>本页变更记录</h2>
+<table class="page-changelog-table"><thead><tr><th>版本</th><th>日期</th><th>变更原因</th></tr></thead><tbody><tr><td>v2</td><td>2026-12-19</td><td>增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录</td></tr><tr><td>v1</td><td>2026-12-18</td><td>docs(aihub): split all AIHub sections into &lt;=2-page A4 subpages</td></tr></tbody></table>
+<p class="pv-note">版本号只增不减；每次修改正文须同步更新本表与页脚版本。历史版本见 GitLab 提交历史。</p>
+</section>
 </body>
 </html>
