@@ -1972,6 +1972,12 @@
         "date": "2026-12-19",
         "reason": "补充 Top 10 benchmark 本地资产路径：GitLab 代码快照 + 3FS 数据，标注 gated/部分/未镜像边界",
         "commit": "dd195c5b01a0ef8a9caffce56feb8f8dd548fd75"
+      },
+      {
+        "version": "v3",
+        "date": "2026-12-19",
+        "reason": "补充折叠题库 best-effort 镜像路径：BrowserGym/Aider Polyglot/DS-1000/MLE-bench/WorkArena 代码与 GSM8K/MATH-500/MBPP 数据；标注未镜像项",
+        "commit": "fc7af524202ef84fa8aead677d9dd792f12eb895"
       }
     ]
   }

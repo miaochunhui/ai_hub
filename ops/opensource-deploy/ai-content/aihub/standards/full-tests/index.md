@@ -26,7 +26,7 @@ asof: 2026-12-19
 
 ## 本地资产路径
 
-**3FS 根：** `/hf3fs-jd/data/tmp/aihub-benchmarks-full-20261219/`；**GitLab：** `mch/aihub-vendor:benchmarks/`（`https://gitlab.ai4everyone.top/mch/aihub-vendor/-/tree/main/benchmarks`，commit `82479fe`）；完整清单见 3FS `assets-manifest.json` 与 GitLab `benchmarks/BENCHMARKS.md`。
+**3FS 根：** `/hf3fs-jd/data/tmp/aihub-benchmarks-full-20261219/`；**GitLab：** `mch/aihub-vendor:benchmarks/`（`https://gitlab.ai4everyone.top/mch/aihub-vendor/-/tree/main/benchmarks`，commit `82479fe`/`3c805c4`）；完整清单见 3FS `assets-manifest.json` 与 GitLab `benchmarks/BENCHMARKS.md`。
 
 | # | Benchmark | 3FS 数据（相对根） | GitLab 代码（相对 benchmarks/） | 状态/边界 |
 | ---: | --- | --- | --- | --- |
@@ -48,6 +48,7 @@ asof: 2026-12-19
 ::: details 其余常用 benchmark 题库与来源（展开）
 - **其他常用题库：** AgentBench、WebVoyager、MiniWoB++、WorkArena/BrowserGym、BFCL、LiveCodeBench、Codeforces、Aider Polyglot、SWE-bench Pro、SWE-Lancer、MLE-bench、MLAgentBench、HELM、BIG-bench、MT-Bench、Arena-Hard/Chatbot Arena、MMLU-Pro、GPQA 子集、AIME 往年、MATH/GSM8K/Math500、MBPP、RepoBench、DS-1000、Spider/Text-to-SQL、ToolBench、τ²-bench 其他领域与 WebArena 变体。
 - **现有 AIHub 资料：** [SOTA Benchmark 调研与质量标准](../../architecture/benchmarks/index.html)、[自建基准](../../architecture/benchmark/index.html)、[交叉验证](../../architecture/benchmark/sixarm/crossvalidation/index.html)。
+- **折叠题库 best-effort 镜像：** 代码（GitLab `benchmarks/`）：`browsergym/`、`aider-polyglot/`、`ds-1000/`、`mle-bench/`、`workarena/`；数据（3FS `data/folded/`）：`gsm8k/`、`math-500/`、`mbpp/`。未镜像/超时：AgentBench、MiniWoB++、LiveCodeBench、Arena-Hard、Spider，以及其他未列出的折叠项（部分体积大/需外部数据）。
 - **接入要求：** 固定版本/数据快照/许可；每题隔离环境与独立 verifier；记录 harness/模型/超时/并发/预算；先 pilot，再做聚类对比；外部榜单与本页自建结果不得混算。
 :::
 

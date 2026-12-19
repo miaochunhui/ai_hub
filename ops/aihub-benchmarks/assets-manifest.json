@@ -141,8 +141,8 @@
       },
       "data": {
         "path": "/hf3fs-jd/data/tmp/aihub-benchmarks-full-20261219/data/terminal-bench/repo-data",
-        "files": 1,
-        "note": "task metadata (tasks/README.md) only; full tasks/ environment assets not mirrored"
+        "files": 0,
+        "note": "task metadata only (README/dataset.toml); full tasks/ environment assets (~500MB repo) not mirrored"
       }
     },
     "tau2-bench": {
@@ -607,6 +607,173 @@
           ]
         }
       }
+    }
+  },
+  "folded": {
+    "browsergym": {
+      "slug": "browsergym",
+      "repo": "https://github.com/ServiceNow/BrowserGym",
+      "commit": "2706238abbbb9793cd55193b3417aae207979128",
+      "archive": "/home/mch/aihub-vendor/benchmarks/browsergym/browsergym-2706238abbbb.tar.gz",
+      "archive_size": 580126,
+      "archive_sha256": "9c7ce0971d7295aeeb63820593b84edce335e2bb9e3d0b6f75b833f505da065e",
+      "gitlab_path": "benchmarks/browsergym/browsergym-2706238abbbb.tar.gz",
+      "status": "code_repo_snapshot"
+    },
+    "agentbench": {
+      "slug": "agentbench",
+      "repo": "THUDM/AgentBench",
+      "error": "Command '['git', 'clone', '--depth', '1', '-q', 'https://gh-proxy.com/https://github.com/THUDM/AgentBench.git', '/tmp/folded-dl/agentbench']' timed out after 60 seconds"
+    },
+    "miniwob-plusplus": {
+      "slug": "miniwob-plusplus",
+      "repo": "Farama-Foundation/miniwob-plusplus",
+      "error": "Command '['git', 'clone', '--depth', '1', '-q', 'https://gh-proxy.com/https://github.com/Farama-Foundation/miniwob-plusplus.git', '/tmp/folded-dl/miniwob-plusplus']' timed out after 60 seconds"
+    },
+    "livecodebench": {
+      "slug": "livecodebench",
+      "repo": "LiveCodeBench/LiveCodeBench",
+      "error": "Command '['git', 'clone', '--depth', '1', '-q', 'https://gh-proxy.com/https://github.com/LiveCodeBench/LiveCodeBench.git', '/tmp/folded-dl/livecodebench']' timed out after 60 seconds"
+    },
+    "aider-polyglot": {
+      "slug": "aider-polyglot",
+      "repo": "https://github.com/Aider-AI/polyglot-benchmark",
+      "commit": "7e0611e77b54e2dea774cdc0aa00cf9f7ed6144f",
+      "archive": "/home/mch/aihub-vendor/benchmarks/aider-polyglot/aider-polyglot-7e0611e77b54.tar.gz",
+      "archive_size": 6396002,
+      "archive_sha256": "13a29724519e62036853dc0969dd50409f701319c87e342ab2761a0928094c76",
+      "gitlab_path": "benchmarks/aider-polyglot/aider-polyglot-7e0611e77b54.tar.gz",
+      "status": "code_repo_snapshot"
+    },
+    "ds-1000": {
+      "slug": "ds-1000",
+      "repo": "https://github.com/xlang-ai/DS-1000",
+      "commit": "cddd24520f374c6cdf3497adf058467394f3cf0b",
+      "archive": "/home/mch/aihub-vendor/benchmarks/ds-1000/ds-1000-cddd24520f37.tar.gz",
+      "archive_size": 786614,
+      "archive_sha256": "9c06a658b3eba5286c1ceb1f72b8de5c7af0e54aab83fd606a9f4dfbdeba3c03",
+      "gitlab_path": "benchmarks/ds-1000/ds-1000-cddd24520f37.tar.gz",
+      "status": "code_repo_snapshot"
+    },
+    "arena-hard": {
+      "slug": "arena-hard",
+      "repo": "lm-sys/arena-hard-auto",
+      "error": "Command '['git', 'clone', '--depth', '1', '-q', 'https://gh-proxy.com/https://github.com/lm-sys/arena-hard-auto.git', '/tmp/folded-dl/arena-hard']' timed out after 60 seconds"
+    },
+    "mle-bench": {
+      "slug": "mle-bench",
+      "repo": "https://github.com/openai/mle-bench",
+      "commit": "3f3a50b15ed3a7362562dd3153bae373dde8f4d5",
+      "archive": "/home/mch/aihub-vendor/benchmarks/mle-bench/mle-bench-3f3a50b15ed3.tar.gz",
+      "archive_size": 661563,
+      "archive_sha256": "7fee66515221075b30e3b6b3e568c6bda123f0d62779fe8d55bf319d941f4d01",
+      "gitlab_path": "benchmarks/mle-bench/mle-bench-3f3a50b15ed3.tar.gz",
+      "status": "code_repo_snapshot"
+    },
+    "spider": {
+      "slug": "spider",
+      "repo": "taoyds/spider",
+      "error": "Command '['git', 'clone', '--depth', '1', '-q', 'https://gh-proxy.com/https://github.com/taoyds/spider.git', '/tmp/folded-dl/spider']' timed out after 60 seconds"
+    },
+    "workarena": {
+      "slug": "workarena",
+      "repo": "https://github.com/ServiceNow/WorkArena",
+      "commit": "e885130962f61fb64ac305497996a46cfc7d18f0",
+      "archive": "/home/mch/aihub-vendor/benchmarks/workarena/workarena-e885130962f6.tar.gz",
+      "archive_size": 6629457,
+      "archive_sha256": "144f45047f0329c97a68baa7002129369b1c613b9d6f954ab3e7e025b83db647",
+      "gitlab_path": "benchmarks/workarena/workarena-e885130962f6.tar.gz",
+      "status": "code_repo_snapshot"
+    },
+    "hf-openai/gsm8k": {
+      "dataset": "openai/gsm8k",
+      "path": "/hf3fs-jd/data/tmp/aihub-benchmarks-full-20261219/data/folded/gsm8k/openai__gsm8k",
+      "files": [
+        {
+          "file": "README.md",
+          "size": 7935
+        },
+        {
+          "file": "eval.yaml",
+          "size": 920
+        },
+        {
+          "file": "main/test-00000-of-00001.parquet",
+          "size": 419088
+        },
+        {
+          "file": "main/train-00000-of-00001.parquet",
+          "size": 2306545
+        },
+        {
+          "file": "socratic/test-00000-of-00001.parquet",
+          "size": 486995
+        },
+        {
+          "file": "socratic/train-00000-of-00001.parquet",
+          "size": 2677259
+        }
+      ]
+    },
+    "hf-HuggingFaceH4/MATH-500": {
+      "dataset": "HuggingFaceH4/MATH-500",
+      "path": "/hf3fs-jd/data/tmp/aihub-benchmarks-full-20261219/data/folded/math-500/HuggingFaceH4__MATH-500",
+      "files": [
+        {
+          "file": "README.md",
+          "size": 412
+        },
+        {
+          "file": "eval.yaml",
+          "size": 949
+        },
+        {
+          "file": "test.jsonl",
+          "size": 446564
+        }
+      ]
+    },
+    "hf-google-research-datasets/mbpp": {
+      "dataset": "google-research-datasets/mbpp",
+      "path": "/hf3fs-jd/data/tmp/aihub-benchmarks-full-20261219/data/folded/mbpp/google-research-datasets__mbpp",
+      "files": [
+        {
+          "file": "README.md",
+          "size": 9058
+        },
+        {
+          "file": "full/prompt-00000-of-00001.parquet",
+          "size": 7878
+        },
+        {
+          "file": "full/test-00000-of-00001.parquet",
+          "size": 115824
+        },
+        {
+          "file": "full/train-00000-of-00001.parquet",
+          "size": 87223
+        },
+        {
+          "file": "full/validation-00000-of-00001.parquet",
+          "size": 25144
+        },
+        {
+          "file": "sanitized/prompt-00000-of-00001.parquet",
+          "size": 6717
+        },
+        {
+          "file": "sanitized/test-00000-of-00001.parquet",
+          "size": 60864
+        },
+        {
+          "file": "sanitized/train-00000-of-00001.parquet",
+          "size": 33854
+        },
+        {
+          "file": "sanitized/validation-00000-of-00001.parquet",
+          "size": 13987
+        }
+      ]
     }
   }
 }
