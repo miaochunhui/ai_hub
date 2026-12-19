@@ -616,8 +616,14 @@ def render_page(page, ts, content_dir=None):
         entries = page_changelog().get(outrel)
         if not entries:
             raise GenError("changelog_missing", outrel)
+        def ver_html(e):
+            sha = str(e.get("commit") or "")
+            if not re.fullmatch(r"[0-9a-f]{7,40}", sha):
+                raise GenError("changelog_commit_missing", outrel + ":" + str(e.get("version")))
+            href = "https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/" + sha
+            return '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">' + esc(e.get("version", "")) + '</a>'
         rows = "".join(
-            '<tr><td>' + esc(e.get("version", "")) + '</td><td>' + esc(e.get("date", "")) + '</td><td>' + esc(e.get("reason", "")) + '</td></tr>'
+            '<tr><td>' + ver_html(e) + '</td><td>' + esc(e.get("date", "")) + '</td><td>' + esc(e.get("reason", "")) + '</td></tr>'
             for e in reversed(entries)
         )
         changelog_html = (
@@ -625,7 +631,7 @@ def render_page(page, ts, content_dir=None):
             '<h2>本页变更记录</h2>\n'
             '<table class="page-changelog-table"><thead><tr><th>版本</th><th>日期</th><th>变更原因</th></tr></thead><tbody>'
             + rows + '</tbody></table>\n'
-            '<p class="pv-note">版本号只增不减；每次修改正文须同步更新本表与页脚版本。历史版本见 GitLab 提交历史。</p>\n'
+            '<p class="pv-note">版本号只增不减；每个版本号链接到对应 GitLab 提交；每次修改正文须同步更新本表与页脚版本。</p>\n'
             '</section>'
         )
         latest = entries[-1]
