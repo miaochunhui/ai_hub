@@ -126,8 +126,8 @@ def pctl(values: list[float], q: float) -> float:
     s = sorted(values); idx = min(len(s)-1, max(0, int(round((len(s)-1)*q))))
     return s[idx]
 
-def run_episode(arm: str, task: dict[str, Any], data_dir: Path, run_dir: Path, key: str, episode_timeout: float, deadline_mono: float) -> dict[str, Any]:
-    task_id = task['task_id']; ep = run_dir / arm / task_id / 'rep-01'
+def run_episode(arm: str, task: dict[str, Any], data_dir: Path, run_dir: Path, key: str, episode_timeout: float, deadline_mono: float, repeat: int = 1) -> dict[str, Any]:
+    task_id = task['task_id']; ep = run_dir / arm / task_id / ('rep-%02d' % repeat)
     if ep.exists(): shutil.rmtree(ep)
     ep.mkdir(parents=True)
     repo = ep / 'repo'
@@ -180,19 +180,20 @@ def run_episode(arm: str, task: dict[str, Any], data_dir: Path, run_dir: Path, k
     try: shutil.rmtree(home)
     except Exception: pass
     passed = bool(verify_result and verify_result.get('verdict') == 'pass' and not timed_out and exit_code == 0 and err_note is None)
-    record = {'arm': arm, 'task_id': task_id, 'category': task.get('category'), 'started_at': started, 'harness_wall_s': harness_wall, 'exit_code': exit_code, 'timed_out': timed_out, 'run_error': err_note, 'verify_error': verify_error, 'verdict': verify_result.get('verdict') if verify_result else None, 'quality_score': verify_result.get('quality_score') if verify_result else None, 'passed': passed, 'reasons': verify_result.get('reasons') if verify_result else (['timeout'] if timed_out else ['verify_error'])}
+    record = {'arm': arm, 'task_id': task_id, 'repeat': repeat, 'category': task.get('category'), 'started_at': started, 'harness_wall_s': harness_wall, 'exit_code': exit_code, 'timed_out': timed_out, 'run_error': err_note, 'verify_error': verify_error, 'verdict': verify_result.get('verdict') if verify_result else None, 'quality_score': verify_result.get('quality_score') if verify_result else None, 'passed': passed, 'reasons': verify_result.get('reasons') if verify_result else (['timeout'] if timed_out else ['verify_error'])}
     return record
 
 def main() -> int:
     ap = argparse.ArgumentParser(description='Parallel six-harness benchmark runner (aihub-fast-30min-v1)')
-    ap.add_argument('--data-dir', default=os.environ.get('AIHUB_BENCHMARK_DATA', DEFAULT_DATA_DIR))
+    ap.add_argument('--data-dir', default=None, help='Data root (default: tier data_root, else AIHUB_BENCHMARK_DATA or ' + DEFAULT_DATA_DIR + ')')
     ap.add_argument('--run-id', default=datetime.now().strftime('sixarm-%Y%m%d-%H%M%S'))
     ap.add_argument('--arms', default=','.join(DEFAULT_ARMS))
     ap.add_argument('--tasks', default=None, help='comma-separated task ids (default: all manifest tasks)')
     ap.add_argument('--workers-per-arm', type=int, default=4)
+    ap.add_argument('--repeats', type=int, default=None, help='Repeats per task (default: tier repeats or 1)')
     ap.add_argument('--episode-timeout', type=float, default=None)
     ap.add_argument('--max-wall-seconds', type=float, default=None)
-    ap.add_argument('--tier', default=None, help='Benchmark tier short name: smoke (L0), fast (L1), hard (L2 planned), sota (L3 planned)')
+    ap.add_argument('--tier', default=None, help='Benchmark tier short name: smoke (L0), fast (L1), hard (L2), sota (L3 planned)')
     ap.add_argument('--list-tiers', action='store_true')
     ap.add_argument('--dry-run', action='store_true')
     args = ap.parse_args()
@@ -204,10 +205,16 @@ def main() -> int:
             tier = tier_registry.find_tier(args.tier); tier_registry.require_available(tier)
         except tier_registry.TierError as exc:
             print('run_sixarm error: ' + str(exc), file=sys.stderr); return 2
-    data_dir = Path(args.data_dir); manifest = json.loads((data_dir/'manifest.json').read_text())
+    if args.data_dir is None:
+        data_root = (tier or {}).get('data_root') or os.environ.get('AIHUB_BENCHMARK_DATA') or DEFAULT_DATA_DIR
+    else:
+        data_root = args.data_dir
+    data_dir = Path(data_root); manifest = json.loads((data_dir/'manifest.json').read_text())
     baseline = manifest.get('baseline', {})
     episode_timeout = float(args.episode_timeout if args.episode_timeout is not None else ((tier or {}).get('per_episode_timeout_s', baseline.get('per_episode_timeout_s', 120))))
     max_wall = float(args.max_wall_seconds if args.max_wall_seconds is not None else ((tier or {}).get('global_wall_cap_s', baseline.get('global_wall_cap_s', 1800))))
+    repeats = int(args.repeats if args.repeats is not None else ((tier or {}).get('repeats', 1)))
+    if repeats < 1: raise SystemExit('repeats must be >= 1')
     arms = [a.strip() for a in args.arms.split(',') if a.strip()]
     for a in arms:
         if a not in DEFAULT_ARMS: raise SystemExit('unknown arm ' + a)
@@ -222,7 +229,7 @@ def main() -> int:
         if missing: raise SystemExit('unknown tasks in tier ' + str(tier.get('name')) + ': ' + ','.join(sorted(missing)))
     if not tasks: raise SystemExit('no tasks selected')
     if args.dry_run:
-        print(json.dumps({'tier': (tier or {}).get('name'), 'arms': arms, 'tasks': len(tasks), 'workers_per_arm': args.workers_per_arm, 'episode_timeout_s': episode_timeout, 'max_wall_seconds': max_wall}, ensure_ascii=False, indent=2)); return 0
+        print(json.dumps({'tier': (tier or {}).get('name'), 'arms': arms, 'tasks': len(tasks), 'repeats': repeats, 'planned_episodes': len(tasks)*len(arms)*repeats, 'workers_per_arm': args.workers_per_arm, 'episode_timeout_s': episode_timeout, 'max_wall_seconds': max_wall}, ensure_ascii=False, indent=2)); return 0
     key = load_key()
     run_dir = data_dir / 'runs' / args.run_id
     if run_dir.exists(): raise SystemExit('run dir exists: ' + str(run_dir))
@@ -237,15 +244,18 @@ def main() -> int:
     arm_threads = []
     def arm_worker(arm: str):
         with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers_per_arm) as ex:
-            futs = {ex.submit(run_episode, arm, t, data_dir, run_dir, key, episode_timeout, deadline_mono): t for t in tasks}
+            futs = {}
+            for t in tasks:
+                for rep in range(1, repeats + 1):
+                    futs[ex.submit(run_episode, arm, t, data_dir, run_dir, key, episode_timeout, deadline_mono, rep)] = (t, rep)
             for fut in concurrent.futures.as_completed(futs):
-                t = futs[fut]
+                t, rep = futs[fut]
                 try: rec = fut.result()
                 except Exception as exc:
-                    rec = {'arm': arm, 'task_id': t['task_id'], 'category': t.get('category'), 'harness_wall_s': None, 'exit_code': None, 'timed_out': False, 'run_error': 'exception: ' + str(exc)[:200], 'verdict': None, 'quality_score': None, 'passed': False, 'reasons': ['runner_exception']}
+                    rec = {'arm': arm, 'task_id': t['task_id'], 'repeat': rep, 'category': t.get('category'), 'harness_wall_s': None, 'exit_code': None, 'timed_out': False, 'run_error': 'exception: ' + str(exc)[:200], 'verdict': None, 'quality_score': None, 'passed': False, 'reasons': ['runner_exception']}
                 with lock:
                     results.append(rec); per_arm_results[arm].append(rec)
-                print('SIXARM_EPISODE', json.dumps({'arm': arm, 'task': rec['task_id'], 'passed': rec['passed'], 'verdict': rec.get('verdict'), 'quality': rec.get('quality_score'), 'wall_s': rec.get('harness_wall_s'), 'timeout': rec.get('timed_out'), 'error': rec.get('run_error')}, ensure_ascii=False), flush=True)
+                print('SIXARM_EPISODE', json.dumps({'arm': arm, 'task': rec['task_id'], 'repeat': rep, 'passed': rec['passed'], 'verdict': rec.get('verdict'), 'quality': rec.get('quality_score'), 'wall_s': rec.get('harness_wall_s'), 'timeout': rec.get('timed_out'), 'error': rec.get('run_error')}, ensure_ascii=False), flush=True)
     import threading
     for arm in arms:
         th = threading.Thread(target=arm_worker, args=(arm,), daemon=True); th.start(); arm_threads.append(th)
@@ -265,8 +275,8 @@ def main() -> int:
         starts=[datetime.fromisoformat(r['started_at'].replace('Z','+00:00')) for r in rs if r.get('started_at')]
         ends=[datetime.fromisoformat(r['started_at'].replace('Z','+00:00'))+timedelta(seconds=float(r.get('harness_wall_s') or 0)) for r in rs if r.get('started_at')]
         arm_makespan = round((max(ends)-min(starts)).total_seconds(), 3) if starts else None
-        arm_summaries[arm] = {'harness_version': versions.get(arm), 'arm_makespan_s': arm_makespan, 'planned': len(tasks), 'executed': len(rs), 'passed': len(passed), 'failed': len(rs)-len(passed), 'timeouts': sum(1 for r in rs if r.get('timed_out')), 'run_errors': sum(1 for r in rs if r.get('run_error')), 'verify_errors': sum(1 for r in rs if r.get('verify_error')), 'pass_rate': round(len(passed)/len(rs), 4) if rs else 0, 'quality_mean': round(sum(qs)/len(qs), 4) if qs else None, 'p50_s': round(pctl(walls, 0.5), 3), 'p95_s': round(pctl(walls, 0.95), 3), 'dhr_120s_rate': round(sum(1 for w in walls if w <= 120)/len(walls), 4) if walls else 0, 'arm_wall_s': round(max((r.get('harness_wall_s') or 0) for r in rs), 3) if rs else 0, 'categories': cats, 'quality_gate_passed': bool(len(rs)==len(tasks) and len(passed)==len(tasks) and all(not r.get('timed_out') and not r.get('run_error') and not r.get('verify_error') for r in rs))}
-    summary = {'schema_version': 'aihub.benchmark30.sixarm-summary.v1', 'benchmark_id': manifest.get('benchmark_id'), 'run_id': args.run_id, 'started_at': started_at, 'ended_at': ended_at, 'total_wall_s': total_wall, 'max_wall_seconds': max_wall, 'parallel': {'arms_concurrent': True, 'workers_per_arm': args.workers_per_arm, 'arms': arms}, 'episode_timeout_s': episode_timeout, 'model': MODEL, 'provider': 'modelhub', 'harness_versions': versions, 'tasks_planned': len(tasks), 'episodes_planned': len(tasks)*len(arms), 'episodes_executed': len(results), 'arms': arm_summaries}
+        arm_summaries[arm] = {'harness_version': versions.get(arm), 'arm_makespan_s': arm_makespan, 'planned': len(tasks) * repeats, 'executed': len(rs), 'passed': len(passed), 'failed': len(rs)-len(passed), 'timeouts': sum(1 for r in rs if r.get('timed_out')), 'run_errors': sum(1 for r in rs if r.get('run_error')), 'verify_errors': sum(1 for r in rs if r.get('verify_error')), 'pass_rate': round(len(passed)/len(rs), 4) if rs else 0, 'quality_mean': round(sum(qs)/len(qs), 4) if qs else None, 'p50_s': round(pctl(walls, 0.5), 3), 'p95_s': round(pctl(walls, 0.95), 3), 'dhr_120s_rate': round(sum(1 for w in walls if w <= 120)/len(walls), 4) if walls else 0, 'arm_wall_s': round(max((r.get('harness_wall_s') or 0) for r in rs), 3) if rs else 0, 'categories': cats, 'quality_gate_passed': bool(len(rs)==len(tasks)*repeats and len(passed)==len(tasks)*repeats and all(not r.get('timed_out') and not r.get('run_error') and not r.get('verify_error') for r in rs))}
+    summary = {'schema_version': 'aihub.benchmark30.sixarm-summary.v1', 'benchmark_id': manifest.get('benchmark_id'), 'run_id': args.run_id, 'started_at': started_at, 'ended_at': ended_at, 'total_wall_s': total_wall, 'max_wall_seconds': max_wall, 'parallel': {'arms_concurrent': True, 'workers_per_arm': args.workers_per_arm, 'arms': arms}, 'episode_timeout_s': episode_timeout, 'model': MODEL, 'provider': 'modelhub', 'harness_versions': versions, 'tasks_planned': len(tasks), 'repeats': repeats, 'episodes_planned': len(tasks)*len(arms)*repeats, 'episodes_executed': len(results), 'arms': arm_summaries}
     (run_dir / 'summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2)+'\n')
     print('SIXARM_DONE', json.dumps({'run_id': args.run_id, 'total_wall_s': total_wall, 'arms': {a: {'passed': arm_summaries[a]['passed'], 'planned': arm_summaries[a]['planned'], 'p50_s': arm_summaries[a]['p50_s'], 'p95_s': arm_summaries[a]['p95_s']} for a in arms}}, ensure_ascii=False), flush=True)
     return 0

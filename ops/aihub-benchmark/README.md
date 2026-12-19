@@ -10,7 +10,7 @@ Family: `aihub-bench`. Canonical tier names are short lowercase keywords; `L0`�
 | --- | --- | --- | --- | --- |
 | `smoke` | L0 | available | 8 base tasks (one per category) x1; 120s/episode, 600s cap; expected ~2–4 min single harness; plumbing/tool/verifier smoke | `run_benchmark.py --tier smoke` / `run_sixarm.py --tier smoke` |
 | `fast` | L1 | available | 64 distinct tasks (8 categories x 8) x1; 120s/episode, 1800s cap; fast regression/triage; current `aihub-fast-30min-v1`; not a discriminative ranking | `--tier fast` |
-| `hard` | L2 | planned | 24–32 multi-file/multi-step tasks; k>=2; 1800s timeout; calibrate baseline pass rate ~40–80%; discriminative | not yet available (`--tier hard` fails closed) |
+| `hard` | L2 | available | 24 validated multi-file/multi-step tasks (8 categories ×3); k=2; 1800s timeout; 7200s cap; data root `/hf3fs-jd/data/tmp/aihub-benchmark-hard-v1/`; candidate discriminator; baseline calibration target 40–80% (calibration pending) | `run_benchmark.py --tier hard` / `run_sixarm.py --tier hard` |
 | `sota` | L3 | planned | Public/SOTA-anchored tier (e.g. Terminal-Bench-style 24 tasks); pinned task/harness versions, aligned single/multi-agent protocol, k>=2, 1800s | not yet available |
 
 Names are used in `--tier <name>` and run IDs; aliases `l0`/`l1`/`l2`/`l3` are accepted. The existing six-arm parallel run uses `fast`; `smoke` is a subset of the same 3FS data and needs no separate dataset.

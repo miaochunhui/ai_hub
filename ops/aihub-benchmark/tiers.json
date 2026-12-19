@@ -1,7 +1,7 @@
 {
   "schema_version": "aihub.benchmark-tiers.v1",
   "family": "aihub-bench",
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "convention": "tier names are short lowercase keywords; L0-L3 are accepted aliases",
   "tiers": [
     {
@@ -28,7 +28,8 @@
       "task_selection": "explicit_8",
       "repeats": 1,
       "per_episode_timeout_s": 120,
-      "global_wall_cap_s": 600
+      "global_wall_cap_s": 600,
+      "data_root": "/hf3fs-jd/data/tmp/aihub-benchmark-30min-v1"
     },
     {
       "name": "fast",
@@ -45,7 +46,8 @@
       "task_selection": "all_manifest_tasks",
       "repeats": 1,
       "per_episode_timeout_s": 120,
-      "global_wall_cap_s": 1800
+      "global_wall_cap_s": 1800,
+      "data_root": "/hf3fs-jd/data/tmp/aihub-benchmark-30min-v1"
     },
     {
       "name": "hard",
@@ -55,11 +57,11 @@
         "l2"
       ],
       "benchmark_id": "aihub-hard-v1",
-      "status": "planned",
+      "status": "available",
       "title": "hard",
-      "description": "Discriminative multi-step tasks (target 24-32 tasks, k>=2, 1800s timeout, baseline pass rate 40-80%); not yet built.",
+      "description": "24 validated multi-file/multi-step tasks (8 categories x 3), k=2, 1800s timeout, 7200s cap; discriminative tier; baseline calibration target 40-80% (pilot/calibration status tracked separately)",
       "task_ids": null,
-      "task_selection": "future_dataset",
+      "task_selection": "all_manifest_tasks",
       "repeats": 2,
       "per_episode_timeout_s": 1800,
       "global_wall_cap_s": 7200,
@@ -69,7 +71,15 @@
         "k>=2 independent repeats; paired task-level CIs; 1800s per-task timeout",
         "fix and review hidden tests before publication; no white-box implementation assertions",
         "report single-agent vs multi-agent protocol separately"
-      ]
+      ],
+      "data_root": "/hf3fs-jd/data/tmp/aihub-benchmark-hard-v1",
+      "validation": {
+        "tasks_total": 24,
+        "tasks_passed": 24,
+        "categories": "8 x 3",
+        "reference_validation": "24/24",
+        "data_root": "/hf3fs-jd/data/tmp/aihub-benchmark-hard-v1"
+      }
     },
     {
       "name": "sota",
@@ -92,7 +102,8 @@
         "align protocol (single-agent vs Collab16-style multi-agent) and timeout/penalty",
         "k>=2 repeats, cluster bootstrap/paired CIs, report failure/timeout/missing policy",
         "no ranking claim unless quality gate and uncertainty support it"
-      ]
+      ],
+      "data_root": null
     }
   ]
 }

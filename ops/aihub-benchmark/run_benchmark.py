@@ -209,9 +209,6 @@ def build_plan(selected_tasks: list[dict[str, Any]], repeats: int) -> list[dict[
 
 
 def build_config(args: argparse.Namespace) -> dict[str, Any]:
-    data_dir = Path(args.data_dir).expanduser().resolve()
-    manifest, manifest_path, data_dir, resolved = load_manifest(data_dir, args.manifest)
-    baseline = manifest.get("baseline") or {}
     tier = None
     if getattr(args, "tier", None):
         try:
@@ -219,6 +216,13 @@ def build_config(args: argparse.Namespace) -> dict[str, Any]:
             tier_registry.require_available(tier)
         except tier_registry.TierError as exc:
             raise BenchmarkError(str(exc)) from None
+    if getattr(args, "data_dir", None) is None:
+        data_root = (tier or {}).get("data_root") or os.environ.get("AIHUB_BENCHMARK_DATA") or DEFAULT_DATA_DIR
+    else:
+        data_root = args.data_dir
+    data_dir = Path(data_root).expanduser().resolve()
+    manifest, manifest_path, data_dir, resolved = load_manifest(data_dir, args.manifest)
+    baseline = manifest.get("baseline") or {}
     repeats_value: Any = args.repeats if args.repeats is not None else ((tier or {}).get("repeats", baseline.get("repeats", DEFAULT_REPEATS)))
     if isinstance(repeats_value, bool):
         raise BenchmarkError("repeats must be a positive integer")
@@ -238,7 +242,8 @@ def build_config(args: argparse.Namespace) -> dict[str, Any]:
     requested_cap = float(args.max_wall_seconds) if args.max_wall_seconds is not None else float((tier or {}).get("global_wall_cap_s", manifest_cap))
     if requested_cap <= 0:
         raise BenchmarkError("--max-wall-seconds must be positive")
-    max_wall_seconds = min(requested_cap, manifest_cap, HARD_WALL_CAP_S)
+    tier_cap = float((tier or {}).get("global_wall_cap_s", HARD_WALL_CAP_S))
+    max_wall_seconds = min(requested_cap, manifest_cap, tier_cap)
     manifest_timeout_value: Any = baseline.get("per_episode_timeout_s", DEFAULT_PER_EPISODE_TIMEOUT_S)
     try:
         manifest_timeout = float(manifest_timeout_value)
@@ -1280,7 +1285,7 @@ def run_selftest() -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Fast 30-minute harness-of-harnesses benchmark runner (aihub-fast-30min-v1).")
-    parser.add_argument("--data-dir", default=os.environ.get("AIHUB_BENCHMARK_DATA", DEFAULT_DATA_DIR), help="Data root containing manifest.json (default: AIHUB_BENCHMARK_DATA or " + DEFAULT_DATA_DIR + ")")
+    parser.add_argument("--data-dir", default=None, help="Data root containing manifest.json (default: tier data_root, else AIHUB_BENCHMARK_DATA or " + DEFAULT_DATA_DIR + ")")
     parser.add_argument("--manifest", default=None, help="Optional explicit manifest.json path (default: <data-dir>/manifest.json)")
     parser.add_argument("--repeats", type=int, default=None, help="Repeats per task (default: manifest baseline.repeats, 8)")
     parser.add_argument("--max-wall-seconds", type=float, default=None, help="Global wall cap in seconds (default/clamped to manifest cap and hard cap 1800)")
@@ -1290,7 +1295,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--dsh-bin", default=DEFAULT_DSH_BIN, help="dsh executable (default: dsh)")
     parser.add_argument("--profile", default=DEFAULT_PROFILE, help="dsh profile (default: headless)")
     parser.add_argument("--test-timeout", type=float, default=DEFAULT_TEST_TIMEOUT_S, help="Per-phase visible/hidden test timeout in seconds (default: 60), further clamped by remaining global wall budget")
-    parser.add_argument("--tier", default=None, help="Benchmark tier short name: smoke (L0), fast (L1), hard (L2 planned), sota (L3 planned)")
+    parser.add_argument("--tier", default=None, help="Benchmark tier short name: smoke (L0), fast (L1), hard (L2), sota (L3 planned)")
     parser.add_argument("--list-tiers", action="store_true", help="Print benchmark tier names/status and exit")
     parser.add_argument("--dry-run", action="store_true", help="Validate manifest and print the episode plan without running anything")
     parser.add_argument("--selftest", action="store_true", help="Run the built-in end-to-end selftest using a temporary manifest/tasks in /tmp")

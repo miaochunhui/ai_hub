@@ -25,14 +25,18 @@ DATA_MANIFEST = ROOT / "data-manifest.json"
 VALIDATOR = Path(__file__).resolve()
 SKIP_DIRS = {".git", "__pycache__"}
 SKIP_SUFFIXES = {".pyc"}
+EXPECTED_BENCHMARK_ID = os.environ.get("AIHUB_EXPECTED_BENCHMARK_ID", "aihub-fast-30min-v1")
+EXPECTED_TASKS = int(os.environ.get("AIHUB_EXPECTED_TASKS", "64"))
+EXPECTED_PER_CATEGORY = int(os.environ.get("AIHUB_EXPECTED_PER_CATEGORY", "8"))
+EXPECTED_REPEATS = int(os.environ.get("AIHUB_EXPECTED_REPEATS", "1"))
 EXPECTED_BASELINE = {
     "harness": "dsh",
     "profile": "headless",
     "model": "deepseek-flash",
     "provider": "modelhub",
-    "repeats": 1,
-    "per_episode_timeout_s": 120,
-    "global_wall_cap_s": 1800,
+    "repeats": EXPECTED_REPEATS,
+    "per_episode_timeout_s": float(os.environ.get("AIHUB_EXPECTED_TIMEOUT_S", "120")),
+    "global_wall_cap_s": float(os.environ.get("AIHUB_EXPECTED_GLOBAL_CAP_S", "1800")),
 }
 VISIBLE_CMD = ["python3", "-m", "unittest", "discover", "-s", "tests", "-v"]
 TASK_KEYS = {"task_id", "title", "category", "fixture_rel", "prompt_rel",
@@ -151,15 +155,15 @@ def main():
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     if manifest.get("schema_version") != "aihub.benchmark30.v1":
         errors.append("schema_version mismatch")
-    if manifest.get("benchmark_id") != "aihub-fast-30min-v1":
-        errors.append("benchmark_id mismatch")
+    if manifest.get("benchmark_id") != EXPECTED_BENCHMARK_ID:
+        errors.append(f"benchmark_id expected {EXPECTED_BENCHMARK_ID!r}, got {manifest.get('benchmark_id')!r}")
     baseline = manifest.get("baseline") or {}
     for key, expected in EXPECTED_BASELINE.items():
         if baseline.get(key) != expected:
             errors.append(f"baseline.{key} expected {expected!r}, got {baseline.get(key)!r}")
     tasks = manifest.get("tasks") or []
-    if len(tasks) != 64:
-        errors.append(f"expected 64 tasks, got {len(tasks)}")
+    if len(tasks) != EXPECTED_TASKS:
+        errors.append(f"expected {EXPECTED_TASKS} tasks, got {len(tasks)}")
     ids = [task.get("task_id") for task in tasks]
     categories = [task.get("category") for task in tasks]
     ids_unique = len(set(ids)) == len(ids)
@@ -167,8 +171,8 @@ def main():
     expected_cats = {"bugfix", "feature", "migration", "algorithm", "data-processing", "config-migration", "data-structures", "cli-tool"}
     if not ids_unique:
         errors.append("duplicate task_id")
-    if set(cat_counts) != expected_cats or any(cat_counts[c] != 8 for c in expected_cats):
-        errors.append(f"categories should be 8 categories x 8 tasks, got {dict(cat_counts)}")
+    if set(cat_counts) != expected_cats or any(cat_counts[c] != EXPECTED_PER_CATEGORY for c in expected_cats):
+        errors.append(f"categories should be {len(expected_cats)} categories x {EXPECTED_PER_CATEGORY} tasks, got {dict(cat_counts)}")
 
     task_reports = []
     summary_counts = {
@@ -339,10 +343,11 @@ def main():
         "tasks_passed": passed_count,
         "manifest_valid": not errors,
         "task_ids_unique": ids_unique,
-        "categories_8x8": (set(cat_counts) == expected_cats and all(cat_counts[c] == 8 for c in expected_cats)),
+        "categories_ok": (set(cat_counts) == expected_cats and all(cat_counts[c] == EXPECTED_PER_CATEGORY for c in expected_cats)),
+        "expected_per_category": EXPECTED_PER_CATEGORY,
         "category_counts": dict(cat_counts),
         **summary_counts,
-        "all_passed": not errors and passed_count == len(tasks) == 64,
+        "all_passed": not errors and passed_count == len(tasks) == EXPECTED_TASKS,
     }
     report = {
         "schema_version": "aihub.benchmark30.validation.v1",
