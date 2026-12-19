@@ -1977,7 +1977,7 @@
         "version": "v3",
         "date": "2026-12-19",
         "reason": "补充折叠题库 best-effort 镜像路径：BrowserGym/Aider Polyglot/DS-1000/MLE-bench/WorkArena 代码与 GSM8K/MATH-500/MBPP 数据；标注未镜像项",
-        "commit": "fc7af524202ef84fa8aead677d9dd792f12eb895"
+        "commit": "e366f2e83802d634ab454ac68c58763539d6fe2d"
       }
     ]
   }
