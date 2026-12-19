@@ -17,6 +17,11 @@
         "version": "v3",
         "date": "2026-12-19",
         "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      },
+      {
+        "version": "v4",
+        "date": "2026-12-19",
+        "reason": "首页增加《技术方案》子页；结构更新为六个部分"
       }
     ],
     "aihub/positioning/index.html": [
@@ -107,6 +112,11 @@
         "version": "v2",
         "date": "2026-12-19",
         "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      },
+      {
+        "version": "v3",
+        "date": "2026-12-19",
+        "reason": "重写发展规划：harness-of-harnesses 分阶段工作计划、验收标准与 MVP 结果"
       }
     ],
     "aihub/strategy/index.html": [
@@ -1642,6 +1652,13 @@
         "version": "v2",
         "date": "2026-12-19",
         "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/technical/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-19",
+        "reason": "新增《技术方案》子页：harness-of-harnesses 架构、契约、调度/隔离/验收与 MVP 实测差距"
       }
     ]
   }

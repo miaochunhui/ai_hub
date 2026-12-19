@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIHub 详细：技术方案 · 开源项目</title>
+<meta name="description" content="AIHub 技术方案：harness-of-harnesses 架构、adapter 契约、调度隔离、独立验收、预算与 MVP 结果。">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2430;--ink2:#5b6472;--line:#dfe3e9;--accent:#1d4ed8;--code:#f2f4f7;--soft:#eef3ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,32px)}
+nav.topnav{max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,28px) clamp(16px,3vw,32px) 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.9rem}
+nav.topnav a{color:var(--accent);text-decoration:none;font-weight:700}
+nav.topnav .sep{color:var(--ink2)}
+nav.topnav span[aria-current]{color:var(--ink)}
+header.page,article.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.5vw,26px);margin:0 0 18px}
+header.page h1{margin:0 0 8px;font-size:clamp(1.5rem,3.2vw,2.05rem);line-height:1.25}
+.kicker{margin:0 0 8px;color:var(--ink2);font-size:.85rem;font-weight:700;letter-spacing:.02em}
+.sub{color:var(--ink2);margin:0;max-width:84ch}
+.ai-links{margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line);font-size:.9rem}
+.ai-links a{font-weight:700;text-decoration:none;margin-right:12px}
+.ai-links .current{font-weight:800;color:var(--ink)}
+h2{margin:1.5em 0 .5em;font-size:1.28rem;line-height:1.3;scroll-margin-top:12px}
+h3{margin:1.15em 0 .4em;font-size:1.08rem;scroll-margin-top:12px}
+h4{margin:1em 0 .35em;font-size:1rem}
+p,li{line-height:1.72;overflow-wrap:anywhere;word-break:normal}
+p{margin:.65em 0}
+ul,ol{margin:.45em 0;padding-left:1.4em}
+li{margin:.28em 0}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+code{background:var(--code);border-radius:4px;padding:1px 5px;word-break:break-word;font-size:.9em}
+pre{margin:.7em 0;padding:12px 14px;background:var(--code);border:1px solid var(--line);border-radius:8px;overflow-x:hidden;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.82rem;line-height:1.55}
+pre code{background:transparent;padding:0}
+blockquote{margin:.8em 0;padding:.6em 1em;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+blockquote p{margin:.3em 0}
+.table-wrap{overflow-x:auto;margin:.8em 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.86rem;min-width:680px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--code);font-weight:700;white-space:normal}
+tr:last-child td{border-bottom:0}
+td:last-child,th:last-child{border-right:0}
+td,th{overflow-wrap:anywhere}
+.toc{margin:14px 0 0;color:var(--ink2);font-size:.9rem}
+.toc summary{cursor:pointer;font-weight:700;color:var(--ink2)}
+.toc ol{margin:.5em 0 0;columns:2;column-gap:28px}
+@media(max-width:720px){.toc ol{columns:1}}
+details.fold{margin:1em 0;border:1px solid var(--line);border-radius:8px;padding:.45em .8em;background:var(--card)}
+details.fold summary{cursor:pointer;font-weight:700;color:var(--ink)}
+details.fold[open] summary{margin-bottom:.35em}
+details.fold .fold-body{font-size:.95em}
+footer.doc-updated{max-width:1080px;margin:0 auto;padding:14px clamp(16px,3vw,32px) 36px;border-top:1px solid var(--line);color:var(--ink2);font-size:.85rem}
+footer.doc-updated p{margin:0}
+.page-changelog{max-width:1080px;margin:0 auto;padding:10px clamp(16px,3vw,32px) 30px;border-top:1px solid var(--line);color:var(--ink2);font-size:.78rem}
+.page-changelog h2{font-size:.95rem;margin:.2em 0 .4em;color:var(--ink2)}
+.page-changelog-table{min-width:0;font-size:.74rem}
+.page-changelog-table td,.page-changelog-table th{padding:3px 6px}
+.page-changelog .pv-note{font-size:.7rem;margin:.35em 0 0}
+
+@media print{
+@page{size:A4;margin:14mm}
+body{background:#fff;font-size:10.5pt;line-height:1.5}
+.wrap{max-width:none;padding:0}
+nav.topnav,.toc,.ai-links,footer.doc-updated{display:none}
+header.page,article.card{border:0;border-radius:0;padding:0;margin:0 0 8mm}
+header.page h1{font-size:18pt}
+.kicker{font-size:8pt}
+h2{font-size:13pt;margin:1em 0 .35em;break-after:avoid}
+h3{font-size:11.5pt;margin:.85em 0 .3em;break-after:avoid}
+p,li{line-height:1.5}
+pre,table,.table-wrap,blockquote{break-inside:avoid}
+.page-changelog{display:block;padding:.4mm 0 0;margin:0;font-size:5.6pt;line-height:1.1;border-top:1px solid #ddd;break-inside:auto}
+.page-changelog h2{display:inline;font-size:6.2pt;margin:0 .5em 0 0;line-height:1.1}
+.page-changelog-table{display:inline-table;width:auto;font-size:5.6pt;min-width:0;line-height:1.1}
+.page-changelog-table thead{display:none}
+.page-changelog-table td,.page-changelog-table th{padding:0 2px;border:0}
+.page-changelog tbody tr:nth-child(n+2){display:none}
+.page-changelog .pv-note{display:none}
+.page-changelog.no-print{display:none}
+}
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="栏目路径">
+<a href="../../index.html">开源项目</a><span class="sep">/</span><a href="../../index.html#ai">AI</a><span class="sep">/</span><span aria-current="page">AIHub 详细：技术方案</span>
+</nav>
+<main class="wrap">
+<header class="page">
+<p class="kicker">开源项目 · AI 板块 · 数据/调研截至 2026-12-19</p>
+<h1>AIHub 详细：技术方案</h1>
+<p class="sub">harness-of-harnesses 设计方案：主调度 harness 只做拆分、调度、监督、验收、汇总与交付，下级 harness 独立执行；附 MVP 实测与差距。</p>
+<p class="ai-links">AI 板块：<span class="current">AIHub</span> · <a href="../../ai/harness/index.html">harness</a> · <a href="../../ai/model/index.html">model</a></p>
+<details class="toc" open><summary>本页目录</summary><ol><li><a href="#sec-1">1. 目标与问题</a></li><li><a href="#sec-2">2. 两层架构</a></li><li><a href="#sec-3">3. 关键机制</a></li><li><a href="#sec-4">4. MVP：最小可验证实现</a></li><li><a href="#sec-5">5. MVP 差距与下一步</a></li></ol></details>
+</header>
+<article class="card">
+<p><strong>所属总览。</strong> <a href="../index.html">返回 AIHub 总览</a> · <a href="../roadmap/index.html">发展规划</a></p>
+<h2 id="sec-1">1. 目标与问题</h2>
+<p>单个 harness session 由 master 直接指挥的 subagent 通常不超过 8 个；任务越多，master 自身成为调度、上下文和验证的串行瓶颈。技术方案把 AIHub 做成 <strong>harness of harnesses</strong>：主调度 harness 不直接做业务工作，把工作包外包给多个独立的下级 harness session，每个下级 harness 内部仍可使用自己的 subagent；主控只负责拆分、调度、监督、验收、汇总、集成与交付。</p>
+<p><strong>核心边界：</strong> 主控不写业务代码；下级 harness 不直接对最终交付负责；独立 verifier 不属于实现者。收益只来自<strong>独立工作包并行</strong>，对强耦合、依赖链长或共享写入的任务不会保证加速。</p>
+<h2 id="sec-2">2. 两层架构</h2>
+<ul>
+<li><strong>L0 主控 harness（orchestrator）：</strong> 接收目标与验收标准 → 生成工作包 DAG → 创建隔离工作区 → 按能力/配额/负载分派 → 心跳/超时/重试/取消 → 收集提交与证据 → 独立验证 → 集成/解决冲突 → 汇总交付。MVP 的拆分由显式工作清单/确定规则给出；LLM 拆解器是下一阶段工作。
+</li>
+<li><strong>L1 下级 harness（child harness）：</strong> DSH、OpenWorker、Claude Code、Codex CLI、OpenCode、OpenHands、Antigravity 等，通过统一 adapter 接入；每个是独立 session/进程，拥有独立 HOME、上下文、模型配额与内部 subagent 池。
+</li>
+<li><strong>L2 内部 subagent：</strong> 由下级 harness 自行管理，主控不直接指挥；建议最大外部 harness 深度为 2 层，避免调度开销和上下文爆炸。
+</li></ul>
+<p>数据流：<code>L0 工作包契约 → 独立 worktree/分支 → L1 child harness + L2 内部 subagent → commit/补丁/测试/证据 → L0 独立 verifier → 集成与交付</code>。</p>
+<h2 id="sec-3">3. 关键机制</h2>
+<ul>
+<li><strong>任务契约：</strong> 每个工作包包含目标、输入、接口/文件边界、允许/禁止路径、验收测试、预算、超时与重试上限；输出统一为 commit/分支、测试日志、产物清单与摘要，不依赖长对话回传上下文。
+</li>
+<li><strong>隔离：</strong> 每个工作包独立 git worktree/分支/目录；写入范围显式声明并在冲突时串行化；保护测试与基线，禁止越界修改；子 harness 使用独立 HOME/凭证隔离。
+</li>
+<li><strong>调度：</strong> DAG 依赖、并行度准入控制、模型/API 并发配额、优先级、心跳、超时、取消、有限重试、deadline；按能力/成本/历史质量路由；控制最大嵌套深度与总预算。
+</li>
+<li><strong>独立验收：</strong> verifier 在实现者之外运行可见/隐藏测试、完整性/路径检查与超时判定；质量门（全部 planned episodes 通过）优先于速度；主控不信任 child 自报成功。
+</li>
+<li><strong>证据与指标：</strong> 每个工作包记录 setup/dispatch/verify 时间、child wall、退出码、超时/重试、token/成本、冲突/返工、通过率、quality；支持复盘与失败重放。
+</li>
+<li><strong>adapter 接口（设计）：</strong> <code>prepare(worktree, spec, budget)</code>、<code>run()</code>、<code>status()</code>、<code>cancel()</code>、<code>collect()</code>；声明 harness 版本、模型、工具、权限、最大内部并发与可用性。
+</li></ul>
+<h2 id="sec-4">4. MVP：最小可验证实现</h2>
+<p>代码：<code>ops/aihub-benchmark/harness_mesh_mvp.py</code>；运行数据在 3FS <code>runs/mesh-mvp-*-20261219/</code>。</p>
+<ul>
+<li><strong>主控：</strong> 确定性调度器（不直接编辑 repo）；创建隔离 episode/worktree，并发分派下级 harness，调用独立 benchmark verifier 验收并汇总 <code>summary.json</code>。
+</li>
+<li><strong>下级 harness：</strong> MVP 接入 DSH headless child sessions（<code>dsh --profile headless --json -</code>）；每个 child 独立 HOME、独立仓库和 120s 超时；DSH adapter 通过现有模型配置运行。
+</li>
+<li><strong>对照基线：</strong> 一个 DSH session 在同一父工作区处理全部 8 个任务，prompt 明确允许最多 8 个并行 subagent；基线日志确认实际调用了 8 个 subagent。
+</li>
+<li><strong>具体例子：</strong> 3m 档 8 个独立任务（task1-bugfix-intervals、task2-feature-csvstats、task3-migration-config、dedupe-events、gradebook、json-to-env、lru-cache、log-summary），同一模型 <code>deepseek-flash</code> max、同一 verifier、同一天、允许 subagent；单次 k=1。
+</li></ul>
+<div class="table-wrap"><table><thead><tr><th scope="col">模式</th><th scope="col">通过</th><th scope="col">Quality</th><th scope="col">总墙钟</th><th scope="col">setup</th><th scope="col">dispatch</th><th scope="col">verify</th></tr></thead><tbody><tr><td>DSH 单 session 基线（1 session + 8 subagents）</td><td>8/8</td><td>5.0</td><td>247.92s</td><td>8.982s</td><td>236.494s</td><td>2.412s</td></tr><tr><td><strong>主控 + 8 个 DSH 子 harness</strong></td><td><strong>8/8</strong></td><td><strong>5.0</strong></td><td><strong>88.146s</strong></td><td>9.142s</td><td><strong>76.589s</strong></td><td>2.416s</td></tr></tbody></table></div>
+<p><strong>结果：</strong> 主控 + 8 child 相对 DSH 单 session 总墙钟缩短 <strong>2.81×</strong>（247.92s → 88.146s），dispatch 缩短 <strong>3.09×</strong>；setup+verify 额外开销仅 <strong>+0.164s</strong>；child wall 9.964–76.499s，0 超时；通过率和 quality 相同（8/8、Q5.0）。</p>
+<h2 id="sec-5">5. MVP 差距与下一步</h2>
+<ul>
+<li>本次 8 个任务恰好等于单 session 的 8 个 subagent 上限，尚未验证 <strong>&gt;8 工作包</strong>（如 16–32 个）能否继续近线性扩展；基线确实使用了 8 个 subagent，因此本次收益来自外部调度并发与避免单 session 编排开销，而不是“禁止基线用 subagent”。
+</li>
+<li>仅 1 次运行（k=1）、仅 3m 小任务、仅 DSH 一个 child adapter；未验证混合 harness（DSH + OpenWorker + Claude Code/Codex）、异构质量与配额路由。
+</li>
+<li>工作包由确定性工作清单给出，<strong>尚无 LLM 拆解器</strong>；任务彼此独立、无依赖、无共享文件冲突；真实仓库的合并冲突、接口变更、返工与上下文共享尚未覆盖。
+</li>
+<li>仅有固定线程池并发，尚无动态调度/优先级/心跳/重试/预算记账/API 配额与 token 成本；无跨运行证据重放与生产安全隔离。
+</li>
+<li>下一步（详见 <a href="../roadmap/index.html">发展规划</a>）：k≥3、10m/30m 验证；&gt;8 工作包；多 child harness adapter；LLM 拆解 + DAG + 预算/重试/冲突集成；独立 verifier 与质量门；逐步接入控制面 P2 交付时延与生产治理。
+</li></ul>
+</article>
+</main>
+<footer class="doc-updated">
+  <p>最后修改：2026-12-19 19:39:41 +08:00</p>
+  <p>本页版本：<strong>v1</strong>（2026-12-19，<a href="#page-changelog">变更记录</a>）</p>
+</footer>
+<section class="page-changelog" id="page-changelog">
+<h2>本页变更记录</h2>
+<table class="page-changelog-table"><thead><tr><th>版本</th><th>日期</th><th>变更原因</th></tr></thead><tbody><tr><td>v1</td><td>2026-12-19</td><td>新增《技术方案》子页：harness-of-harnesses 架构、契约、调度/隔离/验收与 MVP 实测差距</td></tr></tbody></table>
+<p class="pv-note">版本号只增不减；每次修改正文须同步更新本表与页脚版本。历史版本见 GitLab 提交历史。</p>
+</section>
+</body>
+</html>

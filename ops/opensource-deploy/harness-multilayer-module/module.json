@@ -2,7 +2,7 @@
  "schema": 1,
  "id": "harness-multilayer",
  "owner": "opensource-site",
- "version": "2026-12-19.10",
+ "version": "2026-12-19.11",
  "pages": [
   {
    "path": "aihub/index.html",
@@ -11,6 +11,10 @@
   {
    "path": "aihub/positioning/index.html",
    "source": "../../../docs/opensource/aihub/positioning/index.html"
+  },
+  {
+   "path": "aihub/technical/index.html",
+   "source": "../../../docs/opensource/aihub/technical/index.html"
   },
   {
    "path": "aihub/competitive/index.html",
@@ -539,7 +543,7 @@
  },
  "name": "AIHub · 模型×harness 任务完成评测与路由控制面",
  "subtitle": "独立第三方的 model×harness 任务完成评测与路由控制面：在给定任务与真实约束下找出最快、最好完成任务的组合，并验证替换、导出与回滚。",
- "summary": "AIHub 是独立第三方的 model×harness 任务完成评测与路由控制面：以能力护照、条件组合评测、路由调度与复现证据，回答在给定任务与真实约束下哪个组合能最快、最好地完成任务。AI 费用相对于交付成果价值可忽略，成本最小化与合规不作为核心约束（许可/合规资料仅作背景附录）；结论只覆盖已测矩阵并带失效期。首版 DSH 评测基线（3 个编码任务，3/3，38.672s）为 E1 参考臂；分级基准族 aihub-bench 采用四档 DSH 单臂顺序运行时间短名：3m（L0，8 个基础任务，实测 149.469s、8/8 通过、Q 5.0）、10m（L1，24 个 fast 子集任务，按历史 DSH 耗时校准 540s+估算开销≈578s，未完整实跑）、30m（L2，64 个 fast 任务，实测 1685.517s/28.09 分钟）、100m（L3，88 个任务=fast 64+hard 24，分量实测合计 5651.8s≈94.2 分钟，预算 6000s/100 分钟，估算 makespan ~95–99 分钟，未端到端实跑）；数据根 3m/10m/30m 复用 3FS /hf3fs-jd/data/tmp/aihub-benchmark-30min-v1/，100m 使用 /hf3fs-jd/data/tmp/aihub-benchmark-100m-v1/（参考解 88/88 校验通过）；旧 smoke/fast 别名保留，旧 hard 24 题任务包并入 100m，其历史 DSH k=2 基线 44/48（91.67%）保留；原 sota 规划被四档运行时方案取代。六臂并行测试（64 任务×每臂 1 次=384 episodes）总墙钟 733.559s，380/384 通过；与 harness.html v032 交叉验证不可直接比较；不作统计排名；SOTA benchmark 调研与质量标准 v1 给出质量硬门 + 配对质量非劣 + 质量条件化最短交付 T* 判据。资源禀赋感知的完整子任务编排与在线重规划为设计稿（未实现、未实测），不构成时延或性能承诺；许可/商标及法律摘要不是法律意见。 OpenWorker 对比（2026-12-19）：A 单 Agent：3m DSH 8/8 Q5 149.469s vs OpenWorker 8/8 Q5 130.454s；30m DSH 63/64 Q4.995 1685.517s vs OpenWorker 63/64 Q4.995 1193.255s；B 原生 Agent Teams 在 3m 4 题子集 4/4 Q5、合计 626.091s（同子集 DSH 70.219s、OpenWorker A 61.261s），协议不同、非排名；详见 ops/aihub-benchmark/OPENWORKER_COMPARISON.md；OpenWorker 经 loopback 代理注入 max，无真实 vendor 凭证。 2026-12-19 首页重组为五个子页：产品定位、竞品分析、测评标准、测评结果、发展规划；测评结果页记录 DSH vs OpenWorker A（3m 8/8 149.469s vs 130.454s；30m 63/64 1685.517s vs 1193.255s，质量相同，单次运行不构成显著优于）、OpenWorker B Agent Teams 4 题子集 4/4 626.091s、六臂并行（pi/antigravity 64/64，其余 63/64，380/384，733.559s）以及参考 harness.html v032 的其他五款 harness 对照与不可混算说明。 2026-12-19：全部 126 个 AIHub 页面增加《本页变更记录》与页脚版本标识（源表 ops/opensource-deploy/aihub-page-changelog.json）；测评结果页重组为《单 Agent》《Agent Teams》两部分，OpenWorker 作为 harness 纳入六款 harness 对比（共 7 款），并保留显著性分析与外部 harness.html v032 参考。 2026-12-19 公平七臂重测：30m 档 64 题、同 4 worker/臂、同模型/超时/verifier/日期，总墙钟 716.28s；pi 总时间 141.508s 最快，OpenWorker 245.410s，dsh 381.937s；OpenWorker 与 pi/claude-code/dsh/codex/antigravity 均 64/64 Q5.0（opencode 63/64）；OpenWorker 速度显著快于 DSH（任务级配对 p=0.0001，总时间低 35.7%）但质量持平，非全面显著优于；3m 公平快测七臂全部 8/8 Q5.0、OpenWorker 总时间 55.691s 最快；详细表含总时间/p50/p95 见测评结果页。 2026-12-19：单 Agent SOTA 更新为 10m/30m × k=3 结果（3m 仅冒烟不展示排名）：10m 均值 pi 57.1s、OpenWorker 95.9s、dsh 181.1s；30m 均值 pi 157.4s、OpenWorker 307.7s、dsh 441.9s；粗分组稳定（OpenWorker 均第5、dsh 第6、codex第7）但精确名次与30m质量门不稳（仅claude-code三次64/64 Q5；OpenWorker 64/62/61）；OpenWorker速度显著快于DSH但质量持平。 2026-12-19 竞品分析首页重排：按知名度与效果综合列出 Top 10 竞品（Microsoft Copilot Studio+Foundry、Google Gemini Enterprise/ADK/Antigravity、Claude Code、OpenAI Codex CLI、GitHub Copilot、OpenHands、OpenWorker、Dify、LiteLLM、Orca）并附简要分析；其余 21 家竞品、详细子页与 OpenWorker 实测折叠展示；页面压缩为 1 页 A4。",
+ "summary": "AIHub 是独立第三方的 model×harness 任务完成评测与路由控制面：以能力护照、条件组合评测、路由调度与复现证据，回答在给定任务与真实约束下哪个组合能最快、最好地完成任务。AI 费用相对于交付成果价值可忽略，成本最小化与合规不作为核心约束（许可/合规资料仅作背景附录）；结论只覆盖已测矩阵并带失效期。首版 DSH 评测基线（3 个编码任务，3/3，38.672s）为 E1 参考臂；分级基准族 aihub-bench 采用四档 DSH 单臂顺序运行时间短名：3m（L0，8 个基础任务，实测 149.469s、8/8 通过、Q 5.0）、10m（L1，24 个 fast 子集任务，按历史 DSH 耗时校准 540s+估算开销≈578s，未完整实跑）、30m（L2，64 个 fast 任务，实测 1685.517s/28.09 分钟）、100m（L3，88 个任务=fast 64+hard 24，分量实测合计 5651.8s≈94.2 分钟，预算 6000s/100 分钟，估算 makespan ~95–99 分钟，未端到端实跑）；数据根 3m/10m/30m 复用 3FS /hf3fs-jd/data/tmp/aihub-benchmark-30min-v1/，100m 使用 /hf3fs-jd/data/tmp/aihub-benchmark-100m-v1/（参考解 88/88 校验通过）；旧 smoke/fast 别名保留，旧 hard 24 题任务包并入 100m，其历史 DSH k=2 基线 44/48（91.67%）保留；原 sota 规划被四档运行时方案取代。六臂并行测试（64 任务×每臂 1 次=384 episodes）总墙钟 733.559s，380/384 通过；与 harness.html v032 交叉验证不可直接比较；不作统计排名；SOTA benchmark 调研与质量标准 v1 给出质量硬门 + 配对质量非劣 + 质量条件化最短交付 T* 判据。资源禀赋感知的完整子任务编排与在线重规划为设计稿（未实现、未实测），不构成时延或性能承诺；许可/商标及法律摘要不是法律意见。 OpenWorker 对比（2026-12-19）：A 单 Agent：3m DSH 8/8 Q5 149.469s vs OpenWorker 8/8 Q5 130.454s；30m DSH 63/64 Q4.995 1685.517s vs OpenWorker 63/64 Q4.995 1193.255s；B 原生 Agent Teams 在 3m 4 题子集 4/4 Q5、合计 626.091s（同子集 DSH 70.219s、OpenWorker A 61.261s），协议不同、非排名；详见 ops/aihub-benchmark/OPENWORKER_COMPARISON.md；OpenWorker 经 loopback 代理注入 max，无真实 vendor 凭证。 2026-12-19 首页重组为五个子页：产品定位、竞品分析、测评标准、测评结果、发展规划；测评结果页记录 DSH vs OpenWorker A（3m 8/8 149.469s vs 130.454s；30m 63/64 1685.517s vs 1193.255s，质量相同，单次运行不构成显著优于）、OpenWorker B Agent Teams 4 题子集 4/4 626.091s、六臂并行（pi/antigravity 64/64，其余 63/64，380/384，733.559s）以及参考 harness.html v032 的其他五款 harness 对照与不可混算说明。 2026-12-19：全部 126 个 AIHub 页面增加《本页变更记录》与页脚版本标识（源表 ops/opensource-deploy/aihub-page-changelog.json）；测评结果页重组为《单 Agent》《Agent Teams》两部分，OpenWorker 作为 harness 纳入六款 harness 对比（共 7 款），并保留显著性分析与外部 harness.html v032 参考。 2026-12-19 公平七臂重测：30m 档 64 题、同 4 worker/臂、同模型/超时/verifier/日期，总墙钟 716.28s；pi 总时间 141.508s 最快，OpenWorker 245.410s，dsh 381.937s；OpenWorker 与 pi/claude-code/dsh/codex/antigravity 均 64/64 Q5.0（opencode 63/64）；OpenWorker 速度显著快于 DSH（任务级配对 p=0.0001，总时间低 35.7%）但质量持平，非全面显著优于；3m 公平快测七臂全部 8/8 Q5.0、OpenWorker 总时间 55.691s 最快；详细表含总时间/p50/p95 见测评结果页。 2026-12-19：单 Agent SOTA 更新为 10m/30m × k=3 结果（3m 仅冒烟不展示排名）：10m 均值 pi 57.1s、OpenWorker 95.9s、dsh 181.1s；30m 均值 pi 157.4s、OpenWorker 307.7s、dsh 441.9s；粗分组稳定（OpenWorker 均第5、dsh 第6、codex第7）但精确名次与30m质量门不稳（仅claude-code三次64/64 Q5；OpenWorker 64/62/61）；OpenWorker速度显著快于DSH但质量持平。 2026-12-19 竞品分析首页重排：按知名度与效果综合列出 Top 10 竞品（Microsoft Copilot Studio+Foundry、Google Gemini Enterprise/ADK/Antigravity、Claude Code、OpenAI Codex CLI、GitHub Copilot、OpenHands、OpenWorker、Dify、LiteLLM、Orca）并附简要分析；其余 21 家竞品、详细子页与 OpenWorker 实测折叠展示；页面压缩为 1 页 A4。 2026-12-19：新增《技术方案》子页并更新首页为六部分（产品定位、技术方案、竞品分析、测评标准、测评结果、发展规划）；发展规划重写为 harness-of-harnesses 工作计划。MVP harness_mesh_mvp.py 在 3m 档 8 个独立任务上对比 DSH 单 session 基线（1 session + 8 subagents）：双方 8/8 Q5.0；主控 + 8 个 DSH 子 harness 总墙钟 88.146s vs 247.92s（2.81×），dispatch 3.09×，setup+verify 额外开销 +0.164s。差距：8 题等于子代理上限、k=1、确定工作清单无 LLM 拆解、单一 DSH child adapter、无冲突/预算/重试/配额、无生产级多级调度；详见技术方案页与报告。",
  "tags": [
   "AIHub",
   "model×harness",
@@ -557,6 +561,7 @@
  ],
  "tagline": "独立第三方 model×harness 任务完成评测与路由控制面",
  "highlights": [
+  "新增《技术方案》子页：harness-of-harnesses 两层架构与 MVP；8 独立任务对 DSH 单 session 基线 2.81×，同 8/8 Q5",
   "竞品分析首页：Top 10 竞品按知名度与效果排序并附简要分析，其余竞品与详细子页折叠",
   "单 Agent SOTA 更新为 10m/30m × k=3；稳定性分析整合进结果页；3m 不展示排名",
   "公平七臂重测（3m/30m，同 4 worker/臂）：OpenWorker 速度显著快于 DSH 但质量持平，pi 总时间最快",

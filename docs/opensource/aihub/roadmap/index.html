@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AIHub 详细：发展规划 · 开源项目</title>
-<meta name="description" content="AIHub 发展规划：当前已落地、近期校准、中期产品化与长期方向。">
+<meta name="description" content="AIHub 发展规划：harness-of-harnesses 分阶段工作计划、验收标准、MVP 结果、风险与边界。">
 <style>
 :root{--bg:#f6f7f9;--card:#fff;--ink:#1f2430;--ink2:#5b6472;--line:#dfe3e9;--accent:#1d4ed8;--code:#f2f4f7;--soft:#eef3ff}
 *{box-sizing:border-box}
@@ -90,55 +90,57 @@ pre,table,.table-wrap,blockquote{break-inside:avoid}
 <header class="page">
 <p class="kicker">开源项目 · AI 板块 · 数据/调研截至 2026-12-19</p>
 <h1>AIHub 详细：发展规划</h1>
-<p class="sub">从四档可复现基准和单 Agent 对比出发，先补齐统计显著性与 harness 覆盖，再推进质量优先最短交付与控制面产品化；未实现项明确标注。</p>
+<p class="sub">harness-of-harnesses 工作计划：以 4 档基准、独立 verifier 与控制面为基础，从 MVP 走向多 harness 调度、质量门交付与生产治理；每阶段有明确产出与验收标准。</p>
 <p class="ai-links">AI 板块：<span class="current">AIHub</span> · <a href="../../ai/harness/index.html">harness</a> · <a href="../../ai/model/index.html">model</a></p>
-<details class="toc" open><summary>本页目录</summary><ol><li><a href="#sec-1">当前已落地（2026-12-19）</a></li><li><a href="#sec-2">近期（校准与可比性）</a></li><li><a href="#sec-3">中期（质量优先的最短交付）</a></li><li><a href="#sec-4">长期（控制面产品化）</a></li><li><a href="#sec-5">明确边界</a></li></ol></details>
+<details class="toc" open><summary>本页目录</summary><ol><li><a href="#sec-1">当前基线（2026-12-19）</a></li><li><a href="#sec-2">分阶段工作计划</a></li><li><a href="#sec-3">近期 90 天优先项（按顺序）</a></li><li><a href="#sec-4">风险与约束</a></li></ol></details>
 </header>
 <article class="card">
-<p><strong>所属总览。</strong> <a href="../index.html">返回 AIHub 总览</a></p>
-<h2 id="sec-1">当前已落地（2026-12-19）</h2>
+<p><strong>所属总览。</strong> <a href="../index.html">返回 AIHub 总览</a> · <a href="../technical/index.html">技术方案</a></p>
+<h2 id="sec-1">当前基线（2026-12-19）</h2>
 <ul>
-<li>四档基准 <code>3m</code> / <code>10m</code> / <code>30m</code> / <code>100m</code> 及注册表、runner、独立 verifier；3m（149.469s）、30m（1685.517s）已有 DSH 实测；10m 按历史耗时校准约 9.6 分钟、100m 按分量估算约 95–99 分钟，均<strong>未端到端实跑</strong>。
+<li>4 档基准 3m/10m/30m/100m；3m 仅冒烟不展示排名；10m/30m 已完成七款 harness × k=3 评测（见 <a href="../results/index.html">测评结果</a>）。
 </li>
-<li>DSH 与 OpenWorker A 单 Agent 对比完成；OpenWorker B 原生 Agent Teams 完成 3m 4 题子集（4/4）；六臂并行与 harness.html v032 交叉验证完成。
+<li>已有能力：统一任务/verifier/证据、DSH/OpenWorker/Claude Code/Codex CLI/OpenCode/OpenHands/Antigravity 等 harness 适配基础、单级 DSH 策略闸门、P1 最小控制面（离线测试通过）。
 </li>
-<li>契约层、P0 DSH/OpenHands 适配器、单级 DSH 策略闸门、<strong>P1 最小控制面</strong>离线测试通过。
+<li>本次 MVP 已完成（见 <a href="../technical/index.html">技术方案</a>）：主控调度器 + 8 个 DSH 子 harness vs 单 DSH session（8 subagents），同 8 题、Q5.0；总墙钟 88.146s vs 247.92s（2.81×），额外 setup+verify 开销 +0.164s。
+</li>
+<li>尚未实现/实测：LLM 任务拆解器、&gt;8 工作包、混合 harness 调度、冲突集成、预算/配额/重试、P2 配对交付时延、生产级多级调度/在线重规划/HA/TLS/认证；10m/100m 完整端到端基准尚未在最新协议下完成。
 </li></ul>
-<h2 id="sec-2">近期（校准与可比性）</h2>
+<h2 id="sec-2">分阶段工作计划</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">阶段</th><th scope="col">工作项</th><th scope="col">产出与验收标准</th><th scope="col">状态</th></tr></thead><tbody><tr><td><strong>P0 基准与公平性</strong></td><td>统一四档与 verifier；七款 harness 同协议；k=3 稳定性；修复评测缺陷</td><td>公开数据与可复现脚本；质量门/超时/完整性可追踪；10m/30m 粗分组稳定</td><td>已完成</td></tr><tr><td><strong>P1 MVP（本次）</strong></td><td>主控确定性调度 + DSH child adapter + 隔离工作区 + 独立 verifier + 汇总</td><td>8 个独立工作包对 DSH 单 session 基线：质量不劣、墙钟加速、开销可测；代码/报告/差距记录</td><td>已完成（2.81×，k=1）</td></tr><tr><td><strong>P2 多 harness 与 &gt;8 工作包</strong></td><td>增加 OpenWorker/Claude Code/Codex 等 child adapter；16–32 工作包；同模型/verifier 下与 DSH 基线对比；k≥3</td><td>验证 &gt;8 并发收益；多 harness 路由/能力矩阵；all k≥3 结果带置信区间、失败/超时；质量门优先；发布可复现报告</td><td>下一步</td></tr><tr><td><strong>P3 拆解与调度硬化</strong></td><td>LLM/规则拆解工作包 DAG；接口/写入边界与冲突控制；预算/token、API 配额、心跳、超时、重试、取消、优先级</td><td>真实多模块任务无越界修改；冲突可解决；超时/重试/预算可控；调度开销与返工率有数据</td><td>计划</td></tr><tr><td><strong>P4 控制面集成</strong></td><td>把 harness-of-harnesses 调度接入 AIHub 控制面；P2 配对交付时延；能力护照、路由、导出/回滚、审批与证据</td><td>质量优先最短交付 T*；受测矩阵内替换/导出/回滚；可审计证据；独立评测通过</td><td>计划</td></tr><tr><td><strong>P5 生产化</strong></td><td>生产级多级调度、在线重规划、HA/多节点/TLS/认证、多租户与安全隔离；扩展到更多模型/任务</td><td>生产 SLA 与故障恢复演练；安全/权限/成本/审计验收；未测量项不宣称</td><td>长期</td></tr></tbody></table></div>
+<h2 id="sec-3">近期 90 天优先项（按顺序）</h2>
 <ol>
-<li><strong>完成 10m / 100m 端到端基准</strong>，并刷新同一 DSH 版本下的 3m/30m 基线；所有对比加 k≥3 独立重复与任务级配对/聚类 CI。
+<li><strong>补齐测度</strong>：对 harness-of-harnesses 用 10m/30m、k≥3 重复；记录 makespan、setup/dispatch/verify 开销、子任务分布、token/成本、冲突/返工、通过率/quality；同时保留 DSH 单 session 基线（同模型、同 verifier、允许 8 subagents）。
 </li>
-<li><strong>重训 L2 hard</strong>：当前 DSH k=2 通过率 44/48（91.67%）高于 40–80% 目标，需加深或替换任务后再作为区分度档；该 24 题包已并入 100m。
+<li><strong>越过 8 子代理上限</strong>：16–24 个独立工作包（或将大任务拆为多个独立模块），验证层级/外部调度相对单 session 的扩展曲线与饱和点。
 </li>
-<li><strong>统一 harness 对比协议</strong>：同一任务集、模型、超时、verifier 与版本快照下补齐 OpenWorker 完整 3m/30m、B 完整档，以及 pi / opencode / claude-code / codex / antigravity 对照；单 Agent 与多 Agent 分表。
+<li><strong>多 harness adapter</strong>：至少接入 DSH、OpenWorker、Claude Code/Codex 中的两个；定义统一契约与版本/权限/配额声明；测试异构质量与路由。
 </li>
-<li><strong>修复测试契约缺陷</strong>（如历史 migration-04、json-to-env 注释行问题），并保留原始 run 与修正记录；发布可复现报告与数据目录。
+<li><strong>拆解与集成</strong>：实现第一个任务拆解器（先规则/模板，再评估 LLM 拆解）；工作包隔离、写入 claim、独立 verifier、合并冲突与重试闭环。
+</li>
+<li><strong>公开与复现</strong>：每次实验保存运行 ID、代码、任务、证据与失败记录；更新公开技术方案/结果页与本计划。
 </li></ol>
-<h2 id="sec-3">中期（质量优先的最短交付）</h2>
+<h2 id="sec-4">风险与约束</h2>
 <ul>
-<li>落实质量硬门 + 配对质量非劣 + 质量条件化最短交付 T* 判据；补齐 P2 配对交付时延试验。
+<li><strong>API/模型并发与延迟</strong>：外部并发受 provider 配额影响；并行度不是越大越好，需要准入控制与实测饱和点。
 </li>
-<li>扩大模型 × harness × 任务矩阵；把已测组合接入控制面真实 provider，形成能力护照、持续再认证和可导出证据。
+<li><strong>主控/集成开销</strong>：拆解、上下文整理、验证、合并冲突和返工是串行成本；只对可独立并行的工作包承诺加速。
 </li>
-<li>多 Agent 协议（OpenWorker Agent Teams、Collab16 等）作为独立维度评估，不与单 Agent 混合排名；覆盖更多任务类型与私有化场景。
+<li><strong>质量与异构性</strong>：child harness 质量方差、模型/版本漂移、超时与越界修改；必须独立 verifier、隐藏测试、质量门和基线对比。
+</li>
+<li><strong>成本与安全</strong>：更多 session 增加 token 与凭证暴露面；需预算记账、隔离 HOME/工作区、最小权限与日志脱敏。
+</li>
+<li><strong>边界</strong>：当前结果只覆盖 MVP 的 8 题 3m、单一 DSH child、k=1；10m/100m 完整档、生产级多级调度/在线重规划/HA/TLS/认证未实现或未测量。市场、客户、价格与里程碑数字均为规划假设，不构成承诺；成本与合规不作为核心价值约束，许可/合规资料仅作背景研究、不构成法律意见。
 </li></ul>
-<h2 id="sec-4">长期（控制面产品化）</h2>
-<ul>
-<li>完整生产级多级调度、在线重规划、资源禀赋感知编排；补齐 HA/多节点/TLS/认证与生产运维。
-</li>
-<li>在受测矩阵与合同 SLA 内实现替换、导出、回滚与治理执行；建设公开基准、数据与可复现评测生态。
-</li></ul>
-<h2 id="sec-5">明确边界</h2>
-<p><strong>未实现/未实测：</strong> 完整生产级多级调度器（设计 N）、HEFT/CP-SAT/oracle 基线、在线重规划、生产 HA/多节点/TLS/认证、P2 配对交付时延；10m/100m 完整档与 OpenWorker B 完整档尚未端到端运行。成本与合规不设门；许可/商标与合规资料仅作背景，不构成法律意见。市场、客户、价格与里程碑数字是规划假设，不是承诺或收入指引。</p>
 </article>
 </main>
 <footer class="doc-updated">
-  <p>最后修改：2026-12-19 19:18:43 +08:00</p>
-  <p>本页版本：<strong>v2</strong>（2026-12-19，<a href="#page-changelog">变更记录</a>）</p>
+  <p>最后修改：2026-12-19 19:39:41 +08:00</p>
+  <p>本页版本：<strong>v3</strong>（2026-12-19，<a href="#page-changelog">变更记录</a>）</p>
 </footer>
 <section class="page-changelog" id="page-changelog">
 <h2>本页变更记录</h2>
-<table class="page-changelog-table"><thead><tr><th>版本</th><th>日期</th><th>变更原因</th></tr></thead><tbody><tr><td>v2</td><td>2026-12-19</td><td>增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录</td></tr><tr><td>v1</td><td>2026-12-19</td><td>docs(aihub): restructure overview into five sections and record harness comparison</td></tr></tbody></table>
+<table class="page-changelog-table"><thead><tr><th>版本</th><th>日期</th><th>变更原因</th></tr></thead><tbody><tr><td>v3</td><td>2026-12-19</td><td>重写发展规划：harness-of-harnesses 分阶段工作计划、验收标准与 MVP 结果</td></tr><tr><td>v2</td><td>2026-12-19</td><td>增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录</td></tr><tr><td>v1</td><td>2026-12-19</td><td>docs(aihub): restructure overview into five sections and record harness comparison</td></tr></tbody></table>
 <p class="pv-note">版本号只增不减；每次修改正文须同步更新本表与页脚版本。历史版本见 GitLab 提交历史。</p>
 </section>
 </body>

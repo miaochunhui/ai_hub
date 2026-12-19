@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AIHub · 开源项目</title>
-<meta name="description" content="AIHub 总览：产品定位、竞品分析、测评标准、测评结果、发展规划五个部分。">
+<meta name="description" content="AIHub 总览：产品定位、技术方案、竞品分析、测评标准、测评结果、发展规划六个部分。">
 <style>
 :root{--bg:#f6f7f9;--card:#fff;--ink:#1f2430;--ink2:#5b6472;--line:#dfe3e9;--accent:#1d4ed8;--code:#f2f4f7;--soft:#eef3ff}
 *{box-sizing:border-box}
@@ -90,33 +90,35 @@ pre,table,.table-wrap,blockquote{break-inside:avoid}
 <header class="page">
 <p class="kicker">开源项目 · AI 板块 · 数据/调研截至 2026-12-19</p>
 <h1>AIHub</h1>
-<p class="sub">独立第三方 model×harness 任务完成评测与路由控制面：回答在给定任务与约束下哪个组合最快、最好完成任务，并用可复现证据持续验证。</p>
+<p class="sub">独立第三方 model×harness 任务完成评测与路由控制面：以 harness of harnesses 封装优秀 harness，在给定任务与约束下找出最快、最好完成任务的组合，并用可复现证据持续验证。</p>
 <p class="ai-links">AI 板块：<span class="current">AIHub</span> · <a href="../ai/harness/index.html">harness</a> · <a href="../ai/model/index.html">model</a></p>
 
 </header>
 <article class="card">
 <p><strong>一句话定位。</strong> AIHub 位于模型供应商与 harness 之上，提供独立、可迁移、可验证的评测与路由控制面；不训练模型，不绑定单一模型或 harness。AI 费用相对于交付成果价值可忽略，合规不是本方案的约束；核心是给定任务与真实约束下最快、最好完成任务。</p>
-<p><strong>五个部分。</strong></p>
+<p><strong>六个部分。</strong></p>
 <ul>
 <li><a href="./positioning/index.html">产品定位</a>：我们是谁、解决什么问题、不做什么、当前阶段与边界。
 </li>
-<li><a href="./competitive/index.html">竞品分析</a>：七层竞争格局、四个控制面产品、OpenWorker 实测与 AIHub 差异化。
+<li><a href="./technical/index.html">技术方案</a>：harness-of-harnesses 两层架构、adapter 契约、调度/隔离/独立验收、预算与 MVP 实测差距。
+</li>
+<li><a href="./competitive/index.html">竞品分析</a>：按知名度与效果排序的 Top 10 竞品与简要分析，其余竞品折叠展开。
 </li>
 <li><a href="./standards/index.html">测评标准</a>：3m / 10m / 30m / 100m 四档、质量门、验证协议、证据与复现要求。
 </li>
-<li><a href="./results/index.html">测评结果</a>：DSH、OpenWorker A/B、六臂并行及其他五款 harness 的实测、分析与显著性判断。
+<li><a href="./results/index.html">测评结果</a>：单 Agent（10m/30m k=3 SOTA、稳定性与显著性）与 Agent Teams 实测分析。
 </li>
-<li><a href="./roadmap/index.html">发展规划</a>：当前已落地、近期校准与产品化、长期方向与边界。
+<li><a href="./roadmap/index.html">发展规划</a>：harness-of-harnesses 分阶段工作计划、验收标准、风险与边界。
 </li></ul>
 </article>
 </main>
 <footer class="doc-updated">
-  <p>最后修改：2026-12-19 19:18:43 +08:00</p>
-  <p>本页版本：<strong>v3</strong>（2026-12-19，<a href="#page-changelog">变更记录</a>）</p>
+  <p>最后修改：2026-12-19 19:39:41 +08:00</p>
+  <p>本页版本：<strong>v4</strong>（2026-12-19，<a href="#page-changelog">变更记录</a>）</p>
 </footer>
 <section class="page-changelog" id="page-changelog">
 <h2>本页变更记录</h2>
-<table class="page-changelog-table"><thead><tr><th>版本</th><th>日期</th><th>变更原因</th></tr></thead><tbody><tr><td>v3</td><td>2026-12-19</td><td>增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录</td></tr><tr><td>v2</td><td>2026-12-19</td><td>docs(aihub): restructure overview into five sections and record harness comparison</td></tr><tr><td>v1</td><td>2026-12-18</td><td>docs(aihub): consolidate benchmark hub and simplify index navigation</td></tr></tbody></table>
+<table class="page-changelog-table"><thead><tr><th>版本</th><th>日期</th><th>变更原因</th></tr></thead><tbody><tr><td>v4</td><td>2026-12-19</td><td>首页增加《技术方案》子页；结构更新为六个部分</td></tr><tr><td>v3</td><td>2026-12-19</td><td>增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录</td></tr><tr><td>v2</td><td>2026-12-19</td><td>docs(aihub): restructure overview into five sections and record harness comparison</td></tr><tr><td>v1</td><td>2026-12-18</td><td>docs(aihub): consolidate benchmark hub and simplify index navigation</td></tr></tbody></table>
 <p class="pv-note">版本号只增不减；每次修改正文须同步更新本表与页脚版本。历史版本见 GitLab 提交历史。</p>
 </section>
 </body>

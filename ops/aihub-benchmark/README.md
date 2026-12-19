@@ -241,3 +241,7 @@ Tiers are now 3m / 10m / 30m / 100m (DSH single-arm sequential target runtimes).
 ## OpenWorker comparison (2026-12-19)
 
 A (single-agent, same model/tasks): DSH 3m 8/8 Q5 149.469s vs OpenWorker A 8/8 Q5 130.454s; 30m DSH 63/64 Q4.995 1685.517s vs OpenWorker A 63/64 Q4.995 1193.255s. B (OpenWorker native Agent Teams, 4-task subset of 3m, 600s/episode, 3 of 4 tasks run concurrently): 4/4 Q5, durations 154.643/168.044/182.299/121.105s (sum 626.091s; same subset DSH 70.219s, OpenWorker A 61.261s). Protocol details, caveats and failures: ops/aihub-benchmark/OPENWORKER_COMPARISON.md; data/run artifacts in 3FS fast root (openworker-*-20261219) and openworker-comparison-report.md/.json. Shims: owteams_shim.py (A), owteams_team_shim.py (B); ModelHub max proxy at /hf3fs-jd/data/tmp/aihub-openworker-20261218/modelhub-max-proxy.py.
+
+## Harness-of-harnesses MVP (2026-12-19)
+
+`harness_mesh_mvp.py` implements the minimal master orchestrator: modes `baseline` (one DSH session with all tasks) and `mesh` (master + concurrent DSH child sessions), isolated fixture repos, independent benchmark verifier, and summary JSON. Concrete 3m 8-task comparison: DSH single-session baseline 247.92s vs master+8 child sessions 88.146s (2.81x), both 8/8 Q5.0; gaps and full table in `ops/aihub-benchmark/MESH_MVP.md` and 3FS `mesh-mvp-report-20261219.md/.json`.
