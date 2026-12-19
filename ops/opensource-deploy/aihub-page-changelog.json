@@ -80,6 +80,11 @@
         "version": "v4",
         "date": "2026-12-19",
         "reason": "增加总时间列并按公平协议重测七款 harness（同 4 worker/臂）；更新 DSH/OpenWorker 显著性分析与 Agent Teams 子集对照"
+      },
+      {
+        "version": "v5",
+        "date": "2026-12-19",
+        "reason": "单 Agent 增加 3m/10m/30m k=3 排名稳定性摘要并链接稳定性子页"
       }
     ],
     "aihub/roadmap/index.html": [
@@ -1622,6 +1627,13 @@
         "version": "v2",
         "date": "2026-12-19",
         "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      }
+    ],
+    "aihub/results/stability/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-19",
+        "reason": "新增 3m/10m/30m × k=3 排名稳定性分析子页"
       }
     ]
   }

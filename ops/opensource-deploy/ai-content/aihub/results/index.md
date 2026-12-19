@@ -27,6 +27,10 @@ asof: 2026-12-19
 
 **OpenWorker 是否显著优于 DSH？** 公平协议下：通过率与 quality 相同（64/64、Q5.0）；OpenWorker 总时间 245.410s vs DSH 381.937s（低 35.7%），p50 12.309s vs 17.049s，p95 20.636s vs 45.644s。任务级配对分析：均值差（DSH−OpenWorker）+7.904s（bootstrap 95% CI 4.691–12.048），中位差 +4.392s（CI 1.995–6.259），48/64 题 OpenWorker 更快、16 题 DSH 更快，符号检验 **p=0.0001**。因此：**在速度维度 OpenWorker 显著更快（总时间与逐题耗时），但质量/通过率没有优势**；只能表述为“更快、质量不劣”，不能表述为全面“显著优于”。仍是单次 k=1（任务级配对），无 run-level 重复/CI；旧 2026-12-18 顺序单臂结果（3m 149.469s vs 130.454s；30m 1685.517s vs 1193.255s）已归档，不再用于混合比较。
 
+### 排名稳定性（3m / 10m / 30m × k=3）
+
+按标准对三档各重复 3 次（七臂、每臂 4 worker、同协议）：3m 排名不稳定（重复间 Spearman 0.143/0.179/0.964；最好总时间 OpenWorker→pi→pi）；10m/30m 粗分组稳定（OpenWorker 在 10m/30m 三次均第 5、dsh 第 6、codex 第 7；pi 在 30m 三次总时间第 1）。但精确排名与质量门不稳定：只有 claude-code 在 30m 三次均 64/64 Q5，OpenWorker 为 64/62/61；10m 最好从 pi 变为 opencode。3m 只作冒烟；10m/30m 可作粗分组，不能根据单次精确名次下结论。详见 [排名稳定性子页](./stability/index.html)。
+
 ## 2. Agent Teams
 
 **OpenWorker 原生 Agent Teams（3m 档 4 题子集）。** 原生 Lead + implementer/verifier 流程，集成分支由 shim 合并回工作区后交给独立 verifier。

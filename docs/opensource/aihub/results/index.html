@@ -88,7 +88,7 @@ pre,table,.table-wrap,blockquote{break-inside:avoid}
 <h1>AIHub 详细：测评结果</h1>
 <p class="sub">当前实测结果与分析，按《单 Agent》与《Agent Teams》两部分组织；单 Agent 已按公平协议重测七款 harness 并增加总时间。</p>
 <p class="ai-links">AI 板块：<span class="current">AIHub</span> · <a href="../../ai/harness/index.html">harness</a> · <a href="../../ai/model/index.html">model</a></p>
-<details class="toc" open><summary>本页目录</summary><ol><li><a href="#sec-1">1. 单 Agent</a></li><li><a href="#sec-2">2. Agent Teams</a></li></ol></details>
+<details class="toc" open><summary>本页目录</summary><ol><li><a href="#sec-1">1. 单 Agent</a></li><li><a href="#sec-3">2. Agent Teams</a></li></ol></details>
 </header>
 <article class="card">
 <p><strong>所属总览。</strong> <a href="../index.html">返回 AIHub 总览</a> · <a href="../architecture/benchmark/index.html">Benchmark 入口</a></p>
@@ -98,7 +98,9 @@ pre,table,.table-wrap,blockquote{break-inside:avoid}
 <div class="table-wrap"><table><thead><tr><th scope="col">Harness</th><th scope="col">版本</th><th scope="col">通过</th><th scope="col">Quality</th><th scope="col">总时间</th><th scope="col">p50</th><th scope="col">p95</th></tr></thead><tbody><tr><td>pi</td><td>1.6.0</td><td>64/64（100%）</td><td>5.0</td><td><strong>141.508s</strong></td><td>6.312s</td><td>14.044s</td></tr><tr><td>opencode</td><td>2.5.1</td><td>63/64（98.44%）</td><td>4.9948</td><td>184.105s</td><td>8.908s</td><td>12.451s</td></tr><tr><td>claude-code</td><td>2.1.330</td><td>64/64（100%）</td><td>5.0</td><td>167.219s</td><td>8.414s</td><td>12.557s</td></tr><tr><td>dsh</td><td>0.3.0-rc.4</td><td>64/64（100%）</td><td>5.0</td><td>381.937s</td><td>17.049s</td><td>45.644s</td></tr><tr><td>codex</td><td>0.179.0</td><td>64/64（100%）</td><td>5.0</td><td>713.803s</td><td>36.881s</td><td>69.937s</td></tr><tr><td>antigravity</td><td>1.6.0</td><td>64/64（100%）</td><td>5.0</td><td>186.113s</td><td>8.797s</td><td>15.744s</td></tr><tr><td><strong>OpenWorker</strong></td><td>0.1.0-beta.10</td><td><strong>64/64（100%）</strong></td><td><strong>5.0</strong></td><td><strong>245.410s</strong></td><td><strong>12.309s</strong></td><td><strong>20.636s</strong></td></tr></tbody></table></div>
 <p><strong>分析。</strong> 公平重测下 pi 总时间最快（141.508s）；claude-code、opencode、antigravity、OpenWorker 居中（167–245s）；dsh 381.937s、codex 713.803s 较慢。OpenWorker 与 pi、claude-code、dsh、codex、antigravity 一样 64/64、Q5.0；opencode 唯一失败 <code>log-summary</code>（隐藏测试，Q4.9948）。OpenWorker 总时间快于 dsh 和 codex，但慢于 pi、claude-code、opencode、antigravity；p50/p95 同样处于中游，<strong>并非全面最优</strong>。3m 档公平快测（8 题、同 4 worker/臂）：七臂全部 8/8 Q5.0，总时间 OpenWorker 55.691s 最快，antigravity 62.493s、pi 82.842s、dsh 83.823s、claude-code 86.404s、opencode 89.654s、codex 118.316s（总墙钟 119.754s）。</p>
 <p><strong>OpenWorker 是否显著优于 DSH？</strong> 公平协议下：通过率与 quality 相同（64/64、Q5.0）；OpenWorker 总时间 245.410s vs DSH 381.937s（低 35.7%），p50 12.309s vs 17.049s，p95 20.636s vs 45.644s。任务级配对分析：均值差（DSH−OpenWorker）+7.904s（bootstrap 95% CI 4.691–12.048），中位差 +4.392s（CI 1.995–6.259），48/64 题 OpenWorker 更快、16 题 DSH 更快，符号检验 <strong>p=0.0001</strong>。因此：<strong>在速度维度 OpenWorker 显著更快（总时间与逐题耗时），但质量/通过率没有优势</strong>；只能表述为“更快、质量不劣”，不能表述为全面“显著优于”。仍是单次 k=1（任务级配对），无 run-level 重复/CI；旧 2026-12-18 顺序单臂结果（3m 149.469s vs 130.454s；30m 1685.517s vs 1193.255s）已归档，不再用于混合比较。</p>
-<h2 id="sec-2">2. Agent Teams</h2>
+<h3 id="sec-2">排名稳定性（3m / 10m / 30m × k=3）</h3>
+<p>按标准对三档各重复 3 次（七臂、每臂 4 worker、同协议）：3m 排名不稳定（重复间 Spearman 0.143/0.179/0.964；最好总时间 OpenWorker→pi→pi）；10m/30m 粗分组稳定（OpenWorker 在 10m/30m 三次均第 5、dsh 第 6、codex 第 7；pi 在 30m 三次总时间第 1）。但精确排名与质量门不稳定：只有 claude-code 在 30m 三次均 64/64 Q5，OpenWorker 为 64/62/61；10m 最好从 pi 变为 opencode。3m 只作冒烟；10m/30m 可作粗分组，不能根据单次精确名次下结论。详见 <a href="./stability/index.html">排名稳定性子页</a>。</p>
+<h2 id="sec-3">2. Agent Teams</h2>
 <p><strong>OpenWorker 原生 Agent Teams（3m 档 4 题子集）。</strong> 原生 Lead + implementer/verifier 流程，集成分支由 shim 合并回工作区后交给独立 verifier。</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">任务</th><th scope="col">结果</th><th scope="col">耗时</th></tr></thead><tbody><tr><td>task1-bugfix-intervals</td><td>通过，Q5.0</td><td>154.643s</td></tr><tr><td>task2-feature-csvstats</td><td>通过，Q5.0</td><td>168.044s</td></tr><tr><td>json-to-env</td><td>通过，Q5.0</td><td>182.299s</td></tr><tr><td>log-summary</td><td>通过，Q5.0</td><td>121.105s</td></tr><tr><td><strong>合计/均值</strong></td><td><strong>4/4（100%），Q5.0</strong></td><td><strong>626.091s / 156.523s</strong></td></tr></tbody></table></div>
 <p>同一 4 题在公平单 Agent 30m 重测中：DSH 4/4、合计 62.48s；OpenWorker A 4/4、合计 47.88s。B 全部通过，但耗时约为 DSH 的 10.0 倍、OpenWorker A 的 13.1 倍。B 使用 600s/题（单 Agent 为 120s）、移除 prompt 中“Do not use subagents or workflows”约束、4 题中 3 题独立并发；B 未跑完整 3m/30m 档，不能与单 Agent 直接比较。</p>
@@ -107,12 +109,12 @@ pre,table,.table-wrap,blockquote{break-inside:avoid}
 </article>
 </main>
 <footer class="doc-updated">
-  <p>最后修改：2026-12-19 14:49:41 +08:00</p>
-  <p>本页版本：<strong>v4</strong>（2026-12-19，<a href="#page-changelog">变更记录</a>）</p>
+  <p>最后修改：2026-12-19 16:00:36 +08:00</p>
+  <p>本页版本：<strong>v5</strong>（2026-12-19，<a href="#page-changelog">变更记录</a>）</p>
 </footer>
 <section class="page-changelog" id="page-changelog">
 <h2>本页变更记录</h2>
-<table class="page-changelog-table"><thead><tr><th>版本</th><th>日期</th><th>变更原因</th></tr></thead><tbody><tr><td>v4</td><td>2026-12-19</td><td>增加总时间列并按公平协议重测七款 harness（同 4 worker/臂）；更新 DSH/OpenWorker 显著性分析与 Agent Teams 子集对照</td></tr><tr><td>v3</td><td>2026-12-19</td><td>重组为《单 Agent》《Agent Teams》两部分，将 OpenWorker 作为 harness 纳入六款对比</td></tr><tr><td>v2</td><td>2026-12-19</td><td>增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录</td></tr><tr><td>v1</td><td>2026-12-19</td><td>docs(aihub): restructure overview into five sections and record harness comparison</td></tr></tbody></table>
+<table class="page-changelog-table"><thead><tr><th>版本</th><th>日期</th><th>变更原因</th></tr></thead><tbody><tr><td>v5</td><td>2026-12-19</td><td>单 Agent 增加 3m/10m/30m k=3 排名稳定性摘要并链接稳定性子页</td></tr><tr><td>v4</td><td>2026-12-19</td><td>增加总时间列并按公平协议重测七款 harness（同 4 worker/臂）；更新 DSH/OpenWorker 显著性分析与 Agent Teams 子集对照</td></tr><tr><td>v3</td><td>2026-12-19</td><td>重组为《单 Agent》《Agent Teams》两部分，将 OpenWorker 作为 harness 纳入六款对比</td></tr><tr><td>v2</td><td>2026-12-19</td><td>增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录</td></tr><tr><td>v1</td><td>2026-12-19</td><td>docs(aihub): restructure overview into five sections and record harness comparison</td></tr></tbody></table>
 <p class="pv-note">版本号只增不减；每次修改正文须同步更新本表与页脚版本。历史版本见 GitLab 提交历史。</p>
 </section>
 </body>
