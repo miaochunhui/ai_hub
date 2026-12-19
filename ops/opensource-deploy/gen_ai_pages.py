@@ -55,7 +55,6 @@ PAGES = (
     {"out": "aihub/competitive/index.html", "source": "aihub/competitive.md", "section": "aihub"},
     {"out": "aihub/standards/index.html", "source": "aihub/standards/index.md", "section": "aihub"},
     {"out": "aihub/results/index.html", "source": "aihub/results/index.md", "section": "aihub"},
-    {"out": "aihub/results/stability/index.html", "source": "aihub/results/stability/index.md", "section": "aihub"},
     {"out": "aihub/roadmap/index.html", "source": "aihub/roadmap/index.md", "section": "aihub"},
     {"out": "aihub/strategy/index.html", "source": "aihub/strategy.md", "section": "aihub"},
     {"out": "aihub/competitive/control-planes/index.html", "source": "aihub/competitive/control-planes/index.md", "section": "aihub"},
@@ -669,7 +668,7 @@ def render_page(page, ts, content_dir=None):
 
 
 AI_PAGE_SET = frozenset((
-    "aihub/index.html", "aihub/positioning/index.html", "aihub/competitive/index.html", "aihub/standards/index.html", "aihub/results/index.html", "aihub/results/stability/index.html", "aihub/roadmap/index.html", "aihub/strategy/index.html", "aihub/architecture/index.html",
+    "aihub/index.html", "aihub/positioning/index.html", "aihub/competitive/index.html", "aihub/standards/index.html", "aihub/results/index.html", "aihub/roadmap/index.html", "aihub/strategy/index.html", "aihub/architecture/index.html",
     "aihub/competitive/control-planes/index.html",
     "aihub/competitive/control-planes/integration/index.html",
     "aihub/competitive/control-planes/license/index.html",

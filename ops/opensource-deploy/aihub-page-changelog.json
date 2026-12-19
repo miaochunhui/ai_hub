@@ -85,6 +85,11 @@
         "version": "v5",
         "date": "2026-12-19",
         "reason": "单 Agent 增加 3m/10m/30m k=3 排名稳定性摘要并链接稳定性子页"
+      },
+      {
+        "version": "v6",
+        "date": "2026-12-19",
+        "reason": "整合排名稳定性内容到《单 Agent》；SOTA 更新为 10m/30m × k=3，移除 3m 排名展示与独立稳定性子页"
       }
     ],
     "aihub/roadmap/index.html": [
@@ -464,6 +469,11 @@
         "version": "v4",
         "date": "2026-12-19",
         "reason": "SOTA 测试结果更新为 2026-12-19 公平七臂重测（3m/30m）；增加总时间与公平协议说明"
+      },
+      {
+        "version": "v5",
+        "date": "2026-12-19",
+        "reason": "SOTA 更新为 10m/30m × k=3；移除 3m 结果展示，3m 仅冒烟"
       }
     ],
     "aihub/architecture/benchmarks/index.html": [
@@ -1627,13 +1637,6 @@
         "version": "v2",
         "date": "2026-12-19",
         "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
-      }
-    ],
-    "aihub/results/stability/index.html": [
-      {
-        "version": "v1",
-        "date": "2026-12-19",
-        "reason": "新增 3m/10m/30m × k=3 排名稳定性分析子页"
       }
     ]
   }
