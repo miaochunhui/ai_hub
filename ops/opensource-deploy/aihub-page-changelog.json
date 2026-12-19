@@ -1966,6 +1966,12 @@
         "date": "2026-12-19",
         "reason": "新增《全量测试》子页：按知名度排序 Top 10 benchmark 题库、简要分析与聚类映射，其余折叠",
         "commit": "741e2fcffc30a34f06ccd6ee5a382cfad77cfbe8"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-19",
+        "reason": "补充 Top 10 benchmark 本地资产路径：GitLab 代码快照 + 3FS 数据，标注 gated/部分/未镜像边界",
+        "commit": "f6e5c727f293975ff7f919ac6a3a0df1b6d15eda"
       }
     ]
   }

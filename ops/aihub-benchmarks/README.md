@@ -74,3 +74,7 @@
 - METR HCAST / RE-Bench / time-horizons；Anthropic autonomy telemetry；OpenAI PaperBench；pass^k 与评测统计/污染研究。
 - RouteLLM、FrugalGPT、AutoMix、RouterBench、LLM-Blender、MoA、RouterArena、serving 调度（TTFT/TPOT/goodput/tail latency）。
 - 全量来源见 3FS `sota-reports/bench-*.md/.json` 的 Source 列表与 audit 报告。
+
+## Full-tests asset mirror (2026-12-19)
+
+Top-10 benchmark code snapshots: GitLab mch/aihub-vendor (commit 82479fe) `benchmarks/`; data: 3FS `/hf3fs-jd/data/tmp/aihub-benchmarks-full-20261219/data/`; manifest `ops/aihub-benchmarks/assets-manifest.json`. Gaps: GAIA/GPQA gated or encrypted; OSWorld/WebArena task configs only; Terminal-Bench code+metadata only; tau2-bench partial data (8 files).

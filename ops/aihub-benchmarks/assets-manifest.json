@@ -1,0 +1,612 @@
+{
+  "schema": "aihub.benchmark-assets.v1",
+  "date": "2026-12-19",
+  "data_root": "/hf3fs-jd/data/tmp/aihub-benchmarks-full-20261219/data",
+  "gitlab_repo": "mch/aihub-vendor",
+  "gitlab_path_prefix": "benchmarks/",
+  "items": {
+    "mmlu-code": {
+      "code": {
+        "slug": "mmlu-code",
+        "repo": "https://github.com/hendrycks/test",
+        "commit": "4450500f923c49f1fb1dd3d99108a0bd9717b660",
+        "license": "MIT",
+        "archive": "/home/mch/aihub-vendor/benchmarks/mmlu-code/mmlu-code-4450500f923c.tar.gz",
+        "archive_size": 12017,
+        "archive_sha256": "3f0cad38b788604a24dee8ce99cfa8719cca641623af944d7be9418c9b5844bb",
+        "gitlab_path": "benchmarks/mmlu-code/mmlu-code-4450500f923c.tar.gz",
+        "excluded_top_dirs": []
+      },
+      "data": {
+        "path": "/hf3fs-jd/data/tmp/aihub-benchmarks-full-20261219/data/mmlu/cais__mmlu",
+        "files": 4,
+        "note": "canonical all/ subset under data/mmlu/"
+      }
+    },
+    "humaneval": {
+      "code": {
+        "slug": "humaneval",
+        "repo": "https://github.com/openai/human-eval",
+        "commit": "b9453e8f1865df0a0057a1383767caa400acfbcf",
+        "license": "MIT",
+        "archive": "/home/mch/aihub-vendor/benchmarks/humaneval/humaneval-b9453e8f1865.tar.gz",
+        "archive_size": 54567,
+        "archive_sha256": "f7e0aabda6a634beaeccc3c5550c8009c992f19e928023b69b266c3029f52f1b",
+        "gitlab_path": "benchmarks/humaneval/humaneval-b9453e8f1865.tar.gz",
+        "excluded_top_dirs": []
+      },
+      "data": {
+        "path": "/hf3fs-jd/data/tmp/aihub-benchmarks-full-20261219/data/humaneval/repo-data/data",
+        "ok": true,
+        "files": 3,
+        "bytes": 45474
+      }
+    },
+    "humanevalplus": {
+      "code": {
+        "slug": "humanevalplus",
+        "repo": "https://github.com/evalplus/evalplus",
+        "commit": "26d6d00bb1fd0fa37f39c99d5290da67891d1c5e",
+        "license": "Apache-2.0",
+        "archive": "/home/mch/aihub-vendor/benchmarks/humanevalplus/humanevalplus-26d6d00bb1fd.tar.gz",
+        "archive_size": 611130,
+        "archive_sha256": "8ed5aa4bad23e59e045b3eab49679a11b84e26f18a4e89eed4db1f72e9fb598f",
+        "gitlab_path": "benchmarks/humanevalplus/humanevalplus-26d6d00bb1fd.tar.gz",
+        "excluded_top_dirs": []
+      },
+      "data": {
+        "path": "/hf3fs-jd/data/tmp/aihub-benchmarks-full-20261219/data/humaneval/evalplus__humanevalplus",
+        "files": 5,
+        "note": "HumanEval+ HF files; repo snapshot also in HUMANEval+ code archive"
+      }
+    },
+    "swe-bench-code": {
+      "code": {
+        "slug": "swe-bench-code",
+        "repo": "https://github.com/SWE-bench/SWE-bench",
+        "commit": "02e7a74ffd0b707aab73d203fe87bdc7c76afc8e",
+        "license": "MIT",
+        "archive": "/home/mch/aihub-vendor/benchmarks/swe-bench-code/swe-bench-code-02e7a74ffd0b.tar.gz",
+        "archive_size": 1321073,
+        "archive_sha256": "f90bf65aa519358e609cc1afc5ce1c9b66213de7a20bc3cb633fafc0146e5e66",
+        "gitlab_path": "benchmarks/swe-bench-code/swe-bench-code-02e7a74ffd0b.tar.gz",
+        "excluded_top_dirs": []
+      },
+      "data": {
+        "path": "/hf3fs-jd/data/tmp/aihub-benchmarks-full-20261219/data/swe-bench/princeton-nlp__SWE-bench_Verified",
+        "files": 3,
+        "note": "SWE-bench Verified parquet/eval/README"
+      }
+    },
+    "gpqa": {
+      "code": {
+        "slug": "gpqa",
+        "repo": "https://github.com/idavidrein/gpqa",
+        "commit": "56686c06f5e19865c153de0fdb11be3890014df7",
+        "license": "see LICENSE; dataset usage terms apply",
+        "archive": "/home/mch/aihub-vendor/benchmarks/gpqa/gpqa-56686c06f5e1.tar.gz",
+        "archive_size": 301241,
+        "archive_sha256": "b9f0afa443e26ec7ba80537d81285c0ebdecb40c2390214ae818eb54f9f571cb",
+        "gitlab_path": "benchmarks/gpqa/gpqa-56686c06f5e1.tar.gz",
+        "excluded_top_dirs": [
+          "dataset.zip",
+          "baseline_results"
+        ]
+      },
+      "data": {
+        "path": "/hf3fs-jd/data/tmp/aihub-benchmarks-full-20261219/data/gpqa/repo-data",
+        "files": 3,
+        "note": "HF dataset gated (403); public GitHub dataset.zip mirrored; dataset.zip kept as-is: File <ZipInfo filename='dataset/gpqa_main.csv' compress_type=deflate filemode='-rw-r--r--' file_size"
+      }
+    },
+    "osworld": {
+      "code": {
+        "slug": "osworld",
+        "repo": "https://github.com/xlang-ai/OSWorld",
+        "commit": "824274da89357f35f0be3d2dcb5c1f568c0ebf80",
+        "license": "Apache-2.0",
+        "archive": "/home/mch/aihub-vendor/benchmarks/osworld/osworld-824274da8935.tar.gz",
+        "archive_size": 4092052,
+        "archive_sha256": "60c4e72a1c60ff78b0eeff3ff32ad808601be9a4a85e7e08901692bfa46e4632",
+        "gitlab_path": "benchmarks/osworld/osworld-824274da8935.tar.gz",
+        "excluded_top_dirs": [
+          "assets",
+          "evaluation_examples",
+          "logs"
+        ]
+      },
+      "data": {
+        "path": "/hf3fs-jd/data/tmp/aihub-benchmarks-full-20261219/data/osworld/repo-data/evaluation_examples",
+        "ok": true,
+        "files": 449,
+        "bytes": 1089308,
+        "commit": "824274da89357f35f0be3d2dcb5c1f568c0ebf80",
+        "note": "task configs; VM/desktop assets not mirrored"
+      }
+    },
+    "terminal-bench": {
+      "code": {
+        "slug": "terminal-bench",
+        "repo": "https://github.com/harbor-framework/terminal-bench",
+        "commit": "bcbb24f5f9ce513c06bd7a1c76e056dd08e4e5b6",
+        "license": "Apache-2.0",
+        "archive": "/home/mch/aihub-vendor/benchmarks/terminal-bench/terminal-bench-bcbb24f5f9ce.tar.gz",
+        "archive_size": 1328331,
+        "archive_sha256": "e4957a27574077961e98a166a55a9337214c134244005e85c0d774de7be44864",
+        "gitlab_path": "benchmarks/terminal-bench/terminal-bench-bcbb24f5f9ce.tar.gz",
+        "excluded_top_dirs": [
+          "tasks",
+          "legacy"
+        ]
+      },
+      "data": {
+        "path": "/hf3fs-jd/data/tmp/aihub-benchmarks-full-20261219/data/terminal-bench/repo-data",
+        "files": 1,
+        "note": "task metadata (tasks/README.md) only; full tasks/ environment assets not mirrored"
+      }
+    },
+    "tau2-bench": {
+      "code": {
+        "slug": "tau2-bench",
+        "repo": "https://github.com/sierra-research/tau2-bench",
+        "commit": "9daa383b5fe51615248e320759c86a9e100ba5fa",
+        "license": "MIT",
+        "archive": "/home/mch/aihub-vendor/benchmarks/tau2-bench/tau2-bench-9daa383b5fe5.tar.gz",
+        "archive_size": 25346135,
+        "archive_sha256": "3e31ede851031466dcd2598e6c845e6eff394c88a1d3aac12ee771339915147a",
+        "gitlab_path": "benchmarks/tau2-bench/tau2-bench-9daa383b5fe5.tar.gz",
+        "excluded_top_dirs": [
+          "data",
+          "figs"
+        ]
+      },
+      "data": {
+        "path": "/hf3fs-jd/data/tmp/aihub-benchmarks-full-20261219/data/tau2-bench/repo-data/data",
+        "ok": true,
+        "files": 8,
+        "bytes": 8316541,
+        "note": "partial data (sparse checkout 8 files/8MB); full tree 1099 files not fully fetched"
+      }
+    },
+    "webarena": {
+      "code": {
+        "slug": "webarena",
+        "repo": "https://github.com/web-arena-x/webarena",
+        "commit": "dce04686a56253aefba7b18a4fa0937cf1dc987b",
+        "license": "Apache-2.0",
+        "archive": "/home/mch/aihub-vendor/benchmarks/webarena/webarena-dce04686a562.tar.gz",
+        "archive_size": 3304330,
+        "archive_sha256": "40af45791d472f02e723a2cb476e4625701f7e11eef1fea55045a46742e7fb59",
+        "gitlab_path": "benchmarks/webarena/webarena-dce04686a562.tar.gz",
+        "excluded_top_dirs": [
+          "environment_docker"
+        ]
+      },
+      "data": {
+        "path": "/hf3fs-jd/data/tmp/aihub-benchmarks-full-20261219/data/webarena/repo-data/config_files",
+        "ok": true,
+        "files": 5,
+        "bytes": 884609,
+        "note": "task configs; docker/site assets not mirrored"
+      }
+    },
+    "mmlu-pro": {
+      "code": null,
+      "code_note": "no accessible official code repo (TIGER-Lab/MMLU-Pro GitHub not found); dataset data downloaded",
+      "data": {
+        "path": "/hf3fs-jd/data/tmp/aihub-benchmarks-full-20261219/data/mmlu-pro",
+        "files": 6
+      }
+    },
+    "mmlu": {
+      "data": {
+        "path": "/hf3fs-jd/data/tmp/aihub-benchmarks-full-20261219/data/mmlu",
+        "files": 4,
+        "note": "canonical all/ subset + README"
+      }
+    },
+    "swe-bench": {
+      "data": {
+        "path": "/hf3fs-jd/data/tmp/aihub-benchmarks-full-20261219/data/swe-bench",
+        "files": 3,
+        "note": "SWE-bench Verified parquet/eval/README"
+      }
+    },
+    "gaia": {
+      "data": {
+        "path": "/hf3fs-jd/data/tmp/aihub-benchmarks-full-20261219/data/gaia",
+        "files": 1,
+        "note": "HF gated (403 on data); only README saved"
+      },
+      "status": "blocked_gated"
+    },
+    "aime": {
+      "data": {
+        "path": "/hf3fs-jd/data/tmp/aihub-benchmarks-full-20261219/data/aime",
+        "files": 5
+      }
+    }
+  },
+  "download_manifest": {
+    "schema": "aihub.benchmark-assets.v1",
+    "date": "2026-12-19",
+    "data_root": "/hf3fs-jd/data/tmp/aihub-benchmarks-full-20261219/data",
+    "items": {
+      "swe-bench": {
+        "princeton-nlp/SWE-bench_Verified": {
+          "gated": false,
+          "files": [
+            {
+              "file": ".gitattributes",
+              "size": 2419,
+              "sha256": "a2bdf429c1bc3858213bb4b7a748fa36a71536a5a1ff98861281853c3c2be1f2"
+            },
+            {
+              "file": "README.md",
+              "size": 3336,
+              "sha256": "6edb58b1b2c44ce858426c4ebc90077827713b75cebc243661e4433c81fd57f5"
+            },
+            {
+              "file": "data/test-00000-of-00001.parquet",
+              "size": 2096679,
+              "sha256": "a45b1fe4e2f0c8390b2b2938ac83e92ed5979000856808f3679c07812e9e6dcd"
+            }
+          ],
+          "errors": [],
+          "error_count": 0,
+          "dir": "/hf3fs-jd/data/tmp/aihub-benchmarks-full-20261219/data/swe-bench/princeton-nlp__SWE-bench_Verified"
+        }
+      },
+      "mmlu": {
+        "cais/mmlu": {
+          "files": [
+            {
+              "file": "README.md",
+              "size": 53221,
+              "sha256": "665eef35ecd8a89037c1e4f1e1a0d7fd4c154edc04c81cea5634ace2d3e96953"
+            },
+            {
+              "file": "all/test-00000-of-00001.parquet",
+              "size": 3504718,
+              "sha256": "74a41822ce7d3def56e1682f958469c04642a5336a5ce912fa375fdb90fb25d7"
+            },
+            {
+              "file": "all/validation-00000-of-00001.parquet",
+              "size": 408449,
+              "sha256": "66cdf0b090ccb657d18d13cd81e31fdc55c3467da9642ffb178653268a97c8ef"
+            },
+            {
+              "file": "all/auxiliary_train-00000-of-00001.parquet",
+              "size": 47513731,
+              "sha256": "5126bb35f06c8ab7ac54be3c60ab02cf33adf8b93a79dcfeb071f53cac74efde"
+            }
+          ],
+          "errors": [],
+          "dir": "/hf3fs-jd/data/tmp/aihub-benchmarks-full-20261219/data/mmlu/cais__mmlu",
+          "canonical_subset": true
+        }
+      },
+      "aime": {
+        "AI-MO/aimo-validation-aime": {
+          "files": [
+            {
+              "file": "README.md",
+              "size": 1079,
+              "sha256": "0035f3c48a025a1dd7c041f904ca2d440609ea91f6c51f622bfc9ae9c0c3dabc"
+            },
+            {
+              "file": "data/train-00000-of-00001.parquet",
+              "size": 261038,
+              "sha256": "025484a99fea498e7d0c3b0ee42afcbec0176405c19c5dbf557b9f6ca6445675"
+            }
+          ],
+          "errors": [],
+          "dir": "/hf3fs-jd/data/tmp/aihub-benchmarks-full-20261219/data/aime/AI-MO__aimo-validation-aime",
+          "canonical_subset": true
+        },
+        "opencompass/AIME2025": {
+          "files": [
+            {
+              "file": "README.md",
+              "size": 448,
+              "sha256": "43ac9ef26311be77671372031a242d031858ba836a6d79f323a1bac748e012ac"
+            },
+            {
+              "file": "aime2025-I.jsonl",
+              "size": 5764,
+              "sha256": "b91b3c96f05d9635d2a0692b124ebe023c1ff59cb19c074275e6c4b349d0659e"
+            },
+            {
+              "file": "aime2025-II.jsonl",
+              "size": 6285,
+              "sha256": "16a2dcfbbf9db1b11f8a69a3ba5e4cac73e3641b19a37e2307e9c12240bbed5e"
+            }
+          ],
+          "errors": [],
+          "dir": "/hf3fs-jd/data/tmp/aihub-benchmarks-full-20261219/data/aime/opencompass__AIME2025",
+          "canonical_subset": true
+        }
+      },
+      "gaia": {
+        "gaia-benchmark/GAIA": {
+          "files": [
+            {
+              "file": "README.md",
+              "size": 3288,
+              "sha256": "11cf6e516e795150e15e947f41ba778c00e9e46f793b26d8ae954834ce7ecba9"
+            }
+          ],
+          "errors": [
+            {
+              "file": "2023/test/021a5339-744f-42b7-bd9b-9368b3efda7a.pdf",
+              "error": "curl failed rc=22"
+            }
+          ],
+          "dir": "/hf3fs-jd/data/tmp/aihub-benchmarks-full-20261219/data/gaia/gaia-benchmark__GAIA",
+          "canonical_subset": true
+        }
+      },
+      "gpqa": {
+        "Idavidrein/gpqa": {
+          "files": [
+            {
+              "file": "README.md",
+              "size": 3141,
+              "sha256": "438b45222c5148b48c9b009014bada9403a965b143ccb3467e6799b876164578"
+            }
+          ],
+          "errors": [
+            {
+              "file": "gpqa_diamond.csv",
+              "error": "curl failed rc=22"
+            }
+          ],
+          "dir": "/hf3fs-jd/data/tmp/aihub-benchmarks-full-20261219/data/gpqa/Idavidrein__gpqa",
+          "canonical_subset": true
+        }
+      },
+      "mmlu-pro-code": {
+        "git_error": {
+          "repo": "TIGER-Lab/MMLU-Pro",
+          "error": "ls-remote fatal: could not read Username for 'https://github.com': No such device or address\n"
+        }
+      },
+      "mmlu-code": {
+        "git": {
+          "repo": "hendrycks/test",
+          "ref": "master",
+          "commit": "4450500f923c49f1fb1dd3d99108a0bd9717b660",
+          "archive": "/tmp/aihub-bench-dl/code/mmlu-code-hendrycks-test-4450500f923c49f1fb1dd3d99108a0bd9717b660.zip",
+          "archive_size": 14920,
+          "extracted": "/tmp/aihub-bench-dl/extracted/mmlu-code-4450500f923c49f1fb1dd3d99108a0bd9717b660/test-4450500f923c49f1fb1dd3d99108a0bd9717b660",
+          "top": [
+            [
+              "LICENSE",
+              1070
+            ],
+            [
+              "README.md",
+              3256
+            ],
+            [
+              "calib_tools.py",
+              17027
+            ],
+            [
+              "categories.py",
+              2563
+            ],
+            [
+              "crop.py",
+              5522
+            ],
+            [
+              "evaluate.py",
+              4697
+            ],
+            [
+              "evaluate_flan.py",
+              5992
+            ],
+            [
+              "test_calibration.py",
+              1623
+            ]
+          ]
+        }
+      },
+      "humaneval": {
+        "git": {
+          "repo": "openai/human-eval",
+          "ref": "master",
+          "commit": "b9453e8f1865df0a0057a1383767caa400acfbcf",
+          "archive": "/tmp/aihub-bench-dl/code/humaneval-openai-human-eval-b9453e8f1865df0a0057a1383767caa400acfbcf.zip",
+          "archive_size": 56519,
+          "extracted": "/tmp/aihub-bench-dl/extracted/humaneval-b9453e8f1865df0a0057a1383767caa400acfbcf/human-eval-b9453e8f1865df0a0057a1383767caa400acfbcf",
+          "top": [
+            [
+              "LICENSE",
+              1083
+            ],
+            [
+              "README.md",
+              5031
+            ],
+            [
+              "data",
+              45474
+            ],
+            [
+              "human_eval",
+              12184
+            ],
+            [
+              "requirements.txt",
+              16
+            ],
+            [
+              "setup.py",
+              571
+            ]
+          ]
+        }
+      },
+      "humanevalplus": {
+        "git": {
+          "repo": "evalplus/evalplus",
+          "ref": "master",
+          "commit": "26d6d00bb1fd0fa37f39c99d5290da67891d1c5e",
+          "archive": "/tmp/aihub-bench-dl/code/humanevalplus-evalplus-evalplus-26d6d00bb1fd0fa37f39c99d5290da67891d1c5e.zip",
+          "archive_size": 670474,
+          "extracted": "/tmp/aihub-bench-dl/extracted/humanevalplus-26d6d00bb1fd0fa37f39c99d5290da67891d1c5e/evalplus-26d6d00bb1fd0fa37f39c99d5290da67891d1c5e",
+          "top": [
+            [
+              ".dockerignore",
+              3349
+            ],
+            [
+              ".github",
+              7157
+            ],
+            [
+              ".gitignore",
+              3349
+            ],
+            [
+              ".pre-commit-config.yaml",
+              458
+            ],
+            [
+              "CITATION.cff",
+              827
+            ],
+            [
+              "Dockerfile",
+              464
+            ],
+            [
+              "LICENSE",
+              11558
+            ],
+            [
+              "MANIFEST.in",
+              39
+            ],
+            [
+              "README.md",
+              15259
+            ],
+            [
+              "docs",
+              17379
+            ],
+            [
+              "evalplus",
+              198631
+            ],
+            [
+              "gallary",
+              504141
+            ],
+            [
+              "pyproject.toml",
+              246
+            ],
+            [
+              "release.sh",
+              593
+            ],
+            [
+              "requirements-evalperf.txt",
+              15
+            ],
+            [
+              "requirements-gaudi.txt",
+              54
+            ],
+            [
+              "requirements.txt",
+              260
+            ],
+            [
+              "setup.cfg",
+              1357
+            ],
+            [
+              "tests",
+              4864
+            ],
+            [
+              "tools",
+              162466
+            ]
+          ]
+        }
+      },
+      "swe-bench-code": {
+        "git": {
+          "repo": "SWE-bench/SWE-bench",
+          "ref": "main",
+          "commit": "02e7a74ffd0b707aab73d203fe87bdc7c76afc8e",
+          "archive": "/tmp/aihub-bench-dl/code/swe-bench-code-SWE-bench-SWE-bench-02e7a74ffd0b707aab73d203fe87bdc7c76afc8e.zip",
+          "archive_size": 2218304,
+          "extracted": "/tmp/aihub-bench-dl/extracted/swe-bench-code-02e7a74ffd0b707aab73d203fe87bdc7c76afc8e/SWE-bench-02e7a74ffd0b707aab73d203fe87bdc7c76afc8e",
+          "top": [
+            [
+              ".github",
+              7053
+            ],
+            [
+              ".gitignore",
+              3277
+            ],
+            [
+              ".pre-commit-config.yaml",
+              249
+            ],
+            [
+              "CHANGELOG.md",
+              12526
+            ],
+            [
+              "LICENSE",
+              1159
+            ],
+            [
+              "README.md",
+              13302
+            ],
+            [
+              "codecov.yml",
+              399
+            ],
+            [
+              "docs",
+              696581
+            ],
+            [
+              "mkdocs.yml",
+              2958
+            ],
+            [
+              "pyproject.toml",
+              2816
+            ],
+            [
+              "swebench",
+              2933423
+            ],
+            [
+              "tests",
+              126803
+            ],
+            [
+              "uv.lock",
+              972635
+            ]
+          ]
+        }
+      }
+    }
+  }
+}
