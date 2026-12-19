@@ -80,6 +80,12 @@
         "date": "2026-12-19",
         "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录",
         "commit": "6c6a4e8d452293014803af04210b7e8a89239d7b"
+      },
+      {
+        "version": "v3",
+        "date": "2026-12-19",
+        "reason": "增加子网页《全量测试》链接：Top 10 benchmark 题库、简要分析与聚类映射",
+        "commit": "511648c6ba8f521420937d9f3b4d8b1399cd95ca"
       }
     ],
     "aihub/results/index.html": [
@@ -1952,6 +1958,14 @@
         "date": "2026-12-19",
         "reason": "更新技术方案：MVP 已实现 LLM 任务拆解器与 LLM 监督器；记录 LLM mesh 1.33× 对比与差距",
         "commit": "a1fc5f81249ecf97751f5071874e6a1b4cb8724b"
+      }
+    ],
+    "aihub/standards/full-tests/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-19",
+        "reason": "新增《全量测试》子页：按知名度排序 Top 10 benchmark 题库、简要分析与聚类映射，其余折叠",
+        "commit": "511648c6ba8f521420937d9f3b4d8b1399cd95ca"
       }
     ]
   }

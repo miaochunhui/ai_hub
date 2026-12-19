@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIHub 详细：测评标准 · 全量测试 · 开源项目</title>
+<meta name="description" content="全量测试题库：Top 10 benchmark 排序与简要分析、聚类维度映射、其余题库折叠与边界。">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2430;--ink2:#5b6472;--line:#dfe3e9;--accent:#1d4ed8;--code:#f2f4f7;--soft:#eef3ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,32px)}
+nav.topnav{max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,28px) clamp(16px,3vw,32px) 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.9rem}
+nav.topnav a{color:var(--accent);text-decoration:none;font-weight:700}
+nav.topnav .sep{color:var(--ink2)}
+nav.topnav span[aria-current]{color:var(--ink)}
+header.page,article.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.5vw,26px);margin:0 0 18px}
+header.page h1{margin:0 0 8px;font-size:clamp(1.5rem,3.2vw,2.05rem);line-height:1.25}
+.kicker{margin:0 0 8px;color:var(--ink2);font-size:.85rem;font-weight:700;letter-spacing:.02em}
+.sub{color:var(--ink2);margin:0;max-width:84ch}
+.ai-links{margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line);font-size:.9rem}
+.ai-links a{font-weight:700;text-decoration:none;margin-right:12px}
+.ai-links .current{font-weight:800;color:var(--ink)}
+h2{margin:1.5em 0 .5em;font-size:1.28rem;line-height:1.3;scroll-margin-top:12px}
+h3{margin:1.15em 0 .4em;font-size:1.08rem;scroll-margin-top:12px}
+h4{margin:1em 0 .35em;font-size:1rem}
+p,li{line-height:1.72;overflow-wrap:anywhere;word-break:normal}
+p{margin:.65em 0}
+ul,ol{margin:.45em 0;padding-left:1.4em}
+li{margin:.28em 0}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+code{background:var(--code);border-radius:4px;padding:1px 5px;word-break:break-word;font-size:.9em}
+pre{margin:.7em 0;padding:12px 14px;background:var(--code);border:1px solid var(--line);border-radius:8px;overflow-x:hidden;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.82rem;line-height:1.55}
+pre code{background:transparent;padding:0}
+blockquote{margin:.8em 0;padding:.6em 1em;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+blockquote p{margin:.3em 0}
+.table-wrap{overflow-x:auto;margin:.8em 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.86rem;min-width:680px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--code);font-weight:700;white-space:normal}
+tr:last-child td{border-bottom:0}
+td:last-child,th:last-child{border-right:0}
+td,th{overflow-wrap:anywhere}
+.toc{margin:14px 0 0;color:var(--ink2);font-size:.9rem}
+.toc summary{cursor:pointer;font-weight:700;color:var(--ink2)}
+.toc ol{margin:.5em 0 0;columns:2;column-gap:28px}
+@media(max-width:720px){.toc ol{columns:1}}
+details.fold{margin:1em 0;border:1px solid var(--line);border-radius:8px;padding:.45em .8em;background:var(--card)}
+details.fold summary{cursor:pointer;font-weight:700;color:var(--ink)}
+details.fold[open] summary{margin-bottom:.35em}
+details.fold .fold-body{font-size:.95em}
+footer.doc-updated{max-width:1080px;margin:0 auto;padding:14px clamp(16px,3vw,32px) 36px;border-top:1px solid var(--line);color:var(--ink2);font-size:.85rem}
+footer.doc-updated p{margin:0}
+.page-changelog{max-width:1080px;margin:0 auto;padding:10px clamp(16px,3vw,32px) 30px;border-top:1px solid var(--line);color:var(--ink2);font-size:.78rem}
+.page-changelog h2{font-size:.95rem;margin:.2em 0 .4em;color:var(--ink2)}
+.page-changelog-table{min-width:0;font-size:.74rem}
+.page-changelog-table td,.page-changelog-table th{padding:3px 6px}
+.page-changelog .pv-note{font-size:.7rem;margin:.35em 0 0}
+
+@media print{
+@page{size:A4;margin:14mm}
+body{background:#fff;font-size:10.5pt;line-height:1.5}
+.wrap{max-width:none;padding:0}
+nav.topnav,.toc,.ai-links,footer.doc-updated{display:none}
+header.page,article.card{border:0;border-radius:0;padding:0;margin:0 0 8mm}
+header.page h1{font-size:18pt}
+.kicker{font-size:8pt}
+h2{font-size:13pt;margin:1em 0 .35em;break-after:avoid}
+h3{font-size:11.5pt;margin:.85em 0 .3em;break-after:avoid}
+p,li{line-height:1.5}
+pre,table,.table-wrap,blockquote{break-inside:avoid}
+.page-changelog{display:block;padding:.4mm 0 0;margin:0;font-size:5.6pt;line-height:1.1;border-top:1px solid #ddd;break-inside:auto}
+.page-changelog h2{display:inline;font-size:6.2pt;margin:0 .5em 0 0;line-height:1.1}
+.page-changelog-table{display:inline-table;width:auto;font-size:5.6pt;min-width:0;line-height:1.1}
+.page-changelog-table thead{display:none}
+.page-changelog-table td,.page-changelog-table th{padding:0 2px;border:0}
+.page-changelog tbody tr:nth-child(n+2){display:none}
+.page-changelog .pv-note{display:none}
+.page-changelog.no-print{display:none}
+}
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="栏目路径">
+<a href="../../../index.html">开源项目</a><span class="sep">/</span><a href="../../../index.html#ai">AI</a><span class="sep">/</span><span aria-current="page">AIHub 详细：测评标准 · 全量测试</span>
+</nav>
+<main class="wrap">
+<header class="page">
+<p class="kicker">开源项目 · AI 板块 · 数据/调研截至 2026-12-19</p>
+<h1>AIHub 详细：测评标准 · 全量测试</h1>
+<p class="sub">按知名度排序的 Top 10 benchmark 题库、简要分析与聚类映射；其余题库折叠，供后续按类测试最佳 harness×model 方案。</p>
+<p class="ai-links">AI 板块：<span class="current">AIHub</span> · <a href="../../../ai/harness/index.html">harness</a> · <a href="../../../ai/model/index.html">model</a></p>
+<details class="toc" open><summary>本页目录</summary><ol><li><a href="#sec-1">Top 10 高知名度 benchmark 题库</a></li><li><a href="#sec-2">聚类维度与后续测试</a></li></ol></details>
+</header>
+<article class="card">
+<p><strong>所属总览。</strong> <a href="../../index.html">返回 AIHub 总览</a> · <a href="../index.html">测评标准</a></p>
+<p><strong>口径。</strong> Top 10 按公开知名度（论文/榜单/社区与企业使用）与覆盖广度编辑排序，非严格计量；版本/题量/许可以各官方来源为准。本页是<strong>题库目录与测试规划</strong>，外部 benchmark 尚未在 AIHub 全量运行；当前实测仍为自建 3m/10m/30m 套件（见 <a href="../../results/index.html">测评结果</a>）。</p>
+<h2 id="sec-1">Top 10 高知名度 benchmark 题库</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">#</th><th scope="col">Benchmark（类型）</th><th scope="col">简要分析</th><th scope="col">聚类标签</th></tr></thead><tbody><tr><td>1</td><td><strong>MMLU / MMLU-Pro</strong>（知识/学科选择题）</td><td>知名度极高的学科知识与推理基线；选择题、覆盖广；对 harness 工具/调度差异不敏感。</td><td>知识 QA、学科推理</td></tr><tr><td>2</td><td><strong>HumanEval / HumanEval+</strong>（函数级代码）</td><td>知名度极高的短代码生成与单测基准；验证直接，但不代表多文件工程。</td><td>函数编码、算法</td></tr><tr><td>3</td><td><strong>SWE-bench / Verified</strong>（软件工程）</td><td>知名度极高的 issue→仓库补丁基准；定位、多文件修改、测试验证；环境与上下文管理重。</td><td>仓库修复、多文件</td></tr><tr><td>4</td><td><strong>GAIA</strong>（通用助手/工具网页）</td><td>知名度极高的 agent 基准；网页检索、工具、多步推理、难度分级；需本地化环境/verifier。</td><td>通用助手、网页检索</td></tr><tr><td>5</td><td><strong>GPQA（Diamond）</strong>（研究生科学）</td><td>知名度高的博士级科学选择题；抗搜索、难验证；非工具型，需固定评分口径。</td><td>科学知识、深度推理</td></tr><tr><td>6</td><td><strong>AIME（2024/2025）</strong>（竞赛数学）</td><td>知名度高的短答案数学竞赛题；推理长、验证简单；规模小，注意污染/记忆效应。</td><td>数学推理、竞赛题</td></tr><tr><td>7</td><td><strong>OSWorld</strong>（桌面 GUI）</td><td>知名度高的真实桌面应用多步操作；适合 computer-use/长程规划；VM/权限成本高。</td><td>桌面 GUI、computer use</td></tr><tr><td>8</td><td><strong>WebArena</strong>（网页导航）</td><td>知名度高的自托管多站点浏览器任务；适合 web agent/检索/表单流程；站点快照重。</td><td>Web 导航、浏览器</td></tr><tr><td>9</td><td><strong>Terminal-Bench</strong>（终端/CLI）</td><td>知名度高的真实 shell/工具/环境任务；适合 CLI/运维与 harness 能力；版本更新快，需固定版本/镜像。</td><td>终端操作、CLI</td></tr><tr><td>10</td><td><strong>τ²-bench / tau2-bench</strong>（工具对话）</td><td>知名度高的对话+函数调用+领域策略基准；适合客服/交易/多轮工具；领域/环境需固定。</td><td>工具对话、函数调用</td></tr></tbody></table></div>
+<h2 id="sec-2">聚类维度与后续测试</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">聚类大类</th><th scope="col">代表题库</th><th scope="col">主要能力维度</th><th scope="col">重点比较</th></tr></thead><tbody><tr><td>知识与学科 QA</td><td>MMLU、GPQA</td><td>知识、推理、抗搜索</td><td>模型/effort、检索上下文</td></tr><tr><td>数学/形式推理</td><td>AIME</td><td>长链推理、符号/计算</td><td>reasoning effort、代码执行工具</td></tr><tr><td>函数级编码</td><td>HumanEval</td><td>短代码、单测</td><td>模型代码能力；harness 差异小</td></tr><tr><td>仓库软件工程</td><td>SWE-bench</td><td>定位、多文件、测试、长上下文</td><td>harness 工具、规划、验证</td></tr><tr><td>终端/网页/桌面</td><td>Terminal-Bench、WebArena、GAIA、OSWorld</td><td>shell/浏览器/桌面操作、多步</td><td>工具面、环境、权限与成本</td></tr><tr><td>工具对话/策略</td><td>τ²-bench</td><td>函数调用、多轮状态、策略</td><td>工具协议、对话状态、约束</td></tr></tbody></table></div>
+<p><strong>聚类特征建议：</strong> 为每道题记录 <code>模态</code>（文本/代码/网页/桌面/工具）、<code>工具需求</code>、<code>交互步数</code>、<code>写操作范围</code>（无/单文件/多文件/环境）、<code>验证方式</code>（精确答案/单测/状态断言/人工）、<code>时间敏感</code>、<code>数据污染风险</code>；按类型分别汇总 pass/quality、makespan/p95、token/成本，避免跨类型混算。</p>
+<details class="fold"><summary>其余常用 benchmark 题库与来源（展开）</summary><div class="fold-body"><ul>
+<li><strong>其他常用题库：</strong> AgentBench、WebVoyager、MiniWoB++、WorkArena/BrowserGym、BFCL、LiveCodeBench、Codeforces、Aider Polyglot、SWE-bench Pro、SWE-Lancer、MLE-bench、MLAgentBench、HELM、BIG-bench、MT-Bench、Arena-Hard/Chatbot Arena、MMLU-Pro、GPQA 子集、AIME 往年、MATH/GSM8K/Math500、MBPP、RepoBench、DS-1000、Spider/Text-to-SQL、ToolBench、τ²-bench 其他领域与 WebArena 变体。
+</li>
+<li><strong>现有 AIHub 资料：</strong> <a href="../../architecture/benchmarks/index.html">SOTA Benchmark 调研与质量标准</a>、<a href="../../architecture/benchmark/index.html">自建 3m/10m/30m 基准</a>、<a href="../../architecture/benchmark/sixarm/crossvalidation/index.html">交叉验证</a>。
+</li>
+<li><strong>接入要求：</strong> 固定版本/数据快照/许可；每题隔离环境与独立 verifier；记录 harness/模型/超时/并发/预算；先 pilot，再做聚类对比；外部榜单与本页自建结果不得混算。
+</li></ul></div></details>
+<p><strong>边界。</strong> Top 10 为编辑判断；外部题库尚未在 AIHub 运行，不构成效果排名；接入后需按聚类与统一协议重新测试并标注版本、失败/超时与证据。</p>
+</article>
+</main>
+<footer class="doc-updated">
+  <p>最后修改：2026-12-19 21:29:32 +08:00</p>
+  <p>本页版本：<strong>v1</strong>（2026-12-19，<a href="#page-changelog">变更记录</a>）</p>
+</footer>
+<section class="page-changelog" id="page-changelog">
+<h2>本页变更记录</h2>
+<table class="page-changelog-table"><thead><tr><th>版本</th><th>日期</th><th>变更原因</th></tr></thead><tbody><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/511648c6ba8f521420937d9f3b4d8b1399cd95ca" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v1</a></td><td>2026-12-19</td><td>新增《全量测试》子页：按知名度排序 Top 10 benchmark 题库、简要分析与聚类映射，其余折叠</td></tr></tbody></table>
+<p class="pv-note">版本号只增不减；每个版本号链接到对应 GitLab 提交；每次修改正文须同步更新本表与页脚版本。</p>
+</section>
+</body>
+</html>

@@ -5,7 +5,7 @@ description: AIHub 测评标准：四档定义、质量门、验证协议、统�
 asof: 2026-12-19
 ---
 
-**所属总览。** [返回 AIHub 总览](../index.html) · [Benchmark 入口](../architecture/benchmark/index.html)
+**所属总览。** [返回 AIHub 总览](../index.html) · [Benchmark 入口](../architecture/benchmark/index.html) · [全量测试](./full-tests/index.html)
 
 ## 四档基准
 
@@ -15,6 +15,8 @@ asof: 2026-12-19
 | `10m` | 10 分钟 | 24 个 fast 子集任务（8 类×3）×1 | 单臂顺序；120s/episode，600s 上限 | 按历史耗时校准约 9.6 分钟，未端到端实跑 |
 | `30m` | 30 分钟 | 64 个 fast 任务（8 类×8）×1 | 单臂顺序；120s/episode，1800s 上限 | 实测 1685.517s（28.09 分钟） |
 | `100m` | 100 分钟 | 88 个任务 = fast 64 + hard 24，×1 | 单臂顺序；1800s/episode，6000s 上限 | 参考解 88/88 校验；按分量估算约 95–99 分钟，未端到端实跑 |
+
+外部高知名度题库清单、Top 10 排序、简要分析与聚类映射见 [全量测试](./full-tests/index.html)。
 
 档位按 **DSH 单臂、顺序运行** 时间命名；`smoke`/`quick`/`fast`/`deep` 为别名。不同 harness 使用相同任务集和 verifier，但墙钟时间不强制相同；多 Agent 协议必须单列，不能与单 Agent 混算。
 
