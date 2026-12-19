@@ -75,6 +75,11 @@
         "version": "v3",
         "date": "2026-12-19",
         "reason": "重组为《单 Agent》《Agent Teams》两部分，将 OpenWorker 作为 harness 纳入六款对比"
+      },
+      {
+        "version": "v4",
+        "date": "2026-12-19",
+        "reason": "增加总时间列并按公平协议重测七款 harness（同 4 worker/臂）；更新 DSH/OpenWorker 显著性分析与 Agent Teams 子集对照"
       }
     ],
     "aihub/roadmap/index.html": [
@@ -449,6 +454,11 @@
         "version": "v3",
         "date": "2026-12-19",
         "reason": "增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录"
+      },
+      {
+        "version": "v4",
+        "date": "2026-12-19",
+        "reason": "SOTA 测试结果更新为 2026-12-19 公平七臂重测（3m/30m）；增加总时间与公平协议说明"
       }
     ],
     "aihub/architecture/benchmarks/index.html": [

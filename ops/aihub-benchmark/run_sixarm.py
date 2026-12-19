@@ -19,7 +19,7 @@ import verify as verifier
 import tier_registry
 
 DEFAULT_DATA_DIR = '/hf3fs-jd/data/tmp/aihub-benchmark-30min-v1'
-DEFAULT_ARMS = ('pi', 'opencode', 'claude-code', 'dsh', 'codex', 'antigravity')
+DEFAULT_ARMS = ('pi', 'opencode', 'claude-code', 'dsh', 'codex', 'antigravity', 'openworker')
 BIN = {
     'pi': '/home/mch/harness6-npm/node_modules/.bin/pi',
     'opencode': '/usr/local/bin/opencode',
@@ -27,6 +27,7 @@ BIN = {
     'dsh': '/usr/local/bin/dsh',
     'codex': '/opt/dsh/node-v24.23.0-linux-x64/bin/codex',
     'antigravity': '/home/mch/.local/bin/agy',
+    'openworker': '/hf3fs-jd/data/tmp/aihub-openworker-20261218/tests/agent-teams-teamflow/install/node_modules/.bin/owteams',
 }
 MODEL = 'deepseek-flash'
 BASE_URL = 'https://llm.modelhub.online/v1'
@@ -92,6 +93,8 @@ def prepare_home(arm: str, home: Path, key: str = '') -> None:
             src = real / rel
             if src.exists():
                 dst = home / rel; dst.parent.mkdir(parents=True, exist_ok=True); shutil.copy2(src, dst)
+    elif arm == 'openworker':
+        (home / 'openworker').mkdir(parents=True, exist_ok=True)
     os.chmod(home, 0o700)
 
 def arm_command(arm: str, prompt: str, home: Path, env: dict[str, str]) -> tuple[list[str], bytes | None, dict[str, str]]:
@@ -116,6 +119,10 @@ def arm_command(arm: str, prompt: str, home: Path, env: dict[str, str]) -> tuple
         key = e.get('MODELHUB_API_KEY', '')
         e['AGY_LLM_GATEWAY_API_KEY'] = key; e['AGY_LLM_GATEWAY_KEY'] = key
         return [BIN[arm], '-p', prompt, '--model', MODEL, '--no-server', '--output-format', 'json', '--dangerously-skip-permissions', '--print-timeout', '880s', '--effort', 'high'], None, e
+    if arm == 'openworker':
+        e['AIHUB_OPENWORKER_BIN'] = BIN['openworker']
+        e['AIHUB_OPENWORKER_HOME'] = str(home / 'openworker')
+        return [sys.executable, str(SCRIPT_DIR / 'owteams_shim.py')], prompt.encode(), e
     raise ValueError('unknown arm ' + arm)
 
 def copy_fixture(src: Path, dst: Path) -> None:
