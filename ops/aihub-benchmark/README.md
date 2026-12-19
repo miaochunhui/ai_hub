@@ -245,3 +245,5 @@ A (single-agent, same model/tasks): DSH 3m 8/8 Q5 149.469s vs OpenWorker A 8/8 Q
 ## Harness-of-harnesses MVP (2026-12-19)
 
 `harness_mesh_mvp.py` implements the minimal master orchestrator: modes `baseline` (one DSH session with all tasks) and `mesh` (master + concurrent DSH child sessions), isolated fixture repos, independent benchmark verifier, and summary JSON. Concrete 3m 8-task comparison: DSH single-session baseline 247.92s vs master+8 child sessions 88.146s (2.81x), both 8/8 Q5.0; gaps and full table in `ops/aihub-benchmark/MESH_MVP.md` and 3FS `mesh-mvp-report-20261219.md/.json`.
+
+LLM planner/supervisor MVP (2026-12-19): `harness_mesh_llm.py` uses real LLM task decomposition (`llm-mesh` mode) and LLM post-completion supervision with retry; 3m 8-task example: baseline 247.92s vs LLM mesh 186.896s (1.33x), both 8/8 Q5.0; fixed-plan ablation 88.146s. See MESH_MVP.md and 3FS mesh-mvp-report-20261219.md/.json.
