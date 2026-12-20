@@ -16,6 +16,7 @@ asof: 2026-12-20
 - `aihub-benchmark-research-20261218/`：SOTA benchmark 调研报告/来源快照；`aihub-benchmarks-full-20261219/`：外部题库镜像 `data/{mmlu,mmlu-pro,swe-bench,aime,humaneval,gpqa,osworld,webarena,terminal-bench,tau2-bench,gaia,folded}/` 与 `assets-manifest.json`（代码在 GitLab `mch/aihub-vendor:benchmarks/`）。
 - `aihub-openworker-20261218/`：OpenWorker 证据/脚本/源码；凭证 token 与 browser 运行时已移出，`node_modules` 不共享；`aihub-skills-full-20261219/`：skills 元数据（代码在 GitLab `mch/aihub-vendor:skills/`）。
 - `aihub-skills-test-20261220/`：Skills 系统化测试证据（静态评估、pilot1/pilot2 原始结果、工程评估、测试计划与日志）；只读。
+- 历史/研究与工具目录：`aihub-competitive-research-20261204/`、`aihub-competitor-sync-20261217/`、`aihub-dsh-baseline-20261218/`、`aihub-p0-adapters-20261217/`、`aihub-p1-20261217/`、`aihub-page-integration-20261205/`、`aihub-repo-sync-20261204/`、`aihub-research-20261204/`（证据/日志/staging）与 `aihub-a4-browser/`（A4 Chromium 只读执行工具）。
 - `manifests/`：`MANIFEST.json`、`benchmarks-assets-manifest.json`、`skills-manifest.json`、`SHA256SUMS`（**权威索引**）。
 
 ## 获取、复制与校验
@@ -37,7 +38,7 @@ cd "$D" && sha256sum -c manifests/SHA256SUMS
 ## 权限、边界与缺口
 
 - **权限：** 所有人只读；勿改权限或绕过；仅维护者以 root 发布，不是上传区。
-- **不含：** 模型权重、API 密钥、凭证、个人数据；OpenWorker token 已移出至私有隔离区；`browser` 运行时已移出；`node_modules` 不纳入共享。
+- **不含：** 模型权重、API 密钥、凭证、个人数据；OpenWorker token 已移出；`browser` 运行时移出 OpenWorker（A4 工具在 `aihub-a4-browser/`）；`node_modules` 不纳入共享；唯一未纳入共享的 aihub-* 是 `/hf3fs-jd/data/tmp/aihub-private-quarantine-20261220/`（root-only 600/700，含凭证隔离文件，因安全原因保留私有）。
 - **受限/缺口：** GAIA HF gated（仅 README）；GPQA HF gated（公开 repo CSV 已解压）；OSWorld 仅任务配置（VM 未镜像）；WebArena config+environment_docker+media（站点运行资产未镜像）；Terminal-Bench 代码/元数据（完整 tasks/ 未镜像）；τ²-bench 部分数据 8 文件；折叠题库中 BFCL、SWE-bench Pro、BIG-bench、LiveCodeBench/RepoBench/CodeContests/MT-Bench（部分仅 README）、GSM8K、MATH-500、MBPP 等已镜像，大体积/超时项未镜像。外部题库许可与条款由使用者核对；详见 [全量测试](../standards/full-tests/index.html)。
 - **代码/页面：** 在 GitLab `mch/ai_hub`、`mch/aihub-vendor`（benchmark/skills）；数据只在 3FS 共享区；旧 `/hf3fs-jd/data/tmp/...` 为兼容链接，新文档走共享路径。
 

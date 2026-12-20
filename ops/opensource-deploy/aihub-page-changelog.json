@@ -2022,6 +2022,12 @@
         "date": "2026-12-20",
         "reason": "新增《数据共享》子页：3FS 只读共享目录 /hf3fs-jd/shared/aihub/ 的目录、获取/复制/校验、权限与更新流程",
         "commit": "58ce57f86e8664dcf4f24716c124c55da7fc593c"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-20",
+        "reason": "统一迁入其余 aihub-* 历史/研究/工具目录到共享目录（私有凭证隔离区除外），更新目录说明与权限边界",
+        "commit": "c176b19bc0623f6d77b7f3f1d61c7040542a4c66"
       }
     ],
     "aihub/competitive/skill-tests/index.html": [

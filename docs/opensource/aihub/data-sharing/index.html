@@ -109,6 +109,8 @@ pre,table,.table-wrap,blockquote{break-inside:avoid}
 </li>
 <li><code>aihub-skills-test-20261220/</code>：Skills 系统化测试证据（静态评估、pilot1/pilot2 原始结果、工程评估、测试计划与日志）；只读。
 </li>
+<li>历史/研究与工具目录：<code>aihub-competitive-research-20261204/</code>、<code>aihub-competitor-sync-20261217/</code>、<code>aihub-dsh-baseline-20261218/</code>、<code>aihub-p0-adapters-20261217/</code>、<code>aihub-p1-20261217/</code>、<code>aihub-page-integration-20261205/</code>、<code>aihub-repo-sync-20261204/</code>、<code>aihub-research-20261204/</code>（证据/日志/staging）与 <code>aihub-a4-browser/</code>（A4 Chromium 只读执行工具）。
+</li>
 <li><code>manifests/</code>：<code>MANIFEST.json</code>、<code>benchmarks-assets-manifest.json</code>、<code>skills-manifest.json</code>、<code>SHA256SUMS</code>（<strong>权威索引</strong>）。
 </li></ul>
 <h2 id="sec-2">获取、复制与校验</h2>
@@ -130,7 +132,7 @@ cd &quot;$D&quot; &amp;&amp; sha256sum -c manifests/SHA256SUMS</code></pre>
 <ul>
 <li><strong>权限：</strong> 所有人只读；勿改权限或绕过；仅维护者以 root 发布，不是上传区。
 </li>
-<li><strong>不含：</strong> 模型权重、API 密钥、凭证、个人数据；OpenWorker token 已移出至私有隔离区；<code>browser</code> 运行时已移出；<code>node_modules</code> 不纳入共享。
+<li><strong>不含：</strong> 模型权重、API 密钥、凭证、个人数据；OpenWorker token 已移出；<code>browser</code> 运行时移出 OpenWorker（A4 工具在 <code>aihub-a4-browser/</code>）；<code>node_modules</code> 不纳入共享；唯一未纳入共享的 aihub-* 是 <code>/hf3fs-jd/data/tmp/aihub-private-quarantine-20261220/</code>（root-only 600/700，含凭证隔离文件，因安全原因保留私有）。
 </li>
 <li><strong>受限/缺口：</strong> GAIA HF gated（仅 README）；GPQA HF gated（公开 repo CSV 已解压）；OSWorld 仅任务配置（VM 未镜像）；WebArena config+environment_docker+media（站点运行资产未镜像）；Terminal-Bench 代码/元数据（完整 tasks/ 未镜像）；τ²-bench 部分数据 8 文件；折叠题库中 BFCL、SWE-bench Pro、BIG-bench、LiveCodeBench/RepoBench/CodeContests/MT-Bench（部分仅 README）、GSM8K、MATH-500、MBPP 等已镜像，大体积/超时项未镜像。外部题库许可与条款由使用者核对；详见 <a href="../standards/full-tests/index.html">全量测试</a>。
 </li>
@@ -141,12 +143,12 @@ cd &quot;$D&quot; &amp;&amp; sha256sum -c manifests/SHA256SUMS</code></pre>
 </article>
 </main>
 <footer class="doc-updated">
-  <p>最后修改：2026-12-20 21:54:33 +08:00</p>
-  <p>本页版本：<strong>v1</strong>（2026-12-20，<a href="#page-changelog">变更记录</a>）</p>
+  <p>最后修改：2026-12-20 22:54:21 +08:00</p>
+  <p>本页版本：<strong>v2</strong>（2026-12-20，<a href="#page-changelog">变更记录</a>）</p>
 </footer>
 <section class="page-changelog" id="page-changelog">
 <h2>本页变更记录</h2>
-<table class="page-changelog-table"><thead><tr><th>版本</th><th>日期</th><th>变更原因</th></tr></thead><tbody><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/58ce57f86e8664dcf4f24716c124c55da7fc593c" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v1</a></td><td>2026-12-20</td><td>新增《数据共享》子页：3FS 只读共享目录 /hf3fs-jd/shared/aihub/ 的目录、获取/复制/校验、权限与更新流程</td></tr></tbody></table>
+<table class="page-changelog-table"><thead><tr><th>版本</th><th>日期</th><th>变更原因</th></tr></thead><tbody><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/c176b19bc0623f6d77b7f3f1d61c7040542a4c66" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v2</a></td><td>2026-12-20</td><td>统一迁入其余 aihub-* 历史/研究/工具目录到共享目录（私有凭证隔离区除外），更新目录说明与权限边界</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/58ce57f86e8664dcf4f24716c124c55da7fc593c" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v1</a></td><td>2026-12-20</td><td>新增《数据共享》子页：3FS 只读共享目录 /hf3fs-jd/shared/aihub/ 的目录、获取/复制/校验、权限与更新流程</td></tr></tbody></table>
 <p class="pv-note">版本号只增不减；每个版本号链接到对应 GitLab 提交；每次修改正文须同步更新本表与页脚版本。</p>
 </section>
 </body>
