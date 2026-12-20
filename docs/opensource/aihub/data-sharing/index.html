@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIHub 详细：数据共享 · 开源项目</title>
+<meta name="description" content="AIHub 数据共享：3FS 只读共享目录、内容、获取与校验、权限边界、更新申请。">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2430;--ink2:#5b6472;--line:#dfe3e9;--accent:#1d4ed8;--code:#f2f4f7;--soft:#eef3ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,32px)}
+nav.topnav{max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,28px) clamp(16px,3vw,32px) 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.9rem}
+nav.topnav a{color:var(--accent);text-decoration:none;font-weight:700}
+nav.topnav .sep{color:var(--ink2)}
+nav.topnav span[aria-current]{color:var(--ink)}
+header.page,article.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.5vw,26px);margin:0 0 18px}
+header.page h1{margin:0 0 8px;font-size:clamp(1.5rem,3.2vw,2.05rem);line-height:1.25}
+.kicker{margin:0 0 8px;color:var(--ink2);font-size:.85rem;font-weight:700;letter-spacing:.02em}
+.sub{color:var(--ink2);margin:0;max-width:84ch}
+.ai-links{margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line);font-size:.9rem}
+.ai-links a{font-weight:700;text-decoration:none;margin-right:12px}
+.ai-links .current{font-weight:800;color:var(--ink)}
+h2{margin:1.5em 0 .5em;font-size:1.28rem;line-height:1.3;scroll-margin-top:12px}
+h3{margin:1.15em 0 .4em;font-size:1.08rem;scroll-margin-top:12px}
+h4{margin:1em 0 .35em;font-size:1rem}
+p,li{line-height:1.72;overflow-wrap:anywhere;word-break:normal}
+p{margin:.65em 0}
+ul,ol{margin:.45em 0;padding-left:1.4em}
+li{margin:.28em 0}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+code{background:var(--code);border-radius:4px;padding:1px 5px;word-break:break-word;font-size:.9em}
+pre{margin:.7em 0;padding:12px 14px;background:var(--code);border:1px solid var(--line);border-radius:8px;overflow-x:hidden;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.82rem;line-height:1.55}
+pre code{background:transparent;padding:0}
+blockquote{margin:.8em 0;padding:.6em 1em;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+blockquote p{margin:.3em 0}
+.table-wrap{overflow-x:auto;margin:.8em 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.86rem;min-width:680px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--code);font-weight:700;white-space:normal}
+tr:last-child td{border-bottom:0}
+td:last-child,th:last-child{border-right:0}
+td,th{overflow-wrap:anywhere}
+.toc{margin:14px 0 0;color:var(--ink2);font-size:.9rem}
+.toc summary{cursor:pointer;font-weight:700;color:var(--ink2)}
+.toc ol{margin:.5em 0 0;columns:2;column-gap:28px}
+@media(max-width:720px){.toc ol{columns:1}}
+details.fold{margin:1em 0;border:1px solid var(--line);border-radius:8px;padding:.45em .8em;background:var(--card)}
+details.fold summary{cursor:pointer;font-weight:700;color:var(--ink)}
+details.fold[open] summary{margin-bottom:.35em}
+details.fold .fold-body{font-size:.95em}
+footer.doc-updated{max-width:1080px;margin:0 auto;padding:14px clamp(16px,3vw,32px) 36px;border-top:1px solid var(--line);color:var(--ink2);font-size:.85rem}
+footer.doc-updated p{margin:0}
+.page-changelog{max-width:1080px;margin:0 auto;padding:10px clamp(16px,3vw,32px) 30px;border-top:1px solid var(--line);color:var(--ink2);font-size:.78rem}
+.page-changelog h2{font-size:.95rem;margin:.2em 0 .4em;color:var(--ink2)}
+.page-changelog-table{min-width:0;font-size:.74rem}
+.page-changelog-table td,.page-changelog-table th{padding:3px 6px}
+.page-changelog .pv-note{font-size:.7rem;margin:.35em 0 0}
+
+@media print{
+@page{size:A4;margin:14mm}
+body{background:#fff;font-size:10.5pt;line-height:1.5}
+.wrap{max-width:none;padding:0}
+nav.topnav,.toc,.ai-links,footer.doc-updated{display:none}
+header.page,article.card{border:0;border-radius:0;padding:0;margin:0 0 8mm}
+header.page h1{font-size:18pt}
+.kicker{font-size:8pt}
+h2{font-size:13pt;margin:1em 0 .35em;break-after:avoid}
+h3{font-size:11.5pt;margin:.85em 0 .3em;break-after:avoid}
+p,li{line-height:1.5}
+pre,table,.table-wrap,blockquote{break-inside:avoid}
+.page-changelog{display:block;padding:.4mm 0 0;margin:0;font-size:5.6pt;line-height:1.1;border-top:1px solid #ddd;break-inside:auto}
+.page-changelog h2{display:inline;font-size:6.2pt;margin:0 .5em 0 0;line-height:1.1}
+.page-changelog-table{display:inline-table;width:auto;font-size:5.6pt;min-width:0;line-height:1.1}
+.page-changelog-table thead{display:none}
+.page-changelog-table td,.page-changelog-table th{padding:0 2px;border:0}
+.page-changelog tbody tr:nth-child(n+2){display:none}
+.page-changelog .pv-note{display:none}
+.page-changelog.no-print{display:none}
+}
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="栏目路径">
+<a href="../../index.html">开源项目</a><span class="sep">/</span><a href="../../index.html#ai">AI</a><span class="sep">/</span><span aria-current="page">AIHub 详细：数据共享</span>
+</nav>
+<main class="wrap">
+<header class="page">
+<p class="kicker">开源项目 · AI 板块 · 数据/调研截至 2026-12-20</p>
+<h1>AIHub 详细：数据共享</h1>
+<p class="sub">项目共享数据统一放在 3FS `/hf3fs-jd/shared/aihub/`，所有用户可读不可写；说明目录、获取/复制、校验、权限、边界与更新流程。</p>
+<p class="ai-links">AI 板块：<span class="current">AIHub</span> · <a href="../../ai/harness/index.html">harness</a> · <a href="../../ai/model/index.html">model</a></p>
+<details class="toc" open><summary>本页目录</summary><ol><li><a href="#sec-1">目录内容</a></li><li><a href="#sec-2">获取、复制与校验</a></li><li><a href="#sec-3">权限、边界与缺口</a></li><li><a href="#sec-4">更新与联系</a></li></ol></details>
+</header>
+<article class="card">
+<p><strong>所属总览。</strong> <a href="../index.html">返回 AIHub 总览</a> · <a href="../standards/index.html">测评标准</a> · <a href="../standards/full-tests/index.html">全量测试</a></p>
+<p><strong>入口。</strong> <code>/hf3fs-jd/shared/aihub/</code>。共享根 <code>root:root</code> 555；各数据目录/文件属主 <code>mch</code>，已设为目录 555、文件 444/555——<strong>所有用户可读，不可写、删、改名</strong>。旧路径 <code>/hf3fs-jd/data/tmp/&lt;name&gt;</code> 现为兼容符号链接；新使用请走共享路径。先读 <code>README.md</code>、<code>manifests/MANIFEST.json</code> 与 <code>manifests/SHA256SUMS</code>。</p>
+<h2 id="sec-1">目录内容</h2>
+<ul>
+<li><code>aihub-benchmark-30min-v1/</code>：3m/10m/30m 共用 <code>manifest.json</code>、<code>tasks/</code>、校验报告与 <code>runs/</code>（七款 harness k=3、稳定性、mesh MVP、OpenWorker）；30m=64 题、10m=24 题、3m=8 题。
+</li>
+<li><code>aihub-benchmark-100m-v1/</code>：100m 组合 88 题（fast 64+hard 24）<code>manifest.json</code>/<code>tasks/</code>/<code>validation-report.json</code>；<code>aihub-benchmark-hard-v1/</code>：hard 24 题与 k=2 基线报告。
+</li>
+<li><code>aihub-benchmark-research-20261218/</code>：SOTA benchmark 调研报告/来源快照；<code>aihub-benchmarks-full-20261219/</code>：外部题库镜像 <code>data/{mmlu,mmlu-pro,swe-bench,aime,humaneval,gpqa,osworld,webarena,terminal-bench,tau2-bench,gaia,folded}/</code> 与 <code>assets-manifest.json</code>（代码在 GitLab <code>mch/aihub-vendor:benchmarks/</code>）。
+</li>
+<li><code>aihub-openworker-20261218/</code>：OpenWorker 证据/脚本/源码；凭证 token 与 browser 运行时已移出，<code>node_modules</code> 不共享；<code>aihub-skills-full-20261219/</code>：skills 元数据（代码在 GitLab <code>mch/aihub-vendor:skills/</code>）。
+</li>
+<li><code>aihub-skills-test-20261220/</code>：Skills 系统化测试证据（静态评估、pilot1/pilot2 原始结果、工程评估、测试计划与日志）；只读。
+</li>
+<li><code>manifests/</code>：<code>MANIFEST.json</code>、<code>benchmarks-assets-manifest.json</code>、<code>skills-manifest.json</code>、<code>SHA256SUMS</code>（<strong>权威索引</strong>）。
+</li></ul>
+<h2 id="sec-2">获取、复制与校验</h2>
+<pre><code class="language-bash">D=/hf3fs-jd/shared/aihub
+ls -la &quot;$D/&quot; &quot;$D/manifests/&quot;
+export AIHUB_WORK=&quot;$HOME/aihub-data&quot;   # 可写副本
+mkdir -p &quot;$AIHUB_WORK&quot;
+cp -a &quot;$D/aihub-benchmark-30min-v1&quot; &quot;$AIHUB_WORK&quot;/
+chmod -R u+w &quot;$AIHUB_WORK/aihub-benchmark-30min-v1&quot;   # 副本可写
+cd &quot;$D&quot; &amp;&amp; sha256sum -c manifests/SHA256SUMS</code></pre>
+<ul>
+<li>共享区只读；运行基准或改数据请复制到自己的可写目录，并传 <code>--data-dir &lt;副本&gt;</code>。
+</li>
+<li><code>SHA256SUMS</code> 覆盖 manifests、README/MANIFEST、各数据根关键 manifest/report 与外部题库 <code>data/</code>；原始 runs/ 与 OpenWorker 运行产物未逐一哈希。校验 <code>OK</code> 才通过；不符时停用并联系维护者。
+</li>
+<li>只读环境运行 Python 加 <code>python3 -B</code> 或设 <code>PYTHONDONTWRITEBYTECODE=1</code>；不要写 <code>runs/</code>、缓存或 <code>__pycache__</code>。
+</li></ul>
+<h2 id="sec-3">权限、边界与缺口</h2>
+<ul>
+<li><strong>权限：</strong> 所有人只读；勿改权限或绕过；仅维护者以 root 发布，不是上传区。
+</li>
+<li><strong>不含：</strong> 模型权重、API 密钥、凭证、个人数据；OpenWorker token 已移出至私有隔离区；<code>browser</code> 运行时已移出；<code>node_modules</code> 不纳入共享。
+</li>
+<li><strong>受限/缺口：</strong> GAIA HF gated（仅 README）；GPQA HF gated（公开 repo CSV 已解压）；OSWorld 仅任务配置（VM 未镜像）；WebArena config+environment_docker+media（站点运行资产未镜像）；Terminal-Bench 代码/元数据（完整 tasks/ 未镜像）；τ²-bench 部分数据 8 文件；折叠题库中 BFCL、SWE-bench Pro、BIG-bench、LiveCodeBench/RepoBench/CodeContests/MT-Bench（部分仅 README）、GSM8K、MATH-500、MBPP 等已镜像，大体积/超时项未镜像。外部题库许可与条款由使用者核对；详见 <a href="../standards/full-tests/index.html">全量测试</a>。
+</li>
+<li><strong>代码/页面：</strong> 在 GitLab <code>mch/ai_hub</code>、<code>mch/aihub-vendor</code>（benchmark/skills）；数据只在 3FS 共享区；旧 <code>/hf3fs-jd/data/tmp/...</code> 为兼容链接，新文档走共享路径。
+</li></ul>
+<h2 id="sec-4">更新与联系</h2>
+<p>需要新增/更新数据：在 <a href="https://gitlab.ai4everyone.top/mch/ai_hub" target="_blank" rel="noopener noreferrer">mch/ai_hub</a> 提 Issue/MR（标题 <code>[data-sharing] 数据集/动作</code>），写明目标目录、来源/commit、许可、文件清单与 sha256、影响范围、验证命令。维护者审核后以 root 发布并更新 <code>manifests/</code>；未列入 <code>manifests/</code> 视为未发布。</p>
+</article>
+</main>
+<footer class="doc-updated">
+  <p>最后修改：2026-12-20 21:52:02 +08:00</p>
+  <p>本页版本：<strong>v1</strong>（2026-12-20，<a href="#page-changelog">变更记录</a>）</p>
+</footer>
+<section class="page-changelog" id="page-changelog">
+<h2>本页变更记录</h2>
+<table class="page-changelog-table"><thead><tr><th>版本</th><th>日期</th><th>变更原因</th></tr></thead><tbody><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/c329cf758d7a733e628f045a0991024f93ce14bb" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v1</a></td><td>2026-12-20</td><td>新增《数据共享》子页：3FS 只读共享目录 /hf3fs-jd/shared/aihub/ 的目录、获取/复制/校验、权限与更新流程</td></tr></tbody></table>
+<p class="pv-note">版本号只增不减；每个版本号链接到对应 GitLab 提交；每次修改正文须同步更新本表与页脚版本。</p>
+</section>
+</body>
+</html>

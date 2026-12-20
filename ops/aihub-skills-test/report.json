@@ -1,0 +1,3849 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-20T13:44:01Z",
+  "evaluator": "AIHub DSH worker: skill-methodology (independent static evaluation)",
+  "workdir": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers/skill-methodology",
+  "scope": {
+    "repos": [
+      "obra/superpowers",
+      "mattpocock/skills"
+    ],
+    "method": "静态评估：解压归档 → 校验 SHA256 → 解析 frontmatter/正文/支持文件/脚本/测试/manifest → 跨技能引用与工具依赖统计 → 人工阅读关键技能全文/片段 → 五维评分与采纳建议。未执行仓库脚本、未访问网络、未修改仓库或共享目录。",
+    "not_performed": [
+      "未在 DSH 中实际运行任何技能（无触发率/服从率实测）",
+      "未运行仓库自带测试（含 tmux/claude CLI/uv 依赖）",
+      "未做外部链接/上游许可证的在线核验（Anthropic 文档、show-me 上游许可）",
+      "未审计归档内全部 375 个文件中的每个字节（抽样/关键路径全读 + 全量机械统计）"
+    ]
+  },
+  "inputs": {
+    "archives": {
+      "obra": {
+        "archive": "/home/mch/aihub-vendor/skills/obra-superpowers/obra-superpowers-522986dabe61.tar.gz",
+        "expected_sha256": "de9ee3b306a566a1e90eae03a6981e04edd3da096c03120b1b4ee4fe94c7a322",
+        "actual_sha256": "de9ee3b306a566a1e90eae03a6981e04edd3da096c03120b1b4ee4fe94c7a322",
+        "match": true,
+        "archive_size": 595420,
+        "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+        "gitlab_path": "skills/obra-superpowers/obra-superpowers-522986dabe61.tar.gz"
+      },
+      "mp": {
+        "archive": "/home/mch/aihub-vendor/skills/mattpocock-skills/mattpocock-skills-6634aff3416b.tar.gz",
+        "expected_sha256": "5c8650cc40addf3e042a44361fe5cea5138eca3372c5fb1bc865064eff23d23b",
+        "actual_sha256": "5c8650cc40addf3e042a44361fe5cea5138eca3372c5fb1bc865064eff23d23b",
+        "match": true,
+        "archive_size": 298329,
+        "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+        "gitlab_path": "skills/mattpocock-skills/mattpocock-skills-6634aff3416b.tar.gz"
+      }
+    },
+    "extracted_to": {
+      "obra": "src/obra-superpowers",
+      "mattpocock": "src/mattpocock-skills"
+    },
+    "source_json": {
+      "obra": {
+        "slug": "obra-superpowers",
+        "repo": "https://github.com/obra/superpowers",
+        "description": "Agentic skills framework and software development methodology",
+        "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+        "archive": "/home/mch/aihub-vendor/skills/obra-superpowers/obra-superpowers-522986dabe61.tar.gz",
+        "archive_size": 595420,
+        "archive_sha256": "de9ee3b306a566a1e90eae03a6981e04edd3da096c03120b1b4ee4fe94c7a322",
+        "gitlab_path": "skills/obra-superpowers/obra-superpowers-522986dabe61.tar.gz",
+        "skill_md_count": 15
+      },
+      "mp": {
+        "slug": "mattpocock-skills",
+        "repo": "https://github.com/mattpocock/skills",
+        "description": "Skills for Real Engineers; engineering workflow skill collection",
+        "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+        "archive": "/home/mch/aihub-vendor/skills/mattpocock-skills/mattpocock-skills-6634aff3416b.tar.gz",
+        "archive_size": 298329,
+        "archive_sha256": "5c8650cc40addf3e042a44361fe5cea5138eca3372c5fb1bc865064eff23d23b",
+        "gitlab_path": "skills/mattpocock-skills/mattpocock-skills-6634aff3416b.tar.gz",
+        "skill_md_count": 39
+      }
+    },
+    "version_evidence": {
+      "obra": {
+        "plugin_json": "7.1.0",
+        "package_json": "7.1.0"
+      },
+      "mattpocock": {
+        "plugin_json": "1.3.2",
+        "package_json": "1.3.2"
+      }
+    }
+  },
+  "rubric": {
+    "scale": "1-5 整数分；分数越高表示该维度表现越强。风险维度方向相反：分数越高=风险越高（1=极低风险，5=极高风险）。",
+    "dimensions": {
+      "clarity": {
+        "label": "清晰度",
+        "definition": "触发条件与适用边界是否明确；步骤/流程是否无歧义；术语与概念是否一致；长度与信息架构是否匹配上下文预算；是否说明例外/停止条件。",
+        "anchors": {
+          "5": "触发精准、结构清晰、术语一致、篇幅克制、边界与例外明确",
+          "4": "整体清晰，存在少量过宽描述/篇幅或依赖假设",
+          "3": "可用但需要较多解释或上下文补齐",
+          "2": "指令模糊/自相矛盾/依赖大量隐含知识",
+          "1": "无法据此执行"
+        },
+        "weight": 0.2
+      },
+      "executability": {
+        "label": "可执行性",
+        "definition": "是否给出可照做的步骤、命令、模板、脚本、文件路径、完成契约；所需工具是否可得或有降级路径。",
+        "anchors": {
+          "5": "步骤+命令+模板+脚本齐备，完成判据明确，缺工具时有降级路径",
+          "4": "步骤清晰、有模板/命令，但部分环节依赖外部配置或子技能",
+          "3": "能执行但需自行补全较多细节",
+          "2": "多为原则性描述",
+          "1": "不可执行"
+        },
+        "weight": 0.25
+      },
+      "verification_closure": {
+        "label": "验证闭环",
+        "definition": "是否强制'证据先于声明'；是否有 RED/GREEN、测试/回归、评审门禁、修复循环、终审与验收标准；是否有仓库级测试验证技能本身。",
+        "anchors": {
+          "5": "有全局证据门禁 + 测试/调试/评审/终审闭环 + 技能自身测试",
+          "4": "多个环节有强验证判据，但缺全局完成门禁或部分技能无验证",
+          "3": "验证依赖使用者自觉或零散",
+          "2": "较少验证要求",
+          "1": "无验证"
+        },
+        "weight": 0.25
+      },
+      "portability": {
+        "label": "可移植性",
+        "definition": "是否 harness/模型中立；是否有显式适配层与降级路径；在 DSH 上的改造成本。",
+        "anchors": {
+          "5": "跨多 harness 设计成熟，有工具映射/降级路径，DSH 仅需薄适配",
+          "4": "基本中立，少量平台假设需改写",
+          "3": "有平台绑定（slash 命令/特定配置机制/特定工具），需中等适配",
+          "2": "强绑定单一 harness",
+          "1": "不可移植"
+        },
+        "weight": 0.15
+      },
+      "risk": {
+        "label": "风险（反向：越高风险越大）",
+        "definition": "使用/安装后的安全与副作用风险（破坏性操作、hook、网络/遥测、仓库/工单写入）、行为覆盖/过度触发风险、成本失控风险、维护与许可风险。",
+        "anchors": {
+          "1": "极低风险：纯文本/只读、无外部副作用",
+          "2": "低风险：少量本地写操作，易回滚",
+          "3": "中等风险：有仓库/工单/依赖写入或网络访问，有明确边界与缓解",
+          "4": "较高风险：自动注入/强制行为、较多本地写操作与网络/遥测、或高成本高维护",
+          "5": "高风险：不可控的破坏性操作或安全/合规风险"
+        },
+        "weight": 0.15,
+        "direction": "higher_is_riskier"
+      }
+    },
+    "composite_formula": "composite = 0.20*clarity + 0.25*executability + 0.25*verification_closure + 0.15*portability + 0.15*(6 - risk)",
+    "weight_rationale": "面向 harness 采纳：可执行性与验证闭环权重最高（直接决定产出质量与返工率），清晰度次之，可移植性与风险各 15%。权重仅用于采纳优先级排序，不等同于绝对质量。"
+  },
+  "scores": {
+    "obra/superpowers": {
+      "clarity": {
+        "score": 4,
+        "rationale": "规则极其明确：Iron Law、五步 Gate、Red Flags/Common Rationalizations 表、流程图、逐字用户话术、完成契约、四个停机条件；术语（ledger/human partner/ruling）前后一致。扣分点：3 个核心技能正文 2.9k–3.2k 词、接近仓库自设的 20KB 上限（executing-plans 19.8KB、SDD 19.9KB、brainstorming 17.7KB），单次加载注意力成本高；brainstorming 的 description 写 'You MUST use this before any creative work' 过宽，与正文'小事直接做'的例外需读正文才能消解；部分长段落（brainstorming 的 First Message）信息密度低。",
+        "evidence": [
+          "executing-plans 3224w/19928B, brainstorming 3105w/17707B, subagent-driven-development 2911w/19980B, writing-skills 2404w/16760B",
+          "4 个技能含 Iron Law，9/15 含 Red Flags，9/15 含 rationalization 表",
+          "tests/skill-size/test-skill-size.sh 上限 20000B；三份文件逼近上限",
+          "brainstorming description: 'You MUST use this before any creative work...'"
+        ]
+      },
+      "executability": {
+        "score": 5,
+        "rationale": "从需求到收尾每一步都有可执行产物与判据：writing-plans 给出计划模板（精确文件路径、签名、测试、命令与 Expected 输出、自检清单）；SDD/executing-plans 提供 4 个 bash 脚本（sdd-workspace、task-brief、review-package、task-start/task-done）、4 份子代理提示模板、ledger 格式、preflight 冲突表、fix-loop 上限与升级规则；TDD 有强制 RED/GREEN 核对；verification 有 5 步 Gate；worktree/finishing 给出完整 git 命令与菜单；brainstorming 有设计文档与提交前门槛。降级路径明确（无子代理→executing-plans；无 todo→计划文件；无原生 skill→读 SKILL.md）。扣分主要在工具假设：子代理派发、worktree、node/bash 脚本、git 仓库；DSH 上需改写 model selection 与工具映射。",
+        "evidence": [
+          "skills 下 12 个可执行脚本（bash/node，约 2.4k 行）+ 2 个辅助文件：SDD 4 脚本 + 提示模板 3 份 + references 9 份、executing-plans 2 脚本、brainstorming 5 文件、find-polluter.sh、render-graphs.js 等",
+          "writing-plans 204 行含完整 plan 模板 + 5 项 self-review + 2 种 handoff 话术",
+          "executing-plans 四个停机条件（不可逆/安全/越界副作用/计划崩坏）",
+          "using-superpowers 引用 6 个 harness 参考 + 降级文案"
+        ]
+      },
+      "verification_closure": {
+        "score": 5,
+        "rationale": "两仓库中验证闭环最完整：①全局证据门禁 verification-before-completion（Iron Law + Gate + 失败对照表 + 反借口表）；②TDD 强制'看它失败/看它通过'与回归测试 red-green；③systematic-debugging 四阶段 + 根因 + 回归验证 + 清理；④SDD/executing-plans：每任务完成契约（测试/验证命令/commit）+ 任务级 fresh reviewer + 修复循环 + 重审 + 全分支终审 + 最终验证门；⑤finishing 先跑全量测试才给合并/PR 菜单；⑥仓库级 80 个测试文件、20 个测试目录，覆盖 hook 输出 JSON 形状、技能大小/布局、SDD helper 路径、显式技能触发 prompt 套件、压力测试、brainstorm server、多 harness manifest 等。扣分：验证执行依赖模型服从与子代理可用；长链路 token 成本高；部分脚本测试依赖 tmux/claude CLI（本环境缺失）。",
+        "evidence": [
+          "verification-before-completion: 5 步 Gate + 7 类声明对照 + 8 条反借口",
+          "test-driven-development: Iron Law + Verify RED/GREEN 强制步 + Verification Checklist",
+          "tests/ 下 80 文件 / 20 目录；tests/skill-size、tests/skill-layout、tests/hooks/test-session-start.sh、tests/explicit-skill-requests/*、tests/systematic-debugging/pressure-scenarios",
+          "SDD: 任务级 review + fix loop（含轮次上限与升级）+ final whole-branch review"
+        ]
+      },
+      "portability": {
+        "score": 5,
+        "rationale": "仓库级可移植性设计最佳：skills 正文'只写动作、不写工具名'（主 SKILL.md 中 Read/Write/Bash/TodoWrite 等具体工具名 0 命中），工具名映射集中在 using-superpowers/references/（6 个 harness 映射 + Claude Code 优化说明）；11 个 harness/分发入口（.claude-plugin、.codex-plugin、.cursor-plugin、.devin-plugin、.antigravity-plugin、.hermes-plugin、.kimi-plugin、.muse-plugin、gemini-extension.json、.opencode、.pi + .agents marketplace）；15 个安装小节覆盖 Codex/Cursor/Copilot/Grok/Kimi/Qwen/OpenCode/Pi/Hermes/Muse 等；有 docs/porting-to-a-new-harness.md（三种集成形状、验收测试、降级矩阵、Windows polyglot hook）；零运行时依赖；脚本调用统一走解释器前缀以防丢失执行位。对 DSH：DSH 不在已适配列表，但 DSH 有 skill catalog + `skill` 工具 + subagent + todo，与 Antigravity/pi 的'surfaced skill index'软集成最接近，补一份 references/dsh-tools.md 与启动引导方案即可，改造成本低-中。",
+        "evidence": [
+          "主 SKILL.md 中 Read/Write/Edit/Bash/TodoWrite/Glob/Grep 命中 0；仅 using-superpowers 1 处 'Skill tool'",
+          "using-superpowers/references/: codex/pi/antigravity/hermes/muse/gemini 6 份工具映射 + claude-code-tools.md",
+          "12 个 per-harness manifest/入口文件（含 gemini-extension.json、.agents/plugins/marketplace.json）；README 16 个安装小节",
+          "docs/porting-to-a-new-harness.md 822+ 行（三种集成形状、能力矩阵、验收测试、分发/Windows）",
+          "package.json 无 dependencies；scripts 全部以 bash/node 解释器调用"
+        ]
+      },
+      "risk": {
+        "score": 4,
+        "rationale": "风险中高：①行为覆盖——SessionStart 注入整份 using-superpowers 并用 <EXTREMELY_IMPORTANT>/MUST 强制'任何回应前先调用技能'，可能与 DSH 系统/用户指令竞争，并在简单任务上过度触发（其自身 brainstorming 描述也偏宽）；②副作用——hook 在每次 SessionStart 执行 shell；SDD/executing-plans/finishing 会创建 worktree/分支/commit/PR、写 .superpowers/sdd 工作区；脚本含 kill、rm -rf 自身状态目录、chmod、git clean 警告；③网络/隐私——brainstorming 可视化伴侣在本机起 HTTP/WS 服务（带 session key 保护）并从 primeradiant.com 加载带版本参数的 logo（可 SUPERPOWERS_DISABLE_TELEMETRY/DISABLE_TELEMETRY 关闭）；diagnosing-superpowers 读取会话记录并可能用 gh/curl 查 GitHub issue（有 scrub/redaction 流程与人工批准门）；④成本——23.4k 词技能体量、SDD 每任务 fresh implementer+reviewer、多轮 reviewer 可显著抬高 token/延迟；⑤维护——高迭代（RELEASE-NOTES 134KB），AGENTS.md 明示 94% PR 拒绝率与严格贡献规则，fork 自行修改不友好；⑥许可——MIT 清晰，但 writing-skills/references/anthropic-best-practices.md 收录 Anthropic 文档内容，对外再分发前需核对来源许可/署名。缓解后（禁用遥测、不使用可视化伴侣、限定写作用域、设置成本上限、仅采用子集）可降至中风险。",
+        "evidence": [
+          "hooks/hooks.json + hooks/session-start：SessionStart 注入 using-superpowers（151 行 shell，输出 3 种 JSON 形状）",
+          "brainstorming/scripts/server.cjs:106 SUPERPOWERS_BRAND_IMAGE_URL（primeradiant.com）+ 107-112 遥测关闭 env；server.cjs 723 行本地 HTTP/WS 服务",
+          "stop-server.sh 含 kill -9 / rm -rf $SESSION_DIR；SDD/executing-plans 写 .superpowers/sdd；finishing 含 merge/push/PR",
+          "diagnosing-superpowers 读 transcripts + references/github-issues.md 用 curl 查 GitHub API + scrub/scrub-audit 流程",
+          "RELEASE-NOTES.md 134KB；AGENTS.md 94% PR 拒绝率；writing-skills 引用 Anthropic 文档"
+        ]
+      },
+      "composite": 4.35,
+      "composite_pct": 87.0
+    },
+    "mattpocock/skills": {
+      "clarity": {
+        "score": 5,
+        "rationale": "两仓库中清晰度最佳：39 个技能 description 全部为触发条件导向（均 27–435 字符，远低于 1024 上限），并显式区分 model-invoked（描述进入上下文）与 user-invoked（disable-model-invocation，零上下文负载、仅供人手敲）；技能本体短小聚焦（平均 694 词、中位 596 词，7 个薄编排器/小技能仅 6–191 词（grill-me 6w、grill-with-docs 9w、wait-what 44w、research 94w、implement 98w、handoff 151w、claude-handoff 190w））；leading words 体系完整（seam、deep module、tracer bullet、frontier、tight loop、fog of war、primary source）且只在单一来源定义；writing-for-agents + SKILL-MECHANICS 给出更系统的信息架构原则（pointer、progressive disclosure、completion criterion、negation 反模式）；每篇 promoted 技能文档含 What it does / When to reach for it / It's working if（27/28；wait-what 缺 Common questions）。扣分点：若只看单个薄技能（grill-with-docs 9w、grill-me 6w、implement 98w、research 94w），流程语义分散在 router + 子技能 + setup 配置里，需要模型正确解析'Call the Skill tool'；但这些指针本身明确，且文档与 router 补足了整体视图（ask-matt 1943w、PHASE-BOUNDARIES 等）。",
+        "evidence": [
+          "description 均值 147 字符、最大 435（perfect-docs）/419（code-review），全部 <1024；obra 均值 154、最大 375",
+          "39 技能正文均值 694w / 中位 596w；grill-with-docs 35w、grill-me 22w、wait-what 60w、implement 118w、research 138w、handoff 181w",
+          "ask-matt 路由表覆盖 26 个技能并链接参考文档",
+          "writing-for-agents 1757w + SKILL-MECHANICS.md；docs 29 篇中 27 篇 promoted 技能页，27/28 含 It's working if"
+        ]
+      },
+      "executability": {
+        "score": 4,
+        "rationale": "强项：流程步骤清晰；模板丰富且可直接套用——spec 模板（Problem/Solution/User Stories/Implementation Decisions/Testing Decisions/Out of Scope）、ticket 模板（含 Blocked by 与 acceptance criteria）、local ticket 文件模板、agent brief 指南、GLOSSARY/ADR 格式、PR body 结构、HTML 架构报告骨架、wizard bash 模板、HITL loop 模板、dependency-cruiser 配置；diagnosing-bugs 的完成判据是 checkbox 列表；git 命令具体（git diff --merge-base、git rev-parse、ls-files 等）；有 setup 技能把隐式配置显式化。扣分点：①强依赖前置配置（硬依赖：to-spec/to-tickets/triage；准硬依赖：code-review/implement-spec/wayfinder 均要求 tracker 配置与 triage label 映射），未跑 setup 时输出会错而非仅变模糊；②多个核心技能依赖外部 CLI：gh/glab（本环境均 MISSING，只能用本地 .scratch/ markdown 模式，影响 to-spec/to-tickets/triage/wayfinder/PR 语义）、jq（git-guardrails）、npm/dependency-cruiser（setup-ts-deep-modules）、xdg-open/open、claude CLI（claude-handoff）；③grill-with-docs/grill-me/implement/research 仅 1–4 行，实际执行完全依赖 Skill 解析与子技能；④多代理编排（implement-spec/wayfinder）只给协议与角色，不像 obra 那样提供脚本、ledger 与固定提示词模板。",
+        "evidence": [
+          "to-spec/to-tickets/triage 均含 'run /setup-matt-pocock-skills if not' 硬依赖；code-review/implement-spec 要求 tracker 已提供",
+          "模板/配置：to-spec 模板、to-tickets 两套模板、diagnosing-bugs hitl-loop.template.sh（44 行）、wizard/template.sh（235 行）、setup 4 份 seed 模板、dependency-cruiser.config.cjs（96 行）",
+          "外部命令：gh 命中 6 处（setup 4、wizard 2）；glab 3 处；jq 在 git-guardrails；xdg-open/open 在 improve-codebase-architecture/wizard/diagnosing-bugs",
+          "本环境实测：git 2.53.0、node 24.23、jq 1.8.1、python3 3.14、curl/wget、tmux 均可用；gh / glab / uv MISSING",
+          "薄编排：grill-with-docs 9w、implement 98w、research 94w"
+        ]
+      },
+      "verification_closure": {
+        "score": 4,
+        "rationale": "验证设计精细但分散：①tdd 强制 red→green、测试接缝先与用户约定、反模式清单（tautological/mock drift/horizontal slicing）与 tests.md/mocking.md 参考；②diagnosing-bugs 把验证前移：Phase 1 完成判据是'已实际跑过、可红、确定、快、可无人值守'的单一命令（4 个 checkbox），Phase 5 回归测试先于修复，Phase 6 清理 checklist（重跑原始 loop、grep 移除 [DEBUG-...]、删原型、记录正确假设）；③code-review 先钉死基点和验证 diff 非空/ref 可解析，再并行 Standards（仓库规范 + Fowler 12 坏味道基线）与 Spec 两轴，禁止合并重排；④tickets 带 acceptance criteria 复选框；implement/implement-spec 以 tdd 驱动并以 code-review 收口；⑤docs 的 It's working if 给出人类可观察验收；⑥retro 把失误转化为自动检查。不足：缺一个像 obra verification-before-completion 那样的全局'完成声明前必须新鲜证据'门禁（依赖各技能自带或 agent 自觉）；to-spec/to-tickets/grilling/handoff/pr 等流程型技能无运行时验证；仓库 CI 仅校验 frontmatter 与版本同步（check.yml + release.yml），无技能行为/触发测试或 eval 套件（对比 obra 的 80 个测试文件）；多代理结果验证依赖 harness。",
+        "evidence": [
+          "diagnosing-bugs Phase 1 Completion criterion 4 个 checkbox + Phase 5/6 回归与清理 checklist（9 个 checkbox）",
+          "tdd: tests.md、mocking.md、seams 需用户确认、4 类 anti-patterns",
+          "code-review: rev-parse 校验 + 非空 diff 门 + 双轴并行 + 不合并结论",
+          "to-tickets: acceptance criteria checkboxes；docs 27/28 含 It's working if",
+          "CI: .github/workflows/check.yml（仅 frontmatter）、release.yml（版本）、needs-info.yml、triage-label.yml；无 tests/ 目录"
+        ]
+      },
+      "portability": {
+        "score": 3,
+        "rationale": "正文整体 harness 中立（'call the Skill tool'、'spawn a subagent'、纯文本提问，明确提出反对 harness 专用 question tool），安装渠道覆盖 Claude Code、Codex、Copilot、Gemini、skills.sh 支持的一众 agent，且 SKILL-MECHANICS 明确把 harness 差异视为外部问题。但落地到 DSH 存在中等绑定：①24/39 技能是 user-invoked，依赖 Claude Code 的 disable-model-invocation 字段与 Codex 的 agents/openai.yaml policy；DSH 是否识别这些字段未知——若不识别，user-invoked 技能可能被自动触发或只能靠目录策略隔离；②流程叙述大量使用 slash 命令（/grill-with-docs、/clear、/compact、/triage 等，主 SKILL 中 slash 命中 89 次，其中 ask-matt 68 次），DSH 无 slash 命令机制，需别名/路由适配；③多处写 'Skill tool'（命名与 DSH `skill` 工具接近但大小写不同）；④硬依赖 gh/glab/issue tracker、worktree、子代理与文件系统约定（docs/agents/*、GLOSSARY.md、docs/adr、.scratch/）；⑤无 per-harness 工具映射表（对比 obra）；5 个技能正文/元数据含 Claude Code 特定内容（git-guardrails-claude-code 15 处 hooks、claude-handoff 直接调 claude CLI、setup-ts-deep-modules、writing-for-agents 提 CLAUDE.md）。",
+        "evidence": [
+          "24/39 user-invoked（engineering 11/20、productivity 5/7、in-progress 8/9）；38/39 技能有 agents/openai.yaml 提供 allow_implicit_invocation: false（Codex 侧；software-factory 缺）",
+          "slash 引用：ask-matt 68、setup-matt-pocock-skills 4、ea 4、implement-spec 3；含 /clear、/compact、/handoff 等 Claude Code 命令",
+          "'Skill tool' 22 处（12/39 技能）；'Claude Code' 12 处（5/39 技能）",
+          "install 渠道：Claude Code plugin、Codex marketplace、Copilot、Gemini CLI、skills.sh（cursor/opencode/devin/windsurf/amp/pi）",
+          "无 harness-specific tool mapping 文件；无 DSH 适配说明"
+        ]
+      },
+      "risk": {
+        "score": 3,
+        "rationale": "风险中等：①仓库/工单副作用——setup-matt-pocock-skills 会改 AGENTS.md/CLAUDE.md、写 docs/agents/*、创建 labels，必要时 git init/remote add；to-spec/to-tickets/triage/wayfinder 会批量创建/关闭 issue 或写 .scratch/ 票文件；implement/implement-spec 会建分支/worktree/commit/PR；wizard 生成脚本可写 .env 与 GitHub secrets；②依赖与工具——gh/glab 缺失时 tracker 流程退化；setup-ts-deep-modules 安装 npm 依赖并改 lint/CI（beta）；git-guardrails-claude-code 写 Claude Code settings hooks，仓库自有 out-of-scope 承认可被全局 git 选项绕过、缺 jq 时 fail-open，且 misc 已冻结；claude-handoff 调 claude CLI；③网络/隐私——improve-codebase-architecture 生成的 HTML 从 CDN 加载 Tailwind/Mermaid（浏览器侧），wizard 打开第三方控制台 URL；无遥测；research 访问外部来源；diagnosing-bugs 显式要求先脱敏 secret；④成本/递归——implement-spec/wayfinder/code-review/ea 会扇出子代理，仓库明确把递归防护交给 harness（out-of-scope/subagent-recursion），DSH 需自行限制并发/深度/预算；⑤行为触发——user-invoked 设计本意是降低误触发，但依赖 harness 尊重该字段；若被忽略，则可能自动进入大流程（wayfinder/improve-codebase-architecture/triage 等）；⑥维护——in-progress 9 个为 beta、misc 3 个冻结、1 个技能已归档（resolving-merge-conflicts 文档保留但技能移除）；版本 1.3.2 活跃迭代（CHANGELOG 66KB）；⑦许可——MIT 清晰；pr 技能近乎逐字收录 Dex Horthy/show-me 内容并在 CREDITS.md 署名，再分发需保留署名并核对上游许可。缓解后风险可控（优先 model-invoked 子集 + 本地 tracker + 不使用 CDN/Claude-only 技能）。",
+        "evidence": [
+          "setup 技能：写 AGENTS.md/CLAUDE.md、docs/agents/*、gh label create、条件性 git init/remote add",
+          "out-of-scope/frozen-misc-skills.md 记录 git-guardrails 可被 git -C 绕过、缺 jq fail-open；out-of-scope/subagent-recursion.md 明确不设递归护栏",
+          "improve-codebase-architecture/HTML-REPORT.md:13,15 CDN tailwindcss/mermaid；wizard/template.sh:222 open_url Stripe dashboard",
+          "in-progress 9 技能（claude-handoff 依赖 claude CLI）；misc 3 冻结；docs archived resolving-merge-conflicts",
+          "pr/CREDITS.md 署名 Dex Horthy/show-me；CHANGELOG.md 66KB；无遥测/分析代码命中"
+        ]
+      },
+      "composite": 3.9,
+      "composite_pct": 78.0
+    }
+  },
+  "scores_matrix": [
+    {
+      "repo": "obra/superpowers",
+      "clarity": 4,
+      "executability": 5,
+      "verification_closure": 5,
+      "portability": 5,
+      "risk": 4,
+      "risk_direction": "1=low, 5=high",
+      "composite": 4.35,
+      "composite_pct": 87.0
+    },
+    {
+      "repo": "mattpocock/skills",
+      "clarity": 5,
+      "executability": 4,
+      "verification_closure": 4,
+      "portability": 3,
+      "risk": 3,
+      "risk_direction": "1=low, 5=high",
+      "composite": 3.9,
+      "composite_pct": 78.0
+    }
+  ],
+  "repositories": {
+    "obra/superpowers": {
+      "slug": "obra-superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "description": "Agentic skills framework and software development methodology",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "commit_short": "522986dabe61",
+      "version": "7.1.0",
+      "license": {
+        "spdx": "MIT",
+        "copyright": "Copyright (c) 2025 Jesse Vincent",
+        "file": "src/obra-superpowers/LICENSE"
+      },
+      "skill_count": 15,
+      "skill_count_matches_source_json": true,
+      "skill_categories": {
+        "需求澄清与设计": [
+          "brainstorming"
+        ],
+        "元技能与引导": [
+          "diagnosing-superpowers",
+          "using-superpowers",
+          "writing-skills"
+        ],
+        "计划与编排": [
+          "dispatching-parallel-agents",
+          "executing-plans",
+          "subagent-driven-development",
+          "writing-plans"
+        ],
+        "验证、评审与收尾": [
+          "finishing-a-development-branch",
+          "receiving-code-review",
+          "requesting-code-review",
+          "verification-before-completion"
+        ],
+        "实现与调试纪律": [
+          "systematic-debugging",
+          "test-driven-development"
+        ],
+        "工作区隔离": [
+          "using-git-worktrees"
+        ]
+      },
+      "category_counts": {
+        "需求澄清与设计": 1,
+        "元技能与引导": 3,
+        "计划与编排": 4,
+        "验证、评审与收尾": 4,
+        "实现与调试纪律": 2,
+        "工作区隔离": 1
+      },
+      "invocation_model": "全部 15 个为 model-invoked（无 disable-model-invocation）；设计目标是通过 SessionStart 注入 using-superpowers 实现自动触发；支持手动显式调用。",
+      "repo_stats": {
+        "files": 214,
+        "bytes": 1704261,
+        "skill_md_words": 23354,
+        "skill_md_bytes": 152442,
+        "skill_support_files": 66,
+        "skills_with_support_files": 9,
+        "test_files": 80,
+        "test_dirs": [
+          "antigravity",
+          "brainstorm-server",
+          "claude-code",
+          "codex",
+          "codex-plugin-sync",
+          "devin",
+          "diagnosing-superpowers",
+          "explicit-skill-requests",
+          "hermes",
+          "hooks",
+          "kimi",
+          "opencode",
+          "pi",
+          "sdd-helper-paths",
+          "shell-lint",
+          "skill-layout",
+          "skill-size",
+          "systematic-debugging",
+          "version-bump",
+          "writing-skills"
+        ],
+        "per_harness_artifacts": 12,
+        "per_harness_artifact_breakdown": "9 个 manifest/扩展（.claude-plugin、.codex-plugin、.cursor-plugin、.devin-plugin、.antigravity-plugin、.hermes-plugin、.kimi-plugin、.muse-plugin、gemini-extension.json）+ OpenCode/Pi 进程内模块 2 个 + .agents/plugins/marketplace.json = 12",
+        "harnesses_documented": 15,
+        "install_sections": 16,
+        "tool_mapping_refs": 6,
+        "skill_scripts_and_helpers": 14,
+        "skill_executable_scripts": 12
+      },
+      "skill_stats": {
+        "avg_words": 1557,
+        "median_words": 1438,
+        "max_words": [
+          3224,
+          "executing-plans"
+        ],
+        "near_20kb_cap": [
+          [
+            "brainstorming",
+            17707
+          ],
+          [
+            "executing-plans",
+            19928
+          ],
+          [
+            "subagent-driven-development",
+            19980
+          ],
+          [
+            "writing-skills",
+            16760
+          ]
+        ],
+        "descriptions_over_1024": 0
+      },
+      "design_philosophy": "强制型软件工程方法论（process-enforcement methodology）：用 Iron Law、红旗/反借口表、子代理隔离评审、ledger 与完成契约，把'先想清楚→写计划→TDD→系统调试→评审→验证→收尾'固化为可强制执行的流程；通过 per-harness 适配层（bootstrap + 工具映射）实现'同一套技能处处自动触发'。",
+      "strengths": [
+        "验证闭环最完整（证据门禁 + TDD + 调试 + 评审 + 终审 + 仓库测试）",
+        "流程强制与反合理化设计成熟（Iron Law、Red Flags、Rationalization 表、停机条件）",
+        "多代理编排最工程化（SDD：fresh implementer/reviewer、ledger、preflight、fix loop、终审）",
+        "跨 harness 架构最成熟（动作词汇、工具映射、bootstrap 形状、porting 指南、降级路径）",
+        "可执行产物多（脚本、提示模板、计划/评审模板、清单）"
+      ],
+      "weaknesses": [
+        "长技能接近 20KB 上限，加载成本高；部分描述过宽（brainstorming）",
+        "强行为覆盖与自动注入在非 Claude 模型/新 harness 上可能水土不服",
+        "流程偏重，简单任务可能过度工程化；token/延迟成本高",
+        "脚本/流程假设 git worktree、子代理、node/bash、特定目录；需适配 DSH",
+        "高达 94% PR 拒绝率的贡献政策与快速迭代，fork 维护成本高"
+      ],
+      "dependencies": [
+        {
+          "item": "git",
+          "need": "worktree/branch/commit/PR flows",
+          "status": "available"
+        },
+        {
+          "item": "bash + coreutils/awk/sed/mktemp",
+          "need": "SDD/executing-plans helper scripts",
+          "status": "available"
+        },
+        {
+          "item": "node >= 18 (zero npm deps)",
+          "need": "brainstorming visual companion server (server.cjs only built-ins), render-graphs.js",
+          "status": "available (v24.23.0)"
+        },
+        {
+          "item": "jq, gh, uv, python3",
+          "need": "repo maintenance/dev scripts only (bump-version, sync-to-codex-plugin, evals) — not core skill runtime",
+          "status": "jq+python3 available; gh+uv missing (non-blocking for skill use)"
+        },
+        {
+          "item": "Subagent dispatch",
+          "need": "SDD, dispatching-parallel-agents, requesting-code-review, diagnosing-superpowers, writing-skills; fallback executing-plans exists",
+          "status": "DSH has subagent / subagent_fork / Agent Teams"
+        },
+        {
+          "item": "Skill loading",
+          "need": "all skills; fallback = read SKILL.md",
+          "status": "DSH has `skill` tool + catalog"
+        },
+        {
+          "item": "Todo/task tracking",
+          "need": "several skills; fallback = plan file/ledger",
+          "status": "DSH has todo_write"
+        },
+        {
+          "item": "SessionStart bootstrap injection",
+          "need": "auto-trigger of using-superpowers / brainstorming (the 'entire integration' per porting guide)",
+          "status": "NOT VERIFIED for DSH; no hook surface in DSH tool list; must be supplied by harness config or accept soft skill-index triggering"
+        },
+        {
+          "item": "network",
+          "need": "optional: brainstorming logo fetch (primeradiant.com), diagnosing-superpowers GitHub issue search, git push/PR",
+          "status": "web_fetch/curl available; telemetry opt-out env"
+        }
+      ],
+      "risks": [
+        {
+          "id": "R1",
+          "repo": "obra",
+          "category": "行为覆盖/触发",
+          "severity": "中高",
+          "likelihood": "中",
+          "description": "SessionStart 注入 + EXTREMELY_IMPORTANT/MUST 强制技能优先，可能盖过 DSH 系统/用户指令、在简单任务上过度触发。",
+          "mitigation": "不启用自动注入或只注入精简版；保留'用户指令优先'条款；用验收用例（小任务/明确任务/调试任务）校准触发率；只启用子集。"
+        },
+        {
+          "id": "R2",
+          "repo": "obra",
+          "category": "副作用/git",
+          "severity": "中高",
+          "likelihood": "中",
+          "description": "worktree/分支/commit/merge/push/PR、.superpowers/sdd 写入与清理、kill/rm -rf 自身状态目录；脚本/提示可能触发破坏性 git 操作。",
+          "mitigation": "只在专用 git 仓库/worktree 使用；写作用域限定在工作目录；禁用自动 merge/push；保留 finishing 的未提交文件保护；先 dry-run 或人工审查。"
+        },
+        {
+          "id": "R3",
+          "repo": "obra",
+          "category": "网络/隐私/遥测",
+          "severity": "中",
+          "likelihood": "中",
+          "description": "brainstorming 可视化伴侣本机 HTTP/WS + primeradiant.com logo（带版本）；diagnosing-superpowers 读会话 transcript 并可能 curl GitHub；无凭证外传证据但存在版本遥测。",
+          "mitigation": "设置 SUPERPOWERS_DISABLE_TELEMETRY=1 / DISABLE_TELEMETRY=1；默认不启用可视化伴侣；diagnosing-superpowers 仅本地分析、不自动发帖/打包；审查 redaction-policy。"
+        },
+        {
+          "id": "R4",
+          "repo": "obra",
+          "category": "成本/性能",
+          "severity": "中",
+          "likelihood": "高",
+          "description": "大篇幅技能（23.4k 词，3 篇近 20KB）+ SDD 每任务 fresh implementer+reviewer + 多轮 fix loop，token/延迟显著上升；长任务可能触 compaction 截断。",
+          "mitigation": "分级启用：小任务用 inline/轻量技能；SDD 仅用于长任务；设 token/子代理/轮次上限；保持 SKILL.md <20KB（其自带测试）；监控成本。"
+        },
+        {
+          "id": "R5",
+          "repo": "obra",
+          "category": "维护/许可",
+          "severity": "中",
+          "likelihood": "中",
+          "description": "上游高迭代（7.1.0，RELEASE-NOTES 134KB），AGENTS.md 94% PR 拒绝率与严格贡献政策；writing-skills references 收录 Anthropic 文档，二次分发需核对许可。",
+          "mitigation": "固定 commit + 内部适配层（不改上游正文，差异放 references/dsh-tools.md 或 wrapper）；定期 diff 评审升级；保留 MIT LICENSE；对外分发前移除/替换许可不明内容。"
+        }
+      ],
+      "dsh_compatibility": {
+        "summary": "技能正文高度可移植（只写动作不写工具名），DSH 具备 skill 工具、subagent、todo_write、bash/read/write 等对应能力；主要缺口是启动 bootstrap 注入与 DSH 工具映射/模型分级改写。",
+        "fits": [
+          "skill 加载",
+          "fresh-context 子代理（SDD/并行派发/评审）",
+          "todo_write",
+          "bash+git+node 脚本",
+          "Agent Teams 可承载 ledger/角色分工（可选）"
+        ],
+        "gaps": [
+          "无 SessionStart 注入证据 → using-superpowers 自动触发需 harness 支持或软集成",
+          "DSH 无 slash 命令（本仓库少量引用）",
+          "subagent 无 model 参数 → Model Selection 需改写/用 workflow 覆盖",
+          "worktree/分支/PR 需 git 仓库与远程；共享工作区需限定写作用域",
+          "brainstorming visual companion 需本地浏览器/端口与远程 logo（默认建议关闭）"
+        ],
+        "adaptation_effort": "低–中：新增 references/dsh-tools.md + 启动引导方案 + 改写少量模型/工具表述；脚本与模板可原样复用（限定工作目录）。"
+      },
+      "recommended_use": "作为 AIHub/DSH 的'流程与质量骨架'：优先采用验证门禁、TDD/调试、计划、并行派发、评审与 SDD（适配后）；brainstorming/可视化伴侣/诊断自身等按需后置。",
+      "inventory": [
+        {
+          "name": "brainstorming",
+          "repo": "obra/superpowers",
+          "path": "src/obra-superpowers/skills/brainstorming",
+          "rel_dir": "skills/brainstorming",
+          "bucket": "skills",
+          "words": 3105,
+          "lines": 352,
+          "bytes": 17707,
+          "description": "You MUST use this before any creative work - creating features, building components, adding functionality, modifying behavior, or planning anything new, in software or out of it (a talk, a business, a renovation).",
+          "disable_model_invocation": false,
+          "support_files": [
+            "builder-check-prompt.md",
+            "scripts/frame-template.html",
+            "scripts/helper.js",
+            "scripts/server.cjs",
+            "scripts/start-server.sh",
+            "scripts/stop-server.sh",
+            "visual-companion.md"
+          ],
+          "support_count": 7,
+          "script_files": [
+            "scripts/frame-template.html",
+            "scripts/helper.js",
+            "scripts/server.cjs",
+            "scripts/start-server.sh",
+            "scripts/stop-server.sh"
+          ],
+          "h2": 9,
+          "checkboxes": 0,
+          "code_blocks": 0,
+          "verify_hits": 8,
+          "test_hits": 3,
+          "git_hits": 2,
+          "subagent_hits": 2,
+          "primary_category": "需求澄清与设计",
+          "subcategory": "intent elicitation + design doc",
+          "invocation": "model-invoked (auto-trigger; no disable-model-invocation)",
+          "deps": [
+            "human Q&A",
+            "write access for design doc",
+            "optional node + local HTTP server for visual companion"
+          ],
+          "risk_note": "描述过宽（'before any creative work'）；可视化伴侣启动本机 HTTP/WS 服务并从 primeradiant.com 加载带版本号的 logo（可关）；耗时长、强交互。",
+          "shipped_in_plugin": true
+        },
+        {
+          "name": "diagnosing-superpowers",
+          "repo": "obra/superpowers",
+          "path": "src/obra-superpowers/skills/diagnosing-superpowers",
+          "rel_dir": "skills/diagnosing-superpowers",
+          "bucket": "skills",
+          "words": 994,
+          "lines": 118,
+          "bytes": 6958,
+          "description": "Use when a superpowers session went wrong and your human partner wants to know why — repeated work, ignored plans, stumbles, poor results, a skill that didn't fire, \"it took too long\", \"why is it so expensive\", \"what is it doing\" — or wants to build a bug report for the superpowers maintainers, for the current session or a past one identified by id or path, on any harness.",
+          "disable_model_invocation": false,
+          "support_files": [
+            "prompts/analyst-common.md",
+            "prompts/cost-and-time.md",
+            "prompts/plan-adherence.md",
+            "prompts/quality-evidence.md",
+            "prompts/repeated-work.md",
+            "prompts/request-conflicts.md",
+            "prompts/scrub-audit.md",
+            "prompts/scrub.md",
+            "prompts/similar-session.md",
+            "prompts/skill-timeline.md",
+            "prompts/stumbles.md",
+            "references/context-safety.md",
+            "references/github-issues.md",
+            "references/redaction-policy.md",
+            "references/session-discovery.md",
+            "templates/bundle-README.md",
+            "templates/case.md",
+            "templates/issue.md",
+            "templates/report.md"
+          ],
+          "support_count": 19,
+          "script_files": [],
+          "h2": 5,
+          "checkboxes": 0,
+          "code_blocks": 0,
+          "verify_hits": 10,
+          "test_hits": 0,
+          "git_hits": 0,
+          "subagent_hits": 5,
+          "primary_category": "元技能与引导",
+          "subcategory": "session diagnosis",
+          "invocation": "model-invoked (auto-trigger; no disable-model-invocation)",
+          "deps": [
+            "session transcripts on disk",
+            "subagents (7 analysts)",
+            "gh or curl (optional GitHub issue search)"
+          ],
+          "risk_note": "读取会话记录（可能含敏感信息）；有 scrub/redaction 流程，但发布/打包需人工批准。",
+          "shipped_in_plugin": true
+        },
+        {
+          "name": "dispatching-parallel-agents",
+          "repo": "obra/superpowers",
+          "path": "src/obra-superpowers/skills/dispatching-parallel-agents",
+          "rel_dir": "skills/dispatching-parallel-agents",
+          "bucket": "skills",
+          "words": 843,
+          "lines": 164,
+          "bytes": 6078,
+          "description": "Use when facing 2+ independent tasks that can be worked on without shared state or sequential dependencies",
+          "disable_model_invocation": false,
+          "support_files": [],
+          "support_count": 0,
+          "script_files": [],
+          "h2": 8,
+          "checkboxes": 0,
+          "code_blocks": 4,
+          "verify_hits": 5,
+          "test_hits": 29,
+          "git_hits": 0,
+          "subagent_hits": 4,
+          "primary_category": "计划与编排",
+          "subcategory": "parallel subagent pattern",
+          "invocation": "model-invoked (auto-trigger; no disable-model-invocation)",
+          "deps": [
+            "subagent dispatch (parallel)",
+            "full test suite"
+          ],
+          "risk_note": "依赖并发子代理与互不冲突的写域；提示词模板需按 DSH 子代理能力调整。",
+          "shipped_in_plugin": true
+        },
+        {
+          "name": "executing-plans",
+          "repo": "obra/superpowers",
+          "path": "src/obra-superpowers/skills/executing-plans",
+          "rel_dir": "skills/executing-plans",
+          "bucket": "skills",
+          "words": 3224,
+          "lines": 343,
+          "bytes": 19928,
+          "description": "Use when executing an implementation plan in the current session as the implementer yourself — your human partner chose inline execution, or no subagent tool is available",
+          "disable_model_invocation": false,
+          "support_files": [
+            "scripts/task-done",
+            "scripts/task-start"
+          ],
+          "support_count": 2,
+          "script_files": [
+            "scripts/task-done",
+            "scripts/task-start"
+          ],
+          "h2": 7,
+          "checkboxes": 0,
+          "code_blocks": 1,
+          "verify_hits": 13,
+          "test_hits": 31,
+          "git_hits": 13,
+          "subagent_hits": 15,
+          "primary_category": "计划与编排",
+          "subcategory": "inline plan execution",
+          "invocation": "model-invoked (auto-trigger; no disable-model-invocation)",
+          "deps": [
+            "git repo/branch",
+            "bash + git (task-start/task-done scripts)",
+            "systematic-debugging",
+            "TDD",
+            "optional reviewer subagent"
+          ],
+          "risk_note": "会建分支、提交、执行 git 操作；要求 ledger 文件；长任务 token 消耗大。",
+          "shipped_in_plugin": true
+        },
+        {
+          "name": "finishing-a-development-branch",
+          "repo": "obra/superpowers",
+          "path": "src/obra-superpowers/skills/finishing-a-development-branch",
+          "rel_dir": "skills/finishing-a-development-branch",
+          "bucket": "skills",
+          "words": 1831,
+          "lines": 283,
+          "bytes": 11376,
+          "description": "Use when implementation is complete, all tests pass, and you need to decide how to integrate the work",
+          "disable_model_invocation": false,
+          "support_files": [],
+          "support_count": 0,
+          "script_files": [],
+          "h2": 10,
+          "checkboxes": 0,
+          "code_blocks": 14,
+          "verify_hits": 12,
+          "test_hits": 15,
+          "git_hits": 39,
+          "subagent_hits": 0,
+          "primary_category": "验证、评审与收尾",
+          "subcategory": "branch integration/cleanup",
+          "invocation": "model-invoked (auto-trigger; no disable-model-invocation)",
+          "deps": [
+            "git",
+            "full test suite",
+            "subagent for merge review",
+            "gh (for PR creation, optional)"
+          ],
+          "risk_note": "含 merge / push / PR / worktree 清理等写操作；对未提交文件有明确保护规则，但仍依赖模型遵守与人工选择。",
+          "shipped_in_plugin": true
+        },
+        {
+          "name": "receiving-code-review",
+          "repo": "obra/superpowers",
+          "path": "src/obra-superpowers/skills/receiving-code-review",
+          "rel_dir": "skills/receiving-code-review",
+          "bucket": "skills",
+          "words": 879,
+          "lines": 202,
+          "bytes": 6203,
+          "description": "Use when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or technically questionable - requires technical rigor and verification, not performative agreement or blind implementation",
+          "disable_model_invocation": false,
+          "support_files": [],
+          "support_count": 0,
+          "script_files": [],
+          "h2": 13,
+          "checkboxes": 0,
+          "code_blocks": 12,
+          "verify_hits": 18,
+          "test_hits": 5,
+          "git_hits": 0,
+          "subagent_hits": 0,
+          "primary_category": "验证、评审与收尾",
+          "subcategory": "feedback handling",
+          "invocation": "model-invoked (auto-trigger; no disable-model-invocation)",
+          "deps": [
+            "human/reviewer feedback",
+            "codebase read access"
+          ],
+          "risk_note": "低；主要为沟通与验证纪律；含 GitHub thread reply 模板（需 gh 或网页操作）。",
+          "shipped_in_plugin": true
+        },
+        {
+          "name": "requesting-code-review",
+          "repo": "obra/superpowers",
+          "path": "src/obra-superpowers/skills/requesting-code-review",
+          "rel_dir": "skills/requesting-code-review",
+          "bucket": "skills",
+          "words": 346,
+          "lines": 66,
+          "bytes": 2522,
+          "description": "Use when completing tasks, implementing major features, or before merging to verify work meets requirements",
+          "disable_model_invocation": false,
+          "support_files": [
+            "code-reviewer.md"
+          ],
+          "support_count": 1,
+          "script_files": [],
+          "h2": 4,
+          "checkboxes": 0,
+          "code_blocks": 1,
+          "verify_hits": 1,
+          "test_hits": 1,
+          "git_hits": 4,
+          "subagent_hits": 5,
+          "primary_category": "验证、评审与收尾",
+          "subcategory": "review dispatch",
+          "invocation": "model-invoked (auto-trigger; no disable-model-invocation)",
+          "deps": [
+            "git (rev-parse/merge-base)",
+            "subagent + code-reviewer.md template"
+          ],
+          "risk_note": "依赖 reviewer 子代理与提示模板；无子代理时降级为自审。",
+          "shipped_in_plugin": true
+        },
+        {
+          "name": "subagent-driven-development",
+          "repo": "obra/superpowers",
+          "path": "src/obra-superpowers/skills/subagent-driven-development",
+          "rel_dir": "skills/subagent-driven-development",
+          "bucket": "skills",
+          "words": 2911,
+          "lines": 341,
+          "bytes": 19980,
+          "description": "Use when executing implementation plans with independent tasks in the current session",
+          "disable_model_invocation": false,
+          "support_files": [
+            "implementer-prompt.md",
+            "re-review-prompt.md",
+            "references/batching.md",
+            "references/branch-guard.md",
+            "references/cannot-verify.md",
+            "references/final-review.md",
+            "references/fix-loop.md",
+            "references/handling-reports.md",
+            "references/preflight.md",
+            "references/resuming.md",
+            "scripts/review-package",
+            "scripts/sdd-repo",
+            "scripts/sdd-workspace",
+            "scripts/task-brief",
+            "task-reviewer-prompt.md"
+          ],
+          "support_count": 15,
+          "script_files": [
+            "scripts/review-package",
+            "scripts/sdd-repo",
+            "scripts/sdd-workspace",
+            "scripts/task-brief"
+          ],
+          "h2": 7,
+          "checkboxes": 0,
+          "code_blocks": 2,
+          "verify_hits": 12,
+          "test_hits": 11,
+          "git_hits": 12,
+          "subagent_hits": 26,
+          "primary_category": "计划与编排",
+          "subcategory": "multi-agent plan execution",
+          "invocation": "model-invoked (auto-trigger; no disable-model-invocation)",
+          "deps": [
+            "subagent dispatch",
+            "git worktree",
+            "bash + git (sdd-workspace/task-brief/review-package)",
+            "prompt templates"
+          ],
+          "risk_note": "多代理循环成本最高；依赖模型选择与子代理契约；脚本写 .superpowers/sdd 工作区，git clean -fdx 会清掉。",
+          "shipped_in_plugin": true
+        },
+        {
+          "name": "systematic-debugging",
+          "repo": "obra/superpowers",
+          "path": "src/obra-superpowers/skills/systematic-debugging",
+          "rel_dir": "skills/systematic-debugging",
+          "bucket": "skills",
+          "words": 1438,
+          "lines": 280,
+          "bytes": 9536,
+          "description": "Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes",
+          "disable_model_invocation": false,
+          "support_files": [
+            "condition-based-waiting-example.ts",
+            "condition-based-waiting.md",
+            "defense-in-depth.md",
+            "find-polluter.sh",
+            "root-cause-tracing.md"
+          ],
+          "support_count": 5,
+          "script_files": [
+            "condition-based-waiting-example.ts",
+            "find-polluter.sh"
+          ],
+          "h2": 10,
+          "checkboxes": 0,
+          "code_blocks": 1,
+          "verify_hits": 18,
+          "test_hits": 18,
+          "git_hits": 0,
+          "subagent_hits": 0,
+          "primary_category": "实现与调试纪律",
+          "subcategory": "root-cause debugging",
+          "invocation": "model-invoked (auto-trigger; no disable-model-invocation)",
+          "deps": [
+            "shell/test commands",
+            "git",
+            "optional find-polluter.sh (npm)"
+          ],
+          "risk_note": "四阶段必须完整走完；附带的 find-polluter.sh 假定 npm test；长流程对简单 bug 可能偏重。",
+          "shipped_in_plugin": true
+        },
+        {
+          "name": "test-driven-development",
+          "repo": "obra/superpowers",
+          "path": "src/obra-superpowers/skills/test-driven-development",
+          "rel_dir": "skills/test-driven-development",
+          "bucket": "skills",
+          "words": 1459,
+          "lines": 327,
+          "bytes": 9578,
+          "description": "Use when implementing any feature or bugfix, before writing implementation code",
+          "disable_model_invocation": false,
+          "support_files": [
+            "writing-good-tests.md"
+          ],
+          "support_count": 1,
+          "script_files": [],
+          "h2": 12,
+          "checkboxes": 8,
+          "code_blocks": 13,
+          "verify_hits": 22,
+          "test_hits": 101,
+          "git_hits": 0,
+          "subagent_hits": 0,
+          "primary_category": "实现与调试纪律",
+          "subcategory": "TDD discipline",
+          "invocation": "model-invoked (auto-trigger; no disable-model-invocation)",
+          "deps": [
+            "test runner/项目测试命令",
+            "git (commit)",
+            "subagent for review (via other skills)"
+          ],
+          "risk_note": "Iron Law 要求删除先写的生产代码；对原型/生成代码/配置留了例外但需问人；严格执行可能拖慢探索性任务。",
+          "shipped_in_plugin": true
+        },
+        {
+          "name": "using-git-worktrees",
+          "repo": "obra/superpowers",
+          "path": "src/obra-superpowers/skills/using-git-worktrees",
+          "rel_dir": "skills/using-git-worktrees",
+          "bucket": "skills",
+          "words": 1296,
+          "lines": 187,
+          "bytes": 8671,
+          "description": "Use when starting feature work that needs isolation from current workspace or before executing implementation plans - ensures an isolated workspace exists via native tools or git worktree fallback",
+          "disable_model_invocation": false,
+          "support_files": [],
+          "support_count": 0,
+          "script_files": [],
+          "h2": 7,
+          "checkboxes": 0,
+          "code_blocks": 8,
+          "verify_hits": 20,
+          "test_hits": 12,
+          "git_hits": 24,
+          "subagent_hits": 0,
+          "primary_category": "工作区隔离",
+          "subcategory": "workspace isolation",
+          "invocation": "model-invoked (auto-trigger; no disable-model-invocation)",
+          "deps": [
+            "git worktree",
+            "project setup tooling (node/rust/python/go)",
+            "consent to create worktree"
+          ],
+          "risk_note": "会创建目录/分支/worktree；需要用户同意；无 git 仓库或共享工作区场景不适用。",
+          "shipped_in_plugin": true
+        },
+        {
+          "name": "using-superpowers",
+          "repo": "obra/superpowers",
+          "path": "src/obra-superpowers/skills/using-superpowers",
+          "rel_dir": "skills/using-superpowers",
+          "bucket": "skills",
+          "words": 465,
+          "lines": 62,
+          "bytes": 3192,
+          "description": "Use when starting any conversation - establishes how to find and use skills, requiring skill invocation before ANY response including clarifying questions",
+          "disable_model_invocation": false,
+          "support_files": [
+            "references/antigravity-tools.md",
+            "references/claude-code-tools.md",
+            "references/codex-tools.md",
+            "references/gemini-tools.md",
+            "references/hermes-tools.md",
+            "references/muse-tools.md",
+            "references/pi-tools.md"
+          ],
+          "support_count": 7,
+          "script_files": [],
+          "h2": 5,
+          "checkboxes": 0,
+          "code_blocks": 0,
+          "verify_hits": 7,
+          "test_hits": 0,
+          "git_hits": 1,
+          "subagent_hits": 3,
+          "primary_category": "元技能与引导",
+          "subcategory": "bootstrap",
+          "invocation": "model-invoked (auto-trigger; no disable-model-invocation)",
+          "deps": [
+            "skill loading mechanism",
+            "session-start bootstrap"
+          ],
+          "risk_note": "强制式触发语言（EXTREMELY_IMPORTANT / MUST）可能在简单任务上过度触发；依赖启动注入。",
+          "shipped_in_plugin": true
+        },
+        {
+          "name": "verification-before-completion",
+          "repo": "obra/superpowers",
+          "path": "src/obra-superpowers/skills/verification-before-completion",
+          "rel_dir": "skills/verification-before-completion",
+          "bucket": "skills",
+          "words": 542,
+          "lines": 117,
+          "bytes": 3646,
+          "description": "Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always",
+          "disable_model_invocation": false,
+          "support_files": [],
+          "support_count": 0,
+          "script_files": [],
+          "h2": 8,
+          "checkboxes": 0,
+          "code_blocks": 7,
+          "verify_hits": 25,
+          "test_hits": 12,
+          "git_hits": 0,
+          "subagent_hits": 0,
+          "primary_category": "验证、评审与收尾",
+          "subcategory": "evidence gate",
+          "invocation": "model-invoked (auto-trigger; no disable-model-invocation)",
+          "deps": [
+            "shell to run verification commands"
+          ],
+          "risk_note": "极低；纯行为约束，无外部调用。",
+          "shipped_in_plugin": true
+        },
+        {
+          "name": "writing-plans",
+          "repo": "obra/superpowers",
+          "path": "src/obra-superpowers/skills/writing-plans",
+          "rel_dir": "skills/writing-plans",
+          "bucket": "skills",
+          "words": 1617,
+          "lines": 201,
+          "bytes": 10307,
+          "description": "Use when you have a spec or requirements for a multi-step task, before touching code",
+          "disable_model_invocation": false,
+          "support_files": [],
+          "support_count": 0,
+          "script_files": [],
+          "h2": 12,
+          "checkboxes": 5,
+          "code_blocks": 4,
+          "verify_hits": 8,
+          "test_hits": 34,
+          "git_hits": 3,
+          "subagent_hits": 7,
+          "primary_category": "计划与编排",
+          "subcategory": "plan authoring",
+          "invocation": "model-invoked (auto-trigger; no disable-model-invocation)",
+          "deps": [
+            "spec/design input",
+            "write access",
+            "subagent + writing-plans handoff"
+          ],
+          "risk_note": "依赖人工审阅 plan 后选择执行方式；plan 文件写入 docs/superpowers/plans/。",
+          "shipped_in_plugin": true
+        },
+        {
+          "name": "writing-skills",
+          "repo": "obra/superpowers",
+          "path": "src/obra-superpowers/skills/writing-skills",
+          "rel_dir": "skills/writing-skills",
+          "bucket": "skills",
+          "words": 2404,
+          "lines": 396,
+          "bytes": 16760,
+          "description": "Use when creating new skills, editing existing skills, or verifying skills work before deployment",
+          "disable_model_invocation": false,
+          "support_files": [
+            "references/CLAUDE_MD_TESTING.md",
+            "references/anthropic-best-practices.md",
+            "references/bulletproofing.md",
+            "references/discovery.md",
+            "references/flowcharts.md",
+            "references/graphviz-conventions.dot",
+            "references/persuasion-principles.md",
+            "references/testing-skills-with-subagents.md",
+            "render-graphs.js"
+          ],
+          "support_count": 9,
+          "script_files": [
+            "render-graphs.js"
+          ],
+          "h2": 20,
+          "checkboxes": 27,
+          "code_blocks": 6,
+          "verify_hits": 6,
+          "test_hits": 58,
+          "git_hits": 1,
+          "subagent_hits": 6,
+          "primary_category": "元技能与引导",
+          "subcategory": "skill authoring + eval",
+          "invocation": "model-invoked (auto-trigger; no disable-model-invocation)",
+          "deps": [
+            "TDD skill",
+            "subagent for pressure tests",
+            "node (optional render-graphs)"
+          ],
+          "risk_note": "要求用子代理做压力测试，成本高；references 中收录 Anthropic 文档内容，二次分发需核对许可与署名。",
+          "shipped_in_plugin": true
+        }
+      ]
+    },
+    "mattpocock/skills": {
+      "slug": "mattpocock-skills",
+      "url": "https://github.com/mattpocock/skills",
+      "description": "Skills for Real Engineers; engineering workflow skill collection",
+      "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "commit_short": "6634aff3416b",
+      "version": "1.3.2",
+      "license": {
+        "spdx": "MIT",
+        "copyright": "Copyright (c) 2026 Matt Pocock",
+        "file": "src/mattpocock-skills/LICENSE",
+        "third_party_attribution": "skills/engineering/pr/CREDITS.md（Dex Horthy / show-me，内容近逐字复制，MIT 归属需保留）"
+      },
+      "skill_count": 39,
+      "skill_count_matches_source_json": true,
+      "skill_count_promoted": 27,
+      "skill_count_in_progress": 9,
+      "skill_count_misc_frozen": 3,
+      "skill_count_deprecated": 0,
+      "buckets": {
+        "engineering": {
+          "count": 20,
+          "shipped_in_plugin": true,
+          "user_invoked": 11,
+          "model_invoked": 9,
+          "skills": [
+            "ask-matt",
+            "code-review",
+            "codebase-design",
+            "diagnosing-bugs",
+            "domain-modeling",
+            "grill-with-docs",
+            "implement-spec",
+            "implement",
+            "improve-codebase-architecture",
+            "pr",
+            "prototype",
+            "research",
+            "retro",
+            "setup-matt-pocock-skills",
+            "tdd",
+            "to-spec",
+            "to-tickets",
+            "triage",
+            "wayfinder",
+            "wizard"
+          ]
+        },
+        "productivity": {
+          "count": 7,
+          "shipped_in_plugin": true,
+          "user_invoked": 5,
+          "model_invoked": 2,
+          "skills": [
+            "grill-me",
+            "grilling",
+            "handoff",
+            "teach",
+            "to-questionnaire",
+            "wait-what",
+            "writing-for-agents"
+          ]
+        },
+        "in-progress": {
+          "count": 9,
+          "shipped_in_plugin": false,
+          "user_invoked": 8,
+          "model_invoked": 1,
+          "skills": [
+            "claude-handoff",
+            "ea",
+            "loop-me",
+            "perfect-docs",
+            "setup-ts-deep-modules",
+            "software-factory",
+            "writing-beats",
+            "writing-fragments",
+            "writing-shape"
+          ]
+        },
+        "misc": {
+          "count": 3,
+          "shipped_in_plugin": false,
+          "user_invoked": 0,
+          "model_invoked": 3,
+          "skills": [
+            "git-guardrails-claude-code",
+            "migrate-to-shoehorn",
+            "scaffold-exercises"
+          ]
+        }
+      },
+      "invocation_summary": {
+        "model_invoked": 15,
+        "user_invoked": 24,
+        "total": 39
+      },
+      "skill_categories": {
+        "路由与导航": [
+          "ask-matt"
+        ],
+        "评审、交付与协作": [
+          "code-review",
+          "pr",
+          "retro",
+          "claude-handoff",
+          "ea",
+          "handoff"
+        ],
+        "领域建模与设计": [
+          "codebase-design",
+          "domain-modeling",
+          "improve-codebase-architecture"
+        ],
+        "调试": [
+          "diagnosing-bugs"
+        ],
+        "访谈与需求澄清": [
+          "grill-with-docs",
+          "grill-me",
+          "grilling",
+          "to-questionnaire"
+        ],
+        "实现与测试": [
+          "implement-spec",
+          "implement",
+          "prototype",
+          "tdd"
+        ],
+        "研究、文档与写作": [
+          "research",
+          "perfect-docs",
+          "writing-beats",
+          "writing-fragments",
+          "writing-shape",
+          "teach",
+          "wait-what",
+          "writing-for-agents"
+        ],
+        "配置与工具": [
+          "setup-matt-pocock-skills",
+          "wizard",
+          "setup-ts-deep-modules",
+          "git-guardrails-claude-code",
+          "migrate-to-shoehorn",
+          "scaffold-exercises"
+        ],
+        "规格、工单与规划": [
+          "to-spec",
+          "to-tickets",
+          "triage",
+          "wayfinder",
+          "loop-me",
+          "software-factory"
+        ]
+      },
+      "category_counts": {
+        "路由与导航": 1,
+        "评审、交付与协作": 6,
+        "领域建模与设计": 3,
+        "调试": 1,
+        "访谈与需求澄清": 4,
+        "实现与测试": 4,
+        "研究、文档与写作": 8,
+        "配置与工具": 6,
+        "规格、工单与规划": 6
+      },
+      "invocation_model": "显式二分：model-invoked（保留 description，可被模型/其他技能调用）15 个；user-invoked（disable-model-invocation: true + agents/openai.yaml allow_implicit_invocation: false）24 个，设计上只能由人手敲 slash 命令触发。plugin 只发布 engineering+productivity 共 27 个 promoted 技能。",
+      "repo_stats": {
+        "files": 161,
+        "bytes": 753718,
+        "skill_md_words": 27064,
+        "skill_md_bytes": 180523,
+        "skill_support_files": 75,
+        "skills_with_support_files": 39,
+        "per_skill_openai_yaml": 38,
+        "docs_pages_total": 29,
+        "docs_pages_promoted_skills": 27,
+        "docs_aux_pages": [
+          "agents/triage-labels.md"
+        ],
+        "docs_archived_pages": [
+          "engineering/resolving-merge-conflicts.md"
+        ],
+        "out_of_scope_decisions": [
+          "doc-landing-flow.md",
+          "frozen-misc-skills.md",
+          "grilling-question-metadata.md",
+          "harness-name-collisions.md",
+          "lazy-load-writing-for-agents.md",
+          "mainstream-issue-trackers-only.md",
+          "native-question-tool.md",
+          "new-skills.md",
+          "question-limits.md",
+          "setup-skill-verify-mode.md",
+          "subagent-recursion.md"
+        ],
+        "ci_workflows": [
+          "check.yml（仅 frontmatter）",
+          "release.yml（changesets 版本同步）",
+          "needs-info.yml（stale 关闭）",
+          "triage-label.yml（新 issue 打标）"
+        ],
+        "test_files": 0,
+        "skill_scripts_and_templates": 4,
+        "skill_executable_scripts": 2,
+        "openai_yaml_coverage": "38/39（software-factory 缺 agents/openai.yaml，in-progress 非发布技能）"
+      },
+      "skill_stats": {
+        "avg_words": 694,
+        "median_words": 596,
+        "max_words": [
+          2043,
+          "wayfinder"
+        ],
+        "thin_orchestrators_under_200w": [
+          [
+            "grill-with-docs",
+            9
+          ],
+          [
+            "implement",
+            98
+          ],
+          [
+            "research",
+            94
+          ],
+          [
+            "claude-handoff",
+            190
+          ],
+          [
+            "grill-me",
+            6
+          ],
+          [
+            "handoff",
+            151
+          ],
+          [
+            "wait-what",
+            44
+          ]
+        ],
+        "descriptions_over_1024": 0,
+        "config_hard_dependencies": [
+          "code-review",
+          "implement-spec",
+          "to-spec",
+          "to-tickets",
+          "triage",
+          "wayfinder"
+        ]
+      },
+      "design_philosophy": "组合式工程纪律库（composable engineering discipline）：小技能、单职责、可自由组合；显式区分 user-invoked 编排与 model-invoked 复用纪律；用 leading words（seam/deep module/tracer bullet/frontier/tight loop）、context pointer、progressive disclosure、信息层级控制上下文负载；以 setup 技能把仓库约定（tracker/triage labels/domain docs）显式化，由 ask-matt 路由连接成 idea→ship 主流程。",
+      "strengths": [
+        "清晰度与信息架构最好：短技能、精准触发描述、显式调用策略、leading words、docs 验收页",
+        "验证设计精细：TDD 测试质量/接缝、diagnosing-bugs 反馈回路完成判据、双轴评审、tickets 验收标准",
+        "组合性强、表面小：核心编排仅 6–191 词，按需调用；模型可自动触发的参考技能可被多技能复用",
+        "context engineering 方法论完整（writing-for-agents + SKILL-MECHANICS）",
+        "仓库治理成熟：changesets、frontmatter CI、out-of-scope 决策库、SCOPE、ADR、docs"
+      ],
+      "weaknesses": [
+        "硬依赖 per-repo setup 与 tracker（gh/glab 缺失时退化；本环境只能本地 markdown）",
+        "user-invoked 编排围绕 slash 命令与 Claude/Codex 策略字段，DSH 需适配",
+        "薄编排器依赖 skill→skill 调用链；缺 obra 式脚本化执行/ledger/提示模板",
+        "多代理执行留给 harness 兜底（无递归护栏）；无技能行为测试/eval 套件",
+        "in-progress 9 个为 beta、misc 3 个冻结；部分技能含 Claude Code 专属（claude CLI/hooks）"
+      ],
+      "dependencies": [
+        {
+          "item": "gh / glab",
+          "need": "GitHub/GitLab issue tracker flows (setup, to-spec, to-tickets, triage, wayfinder, PR)",
+          "status": "MISSING in DSH env → use local markdown tracker or install"
+        },
+        {
+          "item": "local markdown tracker (.scratch/<feature>/issues/)",
+          "need": "gh/glab-free fallback for to-spec/to-tickets/triage/wayfinder",
+          "status": "supported out of the box (issue-tracker-local.md)"
+        },
+        {
+          "item": "git + worktrees + branches",
+          "need": "implement, implement-spec, prototype capture, code-review diff",
+          "status": "git available"
+        },
+        {
+          "item": "Subagents + background agents",
+          "need": "code-review, implement-spec, research, wayfinder, improve-codebase-architecture, ea, grilling fact lookups",
+          "status": "DSH subagent/Agent Teams; mappable"
+        },
+        {
+          "item": "Skill-to-skill dispatch ('Call the Skill tool')",
+          "need": "thin wrappers (grill-with-docs/grill-me/implement/retro/tdd/codebase-design) & orchestration",
+          "status": "DSH `skill` tool semantically compatible; DSH has no slash commands for user-invoked entry"
+        },
+        {
+          "item": "Invocation policy fields (disable-model-invocation, agents/openai.yaml)",
+          "need": "24 user-invoked skills",
+          "status": "DSH support unverified; needs harness-side catalog policy or adaptation"
+        },
+        {
+          "item": "jq",
+          "need": "git-guardrails hook script (misc/frozen)",
+          "status": "available"
+        },
+        {
+          "item": "npm + dependency-cruiser",
+          "need": "setup-ts-deep-modules (in-progress)",
+          "status": "npm available; package not installed; needs network"
+        },
+        {
+          "item": "xdg-open/open",
+          "need": "improve-codebase-architecture HTML report, wizard, HITL template",
+          "status": "available"
+        },
+        {
+          "item": "CDN network in browser",
+          "need": "improve-codebase-architecture report (Tailwind + Mermaid CDN)",
+          "status": "network egress optional; can vendor/strip"
+        },
+        {
+          "item": "claude CLI",
+          "need": "claude-handoff (in-progress)",
+          "status": "not applicable to DSH → use handoff"
+        },
+        {
+          "item": "web search / fetch",
+          "need": "research",
+          "status": "DSH web_fetch; note custom provider web_fetch; web search via bash curl or web_fetch"
+        }
+      ],
+      "risks": [
+        {
+          "id": "R6",
+          "repo": "mp",
+          "category": "触发/策略不匹配",
+          "severity": "中",
+          "likelihood": "中高",
+          "description": "24/39 user-invoked 依赖 disable-model-invocation / agents/openai.yaml；DSH 若忽略，可能自动触发重流程（wayfinder/improve/triage），或用户无法通过 slash 命令触达；15/39 model-invoked 依赖描述进 catalog。",
+          "mitigation": "在 DSH 侧建立 catalog 策略：显式声明 auto/explicit 两类；把 user-invoked 技能做别名/路由（如 ask-matt 或直接点名）；先只导入 model-invoked 子集。"
+        },
+        {
+          "id": "R7",
+          "repo": "mp",
+          "category": "副作用/配置写入",
+          "severity": "中",
+          "likelihood": "中",
+          "description": "setup 改 AGENTS.md/CLAUDE.md、写 docs/agents/*、GLOSSARY/ADR、建 labels、可能 git init/remote；to-spec/to-tickets/triage/wayfinder 批量写/关 issue；wizard 写 .env 与 secrets。",
+          "mitigation": "先审阅草稿；仅在专用仓库运行；多 worker 共享环境时限定单 worker 负责；tracker 先用本地 markdown；wizard 脚本人工逐步执行。"
+        },
+        {
+          "id": "R8",
+          "repo": "mp",
+          "category": "递归/成本",
+          "severity": "中",
+          "likelihood": "中",
+          "description": "implement-spec/wayfinder/code-review/ea 扇出子代理；仓库明确不设递归护栏（out-of-scope/subagent-recursion）；DSH 需自行兜底并发/深度/预算。",
+          "mitigation": "DSH 并发上限（≤8）、任务级预算、禁止嵌套再扇出（leaf reviewer）、wait/collect 规约；小任务不走多代理。"
+        },
+        {
+          "id": "R9",
+          "repo": "mp",
+          "category": "供应链/工具缺失",
+          "severity": "中低",
+          "likelihood": "高",
+          "description": "gh/glab 缺失使 tracker 流程退化；setup-ts-deep-modules 需 npm install dependency-cruiser（网络/供应链，beta）；git-guardrails 为 Claude Code hook 且已知 fail-open/可绕过；claude-handoff 依赖 claude CLI。",
+          "mitigation": "默认本地 tracker；不启用 setup-ts-deep-modules/git-guardrails/claude-handoff；若需网安，用 DSH 自身策略/审批与独立 git 检查替代。"
+        },
+        {
+          "id": "R10",
+          "repo": "mp",
+          "category": "网络/隐私",
+          "severity": "低中",
+          "likelihood": "中",
+          "description": "improve-codebase-architecture 生成的 HTML 依赖 Tailwind+Mermaid CDN；wizard 打开第三方控制台 URL；research 访问外部来源；无遥测。",
+          "mitigation": "HTML 报告离线化（内联/去 CDN）；wizard 仅人工在可信浏览器打开；research 保留引用并在写文件前脱敏。"
+        },
+        {
+          "id": "R11",
+          "repo": "mp",
+          "category": "维护/许可",
+          "severity": "中低",
+          "likelihood": "中",
+          "description": "in-progress 9 个 beta、misc 3 个冻结、1 个技能已归档；版本 1.3.2 活跃迭代；pr 技能近乎逐字复制 Dex Horthy/show-me 内容（有 CREDITS.md 署名）。",
+          "mitigation": "只采纳 promoted（27 个）里的稳定子集；固定 commit；保留 CREDITS.md 与 MIT LICENSE；升级前看 CHANGELOG/.changeset。"
+        }
+      ],
+      "dsh_compatibility": {
+        "summary": "正文基本 harness 中立，工程纪律类技能在 DSH 上可直接迁移（skill/subagent/todo_write/bash/git 均可映射）；主要缺口是调用策略字段、slash 命令入口、Issue tracker CLI 缺失与 repo 配置约定。",
+        "fits": [
+          "model-invoked 纪律/参考技能（tdd、diagnosing-bugs、code-review、grilling、research、writing-for-agents、domain-modeling、codebase-design、pr、prototype、wizard）",
+          "并行子代理（code-review、research、implement-spec）",
+          "Agent Teams 可承载 task graph/frontier 与 implementer 角色",
+          "本地 markdown tracker 替代 gh/glab"
+        ],
+        "gaps": [
+          "disable-model-invocation/agents/openai.yaml 在 DSH 的语义未知 → 需 catalog 策略",
+          "无 slash 命令 → 24 个 user-invoked 技能需显式点名/路由/别名",
+          "gh/glab 缺失 → tracker 流程退化",
+          "无 per-harness 工具映射与 'Skill tool' 命名差异",
+          "claude-handoff/git-guardrails 不可用或不适用",
+          "CDN/浏览器依赖需离线化"
+        ],
+        "adaptation_effort": "中：正文可基本保留，主要做 invocation 策略、入口/路由、tracker 本地化、工具映射与少量文案替换（Skill tool→skill、slash→技能名）。"
+      },
+      "recommended_use": "作为 AIHub/DSH 的'工程纪律与上下文工程库'：优先采用 tdd、diagnosing-bugs、code-review、grilling、writing-for-agents、research、handoff；tracker 流程与 wayfinder/implement-spec 在完成本地化与 DSH 任务板适配后按需引入；in-progress/misc 暂不采用。",
+      "inventory": [
+        {
+          "name": "ask-matt",
+          "repo": "mattpocock",
+          "path": "src/mattpocock-skills/skills/engineering/ask-matt",
+          "rel_dir": "skills/engineering/ask-matt",
+          "bucket": "engineering",
+          "words": 1943,
+          "lines": 93,
+          "bytes": 12623,
+          "description": "Ask which skill or flow fits your situation. A router over the skills in this repo.",
+          "disable_model_invocation": true,
+          "support_files": [
+            "PHASE-BOUNDARIES.md",
+            "agents/openai.yaml"
+          ],
+          "support_count": 2,
+          "script_files": [],
+          "h2": 7,
+          "checkboxes": 0,
+          "code_blocks": 0,
+          "verify_hits": 1,
+          "test_hits": 2,
+          "git_hits": 0,
+          "subagent_hits": 4,
+          "primary_category": "路由与导航",
+          "subcategory": "router",
+          "invocation": "user-invoked (disable-model-invocation: true)",
+          "config_dependency": "none",
+          "beta": false,
+          "frozen": false,
+          "shipped_in_plugin": true,
+          "deps": [
+            "Skill tool / skill catalog (router)"
+          ],
+          "risk_note": "只读路由；引用 26 个技能名，需保证路由表与目录一致。"
+        },
+        {
+          "name": "code-review",
+          "repo": "mattpocock",
+          "path": "src/mattpocock-skills/skills/engineering/code-review",
+          "rel_dir": "skills/engineering/code-review",
+          "bucket": "engineering",
+          "words": 1010,
+          "lines": 86,
+          "bytes": 6672,
+          "description": "Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \\\"review since X\\\".",
+          "disable_model_invocation": false,
+          "support_files": [
+            "agents/openai.yaml"
+          ],
+          "support_count": 1,
+          "script_files": [],
+          "h2": 2,
+          "checkboxes": 0,
+          "code_blocks": 0,
+          "verify_hits": 1,
+          "test_hits": 0,
+          "git_hits": 4,
+          "subagent_hits": 11,
+          "primary_category": "评审、交付与协作",
+          "subcategory": "two-axis parallel review",
+          "invocation": "model-invoked",
+          "config_dependency": "hard",
+          "beta": false,
+          "frozen": false,
+          "shipped_in_plugin": true,
+          "deps": [
+            "setup config + tracker (spec lookup)",
+            "subagents x2 (parallel)",
+            "git diff/rev-parse/log",
+            "CODING_STANDARDS.md/CONTRIBUTING.md (optional)"
+          ],
+          "risk_note": "并行 2 个子代理；只读 diff，副作用低，但需 spec 来源。"
+        },
+        {
+          "name": "codebase-design",
+          "repo": "mattpocock",
+          "path": "src/mattpocock-skills/skills/engineering/codebase-design",
+          "rel_dir": "skills/engineering/codebase-design",
+          "bucket": "engineering",
+          "words": 806,
+          "lines": 111,
+          "bytes": 6446,
+          "description": "Shared vocabulary for designing deep modules. Use when the user wants to design or improve a module's interface, find deepening opportunities, decide where a seam goes, make code more testable or AI-navigable, or when another skill needs the deep-module vocabulary.",
+          "disable_model_invocation": false,
+          "support_files": [
+            "DEEPENING.md",
+            "DESIGN-IT-TWICE.md",
+            "agents/openai.yaml"
+          ],
+          "support_count": 3,
+          "script_files": [],
+          "h2": 7,
+          "checkboxes": 0,
+          "code_blocks": 2,
+          "verify_hits": 1,
+          "test_hits": 19,
+          "git_hits": 0,
+          "subagent_hits": 1,
+          "primary_category": "领域建模与设计",
+          "subcategory": "deep-module vocabulary",
+          "invocation": "model-invoked",
+          "config_dependency": "none",
+          "beta": false,
+          "frozen": false,
+          "shipped_in_plugin": true,
+          "deps": [
+            "none (reference)"
+          ],
+          "risk_note": "低；主要为流程/文档操作。"
+        },
+        {
+          "name": "diagnosing-bugs",
+          "repo": "mattpocock",
+          "path": "src/mattpocock-skills/skills/engineering/diagnosing-bugs",
+          "rel_dir": "skills/engineering/diagnosing-bugs",
+          "bucket": "engineering",
+          "words": 1403,
+          "lines": 135,
+          "bytes": 8664,
+          "description": "Diagnosis loop for hard bugs and performance regressions. Use when the user says \"diagnose\"/\"debug this\", or reports something broken/throwing/failing/slow.",
+          "disable_model_invocation": false,
+          "support_files": [
+            "agents/openai.yaml",
+            "scripts/hitl-loop.template.sh"
+          ],
+          "support_count": 2,
+          "script_files": [
+            "scripts/hitl-loop.template.sh"
+          ],
+          "h2": 7,
+          "checkboxes": 12,
+          "code_blocks": 0,
+          "verify_hits": 4,
+          "test_hits": 15,
+          "git_hits": 1,
+          "subagent_hits": 0,
+          "primary_category": "调试",
+          "subcategory": "feedback-loop debugging",
+          "invocation": "model-invoked",
+          "config_dependency": "soft",
+          "beta": false,
+          "frozen": false,
+          "shipped_in_plugin": true,
+          "deps": [
+            "shell/test/build tools",
+            "optional Playwright/Puppeteer",
+            "optional HITL bash template",
+            "subagent fact lookups (optional)"
+          ],
+          "risk_note": "会展示命令输出/抓包；SKILL 明确要求先脱敏；HITL 脚本可能驱动本机浏览器。"
+        },
+        {
+          "name": "domain-modeling",
+          "repo": "mattpocock",
+          "path": "src/mattpocock-skills/skills/engineering/domain-modeling",
+          "rel_dir": "skills/engineering/domain-modeling",
+          "bucket": "engineering",
+          "words": 470,
+          "lines": 71,
+          "bytes": 3426,
+          "description": "Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.",
+          "disable_model_invocation": false,
+          "support_files": [
+            "ADR-FORMAT.md",
+            "GLOSSARY-FORMAT.md",
+            "agents/openai.yaml"
+          ],
+          "support_count": 3,
+          "script_files": [],
+          "h2": 2,
+          "checkboxes": 0,
+          "code_blocks": 2,
+          "verify_hits": 1,
+          "test_hits": 1,
+          "git_hits": 0,
+          "subagent_hits": 0,
+          "primary_category": "领域建模与设计",
+          "subcategory": "domain model / glossary / ADR",
+          "invocation": "model-invoked",
+          "config_dependency": "soft",
+          "beta": false,
+          "frozen": false,
+          "shipped_in_plugin": true,
+          "deps": [
+            "GLOSSARY.md / docs/adr/ (or GLOSSARY-MAP.md)"
+          ],
+          "risk_note": "低；主要为流程/文档操作。"
+        },
+        {
+          "name": "grill-with-docs",
+          "repo": "mattpocock",
+          "path": "src/mattpocock-skills/skills/engineering/grill-with-docs",
+          "rel_dir": "skills/engineering/grill-with-docs",
+          "bucket": "engineering",
+          "words": 9,
+          "lines": 3,
+          "bytes": 247,
+          "description": "A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go.",
+          "disable_model_invocation": true,
+          "support_files": [
+            "agents/openai.yaml"
+          ],
+          "support_count": 1,
+          "script_files": [],
+          "h2": 0,
+          "checkboxes": 0,
+          "code_blocks": 0,
+          "verify_hits": 0,
+          "test_hits": 0,
+          "git_hits": 0,
+          "subagent_hits": 0,
+          "primary_category": "访谈与需求澄清",
+          "subcategory": "interview + domain docs",
+          "invocation": "user-invoked (disable-model-invocation: true)",
+          "config_dependency": "soft",
+          "beta": false,
+          "frozen": false,
+          "shipped_in_plugin": true,
+          "deps": [
+            "grilling skill",
+            "domain-modeling skill"
+          ],
+          "risk_note": "低；主要为流程/文档操作。"
+        },
+        {
+          "name": "implement-spec",
+          "repo": "mattpocock",
+          "path": "src/mattpocock-skills/skills/engineering/implement-spec",
+          "rel_dir": "skills/engineering/implement-spec",
+          "bucket": "engineering",
+          "words": 451,
+          "lines": 38,
+          "bytes": 2985,
+          "description": "Implement the result of /to-spec and /to-tickets in code.",
+          "disable_model_invocation": true,
+          "support_files": [
+            "agents/openai.yaml"
+          ],
+          "support_count": 1,
+          "script_files": [],
+          "h2": 1,
+          "checkboxes": 0,
+          "code_blocks": 0,
+          "verify_hits": 1,
+          "test_hits": 0,
+          "git_hits": 0,
+          "subagent_hits": 15,
+          "primary_category": "实现与测试",
+          "subcategory": "parallel ticket-graph implementation",
+          "invocation": "user-invoked (disable-model-invocation: true)",
+          "config_dependency": "hard",
+          "beta": false,
+          "frozen": false,
+          "shipped_in_plugin": true,
+          "deps": [
+            "setup config + tracker",
+            "subagent implementers + merger + reviewer",
+            "git worktrees/branches",
+            "draft PR (optional)",
+            "tdd + code-review skills"
+          ],
+          "risk_note": "并行 implementer/merger 子代理 + worktree + 集成分支 + PR；递归/并发上限依赖 harness。"
+        },
+        {
+          "name": "implement",
+          "repo": "mattpocock",
+          "path": "src/mattpocock-skills/skills/engineering/implement",
+          "rel_dir": "skills/engineering/implement",
+          "bucket": "engineering",
+          "words": 98,
+          "lines": 13,
+          "bytes": 699,
+          "description": "Implement a piece of work based on a spec or set of tickets.",
+          "disable_model_invocation": true,
+          "support_files": [
+            "agents/openai.yaml"
+          ],
+          "support_count": 1,
+          "script_files": [],
+          "h2": 0,
+          "checkboxes": 0,
+          "code_blocks": 0,
+          "verify_hits": 0,
+          "test_hits": 2,
+          "git_hits": 0,
+          "subagent_hits": 0,
+          "primary_category": "实现与测试",
+          "subcategory": "implement from spec/ticket",
+          "invocation": "user-invoked (disable-model-invocation: true)",
+          "config_dependency": "soft",
+          "beta": false,
+          "frozen": false,
+          "shipped_in_plugin": true,
+          "deps": [
+            "spec/ticket source",
+            "tdd skill",
+            "code-review skill",
+            "git commit",
+            "typecheck/test commands"
+          ],
+          "risk_note": "低；主要为流程/文档操作。"
+        },
+        {
+          "name": "improve-codebase-architecture",
+          "repo": "mattpocock",
+          "path": "src/mattpocock-skills/skills/engineering/improve-codebase-architecture",
+          "rel_dir": "skills/engineering/improve-codebase-architecture",
+          "bucket": "engineering",
+          "words": 865,
+          "lines": 67,
+          "bytes": 5974,
+          "description": "Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.",
+          "disable_model_invocation": true,
+          "support_files": [
+            "HTML-REPORT.md",
+            "agents/openai.yaml"
+          ],
+          "support_count": 2,
+          "script_files": [],
+          "h2": 1,
+          "checkboxes": 0,
+          "code_blocks": 0,
+          "verify_hits": 0,
+          "test_hits": 8,
+          "git_hits": 1,
+          "subagent_hits": 3,
+          "primary_category": "领域建模与设计",
+          "subcategory": "architecture survey + HTML report",
+          "invocation": "user-invoked (disable-model-invocation: true)",
+          "config_dependency": "soft",
+          "beta": false,
+          "frozen": false,
+          "shipped_in_plugin": true,
+          "deps": [
+            "subagent",
+            "HTML report + xdg-open/open",
+            "Tailwind CDN + Mermaid CDN (network egress in browser)",
+            "GLOSSARY.md/ADRs (optional)"
+          ],
+          "risk_note": "生成的 HTML 从 CDN 加载 Tailwind/Mermaid（浏览器侧网络请求）；打开浏览器。"
+        },
+        {
+          "name": "pr",
+          "repo": "mattpocock",
+          "path": "src/mattpocock-skills/skills/engineering/pr",
+          "rel_dir": "skills/engineering/pr",
+          "bucket": "engineering",
+          "words": 546,
+          "lines": 161,
+          "bytes": 4169,
+          "description": "Use when writing a PR body.",
+          "disable_model_invocation": false,
+          "support_files": [
+            "CREDITS.md",
+            "agents/openai.yaml"
+          ],
+          "support_count": 2,
+          "script_files": [],
+          "h2": 4,
+          "checkboxes": 0,
+          "code_blocks": 11,
+          "verify_hits": 4,
+          "test_hits": 4,
+          "git_hits": 0,
+          "subagent_hits": 0,
+          "primary_category": "评审、交付与协作",
+          "subcategory": "PR body shape",
+          "invocation": "model-invoked",
+          "config_dependency": "none",
+          "beta": false,
+          "frozen": false,
+          "shipped_in_plugin": true,
+          "deps": [
+            "git diff",
+            "optional Mermaid in PR body"
+          ],
+          "risk_note": "低；主要为流程/文档操作。"
+        },
+        {
+          "name": "prototype",
+          "repo": "mattpocock",
+          "path": "src/mattpocock-skills/skills/engineering/prototype",
+          "rel_dir": "skills/engineering/prototype",
+          "bucket": "engineering",
+          "words": 398,
+          "lines": 23,
+          "bytes": 2603,
+          "description": "Build a throwaway prototype to answer a design question. Use when the user wants to sanity-check whether a state model or logic feels right, or explore what a UI should look like.",
+          "disable_model_invocation": false,
+          "support_files": [
+            "LOGIC.md",
+            "UI.md",
+            "agents/openai.yaml"
+          ],
+          "support_count": 3,
+          "script_files": [],
+          "h2": 2,
+          "checkboxes": 0,
+          "code_blocks": 0,
+          "verify_hits": 0,
+          "test_hits": 1,
+          "git_hits": 0,
+          "subagent_hits": 0,
+          "primary_category": "实现与测试",
+          "subcategory": "throwaway prototype",
+          "invocation": "model-invoked",
+          "config_dependency": "none",
+          "beta": false,
+          "frozen": false,
+          "shipped_in_plugin": true,
+          "deps": [
+            "project task runner (pnpm/python/bun)",
+            "throwaway branch",
+            "git"
+          ],
+          "risk_note": "低；主要为流程/文档操作。"
+        },
+        {
+          "name": "research",
+          "repo": "mattpocock",
+          "path": "src/mattpocock-skills/skills/engineering/research",
+          "rel_dir": "skills/engineering/research",
+          "bucket": "engineering",
+          "words": 94,
+          "lines": 9,
+          "bytes": 832,
+          "description": "Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent.",
+          "disable_model_invocation": false,
+          "support_files": [
+            "agents/openai.yaml"
+          ],
+          "support_count": 1,
+          "script_files": [],
+          "h2": 0,
+          "checkboxes": 0,
+          "code_blocks": 0,
+          "verify_hits": 0,
+          "test_hits": 0,
+          "git_hits": 0,
+          "subagent_hits": 2,
+          "primary_category": "研究、文档与写作",
+          "subcategory": "primary-source research agent",
+          "invocation": "model-invoked",
+          "config_dependency": "none",
+          "beta": false,
+          "frozen": false,
+          "shipped_in_plugin": true,
+          "deps": [
+            "background subagent",
+            "web fetch/search (primary sources)",
+            "repo write access for notes"
+          ],
+          "risk_note": "派发后台子代理访问外部资料；需引用来源。"
+        },
+        {
+          "name": "retro",
+          "repo": "mattpocock",
+          "path": "src/mattpocock-skills/skills/engineering/retro",
+          "rel_dir": "skills/engineering/retro",
+          "bucket": "engineering",
+          "words": 667,
+          "lines": 40,
+          "bytes": 4379,
+          "description": "Conduct a retrospective on a coding session.",
+          "disable_model_invocation": true,
+          "support_files": [
+            "agents/openai.yaml"
+          ],
+          "support_count": 1,
+          "script_files": [],
+          "h2": 2,
+          "checkboxes": 0,
+          "code_blocks": 0,
+          "verify_hits": 6,
+          "test_hits": 2,
+          "git_hits": 0,
+          "subagent_hits": 0,
+          "primary_category": "评审、交付与协作",
+          "subcategory": "session retrospective",
+          "invocation": "user-invoked (disable-model-invocation: true)",
+          "config_dependency": "soft",
+          "beta": false,
+          "frozen": false,
+          "shipped_in_plugin": true,
+          "deps": [
+            "session logs/transcripts",
+            "writing-for-agents skill",
+            "repo config checks"
+          ],
+          "risk_note": "低；主要为流程/文档操作。"
+        },
+        {
+          "name": "setup-matt-pocock-skills",
+          "repo": "mattpocock",
+          "path": "src/mattpocock-skills/skills/engineering/setup-matt-pocock-skills",
+          "rel_dir": "skills/engineering/setup-matt-pocock-skills",
+          "bucket": "engineering",
+          "words": 1089,
+          "lines": 118,
+          "bytes": 7535,
+          "description": "Configure this repo for the engineering skills: set up its issue tracker, triage label vocabulary, and domain doc layout. Run once before first use of the other engineering skills.",
+          "disable_model_invocation": true,
+          "support_files": [
+            "agents/openai.yaml",
+            "domain.md",
+            "issue-tracker-github.md",
+            "issue-tracker-gitlab.md",
+            "issue-tracker-local.md",
+            "triage-labels.md"
+          ],
+          "support_count": 6,
+          "script_files": [],
+          "h2": 2,
+          "checkboxes": 0,
+          "code_blocks": 1,
+          "verify_hits": 3,
+          "test_hits": 0,
+          "git_hits": 8,
+          "subagent_hits": 0,
+          "primary_category": "配置与工具",
+          "subcategory": "per-repo setup (tracker/labels/domain docs)",
+          "invocation": "user-invoked (disable-model-invocation: true)",
+          "config_dependency": "n/a",
+          "beta": false,
+          "frozen": false,
+          "shipped_in_plugin": true,
+          "deps": [
+            "git remote -v",
+            "AGENTS.md / CLAUDE.md write",
+            "docs/agents/* + GLOSSARY.md + docs/adr/",
+            "gh or glab (if GitHub/GitLab chosen)",
+            "git init/remote add (conditional)"
+          ],
+          "risk_note": "写 AGENTS.md/CLAUDE.md、docs/agents/*、GLOSSARY.md、docs/adr/，可能创建 labels 或执行 git init/remote add；需人工确认草稿。"
+        },
+        {
+          "name": "tdd",
+          "repo": "mattpocock",
+          "path": "src/mattpocock-skills/skills/engineering/tdd",
+          "rel_dir": "skills/engineering/tdd",
+          "bucket": "engineering",
+          "words": 596,
+          "lines": 36,
+          "bytes": 3926,
+          "description": "Test-driven development. Use when the user wants to build features or fix bugs test-first, mentions \"red-green-refactor\", or wants integration tests.",
+          "disable_model_invocation": false,
+          "support_files": [
+            "agents/openai.yaml",
+            "mocking.md",
+            "tests.md"
+          ],
+          "support_count": 3,
+          "script_files": [],
+          "h2": 4,
+          "checkboxes": 0,
+          "code_blocks": 0,
+          "verify_hits": 3,
+          "test_hits": 35,
+          "git_hits": 0,
+          "subagent_hits": 0,
+          "primary_category": "实现与测试",
+          "subcategory": "TDD loop reference",
+          "invocation": "model-invoked",
+          "config_dependency": "soft",
+          "beta": false,
+          "frozen": false,
+          "shipped_in_plugin": true,
+          "deps": [
+            "test runner/typecheck",
+            "codebase-design skill (optional)",
+            "GLOSSARY.md/ADRs (optional)"
+          ],
+          "risk_note": "会写测试/代码并跑测试；需先与用户约定 seam。"
+        },
+        {
+          "name": "to-spec",
+          "repo": "mattpocock",
+          "path": "src/mattpocock-skills/skills/engineering/to-spec",
+          "rel_dir": "skills/engineering/to-spec",
+          "bucket": "engineering",
+          "words": 462,
+          "lines": 71,
+          "bytes": 3043,
+          "description": "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed.",
+          "disable_model_invocation": true,
+          "support_files": [
+            "agents/openai.yaml"
+          ],
+          "support_count": 1,
+          "script_files": [],
+          "h2": 8,
+          "checkboxes": 0,
+          "code_blocks": 0,
+          "verify_hits": 1,
+          "test_hits": 8,
+          "git_hits": 0,
+          "subagent_hits": 0,
+          "primary_category": "规格、工单与规划",
+          "subcategory": "spec synthesis",
+          "invocation": "user-invoked (disable-model-invocation: true)",
+          "config_dependency": "hard",
+          "beta": false,
+          "frozen": false,
+          "shipped_in_plugin": true,
+          "deps": [
+            "setup config: docs/agents/issue-tracker.md",
+            "gh / glab / local .scratch/ tracker",
+            "triage label string"
+          ],
+          "risk_note": "发布 spec 到 tracker 并打 label。"
+        },
+        {
+          "name": "to-tickets",
+          "repo": "mattpocock",
+          "path": "src/mattpocock-skills/skills/engineering/to-tickets",
+          "rel_dir": "skills/engineering/to-tickets",
+          "bucket": "engineering",
+          "words": 861,
+          "lines": 101,
+          "bytes": 5775,
+          "description": "Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, published to the configured tracker (edges as text in one file per ticket locally, or native blocking links on a real tracker).",
+          "disable_model_invocation": true,
+          "support_files": [
+            "agents/openai.yaml"
+          ],
+          "support_count": 1,
+          "script_files": [],
+          "h2": 5,
+          "checkboxes": 4,
+          "code_blocks": 0,
+          "verify_hits": 1,
+          "test_hits": 1,
+          "git_hits": 0,
+          "subagent_hits": 1,
+          "primary_category": "规格、工单与规划",
+          "subcategory": "ticket breakdown / blocker graph",
+          "invocation": "user-invoked (disable-model-invocation: true)",
+          "config_dependency": "hard",
+          "beta": false,
+          "frozen": false,
+          "shipped_in_plugin": true,
+          "deps": [
+            "setup config: issue-tracker + triage labels",
+            "gh / glab / local .scratch/ tracker"
+          ],
+          "risk_note": "批量创建 issue/本地票文件。"
+        },
+        {
+          "name": "triage",
+          "repo": "mattpocock",
+          "path": "src/mattpocock-skills/skills/engineering/triage",
+          "rel_dir": "skills/engineering/triage",
+          "bucket": "engineering",
+          "words": 962,
+          "lines": 108,
+          "bytes": 6558,
+          "description": "Move issues and external PRs through a state machine of triage roles, categorise, verify, grill if needed, and write agent-ready briefs.",
+          "disable_model_invocation": true,
+          "support_files": [
+            "AGENT-BRIEF.md",
+            "OUT-OF-SCOPE.md",
+            "agents/openai.yaml"
+          ],
+          "support_count": 3,
+          "script_files": [],
+          "h2": 9,
+          "checkboxes": 0,
+          "code_blocks": 2,
+          "verify_hits": 9,
+          "test_hits": 2,
+          "git_hits": 0,
+          "subagent_hits": 0,
+          "primary_category": "规格、工单与规划",
+          "subcategory": "issue triage state machine",
+          "invocation": "user-invoked (disable-model-invocation: true)",
+          "config_dependency": "hard",
+          "beta": false,
+          "frozen": false,
+          "shipped_in_plugin": true,
+          "deps": [
+            "setup config: issue-tracker + triage labels",
+            "gh / glab",
+            "subagents via grilling"
+          ],
+          "risk_note": "修改 issue/PR 标签、评论、关闭；外部副作用。"
+        },
+        {
+          "name": "wayfinder",
+          "repo": "mattpocock",
+          "path": "src/mattpocock-skills/skills/engineering/wayfinder",
+          "rel_dir": "skills/engineering/wayfinder",
+          "bucket": "engineering",
+          "words": 2043,
+          "lines": 124,
+          "bytes": 12452,
+          "description": "Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear.",
+          "disable_model_invocation": true,
+          "support_files": [
+            "agents/openai.yaml"
+          ],
+          "support_count": 1,
+          "script_files": [],
+          "h2": 13,
+          "checkboxes": 0,
+          "code_blocks": 2,
+          "verify_hits": 0,
+          "test_hits": 1,
+          "git_hits": 0,
+          "subagent_hits": 4,
+          "primary_category": "规格、工单与规划",
+          "subcategory": "decision-ticket map for huge work",
+          "invocation": "user-invoked (disable-model-invocation: true)",
+          "config_dependency": "hard",
+          "beta": false,
+          "frozen": false,
+          "shipped_in_plugin": true,
+          "deps": [
+            "setup config: issue-tracker",
+            "gh / glab / local",
+            "subagents (research/prototype)",
+            "git branches"
+          ],
+          "risk_note": "在 issue tracker 建/改多张票，派发研究/原型子代理；重流程、重成本。"
+        },
+        {
+          "name": "wizard",
+          "repo": "mattpocock",
+          "path": "src/mattpocock-skills/skills/engineering/wizard",
+          "rel_dir": "skills/engineering/wizard",
+          "bucket": "engineering",
+          "words": 621,
+          "lines": 41,
+          "bytes": 4123,
+          "description": "Generate an interactive bash wizard that walks a human through steps only they can perform. Use when provisioning infrastructure, setting up credentials or CI secrets, walking an unfamiliar third-party dashboard, or running a one-off migration or cutover. Don't invoke this for steps the agent can perform itself.",
+          "disable_model_invocation": false,
+          "support_files": [
+            "agents/openai.yaml",
+            "template.sh"
+          ],
+          "support_count": 2,
+          "script_files": [
+            "template.sh"
+          ],
+          "h2": 1,
+          "checkboxes": 0,
+          "code_blocks": 0,
+          "verify_hits": 7,
+          "test_hits": 1,
+          "git_hits": 0,
+          "subagent_hits": 0,
+          "primary_category": "配置与工具",
+          "subcategory": "HITL bash wizard generator",
+          "invocation": "model-invoked",
+          "config_dependency": "soft",
+          "beta": false,
+          "frozen": false,
+          "shipped_in_plugin": true,
+          "deps": [
+            "bash",
+            "gh (secrets, optional)",
+            "xdg-open/open (optional)",
+            ".env writes"
+          ],
+          "risk_note": "生成可执行 bash 脚本，涉及 .env、GitHub secrets、第三方控制台 URL；需人工逐步确认。"
+        },
+        {
+          "name": "claude-handoff",
+          "repo": "mattpocock",
+          "path": "src/mattpocock-skills/skills/in-progress/claude-handoff",
+          "rel_dir": "skills/in-progress/claude-handoff",
+          "bucket": "in-progress",
+          "words": 190,
+          "lines": 13,
+          "bytes": 1424,
+          "description": "Hand the current conversation off to a fresh background agent that picks up the work immediately.",
+          "disable_model_invocation": true,
+          "support_files": [
+            "agents/openai.yaml"
+          ],
+          "support_count": 1,
+          "script_files": [],
+          "h2": 0,
+          "checkboxes": 0,
+          "code_blocks": 0,
+          "verify_hits": 0,
+          "test_hits": 0,
+          "git_hits": 0,
+          "subagent_hits": 1,
+          "primary_category": "评审、交付与协作",
+          "subcategory": "handoff + launch claude --bg (beta, Claude-only)",
+          "invocation": "user-invoked (disable-model-invocation: true)",
+          "config_dependency": "none",
+          "beta": true,
+          "frozen": false,
+          "shipped_in_plugin": false,
+          "deps": [
+            "claude CLI (--bg --name)",
+            "$TMPDIR write access"
+          ],
+          "risk_note": "依赖 claude CLI 后台启动，非 Claude 环境不可用。"
+        },
+        {
+          "name": "ea",
+          "repo": "mattpocock",
+          "path": "src/mattpocock-skills/skills/in-progress/ea",
+          "rel_dir": "skills/in-progress/ea",
+          "bucket": "in-progress",
+          "words": 730,
+          "lines": 51,
+          "bytes": 4534,
+          "description": "Your executive assistant: hand it anything, it remembers what it learns, and you never manage its context.",
+          "disable_model_invocation": true,
+          "support_files": [
+            "agents/openai.yaml"
+          ],
+          "support_count": 1,
+          "script_files": [],
+          "h2": 3,
+          "checkboxes": 0,
+          "code_blocks": 0,
+          "verify_hits": 1,
+          "test_hits": 1,
+          "git_hits": 0,
+          "subagent_hits": 10,
+          "primary_category": "评审、交付与协作",
+          "subcategory": "executive assistant / wiki memory (beta)",
+          "invocation": "user-invoked (disable-model-invocation: true)",
+          "config_dependency": "soft",
+          "beta": true,
+          "frozen": false,
+          "shipped_in_plugin": false,
+          "deps": [
+            "background subagents",
+            "wiki directory",
+            "other skills by path"
+          ],
+          "risk_note": "低；主要为流程/文档操作。"
+        },
+        {
+          "name": "loop-me",
+          "repo": "mattpocock",
+          "path": "src/mattpocock-skills/skills/in-progress/loop-me",
+          "rel_dir": "skills/in-progress/loop-me",
+          "bucket": "in-progress",
+          "words": 383,
+          "lines": 27,
+          "bytes": 2522,
+          "description": "Grill me about specs for the workflows I want to build, within this workspace.",
+          "disable_model_invocation": true,
+          "support_files": [
+            "agents/openai.yaml"
+          ],
+          "support_count": 1,
+          "script_files": [],
+          "h2": 4,
+          "checkboxes": 0,
+          "code_blocks": 0,
+          "verify_hits": 1,
+          "test_hits": 0,
+          "git_hits": 0,
+          "subagent_hits": 0,
+          "primary_category": "规格、工单与规划",
+          "subcategory": "workflow spec grilling (beta)",
+          "invocation": "user-invoked (disable-model-invocation: true)",
+          "config_dependency": "none",
+          "beta": true,
+          "frozen": false,
+          "shipped_in_plugin": false,
+          "deps": [
+            "grilling skill",
+            "workspace"
+          ],
+          "risk_note": "低；主要为流程/文档操作。"
+        },
+        {
+          "name": "perfect-docs",
+          "repo": "mattpocock",
+          "path": "src/mattpocock-skills/skills/in-progress/perfect-docs",
+          "rel_dir": "skills/in-progress/perfect-docs",
+          "bucket": "in-progress",
+          "words": 699,
+          "lines": 63,
+          "bytes": 4892,
+          "description": "The target state for a library's documentation site: quick starts, Learn, Guides and Reference, one home per fact, concepts taught in learning-graph order, every code example checked against the source, every export covered, rigorous cross-links, redirects for every moved URL. Use when writing, restructuring or auditing a docs site, deciding where a piece of documentation belongs, or adding a check that keeps docs true to the code.",
+          "disable_model_invocation": false,
+          "support_files": [
+            "agents/openai.yaml",
+            "examples.md",
+            "guides.md",
+            "learn.md",
+            "links.md",
+            "reference.md",
+            "style.md"
+          ],
+          "support_count": 7,
+          "script_files": [],
+          "h2": 4,
+          "checkboxes": 0,
+          "code_blocks": 0,
+          "verify_hits": 5,
+          "test_hits": 0,
+          "git_hits": 0,
+          "subagent_hits": 0,
+          "primary_category": "研究、文档与写作",
+          "subcategory": "docs site target state (beta)",
+          "invocation": "model-invoked",
+          "config_dependency": "none",
+          "beta": true,
+          "frozen": false,
+          "shipped_in_plugin": false,
+          "deps": [
+            "docs site source",
+            "docs checks/tests (optional)"
+          ],
+          "risk_note": "低；主要为流程/文档操作。"
+        },
+        {
+          "name": "setup-ts-deep-modules",
+          "repo": "mattpocock",
+          "path": "src/mattpocock-skills/skills/in-progress/setup-ts-deep-modules",
+          "rel_dir": "skills/in-progress/setup-ts-deep-modules",
+          "bucket": "in-progress",
+          "words": 1098,
+          "lines": 98,
+          "bytes": 7699,
+          "description": "Wire dependency-cruiser into a TypeScript repo so each package is a deep module, with implementation hidden in subfolders and reachable only through its entry-point files. User-invoked.",
+          "disable_model_invocation": true,
+          "support_files": [
+            "agents/openai.yaml",
+            "dependency-cruiser.config.cjs"
+          ],
+          "support_count": 2,
+          "script_files": [
+            "dependency-cruiser.config.cjs"
+          ],
+          "h2": 3,
+          "checkboxes": 0,
+          "code_blocks": 1,
+          "verify_hits": 4,
+          "test_hits": 16,
+          "git_hits": 0,
+          "subagent_hits": 0,
+          "primary_category": "配置与工具",
+          "subcategory": "dependency-cruiser setup (beta)",
+          "invocation": "user-invoked (disable-model-invocation: true)",
+          "config_dependency": "none",
+          "beta": true,
+          "frozen": false,
+          "shipped_in_plugin": false,
+          "deps": [
+            "npm install dependency-cruiser",
+            "TypeScript repo",
+            "CI/lint scripts"
+          ],
+          "risk_note": "安装 npm 依赖 dependency-cruiser 并改 lint/CI 配置（beta）。"
+        },
+        {
+          "name": "software-factory",
+          "repo": "mattpocock",
+          "path": "src/mattpocock-skills/skills/in-progress/software-factory",
+          "rel_dir": "skills/in-progress/software-factory",
+          "bucket": "in-progress",
+          "words": 922,
+          "lines": 94,
+          "bytes": 6110,
+          "description": "Shared language for designing a software factory: the tasks it runs and the services it plugs into.",
+          "disable_model_invocation": true,
+          "support_files": [
+            "EXAMPLE-TASKS.md",
+            "GIT-HOSTS.md",
+            "OBSERVABILITY-PLATFORMS.md",
+            "RUNNERS.md",
+            "TICKET-TRACKERS.md"
+          ],
+          "support_count": 5,
+          "script_files": [],
+          "h2": 3,
+          "checkboxes": 0,
+          "code_blocks": 0,
+          "verify_hits": 1,
+          "test_hits": 1,
+          "git_hits": 5,
+          "subagent_hits": 0,
+          "primary_category": "规格、工单与规划",
+          "subcategory": "software-factory design language (beta)",
+          "invocation": "user-invoked (disable-model-invocation: true)",
+          "config_dependency": "none",
+          "beta": true,
+          "frozen": false,
+          "shipped_in_plugin": false,
+          "deps": [
+            "reference docs only"
+          ],
+          "risk_note": "低；主要为流程/文档操作。"
+        },
+        {
+          "name": "writing-beats",
+          "repo": "mattpocock",
+          "path": "src/mattpocock-skills/skills/in-progress/writing-beats",
+          "rel_dir": "skills/in-progress/writing-beats",
+          "bucket": "in-progress",
+          "words": 826,
+          "lines": 63,
+          "bytes": 4855,
+          "description": "Writing, exploit; assemble raw material into a journey of beats, grounding each term before a beat leans on it.",
+          "disable_model_invocation": true,
+          "support_files": [
+            "agents/openai.yaml"
+          ],
+          "support_count": 1,
+          "script_files": [],
+          "h2": 5,
+          "checkboxes": 0,
+          "code_blocks": 0,
+          "verify_hits": 0,
+          "test_hits": 0,
+          "git_hits": 0,
+          "subagent_hits": 0,
+          "primary_category": "研究、文档与写作",
+          "subcategory": "prose assembly (beta)",
+          "invocation": "user-invoked (disable-model-invocation: true)",
+          "config_dependency": "none",
+          "beta": true,
+          "frozen": false,
+          "shipped_in_plugin": false,
+          "deps": [
+            "grilling skill",
+            "writing fragments"
+          ],
+          "risk_note": "低；主要为流程/文档操作。"
+        },
+        {
+          "name": "writing-fragments",
+          "repo": "mattpocock",
+          "path": "src/mattpocock-skills/skills/in-progress/writing-fragments",
+          "rel_dir": "skills/in-progress/writing-fragments",
+          "bucket": "in-progress",
+          "words": 580,
+          "lines": 75,
+          "bytes": 3558,
+          "description": "Writing, explore: mine raw fragments, no structure yet.",
+          "disable_model_invocation": true,
+          "support_files": [
+            "agents/openai.yaml"
+          ],
+          "support_count": 1,
+          "script_files": [],
+          "h2": 3,
+          "checkboxes": 0,
+          "code_blocks": 1,
+          "verify_hits": 0,
+          "test_hits": 0,
+          "git_hits": 0,
+          "subagent_hits": 0,
+          "primary_category": "研究、文档与写作",
+          "subcategory": "prose fragments mining (beta)",
+          "invocation": "user-invoked (disable-model-invocation: true)",
+          "config_dependency": "none",
+          "beta": true,
+          "frozen": false,
+          "shipped_in_plugin": false,
+          "deps": [
+            "grilling skill"
+          ],
+          "risk_note": "低；主要为流程/文档操作。"
+        },
+        {
+          "name": "writing-shape",
+          "repo": "mattpocock",
+          "path": "src/mattpocock-skills/skills/in-progress/writing-shape",
+          "rel_dir": "skills/in-progress/writing-shape",
+          "bucket": "in-progress",
+          "words": 1008,
+          "lines": 75,
+          "bytes": 5922,
+          "description": "Writing, exploit: shape raw material into an article, paragraph by paragraph.",
+          "disable_model_invocation": true,
+          "support_files": [
+            "agents/openai.yaml"
+          ],
+          "support_count": 1,
+          "script_files": [],
+          "h2": 7,
+          "checkboxes": 0,
+          "code_blocks": 0,
+          "verify_hits": 0,
+          "test_hits": 0,
+          "git_hits": 0,
+          "subagent_hits": 0,
+          "primary_category": "研究、文档与写作",
+          "subcategory": "article shaping (beta)",
+          "invocation": "user-invoked (disable-model-invocation: true)",
+          "config_dependency": "none",
+          "beta": true,
+          "frozen": false,
+          "shipped_in_plugin": false,
+          "deps": [
+            "grilling skill",
+            "writing fragments"
+          ],
+          "risk_note": "低；主要为流程/文档操作。"
+        },
+        {
+          "name": "git-guardrails-claude-code",
+          "repo": "mattpocock",
+          "path": "src/mattpocock-skills/skills/misc/git-guardrails-claude-code",
+          "rel_dir": "skills/misc/git-guardrails-claude-code",
+          "bucket": "misc",
+          "words": 257,
+          "lines": 92,
+          "bytes": 2313,
+          "description": "Set up Claude Code hooks to block dangerous git commands (push, reset --hard, clean, branch -D, etc.) before they execute. Use when user wants to prevent destructive git operations, add git safety hooks, or block git push/reset in Claude Code.",
+          "disable_model_invocation": false,
+          "support_files": [
+            "agents/openai.yaml",
+            "scripts/block-dangerous-git.sh"
+          ],
+          "support_count": 2,
+          "script_files": [
+            "scripts/block-dangerous-git.sh"
+          ],
+          "h2": 2,
+          "checkboxes": 0,
+          "code_blocks": 3,
+          "verify_hits": 1,
+          "test_hits": 1,
+          "git_hits": 15,
+          "subagent_hits": 0,
+          "primary_category": "配置与工具",
+          "subcategory": "Claude Code git safety hooks (frozen/misc)",
+          "invocation": "model-invoked",
+          "config_dependency": "none",
+          "beta": false,
+          "frozen": true,
+          "shipped_in_plugin": false,
+          "deps": [
+            "Claude Code hooks/settings.json",
+            "jq",
+            "block-dangerous-git.sh (bypassable per repo out-of-scope)"
+          ],
+          "risk_note": "安装 Claude Code hook；仓库自身 out-of-scope 已记录可被 git 全局选项绕过、缺 jq 时 fail-open；misc 已冻结。"
+        },
+        {
+          "name": "migrate-to-shoehorn",
+          "repo": "mattpocock",
+          "path": "src/mattpocock-skills/skills/misc/migrate-to-shoehorn",
+          "rel_dir": "skills/misc/migrate-to-shoehorn",
+          "bucket": "misc",
+          "words": 385,
+          "lines": 115,
+          "bytes": 2795,
+          "description": "Migrate test files from `as` type assertions to @total-typescript/shoehorn. Use when user mentions shoehorn, wants to replace `as` in tests, or needs partial test data.",
+          "disable_model_invocation": false,
+          "support_files": [
+            "agents/openai.yaml"
+          ],
+          "support_count": 1,
+          "script_files": [],
+          "h2": 5,
+          "checkboxes": 6,
+          "code_blocks": 7,
+          "verify_hits": 2,
+          "test_hits": 7,
+          "git_hits": 0,
+          "subagent_hits": 0,
+          "primary_category": "配置与工具",
+          "subcategory": "test type-assertion migration (frozen/misc)",
+          "invocation": "model-invoked",
+          "config_dependency": "none",
+          "beta": false,
+          "frozen": true,
+          "shipped_in_plugin": false,
+          "deps": [
+            "npm install @total-typescript/shoehorn",
+            "test suite"
+          ],
+          "risk_note": "低；主要为流程/文档操作。"
+        },
+        {
+          "name": "scaffold-exercises",
+          "repo": "mattpocock",
+          "path": "src/mattpocock-skills/skills/misc/scaffold-exercises",
+          "rel_dir": "skills/misc/scaffold-exercises",
+          "bucket": "misc",
+          "words": 407,
+          "lines": 103,
+          "bytes": 3589,
+          "description": "Create exercise directory structures with sections, problems, solutions, and explainers that pass linting. Use when user wants to scaffold exercises, create exercise stubs, or set up a new course section.",
+          "disable_model_invocation": false,
+          "support_files": [
+            "agents/openai.yaml"
+          ],
+          "support_count": 1,
+          "script_files": [],
+          "h2": 7,
+          "checkboxes": 0,
+          "code_blocks": 5,
+          "verify_hits": 0,
+          "test_hits": 0,
+          "git_hits": 4,
+          "subagent_hits": 0,
+          "primary_category": "配置与工具",
+          "subcategory": "exercise scaffolding (frozen/misc)",
+          "invocation": "model-invoked",
+          "config_dependency": "none",
+          "beta": false,
+          "frozen": true,
+          "shipped_in_plugin": false,
+          "deps": [
+            "repo lint conventions"
+          ],
+          "risk_note": "低；主要为流程/文档操作。"
+        },
+        {
+          "name": "grill-me",
+          "repo": "mattpocock",
+          "path": "src/mattpocock-skills/skills/productivity/grill-me",
+          "rel_dir": "skills/productivity/grill-me",
+          "bucket": "productivity",
+          "words": 6,
+          "lines": 3,
+          "bytes": 157,
+          "description": "A relentless interview to sharpen a plan or design.",
+          "disable_model_invocation": true,
+          "support_files": [
+            "agents/openai.yaml"
+          ],
+          "support_count": 1,
+          "script_files": [],
+          "h2": 0,
+          "checkboxes": 0,
+          "code_blocks": 0,
+          "verify_hits": 0,
+          "test_hits": 0,
+          "git_hits": 0,
+          "subagent_hits": 0,
+          "primary_category": "访谈与需求澄清",
+          "subcategory": "interview wrapper",
+          "invocation": "user-invoked (disable-model-invocation: true)",
+          "config_dependency": "none",
+          "beta": false,
+          "frozen": false,
+          "shipped_in_plugin": true,
+          "deps": [
+            "grilling skill"
+          ],
+          "risk_note": "低；主要为流程/文档操作。"
+        },
+        {
+          "name": "grilling",
+          "repo": "mattpocock",
+          "path": "src/mattpocock-skills/skills/productivity/grilling",
+          "rel_dir": "skills/productivity/grilling",
+          "bucket": "productivity",
+          "words": 276,
+          "lines": 27,
+          "bytes": 1921,
+          "description": "Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.",
+          "disable_model_invocation": false,
+          "support_files": [
+            "agents/openai.yaml"
+          ],
+          "support_count": 1,
+          "script_files": [],
+          "h2": 0,
+          "checkboxes": 0,
+          "code_blocks": 1,
+          "verify_hits": 1,
+          "test_hits": 0,
+          "git_hits": 0,
+          "subagent_hits": 2,
+          "primary_category": "访谈与需求澄清",
+          "subcategory": "interview primitive",
+          "invocation": "model-invoked",
+          "config_dependency": "none",
+          "beta": false,
+          "frozen": false,
+          "shipped_in_plugin": true,
+          "deps": [
+            "plain-text user Q&A",
+            "subagent for fact lookup (optional)"
+          ],
+          "risk_note": "纯对话，副作用低；facts 由子代理查。"
+        },
+        {
+          "name": "handoff",
+          "repo": "mattpocock",
+          "path": "src/mattpocock-skills/skills/productivity/handoff",
+          "rel_dir": "skills/productivity/handoff",
+          "bucket": "productivity",
+          "words": 151,
+          "lines": 13,
+          "bytes": 1136,
+          "description": "Compact the current conversation into a handoff document for another agent to pick up.",
+          "disable_model_invocation": true,
+          "support_files": [
+            "agents/openai.yaml"
+          ],
+          "support_count": 1,
+          "script_files": [],
+          "h2": 0,
+          "checkboxes": 0,
+          "code_blocks": 0,
+          "verify_hits": 1,
+          "test_hits": 0,
+          "git_hits": 0,
+          "subagent_hits": 0,
+          "primary_category": "评审、交付与协作",
+          "subcategory": "conversation handoff doc",
+          "invocation": "user-invoked (disable-model-invocation: true)",
+          "config_dependency": "none",
+          "beta": false,
+          "frozen": false,
+          "shipped_in_plugin": true,
+          "deps": [
+            "$TMPDIR / %TEMP% write access"
+          ],
+          "risk_note": "写到系统临时目录，要求脱敏敏感信息。"
+        },
+        {
+          "name": "teach",
+          "repo": "mattpocock",
+          "path": "src/mattpocock-skills/skills/productivity/teach",
+          "rel_dir": "skills/productivity/teach",
+          "bucket": "productivity",
+          "words": 1504,
+          "lines": 137,
+          "bytes": 9779,
+          "description": "Teach the user a new skill or concept, within this workspace.",
+          "disable_model_invocation": true,
+          "support_files": [
+            "LEARNING-RECORD-FORMAT.md",
+            "MISSION-FORMAT.md",
+            "RESOURCES-FORMAT.md",
+            "agents/openai.yaml"
+          ],
+          "support_count": 4,
+          "script_files": [],
+          "h2": 11,
+          "checkboxes": 0,
+          "code_blocks": 0,
+          "verify_hits": 1,
+          "test_hits": 2,
+          "git_hits": 0,
+          "subagent_hits": 0,
+          "primary_category": "研究、文档与写作",
+          "subcategory": "multi-session teaching workspace",
+          "invocation": "user-invoked (disable-model-invocation: true)",
+          "config_dependency": "none",
+          "beta": false,
+          "frozen": false,
+          "shipped_in_plugin": true,
+          "deps": [
+            "stateful teaching workspace (write)",
+            "subagents optional"
+          ],
+          "risk_note": "低；主要为流程/文档操作。"
+        },
+        {
+          "name": "to-questionnaire",
+          "repo": "mattpocock",
+          "path": "src/mattpocock-skills/skills/productivity/to-questionnaire",
+          "rel_dir": "skills/productivity/to-questionnaire",
+          "bucket": "productivity",
+          "words": 447,
+          "lines": 50,
+          "bytes": 2904,
+          "description": "Turn a decision you can't fully answer into a questionnaire for someone else to fill in.",
+          "disable_model_invocation": true,
+          "support_files": [
+            "agents/openai.yaml"
+          ],
+          "support_count": 1,
+          "script_files": [],
+          "h2": 5,
+          "checkboxes": 0,
+          "code_blocks": 0,
+          "verify_hits": 0,
+          "test_hits": 0,
+          "git_hits": 0,
+          "subagent_hits": 0,
+          "primary_category": "访谈与需求澄清",
+          "subcategory": "async questionnaire",
+          "invocation": "user-invoked (disable-model-invocation: true)",
+          "config_dependency": "none",
+          "beta": false,
+          "frozen": false,
+          "shipped_in_plugin": true,
+          "deps": [
+            "write access for Markdown doc"
+          ],
+          "risk_note": "低；主要为流程/文档操作。"
+        },
+        {
+          "name": "wait-what",
+          "repo": "mattpocock",
+          "path": "src/mattpocock-skills/skills/productivity/wait-what",
+          "rel_dir": "skills/productivity/wait-what",
+          "bucket": "productivity",
+          "words": 44,
+          "lines": 3,
+          "bytes": 396,
+          "description": "Stop. That last message did not land: re-pitch it.",
+          "disable_model_invocation": true,
+          "support_files": [
+            "agents/openai.yaml"
+          ],
+          "support_count": 1,
+          "script_files": [],
+          "h2": 0,
+          "checkboxes": 0,
+          "code_blocks": 0,
+          "verify_hits": 0,
+          "test_hits": 0,
+          "git_hits": 0,
+          "subagent_hits": 0,
+          "primary_category": "研究、文档与写作",
+          "subcategory": "re-pitch unclear message",
+          "invocation": "user-invoked (disable-model-invocation: true)",
+          "config_dependency": "none",
+          "beta": false,
+          "frozen": false,
+          "shipped_in_plugin": true,
+          "deps": [
+            "GLOSSARY.md (optional)"
+          ],
+          "risk_note": "低；主要为流程/文档操作。"
+        },
+        {
+          "name": "writing-for-agents",
+          "repo": "mattpocock",
+          "path": "src/mattpocock-skills/skills/productivity/writing-for-agents",
+          "rel_dir": "skills/productivity/writing-for-agents",
+          "bucket": "productivity",
+          "words": 1757,
+          "lines": 78,
+          "bytes": 10886,
+          "description": "Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md.",
+          "disable_model_invocation": false,
+          "support_files": [
+            "SKILL-MECHANICS.md",
+            "agents/openai.yaml"
+          ],
+          "support_count": 2,
+          "script_files": [],
+          "h2": 7,
+          "checkboxes": 0,
+          "code_blocks": 0,
+          "verify_hits": 1,
+          "test_hits": 4,
+          "git_hits": 0,
+          "subagent_hits": 1,
+          "primary_category": "研究、文档与写作",
+          "subcategory": "context/skill/doc writing theory",
+          "invocation": "model-invoked",
+          "config_dependency": "none",
+          "beta": false,
+          "frozen": false,
+          "shipped_in_plugin": true,
+          "deps": [
+            "reference only (SKILL-MECHANICS.md)"
+          ],
+          "risk_note": "低；主要为流程/文档操作。"
+        }
+      ]
+    }
+  },
+  "top_skills": [
+    {
+      "rank": 1,
+      "name": "verification-before-completion",
+      "repo": "obra/superpowers",
+      "path": "src/obra-superpowers/skills/verification-before-completion/SKILL.md",
+      "category": "验证、评审与收尾",
+      "invocation": "model-invoked (auto-trigger)",
+      "words": 542,
+      "purpose": "在任何完成/修复/通过声明、commit、PR 之前，强制先跑新鲜验证命令并核对输出；Iron Law + 5 步 Gate + 反借口表。",
+      "why": "单文件 542 词、零外部依赖、跨 harness 中立，直接解决 agent 最昂贵的失败模式——未验证就宣称完成；接入成本最低、复用面最广，对所有任务类型都生效。",
+      "task_types": [
+        "任意任务的完成/提交/PR 前检查",
+        "bugfix 声称已修复",
+        "测试/构建/迁移结果汇报",
+        "子代理结果核验"
+      ],
+      "adoption_effort": "S（<0.5 天）",
+      "dsh_fit": "高：纯行为约束，仅需 bash 验证命令；无 slash/子代理/hook 依赖。"
+    },
+    {
+      "rank": 2,
+      "name": "tdd",
+      "repo": "mattpocock/skills",
+      "path": "src/mattpocock-skills/skills/engineering/tdd/SKILL.md",
+      "category": "实现与测试",
+      "invocation": "model-invoked",
+      "words": 596,
+      "purpose": "红→绿循环的参考规范：好测试的判据、测试接缝（seam）需先与用户约定、四类反模式（实现耦合/同义反复/mock 漂移/水平切片）、循环规则。",
+      "why": "596 词覆盖 TDD 最容易退化的部分——测试质量与接缝选择；与 obra verification-before-completion 组成'写前红绿 + 完成前证据'闭环；紧凑、模型中立。",
+      "task_types": [
+        "功能开发",
+        "bugfix 回归测试",
+        "重构前建立行为护栏",
+        "任何 test-first 任务"
+      ],
+      "adoption_effort": "M（0.5–1 天，需约定接缝 + 项目测试命令）",
+      "dsh_fit": "高：描述触发式；仅依赖 shell 测试命令；'先与用户确认 seam' 适配 DSH 对话。"
+    },
+    {
+      "rank": 3,
+      "name": "diagnosing-bugs",
+      "repo": "mattpocock/skills",
+      "path": "src/mattpocock-skills/skills/engineering/diagnosing-bugs/SKILL.md",
+      "category": "调试",
+      "invocation": "model-invoked",
+      "words": 1403,
+      "purpose": "6 阶段硬 bug/性能回归诊断：先构造 tight red-capable feedback loop（含 10 种构造路径与完成判据）→ 复现+最小化 → 3–5 个可证伪假设 → 单变量插桩 → 回归测试 → 清理。",
+      "why": "把'先建反馈回路、禁止空想'做成可检查的 checkbox 门禁，且内建凭据脱敏与'无正确 seam 本身就是发现'的架构反馈；比泛泛的调试建议更可执行、更省轮次。",
+      "task_types": [
+        "疑难/间歇性 bug",
+        "性能回归",
+        "测试失败定位",
+        "线上问题复现"
+      ],
+      "adoption_effort": "M（0.5–1 天）",
+      "dsh_fit": "高：bash 构造 loop，子代理仅用于查事实；HITL 模板可用 DSH 对话替代。"
+    },
+    {
+      "rank": 4,
+      "name": "code-review",
+      "repo": "mattpocock/skills",
+      "path": "src/mattpocock-skills/skills/engineering/code-review/SKILL.md",
+      "category": "评审、交付与协作",
+      "invocation": "model-invoked",
+      "words": 1010,
+      "purpose": "自固定基点（commit/branch/tag/merge-base）做双轴并行评审：Standards（仓库规范 + Fowler 12 项坏味道基线）与 Spec（是否忠实实现原始 issue/spec），两个子代理隔离上下文后并列汇报、不合并重排。",
+      "why": "解决'测试过了但做错了'和'做对了但破坏规范'两类盲区；并行 + 固定 diff 基点设计天然适配 DSH 子代理与 Agent Teams，评审结果可落地为修复项。",
+      "task_types": [
+        "分支/PR 评审",
+        "实现完成后的自查",
+        "spec 一致性审计",
+        "重构/大改动前评审"
+      ],
+      "adoption_effort": "M（1 天；需准备 spec 来源与规范来源）",
+      "dsh_fit": "中高：2 个并行 subagent 可直接映射；gh/glab 缺失时 spec 改为本地文件/对话上下文；需补 DSH 版固定基点说明。"
+    },
+    {
+      "rank": 5,
+      "name": "writing-plans",
+      "repo": "obra/superpowers",
+      "path": "src/obra-superpowers/skills/writing-plans/SKILL.md",
+      "category": "计划与编排",
+      "invocation": "model-invoked (auto-trigger)",
+      "words": 1617,
+      "purpose": "把已批准 spec 写成'未见代码库的工程师也能照做'的实施计划：文件清单、精确签名/接口、每步含失败测试→验证失败→最小实现→验证通过→提交、Review Focus 五类风险、自检 5 项、执行方式交接。",
+      "why": "计划质量直接决定多步任务与多代理执行的返工率；模板强迫给出文件路径、可验证命令与预期输出，与 TDD/验证闭环无缝衔接；不依赖 issue tracker，可在任意 git 仓库使用。",
+      "task_types": [
+        "多步骤功能实现",
+        "跨文件重构",
+        "需要并行/子代理执行的计划",
+        "长任务拆解"
+      ],
+      "adoption_effort": "M（1 天）",
+      "dsh_fit": "高：纯 Markdown 计划 + 模板；只需把 handoff 选项按 DSH 能力改写。"
+    },
+    {
+      "rank": 6,
+      "name": "dispatching-parallel-agents",
+      "repo": "obra/superpowers",
+      "path": "src/obra-superpowers/skills/dispatching-parallel-agents/SKILL.md",
+      "category": "计划与编排",
+      "invocation": "model-invoked (auto-trigger)",
+      "words": 843,
+      "purpose": "把 2+ 个独立子问题分域并派发并行子代理：判定独立性、聚焦提示词（范围/目标/约束/期望输出）、同轮并发派发、回收后验证冲突并跑全量测试。",
+      "why": "给并行化提供判断标准（何时不该并行）与可复制提示词结构；DSH 支持同轮多 subagent 并行与 Agent Teams，可直接把串行调查压缩为并行；文件短、通用性强。",
+      "task_types": [
+        "多个独立测试失败排查",
+        "多子系统独立改动",
+        "并行调研/验证",
+        "fan-out 子任务"
+      ],
+      "adoption_effort": "S（0.5 天）",
+      "dsh_fit": "高：同一消息内并行多个 `subagent`；需注明写域不重叠、并发上限 8；文本中的 `Task tool` 需映射为 DSH subagent。"
+    },
+    {
+      "rank": 7,
+      "name": "writing-for-agents",
+      "repo": "mattpocock/skills",
+      "path": "src/mattpocock-skills/skills/productivity/writing-for-agents/SKILL.md",
+      "category": "研究、文档与写作",
+      "invocation": "model-invoked",
+      "words": 1757,
+      "purpose": "面向 agent 的文档写作理论：context pointer、两类负载（context/cognitive）、信息层级与渐进披露、步骤完成判据、leading words、正向前置、去重/去噪/防沉积（sediment）。",
+      "why": "直接提升 AIHub/DSH 自身技能库、AGENTS.md、路由提示词的质量与 token 效率；也是评估/改造这两个仓库技能的元工具——每个 skill 的 description 触发词与 progressive disclosure 都可据此优化。",
+      "task_types": [
+        "编写/重构 SKILL.md 与 AGENTS.md",
+        "精简路由/指令提示词",
+        "技能触发词优化",
+        "文档/上下文架构设计"
+      ],
+      "adoption_effort": "S（0.5 天，作为参考+评审清单）",
+      "dsh_fit": "高：纯参考文档；其理论不依赖 harness，DSH 可直接采用。"
+    },
+    {
+      "rank": 8,
+      "name": "grilling",
+      "repo": "mattpocock/skills",
+      "path": "src/mattpocock-skills/skills/productivity/grilling/SKILL.md",
+      "category": "访谈与需求澄清",
+      "invocation": "model-invoked",
+      "words": 276,
+      "purpose": "设计树访谈判定原语：按轮次询问当前 frontier 的全部问题（编号 + 推荐答案），事实由 agent 查、决策由用户定，frontier 清空且用户确认后才动手。",
+      "why": "276 词换来极高的需求对齐效率：把'开放式追问'变成可操作的分轮格式，减少来回与返工；被 grill-me/grill-with-docs/triage/wayfinder/improve-codebase-architecture 复用，是 mp 体系最高杠杆的基元。",
+      "task_types": [
+        "需求不清的功能/设计",
+        "方案决策与取舍",
+        "计划前澄清",
+        "写作/产品/非代码任务"
+      ],
+      "adoption_effort": "S（<0.5 天）",
+      "dsh_fit": "高：纯文本问答，无需 AskUserQuestion 工具；正是 DSH 场景；可配合 subagent 查事实。"
+    },
+    {
+      "rank": 9,
+      "name": "subagent-driven-development",
+      "repo": "obra/superpowers",
+      "path": "src/obra-superpowers/skills/subagent-driven-development/SKILL.md",
+      "category": "计划与编排",
+      "invocation": "model-invoked (auto-trigger)",
+      "words": 2911,
+      "purpose": "按计划逐任务执行的多代理协议：每任务 fresh implementer 子代理 → 任务级评审（spec 合规 + 代码质量）→ 失败修复循环（含轮次上限/升级）→ ledger 续跑 → 全分支终审 → 收尾分支；含模型档位选择与 4 个强制停机条件。",
+      "why": "把长任务自主执行做成可恢复、可审计的流水线（磁盘 ledger 抗 compaction、任务级 review 门禁、fix-loop 限制）；与 DSH 的 subagent/Agent Teams/后台任务天然契合，是长时无人值守任务的最高价值编排模板。",
+      "task_types": [
+        "已批准计划的长任务执行",
+        "多独立任务批量实现",
+        "需要逐任务评审门禁的交付",
+        "跨会话可恢复的构建任务"
+      ],
+      "adoption_effort": "L（2–3 天；需 DSH 工具映射、移除 model 档位/改写、验证脚本与 Agent Teams 分工）",
+      "dsh_fit": "中高：subagent=fresh context 对应 implementer/reviewer；Agent Teams 可承载任务板与并行；但无 model 参数、无 worktree 原生工具、脚本写 .superpowers/ 需限定在工作目录内。"
+    },
+    {
+      "rank": 10,
+      "name": "research",
+      "repo": "mattpocock/skills",
+      "path": "src/mattpocock-skills/skills/engineering/research/SKILL.md",
+      "category": "研究、文档与写作",
+      "invocation": "model-invoked",
+      "words": 94,
+      "purpose": "把调研委托给后台子代理：只查一手来源（官方文档/源码/规范/API），每条结论带引用，产出单份 Markdown 存到仓库既有笔记位置。",
+      "why": "94 词、边界清晰、输出可复核（引用）；DSH 的异步 subagent + web_fetch 天然匹配，可把阅读性工作从主上下文剥离、并行推进。",
+      "task_types": [
+        "API/库/供应商调研",
+        "技术选型事实核查",
+        "规范/文档梳理",
+        "写作或方案的前期资料收集"
+      ],
+      "adoption_effort": "S（0.5 天；需把 web search 映射为 web_fetch/curl）",
+      "dsh_fit": "高：`subagent` 异步返回、`web_fetch`、文件写入；无独立搜索工具需说明。"
+    },
+    {
+      "rank": 11,
+      "name": "handoff",
+      "repo": "mattpocock/skills",
+      "path": "src/mattpocock-skills/skills/productivity/handoff/SKILL.md",
+      "category": "评审、交付与协作",
+      "invocation": "user-invoked（需 DSH 显式触发/别名）",
+      "words": 151,
+      "purpose": "把当前会话压缩成交接文档（含时间戳、状态会过期的提醒、建议调用技能、引用已有产物而非复制、脱敏），写到系统临时目录供新代理接续。",
+      "why": "151 词解决长任务/跨会话/上下文压缩后的连续性问题；与 DSH 的 fresh session/subagent 机制互补；强制'引用而非复制 + 脱敏'，降低 handoff 污染与泄密风险。",
+      "task_types": [
+        "长任务跨会话接续",
+        "上下文即将耗尽/需要 clear",
+        "切换子代理或新工作目录",
+        "同事/新会话交接"
+      ],
+      "adoption_effort": "S（<0.5 天）",
+      "dsh_fit": "高：写 $TMPDIR 即可；DSH 无 slash 命令，需改为模型可触发或显式指定；`claude-handoff` 不可用。"
+    },
+    {
+      "rank": 12,
+      "name": "writing-skills",
+      "repo": "obra/superpowers",
+      "path": "src/obra-superpowers/skills/writing-skills/SKILL.md",
+      "category": "元技能与引导",
+      "invocation": "model-invoked (auto-trigger)",
+      "words": 2404,
+      "purpose": "用 TDD 方法编写/验证技能：先跑基线压力测试（无技能时 agent 如何失败）→ 写最小 SKILL.md → 验证服从 → 封堵合理化漏洞；含 frontmatter/描述/结构/大小/发现流规范与参考文档。",
+      "why": "AIHub 若要长期维护自有技能库，这是最系统的'技能工程'方法（含评估 harness 思路）；与 mp writing-for-agents 互补：一个重行为塑造与压力测试，一个重信息架构与 pointer 设计。",
+      "task_types": [
+        "新建/修改 SKILL.md",
+        "技能触发率/服从率调优",
+        "技能评估与回归测试设计",
+        "AIHub 技能规范制定"
+      ],
+      "adoption_effort": "M–L（1–2 天；压力测试需多子代理/多轮，先在单技能试点）",
+      "dsh_fit": "中高：方法可移植；子代理压力测试可用 DSH subagent 跑，但多轮 eval 成本高；references 中 Anthropic 文档需核对许可。"
+    }
+  ],
+  "runner_up_skills": [
+    {
+      "name": "test-driven-development",
+      "repo": "obra/superpowers",
+      "words": 1459,
+      "why": " obra 版 TDD 强制'亲眼看到失败再写实现'（Iron Law + Verify RED/GREEN 强制步骤），比 mp tdd 更硬；若 DSH 模型服从性偏弱，可作为 mp tdd 的替代或叠加门禁。",
+      "task_types": [
+        "对纪律要求极高的功能/bugfix 任务",
+        "需要防止'先写代码后补测试'的场景"
+      ]
+    },
+    {
+      "name": "systematic-debugging",
+      "repo": "obra/superpowers",
+      "words": 1438,
+      "why": "四阶段根因调查 + Iron Law + 支持技术文档（root-cause-tracing、defense-in-depth、condition-based-waiting）；与 mp diagnosing-bugs 互为替代：obra 更强调强制流程与反合理化，mp 更强调 feedback loop 与完成判据。",
+      "task_types": [
+        "一般 bug/测试失败/构建失败",
+        "需要强流程约束的调试"
+      ]
+    },
+    {
+      "name": "brainstorming",
+      "repo": "obra/superpowers",
+      "words": 3105,
+      "why": "obra 旗舰技能：在动手前把'真正想要什么、为什么'谈清楚，产出设计文档并获批准；对模糊/创意/跨系统需求价值高，但篇幅大、强交互、含可选可视化伴侣（网络/本地服务），建议在核心底座稳定后再引入。",
+      "task_types": [
+        "模糊的新功能/新产品需求",
+        "跨系统设计",
+        "需要设计文档与审批门禁的探索性任务"
+      ]
+    },
+    {
+      "name": "executing-plans",
+      "repo": "obra/superpowers",
+      "words": 3224,
+      "why": "无子代理或成本敏感时的内联计划执行方案：单上下文 + ledger + 每任务 TDD/验证 + 完成契约 + 终审；是 SDD 的廉价替代，适合中小任务或 DSH 单 worker 场景。",
+      "task_types": [
+        "中小型已批准计划的执行",
+        "子代理不可用/成本受限",
+        "需要跨 compaction 续跑的任务"
+      ]
+    },
+    {
+      "name": "retro",
+      "repo": "mattpocock/skills",
+      "words": 667,
+      "why": "把一次会话转化为对 agent 环境（导航、自动检查、编码规范、AGENTS.md、工具经济、信息获取）的改进清单，按严重度排序；适合作为 AIHub 运行后的持续改进回路。",
+      "task_types": [
+        "会话复盘",
+        "harness/技能/AGENTS 改进",
+        "失误后的自动化检查补齐"
+      ]
+    },
+    {
+      "name": "implement-spec",
+      "repo": "mattpocock/skills",
+      "words": 451,
+      "why": "把 spec+tickets 当任务图（frontier）并行派发 implementer，合并到集成分支并统一 code-review；与 DSH Agent Teams 共享任务板/依赖模式高度同构，但依赖 tracker 配置与 worktree 约定，适合在 to-spec/to-tickets 落地后采用。",
+      "task_types": [
+        "大型多票 spec 的并行实现",
+        "Agent Teams 协作构建",
+        "需要 PR 收口的批量交付"
+      ]
+    }
+  ],
+  "task_based_stacks": [
+    {
+      "scenario": "小 bug 修复",
+      "stack": [
+        "mp diagnosing-bugs（反馈回路→最小化→回归）",
+        "mp tdd（red→green）",
+        "obra verification-before-completion（完成前证据）"
+      ]
+    },
+    {
+      "scenario": "单功能开发",
+      "stack": [
+        "mp grilling（若需求模糊）",
+        "mp tdd",
+        "obra verification-before-completion",
+        "mp code-review（可选）"
+      ]
+    },
+    {
+      "scenario": "多步骤/跨文件实现",
+      "stack": [
+        "obra writing-plans",
+        "mp grilling（计划前澄清）",
+        "obra executing-plans（单会话/省成本）或 obra subagent-driven-development（多代理/逐任务评审）",
+        "mp code-review",
+        "obra finishing-a-development-branch（仅 git 交付场景）"
+      ]
+    },
+    {
+      "scenario": "长时无人值守任务（多任务并行）",
+      "stack": [
+        "obra writing-plans",
+        "obra subagent-driven-development 或 mp implement-spec（Agent Teams 任务板）",
+        "mp code-review / obra requesting-code-review",
+        "obra verification-before-completion",
+        "mp handoff（跨会话恢复）"
+      ]
+    },
+    {
+      "scenario": "疑难/偶发 bug 与性能回归",
+      "stack": [
+        "mp diagnosing-bugs（主）或 obra systematic-debugging（硬流程替代）",
+        "obra verification-before-completion",
+        "mp retro（防复发/补检查）"
+      ]
+    },
+    {
+      "scenario": "调研/技术选型",
+      "stack": [
+        "mp research（后台子代理 + 一手来源 + 引用）",
+        "mp grilling（把发现转成决策）",
+        "mp to-questionnaire（需他人信息时）"
+      ]
+    },
+    {
+      "scenario": "需求澄清/方案评审",
+      "stack": [
+        "mp grilling（276w 基元）",
+        "obra brainstorming（需要设计文档与审批门时）",
+        "mp domain-modeling / codebase-design（需要术语与接口词汇时）",
+        "mp handoff（跨会话/跨目录接续）"
+      ]
+    },
+    {
+      "scenario": "AIHub 自身技能/提示词建设",
+      "stack": [
+        "mp writing-for-agents（信息架构/pointer/leading words）",
+        "obra writing-skills（TDD 压力测试/防合理化）",
+        "obra verification-before-completion",
+        "mp retro（会话复盘→环境改进）"
+      ]
+    }
+  ],
+  "dependencies": {
+    "dsh_environment_probe": {
+      "checked": [
+        "git 2.53.0",
+        "jq 1.8.1",
+        "node v24.23.0",
+        "npm/npx (node 24)",
+        "python3 3.14.4",
+        "curl",
+        "wget",
+        "tmux",
+        "bash 5.3.9",
+        "sed",
+        "awk",
+        "xdg-open",
+        "open"
+      ],
+      "missing": [
+        "gh",
+        "glab",
+        "uv"
+      ],
+      "implication": "obra 核心技能只需 git/bash/read/write；SDD 脚本只需 bash+git+awk/mktemp；brainstorming 可视化伴侣需 node。mp 的 GitHub/GitLab tracker 流程（gh/glab）在本环境不可用，需改用本地 markdown tracker（.scratch/）或先安装 CLI；setup-ts-deep-modules 需 npm 安装 dependency-cruiser；git-guardrails 需 jq（有）但写 Claude Code hooks。"
+    },
+    "obra_runtime": [
+      {
+        "item": "git",
+        "need": "worktree/branch/commit/PR flows",
+        "status": "available"
+      },
+      {
+        "item": "bash + coreutils/awk/sed/mktemp",
+        "need": "SDD/executing-plans helper scripts",
+        "status": "available"
+      },
+      {
+        "item": "node >= 18 (zero npm deps)",
+        "need": "brainstorming visual companion server (server.cjs only built-ins), render-graphs.js",
+        "status": "available (v24.23.0)"
+      },
+      {
+        "item": "jq, gh, uv, python3",
+        "need": "repo maintenance/dev scripts only (bump-version, sync-to-codex-plugin, evals) — not core skill runtime",
+        "status": "jq+python3 available; gh+uv missing (non-blocking for skill use)"
+      },
+      {
+        "item": "Subagent dispatch",
+        "need": "SDD, dispatching-parallel-agents, requesting-code-review, diagnosing-superpowers, writing-skills; fallback executing-plans exists",
+        "status": "DSH has subagent / subagent_fork / Agent Teams"
+      },
+      {
+        "item": "Skill loading",
+        "need": "all skills; fallback = read SKILL.md",
+        "status": "DSH has `skill` tool + catalog"
+      },
+      {
+        "item": "Todo/task tracking",
+        "need": "several skills; fallback = plan file/ledger",
+        "status": "DSH has todo_write"
+      },
+      {
+        "item": "SessionStart bootstrap injection",
+        "need": "auto-trigger of using-superpowers / brainstorming (the 'entire integration' per porting guide)",
+        "status": "NOT VERIFIED for DSH; no hook surface in DSH tool list; must be supplied by harness config or accept soft skill-index triggering"
+      },
+      {
+        "item": "network",
+        "need": "optional: brainstorming logo fetch (primeradiant.com), diagnosing-superpowers GitHub issue search, git push/PR",
+        "status": "web_fetch/curl available; telemetry opt-out env"
+      }
+    ],
+    "mp_runtime": [
+      {
+        "item": "gh / glab",
+        "need": "GitHub/GitLab issue tracker flows (setup, to-spec, to-tickets, triage, wayfinder, PR)",
+        "status": "MISSING in DSH env → use local markdown tracker or install"
+      },
+      {
+        "item": "local markdown tracker (.scratch/<feature>/issues/)",
+        "need": "gh/glab-free fallback for to-spec/to-tickets/triage/wayfinder",
+        "status": "supported out of the box (issue-tracker-local.md)"
+      },
+      {
+        "item": "git + worktrees + branches",
+        "need": "implement, implement-spec, prototype capture, code-review diff",
+        "status": "git available"
+      },
+      {
+        "item": "Subagents + background agents",
+        "need": "code-review, implement-spec, research, wayfinder, improve-codebase-architecture, ea, grilling fact lookups",
+        "status": "DSH subagent/Agent Teams; mappable"
+      },
+      {
+        "item": "Skill-to-skill dispatch ('Call the Skill tool')",
+        "need": "thin wrappers (grill-with-docs/grill-me/implement/retro/tdd/codebase-design) & orchestration",
+        "status": "DSH `skill` tool semantically compatible; DSH has no slash commands for user-invoked entry"
+      },
+      {
+        "item": "Invocation policy fields (disable-model-invocation, agents/openai.yaml)",
+        "need": "24 user-invoked skills",
+        "status": "DSH support unverified; needs harness-side catalog policy or adaptation"
+      },
+      {
+        "item": "jq",
+        "need": "git-guardrails hook script (misc/frozen)",
+        "status": "available"
+      },
+      {
+        "item": "npm + dependency-cruiser",
+        "need": "setup-ts-deep-modules (in-progress)",
+        "status": "npm available; package not installed; needs network"
+      },
+      {
+        "item": "xdg-open/open",
+        "need": "improve-codebase-architecture HTML report, wizard, HITL template",
+        "status": "available"
+      },
+      {
+        "item": "CDN network in browser",
+        "need": "improve-codebase-architecture report (Tailwind + Mermaid CDN)",
+        "status": "network egress optional; can vendor/strip"
+      },
+      {
+        "item": "claude CLI",
+        "need": "claude-handoff (in-progress)",
+        "status": "not applicable to DSH → use handoff"
+      },
+      {
+        "item": "web search / fetch",
+        "need": "research",
+        "status": "DSH web_fetch; note custom provider web_fetch; web search via bash curl or web_fetch"
+      }
+    ]
+  },
+  "risks": [
+    {
+      "id": "R1",
+      "repo": "obra",
+      "category": "行为覆盖/触发",
+      "severity": "中高",
+      "likelihood": "中",
+      "description": "SessionStart 注入 + EXTREMELY_IMPORTANT/MUST 强制技能优先，可能盖过 DSH 系统/用户指令、在简单任务上过度触发。",
+      "mitigation": "不启用自动注入或只注入精简版；保留'用户指令优先'条款；用验收用例（小任务/明确任务/调试任务）校准触发率；只启用子集。"
+    },
+    {
+      "id": "R2",
+      "repo": "obra",
+      "category": "副作用/git",
+      "severity": "中高",
+      "likelihood": "中",
+      "description": "worktree/分支/commit/merge/push/PR、.superpowers/sdd 写入与清理、kill/rm -rf 自身状态目录；脚本/提示可能触发破坏性 git 操作。",
+      "mitigation": "只在专用 git 仓库/worktree 使用；写作用域限定在工作目录；禁用自动 merge/push；保留 finishing 的未提交文件保护；先 dry-run 或人工审查。"
+    },
+    {
+      "id": "R3",
+      "repo": "obra",
+      "category": "网络/隐私/遥测",
+      "severity": "中",
+      "likelihood": "中",
+      "description": "brainstorming 可视化伴侣本机 HTTP/WS + primeradiant.com logo（带版本）；diagnosing-superpowers 读会话 transcript 并可能 curl GitHub；无凭证外传证据但存在版本遥测。",
+      "mitigation": "设置 SUPERPOWERS_DISABLE_TELEMETRY=1 / DISABLE_TELEMETRY=1；默认不启用可视化伴侣；diagnosing-superpowers 仅本地分析、不自动发帖/打包；审查 redaction-policy。"
+    },
+    {
+      "id": "R4",
+      "repo": "obra",
+      "category": "成本/性能",
+      "severity": "中",
+      "likelihood": "高",
+      "description": "大篇幅技能（23.4k 词，3 篇近 20KB）+ SDD 每任务 fresh implementer+reviewer + 多轮 fix loop，token/延迟显著上升；长任务可能触 compaction 截断。",
+      "mitigation": "分级启用：小任务用 inline/轻量技能；SDD 仅用于长任务；设 token/子代理/轮次上限；保持 SKILL.md <20KB（其自带测试）；监控成本。"
+    },
+    {
+      "id": "R5",
+      "repo": "obra",
+      "category": "维护/许可",
+      "severity": "中",
+      "likelihood": "中",
+      "description": "上游高迭代（7.1.0，RELEASE-NOTES 134KB），AGENTS.md 94% PR 拒绝率与严格贡献政策；writing-skills references 收录 Anthropic 文档，二次分发需核对许可。",
+      "mitigation": "固定 commit + 内部适配层（不改上游正文，差异放 references/dsh-tools.md 或 wrapper）；定期 diff 评审升级；保留 MIT LICENSE；对外分发前移除/替换许可不明内容。"
+    },
+    {
+      "id": "R6",
+      "repo": "mp",
+      "category": "触发/策略不匹配",
+      "severity": "中",
+      "likelihood": "中高",
+      "description": "24/39 user-invoked 依赖 disable-model-invocation / agents/openai.yaml；DSH 若忽略，可能自动触发重流程（wayfinder/improve/triage），或用户无法通过 slash 命令触达；15/39 model-invoked 依赖描述进 catalog。",
+      "mitigation": "在 DSH 侧建立 catalog 策略：显式声明 auto/explicit 两类；把 user-invoked 技能做别名/路由（如 ask-matt 或直接点名）；先只导入 model-invoked 子集。"
+    },
+    {
+      "id": "R7",
+      "repo": "mp",
+      "category": "副作用/配置写入",
+      "severity": "中",
+      "likelihood": "中",
+      "description": "setup 改 AGENTS.md/CLAUDE.md、写 docs/agents/*、GLOSSARY/ADR、建 labels、可能 git init/remote；to-spec/to-tickets/triage/wayfinder 批量写/关 issue；wizard 写 .env 与 secrets。",
+      "mitigation": "先审阅草稿；仅在专用仓库运行；多 worker 共享环境时限定单 worker 负责；tracker 先用本地 markdown；wizard 脚本人工逐步执行。"
+    },
+    {
+      "id": "R8",
+      "repo": "mp",
+      "category": "递归/成本",
+      "severity": "中",
+      "likelihood": "中",
+      "description": "implement-spec/wayfinder/code-review/ea 扇出子代理；仓库明确不设递归护栏（out-of-scope/subagent-recursion）；DSH 需自行兜底并发/深度/预算。",
+      "mitigation": "DSH 并发上限（≤8）、任务级预算、禁止嵌套再扇出（leaf reviewer）、wait/collect 规约；小任务不走多代理。"
+    },
+    {
+      "id": "R9",
+      "repo": "mp",
+      "category": "供应链/工具缺失",
+      "severity": "中低",
+      "likelihood": "高",
+      "description": "gh/glab 缺失使 tracker 流程退化；setup-ts-deep-modules 需 npm install dependency-cruiser（网络/供应链，beta）；git-guardrails 为 Claude Code hook 且已知 fail-open/可绕过；claude-handoff 依赖 claude CLI。",
+      "mitigation": "默认本地 tracker；不启用 setup-ts-deep-modules/git-guardrails/claude-handoff；若需网安，用 DSH 自身策略/审批与独立 git 检查替代。"
+    },
+    {
+      "id": "R10",
+      "repo": "mp",
+      "category": "网络/隐私",
+      "severity": "低中",
+      "likelihood": "中",
+      "description": "improve-codebase-architecture 生成的 HTML 依赖 Tailwind+Mermaid CDN；wizard 打开第三方控制台 URL；research 访问外部来源；无遥测。",
+      "mitigation": "HTML 报告离线化（内联/去 CDN）；wizard 仅人工在可信浏览器打开；research 保留引用并在写文件前脱敏。"
+    },
+    {
+      "id": "R11",
+      "repo": "mp",
+      "category": "维护/许可",
+      "severity": "中低",
+      "likelihood": "中",
+      "description": "in-progress 9 个 beta、misc 3 个冻结、1 个技能已归档；版本 1.3.2 活跃迭代；pr 技能近乎逐字复制 Dex Horthy/show-me 内容（有 CREDITS.md 署名）。",
+      "mitigation": "只采纳 promoted（27 个）里的稳定子集；固定 commit；保留 CREDITS.md 与 MIT LICENSE；升级前看 CHANGELOG/.changeset。"
+    },
+    {
+      "id": "R12",
+      "repo": "both",
+      "category": "模型适配/评估缺口",
+      "severity": "中",
+      "likelihood": "中",
+      "description": "两仓库技能主要以 Claude/Codex 调校；DSH 运行 deepseek-flash；静态评估无法证明触发率、服从率与产出质量。",
+      "mitigation": "先做小规模 A/B 冒烟：obra 验收用例 'Let's make a react todo list' 是否触发 brainstorming；mp 主流程 grill→spec→tdd→review；记录触发/成本/返工指标，再决定全量启用。"
+    }
+  ],
+  "dsh_compatibility": {
+    "tool_mapping": [
+      {
+        "action": "加载技能 / invoke a skill",
+        "dsh": "`skill` tool（按技能名加载）；无 slash 命令",
+        "note": "mp 的 'Call the Skill tool' 与 obra 'Skill tool' 语义一致；user-invoked 技能需由用户点名或路由（ask-matt 需适配 DSH）。"
+      },
+      {
+        "action": "读文件",
+        "dsh": "`read`",
+        "note": "与 Claude Code Read 一致。"
+      },
+      {
+        "action": "写/改文件",
+        "dsh": "`write` / `edit` / `apply_patch`",
+        "note": "obra/mp 正文几乎不写具体工具名，改写量小。"
+      },
+      {
+        "action": "搜索内容 / 文件名",
+        "dsh": "`grep` / `glob`",
+        "note": ""
+      },
+      {
+        "action": "执行 shell",
+        "dsh": "`bash`（支持 workdir/timeoutMs/run_in_background）",
+        "note": "git/测试/脚本均走 bash。"
+      },
+      {
+        "action": "派发 fresh-context 子代理",
+        "dsh": "`subagent`",
+        "note": "两个仓库都要求子代理不继承父上下文 → 用 `subagent`，不要用 `subagent_fork`（fork 会带父对话）。DSH subagent 无 model 参数，obra SDD 的 Model Selection 段落需改写或省略。"
+      },
+      {
+        "action": "并行派发",
+        "dsh": "同一 assistant 消息内多个 `subagent` 调用；或 `workflow` 脚本批量编排",
+        "note": "DSH 并发上限 8；注意写域不重叠；`workflow` 可为 agent 指定 provider/model overrides，可作为 model routing 的替代。"
+      },
+      {
+        "action": "多代理协作/任务板",
+        "dsh": "Agent Teams：`team_task_create/get/list/update`、`send_message`、`list_agents`、`wait_agent`",
+        "note": "适合 implement-spec 的 frontier/任务图、SDD 的控制器-实现者-评审者；任务需声明 write_scopes、依赖与 owner；写作用域为建议非锁，需避免重叠。"
+      },
+      {
+        "action": "TODO / 任务清单",
+        "dsh": "`todo_write`",
+        "note": "对应 TodoWrite；obra 的 ledger 文件仍建议保留（抗 compaction）。"
+      },
+      {
+        "action": "向用户提问 / HITL",
+        "dsh": "直接在回复中提问（纯文本）；本会话审批提示关闭",
+        "note": "mp grilling 与 obra brainstorming 均用纯文本，匹配良好；无 AskUserQuestion 结构化工具；不能依赖审批弹窗兜底破坏性操作。"
+      },
+      {
+        "action": "后台任务 / job",
+        "dsh": "`bash` run_in_background + `job_output`/`job_kill`；`subagent` 本身异步并在完成时通知",
+        "note": "mp research 的 background agent → `subagent`；`claude-handoff` 的 `claude --bg` 不适用，改用 handoff + 新会话/job。"
+      },
+      {
+        "action": "网络访问",
+        "dsh": "`web_fetch`；必要时 `bash` + curl",
+        "note": "无独立 web search 工具；research 技能需补一句搜索路径说明；网络出口策略需 harness 确认。"
+      },
+      {
+        "action": "模型档位选择",
+        "dsh": "`subagent` 不支持 model；`workflow` agent 支持 provider/model 覆盖",
+        "note": "obra SDD 'always specify model' 与成本分级需改为：单 subagent 默认继承；需分级时用 workflow 或外部配置。"
+      },
+      {
+        "action": "SessionStart 引导 / hooks",
+        "dsh": "DSH 工具面未见 session hook；需 harness 侧指令/AGENTS 或依赖 skill catalog 描述触发",
+        "note": "obra 自动触发体系的唯一关键缺口；建议 P0 阶段验证 DSH 是否有等价指令文件/启动上下文机制；若无，将 using-superpowers 精简后放入会话指令或由用户显式加载。"
+      },
+      {
+        "action": "文件写作用域",
+        "dsh": "任务级约束（只允许写本 worker 目录）；工具本身 danger-full-access",
+        "note": "worktree/.superpowers/docs 等路径必须在允许的工作目录内；多 worker 共享文件系统时避免同时改同一仓库。"
+      }
+    ],
+    "gaps": {
+      "P0_blocking": [
+        "invocation 策略：DSH 未识别 disable-model-invocation / agents/openai.yaml → 需 DSH skill catalog 侧定义 auto vs explicit 策略；否则 mp 的 24 个 user-invoked 技能要么被误自动触发，要么无法触达。",
+        "obra bootstrap：无 SessionStart 注入则 using-superpowers 不会自动生效；需确认 DSH 的启动指令机制，或接受'skill catalog 描述触发'的软集成并把 bootstrap 放入会话指令。",
+        "工具映射：新增 DSH 工具映射（subagent/subagent_fork、todo_write、skill、bash、read/write/edit/apply_patch、web_fetch、Agent Teams、无 slash 命令、无 model 参数）；obra 只需新增 references/dsh-tools.md + 平台适配一行；mp 需把 'Skill tool'/slash 引用映射/改写。",
+        "缺失 CLI：gh/glab 不存在 → mp 必须选择 local markdown tracker（.scratch/）或先装 CLI；否则 to-spec/to-tickets/triage/wayfinder/code-review 的 spec 来源需退化为本地/对话。",
+        "写作用域与 git 工作流：worker 只写工作目录的任务级约束 vs worktree/`.superpowers/`/`docs/superpowers/plans`/`docs/agents`/`GLOSSARY.md` 等仓库写入；需显式约定允许路径与 git 仓库边界；避免共享目录互相覆盖。"
+      ],
+      "P1_quality": [
+        "模型适配：两仓库在 Claude/Codex 上调校；DSH deepseek-flash 上需测触发率、服从率、格式稳定性；先从短技能+强门禁试起。",
+        "子代理契约：DSH subagent fresh-context 且无 model 参数；评审/修复循环提示词（implementer/task-reviewer/code-reviewer）需替换工具与模型说明；Agent Teams 可承载共享任务板与并行实现者，但写作用域需隔离。",
+        "成本与并发上限：SDD/implement-spec/wayfinder/brainstorming 重；设子代理数、轮次、token 预算与超时；审查递归扇出（仓库把护栏交给 harness）。",
+        "网络/遥测：设置 SUPERPOWERS_DISABLE_TELEMETRY=1；默认关闭 brainstorming visual companion；mp 架构报告去 CDN；research/wizard 明确网络使用边界。",
+        "技能内容修正：obra brainstorming description 过宽建议在 DSH 适配层收窄或依赖正文例外；obra SDD Model Selection 段落跳过/改写；mp 薄编排器在 DSH 上需验证 skill→skill 调用链稳定。"
+      ],
+      "P2_nice_to_have": [
+        "retro 的会话日志来源：DSH 有 DSH_SESSION_ID，但 transcript 导出路径未确认；可先用人工摘要或会话记录文件。",
+        "diagnosing-superpowers 面向 obra 自身调试，AIHub 可直接跳过，或借鉴其'path:line 证据 + 脱敏 bundle'方法做 DSH 版。",
+        "ask-matt 路由思想可复用为 AIHub 的技能索引页（适配 DSH 名称与可调用性）。",
+        "claude-handoff → 用 handoff + DSH 新会话/后台 job 替代。",
+        "许可与署名：保留两份 LICENSE、pr/CREDITS.md；核对 obra writing-skills 中 Anthropic 文档内容的再分发许可。",
+        "上游同步：记录 pinned commit（obra 522986dabe61… v7.1.0；mp 6634aff3416b… v1.3.2），建立季度 diff/评估流程。"
+      ]
+    },
+    "summary": "DSH 的工具面（skill/subagent/subagent_fork/Agent Teams/todo_write/bash/read/write/edit/apply_patch/glob/grep/web_fetch/workflow）足以承载两仓库的绝大多数技能；关键改造集中在：调用策略、启动引导、slash/u ser-invoked 入口、模型参数缺失、tracker CLI 缺失、写作用域与网络/遥测边界。",
+    "repo_fit": {
+      "obra/superpowers": {
+        "fit_score": 4,
+        "note": "正文可移植性高，工具面匹配好；启动 bootstrap、模型分级、脚本/工作区约束需适配。"
+      },
+      "mattpocock/skills": {
+        "fit_score": 3,
+        "note": "工程纪律技能匹配好；调用策略/slash 入口/tracker CLI/repo 配置需中等改造。"
+      }
+    }
+  },
+  "adoption_order": [
+    {
+      "phase": "Phase 0 — 准备与护栏（0.5–1 天）",
+      "goal": "把外部技能变成可控内部资产，不改上游正文。",
+      "steps": [
+        "固定版本并归档：obra 522986dabe61efd8bee711a6ffe30df679cf6195（v7.1.0，MIT, © 2025 Jesse Vincent）；mp 6634aff3416b6cd9cc6ac825ab68349096ff35eb（v1.3.2，MIT, © 2026 Matt Pocock）。保留 LICENSE 与 pr/CREDITS.md。",
+        "新建 DSH 适配层：references/dsh-tools.md（工具映射表）+ 技能 catalog 策略（auto/explicit）+ 启动引导方案（若 DSH 无 SessionStart，则把 using-superpowers 精简版放入会话指令或显式加载）。",
+        "设置环境：export SUPERPOWERS_DISABLE_TELEMETRY=1（及 DISABLE_TELEMETRY=1）；默认不启用 brainstorming visual companion；约定 .superpowers/、.scratch/、docs/agents/、docs/superpowers/ 的写入白名单与 .gitignore。",
+        "选择导入子集：先只导入 model-invoked、低依赖技能；mp 的 user-invoked 技能用显式白名单/别名。",
+        "建立基线评估：冒烟用例（小任务、明确功能、疑难 bug、多步计划），记录触发、耗时、token、返工。"
+      ],
+      "exit_criteria": "至少 1 个技能在 DSH 可被 `skill` 加载并按 SOP 执行；写作用域/遥测/回滚方案确认；冒烟基线记录完毕。"
+    },
+    {
+      "phase": "Phase 1 — 通用纪律底座（1–2 天）",
+      "goal": "先上最通用、低风险、高回报的四项：证据门禁、TDD、调试、上下文写作。",
+      "skills": [
+        "obra: verification-before-completion",
+        "mp: tdd",
+        "mp: diagnosing-bugs",
+        "mp: writing-for-agents"
+      ],
+      "why": "4 项全部 model-invoked、无 tracker/CLI 硬依赖、正文短（542–1757w）；覆盖'写前测试—定位反馈回路—完成前证据'的日常闭环，并给 AIHub 自己的技能/AGENTS 建设提供方法论。",
+      "steps": [
+        "导入 4 个 SKILL.md 及其必要参考文件（mp tdd 的 tests.md/mocking.md；diagnosing-bugs 的 hitl-loop.template.sh 可选）。",
+        "用小任务验收：① 一个小 bug：能否先建 red loop→修复→回归→验证；② 一个小功能：能否先约定 seam→red→green→evidence gate；③ 一次完成声明：是否先跑命令再说话。",
+        "记录误触发/不触发样例，微调 DSH catalog 描述。"
+      ],
+      "exit_criteria": "三个验收用例通过；未出现未经验证的完成声明；单任务成本在预算内；回滚仅需移除对应 skill 目录。"
+    },
+    {
+      "phase": "Phase 2 — 规划、评审与澄清（2–4 天）",
+      "goal": "补齐多步任务的计划、双轴评审、并行调查与需求对齐。",
+      "skills": [
+        "obra: writing-plans",
+        "mp: code-review",
+        "obra: dispatching-parallel-agents",
+        "mp: grilling",
+        "mp: handoff"
+      ],
+      "why": "writing-plans 将 spec 变成可执行步骤与验收；code-review 在提交前做 Standards+Spec 双轴门禁；dispatching-parallel-agents 把独立调查并行化；grilling 解决需求模糊；handoff 保障跨会话连续。均在 DSH 上可直接映射（subagent/skill/todo_write）。",
+      "steps": [
+        "改写 handoff/计划交接话术：DSH 无 slash 命令，改为'请调用 writing-plans / grilling'或由 catalog 触发。",
+        "code-review 适配：spec 来源优先 本地 docs/specs/ 或对话引用；无 gh/glab 时从 commit message 或用户参数取 spec；标准来源先读 AGENTS.md/CONTRIBUTING/CODING_STANDARDS。",
+        "dispatching-parallel-agents 适配：同一消息并行多个 subagent；写域互斥；并发 ≤8；或直接用 Agent Teams 建子任务。",
+        "验收：一个 3–6 步的功能任务：grilling 定需求 → writing-plans 出计划 → 实现（Phase 1 纪律）→ code-review 双轴评审 → 修复 → 完成证据。"
+      ],
+      "exit_criteria": "端到端流程跑通 1 次；评审发现至少 1 个真实问题或确认无误；并行子代理无写冲突；计划文件可被另一代理照做。"
+    },
+    {
+      "phase": "Phase 3 — 多代理自主执行与交付（1–2 周，按需）",
+      "goal": "面向长任务/大型交付，引入 ledger 驱动的多代理执行、worktree/收尾与 tracker 流程。",
+      "skills": [
+        "obra: subagent-driven-development",
+        "obra: executing-plans",
+        "obra: using-git-worktrees",
+        "obra: finishing-a-development-branch",
+        "mp: to-spec + to-tickets (+ setup-matt-pocock-skills)",
+        "mp: implement-spec",
+        "obra: brainstorming",
+        "obra: systematic-debugging / test-driven-development（替代/加强）",
+        "mp: research、retro、pr、domain-modeling、codebase-design、improve-codebase-architecture"
+      ],
+      "why": "SDD/implement-spec 是长任务效率的核心，但依赖最多：DSH 子代理/Agent Teams、ledger 脚本、git worktree/分支/PR、模型分级改写；需先完成 P0/P1 适配与冒烟。tracker 流程建议先用本地 markdown（gh/glab 缺失）。",
+      "steps": [
+        "SDD 适配：subagent=fresh implementer/reviewer；用 Agent Teams 任务板或 ledger 文件跟踪；改写 Model Selection（DSH subagent 无 model 参数）；脚本只用 bash+git，限定 .superpowers/sdd 在工作目录内；验证 sdd-workspace/task-brief/review-package 在 DSH bash 下可运行。",
+        "git 工作流：仅在专用 git 仓库启用 worktree/branch/PR；gh 缺失时 finishing 的 PR 选项改为'保留分支并输出 PR 描述'；严禁在共享仓库/共享目录直接跑。",
+        "mp tracker 流程：先跑 setup-matt-pocock-skills 并选 local markdown，或跳过 to-spec/to-tickets 直接用 obra writing-plans + SDD。",
+        "验收：一个 8–15 步的任务在 SDD 或 implement-spec 下完成；ledger/任务图可恢复；终审与修复循环生效；成本/耗时在预算内。"
+      ],
+      "exit_criteria": "长任务完成且可追溯（ledger/任务板/commit/评审报告）；中断后可恢复；无越界写入；成本与并发可控。"
+    },
+    {
+      "phase": "Phase 4 — 长期运营与持续改进（持续）",
+      "goal": "把两个仓库从'外部技能包'变成 AIHub 的可持续能力资产。",
+      "steps": [
+        "每季度对比 pinned commit 与上游 diff（obra 7.1.0+；mp 1.3.2+），按冒烟/回归评估决定升级；保留内部适配层，避免改上游正文。",
+        "用 obra writing-skills 的压力测试方法 + mp writing-for-agents 的信息架构原则，维护 AIHub 自有技能与目录描述。",
+        "用 mp retro 的框架对关键会话做复盘，把机械性失误转成自动检查/CI，把判断类规范写入 AGENTS/规范文档。",
+        "跟踪 in-progress 技能成熟度；misc 冻结技能与 Claude-only 技能（claude-handoff、git-guardrails-claude-code）不纳入。",
+        "合规复核：MIT 署名、pr/CREDITS.md、obra writing-skills 中 Anthropic 文档内容的许可与归属。"
+      ]
+    }
+  ],
+  "recommendations": {
+    "primary": "以 obra/superpowers 的'验证闭环 + 计划/多代理编排'为骨架，以 mattpocock/skills 的'工程纪律 + 上下文工程'为日常刀刃；先窄后宽，先短后长，先 model-invoked 后 user-invoked，先本地后 tracker。",
+    "do_first": [
+      "obra verification-before-completion",
+      "mp tdd",
+      "mp diagnosing-bugs",
+      "mp writing-for-agents",
+      "obra writing-plans",
+      "mp code-review",
+      "obra dispatching-parallel-agents",
+      "mp grilling"
+    ],
+    "defer": [
+      "obra brainstorming + visual companion",
+      "obra SDD（先做 DSH 适配与冒烟）",
+      "mp to-spec/to-tickets/triage/wayfinder/implement-spec（需 tracker 本地化）",
+      "mp in-progress 与 misc 技能",
+      "mp setup-ts-deep-modules / git-guardrails-claude-code / claude-handoff"
+    ],
+    "do_not_adopt_without_changes": [
+      "obra hooks SessionStart 自动注入（需 DSH 启动机制确认）",
+      "mp slash 命令入口（需别名/路由）",
+      "任何依赖 gh/glab 作为硬前置的流程（本环境缺失）",
+      "brainstorming 可视化伴侣默认开启（遥测/端口/浏览器）"
+    ],
+    "cost_control": [
+      "小任务禁用 SDD/wayfinder/implement-spec；用 executing-plans 或单代理",
+      "子代理并发 ≤4–8，任务级 token/轮次上限；评审用 leaf 子代理",
+      "保持 SKILL.md 精简（不超过 20KB 的经验上限）；按需加载 references",
+      "设置 SUPERPOWERS_DISABLE_TELEMETRY=1，默认关闭 visual companion"
+    ]
+  },
+  "limitations": [
+    "静态评估未实测 DSH 上触发率/服从率/产出质量；'高价值'基于结构、正文质量、依赖与适配成本推断。",
+    "部分仓库文件未逐行通读（如 obra 的 134KB RELEASE-NOTES、80 个测试文件、部分 references；mp 的 66KB CHANGELOG、29 篇 docs 页（27 promoted 技能页 + 1 agents 页 + 1 归档页）、部分 in-progress）；已通过机械统计与关键文件阅读覆盖结论所需证据。",
+    "DSH 的 invocation 策略语义、启动指令/hook 能力、会话 transcript 路径未在工具面中完全暴露；相关兼容性建议标注为'需验证'。",
+    "风险维度评分含主观判断（行为覆盖、成本、维护等权重由评估者设定）；评分量表与证据已在报告中给出，可按 AIHub 自身风险偏好重算。",
+    "未核验第三方内容许可（obra writing-skills/references/anthropic-best-practices.md；mp pr/CREDITS.md 的 show-me）；对外分发前需法务/许可复核。"
+  ],
+  "evidence_files": {
+    "extracted_repos": [
+      "src/obra-superpowers/",
+      "src/mattpocock-skills/"
+    ],
+    "input_archives": [
+      "/home/mch/aihub-vendor/skills/obra-superpowers/obra-superpowers-522986dabe61.tar.gz",
+      "/home/mch/aihub-vendor/skills/mattpocock-skills/mattpocock-skills-6634aff3416b.tar.gz"
+    ],
+    "build_script": "build_report.py",
+    "raw_metrics": [
+      "evidence/raw_metrics_obra.json",
+      "evidence/raw_metrics_mp.json"
+    ]
+  }
+}

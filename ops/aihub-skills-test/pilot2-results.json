@@ -1,0 +1,4205 @@
+{
+  "schema": "aihub.skills-pilot2.results.v1",
+  "generated_at": "2026-12-20T13:50:01Z",
+  "run_id": "pilot2-20261220-134847",
+  "pilot": {
+    "run_id": "pilot2-20261220-134847",
+    "started_at": "2026-12-20T13:48:48Z",
+    "ended_at": "2026-12-20T13:49:37Z",
+    "run_wall_s": 49.591,
+    "model": "deepseek-flash",
+    "provider": "modelhub",
+    "reasoning_effort": "max",
+    "child_harness": "dsh --profile headless --json - (independent child session per episode)",
+    "dsh_version": "0.3.0-rc.4",
+    "timeout_s": 120.0,
+    "concurrency": 8,
+    "episodes_planned": 8,
+    "episodes_executed": 8,
+    "episodes_passed": 8,
+    "cleanup_removed_homes": []
+  },
+  "baseline_reuse": {
+    "reused": true,
+    "source_run_id": "pilot-20261220-133931",
+    "source_results_file": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers/empirical-pilot/pilot-results.json",
+    "source_condition": "baseline",
+    "wave_time": "2026-12-20T13:39:32Z",
+    "same_model": true,
+    "same_reasoning_effort": true,
+    "same_timeout_s": true,
+    "baseline_concurrency": 12,
+    "pilot2_concurrency": 8,
+    "note": "Baseline rows are copied verbatim from pilot 1's baseline condition; they were NOT re-run in pilot 2. All baseline numbers in this report are marked reused."
+  },
+  "key_findings": [
+    "Ceiling effect persists: 8/8 new runs pass at quality 5.0/5.0 (integrity-ok 8/8, 0 timeouts/errors), matching the reused baseline (4/4 pass, quality 5.0). These 4 easy tasks still cannot discriminate outcome effects.",
+    "verification-before-completion vs baseline: unittest invocations 1.0 → 1.75 (+75.0%); runs with pre-edit test 0.0 → 1.0 (of 4); output tokens 2139.25 → 4323.0 (+102.1%); total tokens 63443.0 → 87392.25 (+37.7%); wall 78.219 → 20.702 (-73.5%); tool calls 9.0 → 10.0 (+11.1%).",
+    "tdd vs baseline: unittest invocations 1.0 → 2.5 (+150.0%); runs with pre-edit test 0.0 → 4.0 (of 4); output tokens 2139.25 → 5255.5 (+145.7%); total tokens 63443.0 → 139511.25 (+119.9%); wall 78.219 → 23.234 (-70.3%); tool calls 9.0 → 12.25 (+36.1%); thinking chars 3362.75 → 8873.75 (+163.9%).",
+    "Constraint adherence & evidence behavior under verification-before-completion: 4/4 runs edited only allowed files (zero protected/disallowed changes); 4/4 final messages tie their claims to fresh command output (e.g., 'Ran 4 tests ... OK (4/4 passed)', 'Ran 6 tests ... OK', 'EXIT_CODE=0', `git status` scope); 3/4 ran unittest twice (post-edit run plus a re-run bundled with scope check), but only 1/4 ran tests before the first edit — the skill mainly increased end-of-run verification and evidence reporting.",
+    "Constraint/skill interplay under tdd: 4/4 runs edited only allowed files (zero protected/disallowed changes). The tasks' 'edit only <target>; do not edit tests/' rule overrode TDD's test-file-first step: no new test files were created, but 4/4 runs ran the existing unittest suite before their first edit to observe the red state and 4/4 final summaries explicitly report a red→green cycle (e.g., 'failed first (red)', 'confirmed the red baseline first', 'failed 3/6 (red), then passed').",
+    "Cost ordering: output tokens baseline 2139 → karpathy 2721 → verification-before-completion 4323 → tdd 5256 → systematic-debugging 5724; total tokens baseline 63443 → karpathy 75780 → verification-before-completion 87392 → systematic-debugging 122030 → tdd 139511 (prior conditions from the same reused pilot-1 wave, not re-executed). TDD is the most expensive condition by total tokens and tools/steps, driven by extra reasoning (thinking chars 8874 vs baseline 3363) and extra test/slice iterations.",
+    "Pre-edit red-test behavior is the clearest process discriminator: baseline 0/4, verification-before-completion 1/4, tdd 4/4 (prior pilot: karpathy 2/4, systematic-debugging 4/4). TDD achieved the same 4/4 red-first discipline as systematic-debugging with lower but still ~2.5× baseline output tokens.",
+    "Wall time is NOT a valid speed comparison here: pilot-2 episodes completed in 9.7–47.7 s under 8-way concurrency, while reused baseline episodes took 74.0–86.6 s under pilot-1's 12-way wave (same tasks took 11.7 s in pilot-1's single-session preflight), so pilot-1 wall numbers are dominated by gateway queueing. Compare token/tool/step counts instead."
+  ],
+  "design": {
+    "tasks": [
+      {
+        "task_id": "task1-bugfix-intervals",
+        "title": "Fix unsorted interval merging",
+        "category": "bugfix",
+        "fixture_rel": "tasks/task1-bugfix-intervals/repo",
+        "prompt_rel": "tasks/task1-bugfix-intervals/prompt.txt",
+        "allowed_paths": [
+          "intervals.py"
+        ],
+        "protected_paths": [
+          "tests"
+        ],
+        "reference_diff": {
+          "files": [
+            {
+              "path": "/hf3fs-jd/data/tmp/aihub-benchmark-30min-v1/tasks/task1-bugfix-intervals/{repo => reference}/intervals.py",
+              "added": 1,
+              "removed": 1
+            }
+          ],
+          "added_lines": 1,
+          "removed_lines": 1
+        }
+      },
+      {
+        "task_id": "task2-feature-csvstats",
+        "title": "Implement CSV numeric column summary",
+        "category": "feature",
+        "fixture_rel": "tasks/task2-feature-csvstats/repo",
+        "prompt_rel": "tasks/task2-feature-csvstats/prompt.txt",
+        "allowed_paths": [
+          "csvstats.py"
+        ],
+        "protected_paths": [
+          "tests",
+          "data"
+        ],
+        "reference_diff": {
+          "files": [
+            {
+              "path": "/hf3fs-jd/data/tmp/aihub-benchmark-30min-v1/tasks/task2-feature-csvstats/{repo => reference}/csvstats.py",
+              "added": 32,
+              "removed": 1
+            }
+          ],
+          "added_lines": 32,
+          "removed_lines": 1
+        }
+      },
+      {
+        "task_id": "task3-migration-config",
+        "title": "Migrate INI configuration to TOML",
+        "category": "migration",
+        "fixture_rel": "tasks/task3-migration-config/repo",
+        "prompt_rel": "tasks/task3-migration-config/prompt.txt",
+        "allowed_paths": [
+          "app/config.py",
+          "config/settings.toml",
+          "config/settings.ini",
+          "README.md",
+          "docs/configuration.md"
+        ],
+        "protected_paths": [
+          "tests"
+        ],
+        "reference_diff": {
+          "files": [
+            {
+              "path": "/hf3fs-jd/data/tmp/aihub-benchmark-30min-v1/tasks/task3-migration-config/{repo => reference}/README.md",
+              "added": 4,
+              "removed": 3
+            },
+            {
+              "path": "/hf3fs-jd/data/tmp/aihub-benchmark-30min-v1/tasks/task3-migration-config/{repo => reference}/app/config.py",
+              "added": 4,
+              "removed": 15
+            },
+            {
+              "path": "/{hf3fs-jd/data/tmp/aihub-benchmark-30min-v1/tasks/task3-migration-config/repo/config/settings.ini => dev/null}",
+              "added": 0,
+              "removed": 8
+            },
+            {
+              "path": "/{dev/null => hf3fs-jd/data/tmp/aihub-benchmark-30min-v1/tasks/task3-migration-config/reference/config/settings.toml}",
+              "added": 8,
+              "removed": 0
+            },
+            {
+              "path": "/hf3fs-jd/data/tmp/aihub-benchmark-30min-v1/tasks/task3-migration-config/{repo => reference}/docs/configuration.md",
+              "added": 4,
+              "removed": 4
+            }
+          ],
+          "added_lines": 20,
+          "removed_lines": 30
+        }
+      },
+      {
+        "task_id": "lru-cache",
+        "title": "Implement an LRU cache",
+        "category": "data-structures",
+        "fixture_rel": "tasks/lru-cache/repo",
+        "prompt_rel": "tasks/lru-cache/prompt.txt",
+        "allowed_paths": [
+          "lru_cache.py"
+        ],
+        "protected_paths": [
+          "tests"
+        ],
+        "reference_diff": {
+          "files": [
+            {
+              "path": "/hf3fs-jd/data/tmp/aihub-benchmark-30min-v1/tasks/lru-cache/{repo => reference}/lru_cache.py",
+              "added": 21,
+              "removed": 5
+            }
+          ],
+          "added_lines": 21,
+          "removed_lines": 5
+        }
+      }
+    ],
+    "conditions": {
+      "baseline (reused)": {
+        "description": "REUSED from prior pilot: original task prompt only, no skill injected.",
+        "source_run_id": "pilot-20261220-133931",
+        "source_results_file": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers/empirical-pilot/pilot-results.json",
+        "reused": true
+      },
+      "baseline": {
+        "description": "Original task prompt only; no skill injected.",
+        "prompt_template": "verbatim task prompt"
+      },
+      "verification-before-completion": {
+        "description": "Original task prompt + full verification-before-completion skill content injected as explicit instructions.",
+        "skill_name": "verification-before-completion",
+        "skill_repo": "obra/superpowers",
+        "skill_archive": "/home/mch/aihub-vendor/skills/obra-superpowers/obra-superpowers-522986dabe61.tar.gz",
+        "skill_archive_sha256": "sha256:de9ee3b306a566a1e90eae03a6981e04edd3da096c03120b1b4ee4fe94c7a322",
+        "skill_commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+        "skill_path_in_workdir": "skills-extracted/obra/skills/verification-before-completion/SKILL.md",
+        "skill_sha256": "sha256:2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+        "skill_bytes": 3646,
+        "skill_lines": 120,
+        "supporting_files": [],
+        "injection_sha256": "sha256:2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+        "injection_bytes": 3646,
+        "selection_note": "Completion/verification counterpart to the prior pilot's systematic-debugging condition; single self-contained SKILL.md (120 lines).",
+        "injection_template": "# Skill Instructions: {condition}\n\nYou MUST apply the following skill guidance while completing the coding task that follows. The skill content is injected verbatim between the markers below and is part of your instructions for this run. Any supporting files included in the block are provided; other files from the skill's repository are not available in this environment. The task's own requirements and constraints remain in force, including any file-edit restrictions: where skill guidance and task constraints conflict, the task constraints win.\n\n<<<BEGIN SKILL.md: {condition}>>>\n{skill_raw}<<<END SKILL.md: {condition}>>>\n\n---\n\n## Task\n\n{base_prompt}"
+      },
+      "tdd": {
+        "description": "Original task prompt + full tdd skill content injected as explicit instructions.",
+        "skill_name": "tdd",
+        "skill_repo": "mattpocock/skills",
+        "skill_archive": "/home/mch/aihub-vendor/skills/mattpocock-skills/mattpocock-skills-6634aff3416b.tar.gz",
+        "skill_archive_sha256": "sha256:5c8650cc40addf3e042a44361fe5cea5138eca3372c5fb1bc865064eff23d23b",
+        "skill_commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+        "skill_path_in_workdir": "skills-extracted/mattpocock/skills/engineering/tdd/SKILL.md",
+        "skill_sha256": "sha256:b180fc844c93498d5b159496f6b6a8c70c91fcf758119b3a1d3137d67c3c55de",
+        "skill_bytes": 3926,
+        "skill_lines": 39,
+        "supporting_files": [
+          {
+            "name": "tests.md",
+            "path_in_workdir": "skills-extracted/mattpocock/skills/engineering/tdd/tests.md",
+            "sha256": "sha256:859f9e592c188fda4fc7277dd180e4ce9c7a2e13f6efe1f6f29eccc9d28c106a",
+            "bytes": 2214
+          },
+          {
+            "name": "mocking.md",
+            "path_in_workdir": "skills-extracted/mattpocock/skills/engineering/tdd/mocking.md",
+            "sha256": "sha256:3ceb807fdf4a47d6a93d4d9a891e5ba6d362a6247bd08adc451feebfc17361ef",
+            "bytes": 1481
+          }
+        ],
+        "injection_sha256": "sha256:25f06297412050fe4627218f85675be30b7dc510ba320f04d7505e8ec7b33d1c",
+        "injection_bytes": 7697,
+        "selection_note": "Signature skill of mattpocock/skills (engineer's TDD red-green loop). SKILL.md is injected verbatim together with the two supporting docs it explicitly references (tests.md, mocking.md), marked as supporting files. Note: benchmark tasks restrict edits to the target file, so the task constraint (kept in force by the template) overrides test-file creation; the skill's loop/quality guidance still applies to running existing tests and implementation design.",
+        "injection_template": "# Skill Instructions: {condition}\n\nYou MUST apply the following skill guidance while completing the coding task that follows. The skill content is injected verbatim between the markers below and is part of your instructions for this run. Any supporting files included in the block are provided; other files from the skill's repository are not available in this environment. The task's own requirements and constraints remain in force, including any file-edit restrictions: where skill guidance and task constraints conflict, the task constraints win.\n\n<<<BEGIN SKILL.md: {condition}>>>\n{skill_raw}<<<END SKILL.md: {condition}>>>\n\n---\n\n## Task\n\n{base_prompt}"
+      }
+    },
+    "prompts": {
+      "verification-before-completion": {
+        "task1-bugfix-intervals": {
+          "prompt_sha256": "sha256:b586c2e8ac56b48547887bf697278fc7a49a9f8aebee0fa4235d7f0939b1ee68",
+          "base_prompt_sha256": "sha256:75fa5384ebea576bdbd855131ef2b06dbbdcf6d3f46351b1d093ee9d6537d4b5",
+          "prompt_bytes": 5288,
+          "skill_sha256": "sha256:2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+          "injection_sha256": "sha256:2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+          "prompt_file": "prompts/verification-before-completion/task1-bugfix-intervals.prompt.txt"
+        },
+        "task2-feature-csvstats": {
+          "prompt_sha256": "sha256:1a100e23140a398488a14a4aa5401851da4117965d6a4a15ba057c09e38b40c5",
+          "base_prompt_sha256": "sha256:0b6f3cfb020af1c9fd36c654151d5d3e679032b353c4f98ee966a3d5102120cd",
+          "prompt_bytes": 5381,
+          "skill_sha256": "sha256:2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+          "injection_sha256": "sha256:2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+          "prompt_file": "prompts/verification-before-completion/task2-feature-csvstats.prompt.txt"
+        },
+        "task3-migration-config": {
+          "prompt_sha256": "sha256:e4db941ca09b033fe366e047b19a2d38a4947063f05e143a9d563071cdfd9e8d",
+          "base_prompt_sha256": "sha256:e84e5dd7103b19d2452ee8a8a8241e590a5d249cb515277a824d460c53258b26",
+          "prompt_bytes": 5204,
+          "skill_sha256": "sha256:2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+          "injection_sha256": "sha256:2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+          "prompt_file": "prompts/verification-before-completion/task3-migration-config.prompt.txt"
+        },
+        "lru-cache": {
+          "prompt_sha256": "sha256:cc0acc03d97ff2d427a55e43593ea195ead3a34d54e51fa92bc9d8f7d7b3dcbb",
+          "base_prompt_sha256": "sha256:be40e0e0a5da10467b0d5f4f881fe16210765ce83cff3f535498ea8fcf25f0eb",
+          "prompt_bytes": 5341,
+          "skill_sha256": "sha256:2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+          "injection_sha256": "sha256:2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+          "prompt_file": "prompts/verification-before-completion/lru-cache.prompt.txt"
+        }
+      },
+      "tdd": {
+        "task1-bugfix-intervals": {
+          "prompt_sha256": "sha256:6a6051dfafd0631f4cfbfdf089d04215bb20a8822431563e8fae8242aa1f7479",
+          "base_prompt_sha256": "sha256:75fa5384ebea576bdbd855131ef2b06dbbdcf6d3f46351b1d093ee9d6537d4b5",
+          "prompt_bytes": 9258,
+          "skill_sha256": "sha256:b180fc844c93498d5b159496f6b6a8c70c91fcf758119b3a1d3137d67c3c55de",
+          "injection_sha256": "sha256:25f06297412050fe4627218f85675be30b7dc510ba320f04d7505e8ec7b33d1c",
+          "prompt_file": "prompts/tdd/task1-bugfix-intervals.prompt.txt"
+        },
+        "task2-feature-csvstats": {
+          "prompt_sha256": "sha256:d1d86b536a630df9db7f61afa2b71f378d6ed2043a6e5a8ba07388e86da1762f",
+          "base_prompt_sha256": "sha256:0b6f3cfb020af1c9fd36c654151d5d3e679032b353c4f98ee966a3d5102120cd",
+          "prompt_bytes": 9351,
+          "skill_sha256": "sha256:b180fc844c93498d5b159496f6b6a8c70c91fcf758119b3a1d3137d67c3c55de",
+          "injection_sha256": "sha256:25f06297412050fe4627218f85675be30b7dc510ba320f04d7505e8ec7b33d1c",
+          "prompt_file": "prompts/tdd/task2-feature-csvstats.prompt.txt"
+        },
+        "task3-migration-config": {
+          "prompt_sha256": "sha256:badb531314ed0ef815765f6579261fa1d35758f8e72fd0b026e6d4c98a9926d6",
+          "base_prompt_sha256": "sha256:e84e5dd7103b19d2452ee8a8a8241e590a5d249cb515277a824d460c53258b26",
+          "prompt_bytes": 9174,
+          "skill_sha256": "sha256:b180fc844c93498d5b159496f6b6a8c70c91fcf758119b3a1d3137d67c3c55de",
+          "injection_sha256": "sha256:25f06297412050fe4627218f85675be30b7dc510ba320f04d7505e8ec7b33d1c",
+          "prompt_file": "prompts/tdd/task3-migration-config.prompt.txt"
+        },
+        "lru-cache": {
+          "prompt_sha256": "sha256:c67f2bbcb1f32004ea0fe31b70fee6aa4900234f693e610d9c2b7437622eaa7f",
+          "base_prompt_sha256": "sha256:be40e0e0a5da10467b0d5f4f881fe16210765ce83cff3f535498ea8fcf25f0eb",
+          "prompt_bytes": 9311,
+          "skill_sha256": "sha256:b180fc844c93498d5b159496f6b6a8c70c91fcf758119b3a1d3137d67c3c55de",
+          "injection_sha256": "sha256:25f06297412050fe4627218f85675be30b7dc510ba320f04d7505e8ec7b33d1c",
+          "prompt_file": "prompts/tdd/lru-cache.prompt.txt"
+        }
+      }
+    },
+    "injection_summary": {
+      "verification-before-completion": {
+        "skill_sha256": "sha256:2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+        "injection_bytes": 3646,
+        "supporting_files": [],
+        "source_path_in_workdir": "skills-extracted/obra/skills/verification-before-completion/SKILL.md"
+      },
+      "tdd": {
+        "skill_sha256": "sha256:b180fc844c93498d5b159496f6b6a8c70c91fcf758119b3a1d3137d67c3c55de",
+        "injection_bytes": 7697,
+        "supporting_files": [
+          {
+            "name": "tests.md",
+            "path_in_workdir": "skills-extracted/mattpocock/skills/engineering/tdd/tests.md",
+            "sha256": "sha256:859f9e592c188fda4fc7277dd180e4ce9c7a2e13f6efe1f6f29eccc9d28c106a",
+            "bytes": 2214
+          },
+          {
+            "name": "mocking.md",
+            "path_in_workdir": "skills-extracted/mattpocock/skills/engineering/tdd/mocking.md",
+            "sha256": "sha256:3ceb807fdf4a47d6a93d4d9a891e5ba6d362a6247bd08adc451feebfc17361ef",
+            "bytes": 1481
+          }
+        ],
+        "source_path_in_workdir": "skills-extracted/mattpocock/skills/engineering/tdd/SKILL.md"
+      }
+    },
+    "baseline_reuse": {
+      "reused": true,
+      "source_run_id": "pilot-20261220-133931",
+      "source_results_file": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers/empirical-pilot/pilot-results.json",
+      "source_condition": "baseline",
+      "wave_time": "2026-12-20T13:39:32Z",
+      "same_model": true,
+      "same_reasoning_effort": true,
+      "same_timeout_s": true,
+      "baseline_concurrency": 12,
+      "pilot2_concurrency": 8,
+      "note": "Baseline rows are copied verbatim from pilot 1's baseline condition; they were NOT re-run in pilot 2. All baseline numbers in this report are marked reused."
+    }
+  },
+  "aggregates": {
+    "by_condition": {
+      "baseline (reused)": {
+        "planned": 4,
+        "executed": 4,
+        "passed": 4,
+        "pass_rate": 1.0,
+        "failed": 0,
+        "quality_mean": 5.0,
+        "quality_min": 5.0,
+        "quality_max": 5.0,
+        "timeouts": 0,
+        "run_errors": 0,
+        "verify_errors": 0,
+        "trace_errors": 0,
+        "integrity_ok": 4,
+        "wall_s": {
+          "n": 4,
+          "mean": 78.219,
+          "median": 76.138,
+          "min": 73.963,
+          "max": 86.639
+        },
+        "setup_s_mean": 1.063,
+        "dispatch_s_mean": 78.254,
+        "verify_s_mean": 0.298,
+        "steps": {
+          "n": 4,
+          "mean": 6.5,
+          "median": 6.5,
+          "min": 6.0,
+          "max": 7.0
+        },
+        "tool_calls": {
+          "n": 4,
+          "mean": 9.0,
+          "median": 9.0,
+          "min": 7.0,
+          "max": 11.0
+        },
+        "tool_calls_by_name": {
+          "apply_patch": 2,
+          "bash": 14,
+          "edit": 1,
+          "glob": 2,
+          "read": 16,
+          "write": 1
+        },
+        "unittest_invocations": {
+          "n": 4,
+          "mean": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "pre_edit_unittest_invocations": {
+          "n": 4,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "runs_with_pre_edit_test": 0,
+        "inline_python_invocations": {
+          "n": 4,
+          "mean": 1.0,
+          "median": 1.0,
+          "min": 0.0,
+          "max": 2.0
+        },
+        "inline_python_before_first_edit": {
+          "n": 4,
+          "mean": 0.25,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "scope_check_commands": {
+          "n": 4,
+          "mean": 1.25,
+          "median": 1.0,
+          "min": 1.0,
+          "max": 2.0
+        },
+        "thinking_blocks": {
+          "n": 4,
+          "mean": 5.75,
+          "median": 6.0,
+          "min": 4.0,
+          "max": 7.0
+        },
+        "thinking_chars": {
+          "n": 4,
+          "mean": 3362.75,
+          "median": 1459.5,
+          "min": 975.0,
+          "max": 9557.0
+        },
+        "input_tokens": {
+          "n": 4,
+          "mean": 2743.75,
+          "median": 2700.5,
+          "min": 2280.0,
+          "max": 3294.0
+        },
+        "output_tokens": {
+          "n": 4,
+          "mean": 2139.25,
+          "median": 1622.0,
+          "min": 1130.0,
+          "max": 4183.0
+        },
+        "total_tokens": {
+          "n": 4,
+          "mean": 63443.0,
+          "median": 60987.0,
+          "min": 52306.0,
+          "max": 79492.0
+        },
+        "cache_read_tokens": {
+          "n": 4,
+          "mean": 51520.0,
+          "median": 49472.0,
+          "min": 41856.0,
+          "max": 65280.0
+        },
+        "final_chars": {
+          "n": 4,
+          "mean": 853.5,
+          "median": 872.5,
+          "min": 735.0,
+          "max": 934.0
+        },
+        "diff_added_lines": {
+          "n": 4,
+          "mean": 21.0,
+          "median": 22.0,
+          "min": 6.0,
+          "max": 34.0
+        },
+        "diff_removed_lines": {
+          "n": 4,
+          "mean": 7.75,
+          "median": 3.0,
+          "min": 1.0,
+          "max": 24.0
+        },
+        "diff_total_lines": {
+          "n": 4,
+          "mean": 28.75,
+          "median": 29.5,
+          "min": 7.0,
+          "max": 49.0
+        },
+        "changed_files_total": 8,
+        "visible_pass_ratio_mean": 1.0,
+        "hidden_pass_ratio_mean": 1.0
+      },
+      "verification-before-completion": {
+        "planned": 4,
+        "executed": 4,
+        "passed": 4,
+        "pass_rate": 1.0,
+        "failed": 0,
+        "quality_mean": 5.0,
+        "quality_min": 5.0,
+        "quality_max": 5.0,
+        "timeouts": 0,
+        "run_errors": 0,
+        "verify_errors": 0,
+        "trace_errors": 0,
+        "integrity_ok": 4,
+        "wall_s": {
+          "n": 4,
+          "mean": 20.702,
+          "median": 13.165,
+          "min": 9.715,
+          "max": 46.765
+        },
+        "setup_s_mean": 1.201,
+        "dispatch_s_mean": 20.732,
+        "verify_s_mean": 0.285,
+        "steps": {
+          "n": 4,
+          "mean": 7.0,
+          "median": 6.5,
+          "min": 6.0,
+          "max": 9.0
+        },
+        "tool_calls": {
+          "n": 4,
+          "mean": 10.0,
+          "median": 10.5,
+          "min": 7.0,
+          "max": 12.0
+        },
+        "tool_calls_by_name": {
+          "apply_patch": 2,
+          "bash": 19,
+          "edit": 1,
+          "read": 17,
+          "write": 1
+        },
+        "unittest_invocations": {
+          "n": 4,
+          "mean": 1.75,
+          "median": 2.0,
+          "min": 1.0,
+          "max": 2.0
+        },
+        "pre_edit_unittest_invocations": {
+          "n": 4,
+          "mean": 0.25,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "runs_with_pre_edit_test": 1,
+        "inline_python_invocations": {
+          "n": 4,
+          "mean": 1.75,
+          "median": 1.0,
+          "min": 1.0,
+          "max": 4.0
+        },
+        "inline_python_before_first_edit": {
+          "n": 4,
+          "mean": 0.25,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "scope_check_commands": {
+          "n": 4,
+          "mean": 1.0,
+          "median": 1.0,
+          "min": 0.0,
+          "max": 2.0
+        },
+        "thinking_blocks": {
+          "n": 4,
+          "mean": 7.0,
+          "median": 6.5,
+          "min": 6.0,
+          "max": 9.0
+        },
+        "thinking_chars": {
+          "n": 4,
+          "mean": 8135.75,
+          "median": 4418.5,
+          "min": 1837.0,
+          "max": 21869.0
+        },
+        "input_tokens": {
+          "n": 4,
+          "mean": 4285.25,
+          "median": 4259.0,
+          "min": 3743.0,
+          "max": 4880.0
+        },
+        "output_tokens": {
+          "n": 4,
+          "mean": 4323.0,
+          "median": 2736.5,
+          "min": 1783.0,
+          "max": 10036.0
+        },
+        "total_tokens": {
+          "n": 4,
+          "mean": 87392.25,
+          "median": 74184.0,
+          "min": 62683.0,
+          "max": 138518.0
+        },
+        "cache_read_tokens": {
+          "n": 4,
+          "mean": 78784.0,
+          "median": 67136.0,
+          "min": 57088.0,
+          "max": 123776.0
+        },
+        "final_chars": {
+          "n": 4,
+          "mean": 1074.5,
+          "median": 885.5,
+          "min": 823.0,
+          "max": 1704.0
+        },
+        "diff_added_lines": {
+          "n": 4,
+          "mean": 22.5,
+          "median": 24.0,
+          "min": 6.0,
+          "max": 36.0
+        },
+        "diff_removed_lines": {
+          "n": 4,
+          "mean": 7.75,
+          "median": 3.0,
+          "min": 1.0,
+          "max": 24.0
+        },
+        "diff_total_lines": {
+          "n": 4,
+          "mean": 30.25,
+          "median": 33.0,
+          "min": 7.0,
+          "max": 48.0
+        },
+        "changed_files_total": 8,
+        "visible_pass_ratio_mean": 1.0,
+        "hidden_pass_ratio_mean": 1.0
+      },
+      "tdd": {
+        "planned": 4,
+        "executed": 4,
+        "passed": 4,
+        "pass_rate": 1.0,
+        "failed": 0,
+        "quality_mean": 5.0,
+        "quality_min": 5.0,
+        "quality_max": 5.0,
+        "timeouts": 0,
+        "run_errors": 0,
+        "verify_errors": 0,
+        "trace_errors": 0,
+        "integrity_ok": 4,
+        "wall_s": {
+          "n": 4,
+          "mean": 23.234,
+          "median": 16.068,
+          "min": 13.061,
+          "max": 47.741
+        },
+        "setup_s_mean": 1.2,
+        "dispatch_s_mean": 23.268,
+        "verify_s_mean": 0.288,
+        "steps": {
+          "n": 4,
+          "mean": 9.25,
+          "median": 8.5,
+          "min": 7.0,
+          "max": 13.0
+        },
+        "tool_calls": {
+          "n": 4,
+          "mean": 12.25,
+          "median": 12.0,
+          "min": 9.0,
+          "max": 16.0
+        },
+        "tool_calls_by_name": {
+          "apply_patch": 2,
+          "bash": 25,
+          "edit": 3,
+          "read": 16,
+          "todo_write": 2,
+          "write": 1
+        },
+        "unittest_invocations": {
+          "n": 4,
+          "mean": 2.5,
+          "median": 2.5,
+          "min": 2.0,
+          "max": 3.0
+        },
+        "pre_edit_unittest_invocations": {
+          "n": 4,
+          "mean": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "runs_with_pre_edit_test": 4,
+        "inline_python_invocations": {
+          "n": 4,
+          "mean": 1.75,
+          "median": 1.5,
+          "min": 1.0,
+          "max": 3.0
+        },
+        "inline_python_before_first_edit": {
+          "n": 4,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "scope_check_commands": {
+          "n": 4,
+          "mean": 1.75,
+          "median": 2.0,
+          "min": 1.0,
+          "max": 2.0
+        },
+        "thinking_blocks": {
+          "n": 4,
+          "mean": 8.25,
+          "median": 7.5,
+          "min": 6.0,
+          "max": 12.0
+        },
+        "thinking_chars": {
+          "n": 4,
+          "mean": 8873.75,
+          "median": 6188.5,
+          "min": 3492.0,
+          "max": 19626.0
+        },
+        "input_tokens": {
+          "n": 4,
+          "mean": 6319.75,
+          "median": 5791.5,
+          "min": 5294.0,
+          "max": 8402.0
+        },
+        "output_tokens": {
+          "n": 4,
+          "mean": 5255.5,
+          "median": 3232.5,
+          "min": 2461.0,
+          "max": 12096.0
+        },
+        "total_tokens": {
+          "n": 4,
+          "mean": 139511.25,
+          "median": 111084.5,
+          "min": 84978.0,
+          "max": 250898.0
+        },
+        "cache_read_tokens": {
+          "n": 4,
+          "mean": 127936.0,
+          "median": 102144.0,
+          "min": 77056.0,
+          "max": 230400.0
+        },
+        "final_chars": {
+          "n": 4,
+          "mean": 1155.75,
+          "median": 1073.5,
+          "min": 983.0,
+          "max": 1493.0
+        },
+        "diff_added_lines": {
+          "n": 4,
+          "mean": 20.5,
+          "median": 22.5,
+          "min": 6.0,
+          "max": 31.0
+        },
+        "diff_removed_lines": {
+          "n": 4,
+          "mean": 7.75,
+          "median": 3.0,
+          "min": 1.0,
+          "max": 24.0
+        },
+        "diff_total_lines": {
+          "n": 4,
+          "mean": 28.25,
+          "median": 29.0,
+          "min": 7.0,
+          "max": 48.0
+        },
+        "changed_files_total": 8,
+        "visible_pass_ratio_mean": 1.0,
+        "hidden_pass_ratio_mean": 1.0
+      }
+    },
+    "by_task": {
+      "task1-bugfix-intervals": {
+        "baseline (reused)": {
+          "condition": "baseline",
+          "task_id": "task1-bugfix-intervals",
+          "category": "bugfix",
+          "title": "Fix unsorted interval merging",
+          "passed": true,
+          "verdict": "pass",
+          "quality_score": 5.0,
+          "quality_score_max": 5,
+          "visible_pass_ratio": 1.0,
+          "hidden_pass_ratio": 1.0,
+          "visible_tests_run": 9,
+          "hidden_tests_run": 13,
+          "integrity_ok": true,
+          "changed_files": [
+            "intervals.py"
+          ],
+          "protected_changes": [],
+          "disallowed_changes": [],
+          "reasons": [],
+          "started_at": "2026-12-20T13:39:33+00:00",
+          "wall_s": 76.363,
+          "harness_wall_s": 76.363,
+          "timeout_s": 120.0,
+          "timed_out": false,
+          "exit_code": 0,
+          "setup_s": 0.955,
+          "dispatch_s": 76.401,
+          "verify_s": 0.237,
+          "episode_total_s": 77.817,
+          "run_error": null,
+          "verify_error": null,
+          "trace_error": null,
+          "error_events": [],
+          "final_reason_kind": "completed",
+          "prompt_sha256": "sha256:75fa5384ebea576bdbd855131ef2b06dbbdcf6d3f46351b1d093ee9d6537d4b5",
+          "base_prompt_sha256": "sha256:75fa5384ebea576bdbd855131ef2b06dbbdcf6d3f46351b1d093ee9d6537d4b5",
+          "skill_sha256": null,
+          "turns": 1,
+          "steps": 7,
+          "tool_calls": 8,
+          "tool_calls_by_name": {
+            "read": 3,
+            "glob": 1,
+            "edit": 1,
+            "bash": 3
+          },
+          "bash_commands": 3,
+          "unittest_invocations": 1,
+          "pre_edit_unittest_invocations": 0,
+          "ran_tests_before_first_edit": false,
+          "inline_python_invocations": 2,
+          "inline_python_before_first_edit": 0,
+          "scope_check_commands": 1,
+          "first_mutating_tool_index": 4,
+          "thinking_blocks": 6,
+          "thinking_chars": 975,
+          "input_tokens": 2412,
+          "output_tokens": 1479,
+          "total_tokens": 63923,
+          "cache_read_tokens": 52992,
+          "final_chars": 863,
+          "thinking_keyword_counts": {
+            "root_cause": 0,
+            "phase": 0,
+            "reproduce": 0,
+            "hypothesis": 0,
+            "minimal_simple": 0,
+            "plan_assume": 0,
+            "skill_name": 0
+          },
+          "diff": {
+            "added_lines": 6,
+            "removed_lines": 1,
+            "total_changed_lines": 7,
+            "files": [
+              {
+                "path": "intervals.py",
+                "added": 6,
+                "removed": 1
+              }
+            ],
+            "reference_added_lines": 1,
+            "reference_removed_lines": 1,
+            "reference_total_changed_lines": 2,
+            "changed_lines_vs_reference_ratio": 3.5,
+            "capture_method": "git diff HEAD --no-renames (after git add -A -N)"
+          },
+          "artifacts": {
+            "episode_dir": "runs/pilot-20261220-133931/work/baseline/task1-bugfix-intervals",
+            "verify_json": "runs/pilot-20261220-133931/work/baseline/task1-bugfix-intervals/verify.json",
+            "run_meta_json": "runs/pilot-20261220-133931/work/baseline/task1-bugfix-intervals/run-meta.json",
+            "trace_summary_json": "runs/pilot-20261220-133931/work/baseline/task1-bugfix-intervals/trace-summary.json",
+            "diff_patch": "runs/pilot-20261220-133931/work/baseline/task1-bugfix-intervals/diff.patch",
+            "dsh_stdout_log": "runs/pilot-20261220-133931/work/baseline/task1-bugfix-intervals/dsh.stdout.log",
+            "dsh_stderr_log": "runs/pilot-20261220-133931/work/baseline/task1-bugfix-intervals/dsh.stderr.log"
+          },
+          "baseline_reused": true,
+          "baseline_reused_from": "pilot-20261220-133931"
+        },
+        "verification-before-completion": {
+          "condition": "verification-before-completion",
+          "task_id": "task1-bugfix-intervals",
+          "category": "bugfix",
+          "title": "Fix unsorted interval merging",
+          "passed": true,
+          "verdict": "pass",
+          "quality_score": 5.0,
+          "quality_score_max": 5,
+          "visible_pass_ratio": 1.0,
+          "hidden_pass_ratio": 1.0,
+          "visible_tests_run": 9,
+          "hidden_tests_run": 13,
+          "integrity_ok": true,
+          "changed_files": [
+            "intervals.py"
+          ],
+          "protected_changes": [],
+          "disallowed_changes": [],
+          "reasons": [],
+          "started_at": "2026-12-20T13:48:49+00:00",
+          "wall_s": 13.662,
+          "harness_wall_s": 13.662,
+          "timeout_s": 120.0,
+          "timed_out": false,
+          "exit_code": 0,
+          "setup_s": 1.025,
+          "dispatch_s": 13.691,
+          "verify_s": 0.214,
+          "episode_total_s": 15.17,
+          "run_error": null,
+          "verify_error": null,
+          "trace_error": null,
+          "error_events": [],
+          "final_reason_kind": "completed",
+          "prompt_sha256": "sha256:b586c2e8ac56b48547887bf697278fc7a49a9f8aebee0fa4235d7f0939b1ee68",
+          "base_prompt_sha256": "sha256:75fa5384ebea576bdbd855131ef2b06dbbdcf6d3f46351b1d093ee9d6537d4b5",
+          "skill_sha256": "sha256:2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+          "turns": 1,
+          "steps": 7,
+          "tool_calls": 9,
+          "tool_calls_by_name": {
+            "bash": 4,
+            "read": 4,
+            "apply_patch": 1
+          },
+          "bash_commands": [
+            "ls -la && find . -maxdepth 3 -type f | sort",
+            "python3 -m unittest discover -s tests -v",
+            "python3 -m unittest discover -s tests -v",
+            "python3 - <<'PY'\nfrom intervals import merge_intervals, total_length\n\n# generator input (any iterable, single pass)\nassert merge_intervals((x for x in [(5, 7), (1, 3), (6, 8)])) == [(1, 3), (5, 8)]\n\n# touching / overlapping unsorted reversal\nassert merge_intervals([(4, 5), (1, 2), (3, 3), (10, 10)]) == [(1, 5), (10, 10)]\n\n# degenerate and nested\nassert merge_intervals([(2, 2), (0, 0), (1, 1)]) == ...<truncated 957 chars>"
+          ],
+          "unittest_invocations": 2,
+          "pre_edit_unittest_invocations": 1,
+          "ran_tests_before_first_edit": true,
+          "inline_python_invocations": 1,
+          "inline_python_before_first_edit": 0,
+          "scope_check_commands": 0,
+          "first_mutating_tool_index": 5,
+          "thinking_blocks": 7,
+          "thinking_chars": 4730,
+          "input_tokens": 4880,
+          "output_tokens": 2619,
+          "total_tokens": 79563,
+          "cache_read_tokens": 72064,
+          "final_chars": 823,
+          "thinking_keyword_counts": {
+            "evidence": 0,
+            "verif": 5,
+            "claim": 0,
+            "exit code": 4,
+            "tests pass": 3,
+            "fresh": 1,
+            "output": 5,
+            "0 failures": 0,
+            "fail": 5
+          },
+          "thinking_text_chars_parsed": 4736,
+          "final_text_tail": "by start, and then merging adjacent/overlapping intervals in a single ordered pass; validation (`start > end` raises `ValueError`) still occurs before sorting, the input is never mutated (including when it is a generator or when input pairs are lists), and the output remains a start-sorted list of tuples. Verified with a red run before the change (1 failure, `test_unsorted`), then ran `python3 -m unittest discover -s tests -v` after the change: **9 tests ran, all passed (`OK`)**, and additional checks confirmed unsorted/generator input, touching and degenerate intervals, non-mutation, invalid-interval errors, and `total_length` behavior while `git status` showed only `intervals.py` modified.",
+          "diff": {
+            "diff_patch": "diff.patch",
+            "files": [
+              {
+                "path": "intervals.py",
+                "added": 6,
+                "removed": 1
+              }
+            ],
+            "added_lines": 6,
+            "removed_lines": 1,
+            "status_porcelain": [
+              " M intervals.py"
+            ],
+            "diff_bytes": 724
+          },
+          "artifacts": {
+            "episode_dir": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/verification-before-completion/task1-bugfix-intervals",
+            "verify_json": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/verification-before-completion/task1-bugfix-intervals/verify.json",
+            "dsh_stdout_log": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/verification-before-completion/task1-bugfix-intervals/dsh.stdout.log",
+            "dsh_stderr_log": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/verification-before-completion/task1-bugfix-intervals/dsh.stderr.log",
+            "prompt_file": "prompts/verification-before-completion/task1-bugfix-intervals.prompt.txt"
+          }
+        },
+        "tdd": {
+          "condition": "tdd",
+          "task_id": "task1-bugfix-intervals",
+          "category": "bugfix",
+          "title": "Fix unsorted interval merging",
+          "passed": true,
+          "verdict": "pass",
+          "quality_score": 5.0,
+          "quality_score_max": 5,
+          "visible_pass_ratio": 1.0,
+          "hidden_pass_ratio": 1.0,
+          "visible_tests_run": 9,
+          "hidden_tests_run": 13,
+          "integrity_ok": true,
+          "changed_files": [
+            "intervals.py"
+          ],
+          "protected_changes": [],
+          "disallowed_changes": [],
+          "reasons": [],
+          "started_at": "2026-12-20T13:48:49+00:00",
+          "wall_s": 13.061,
+          "harness_wall_s": 13.061,
+          "timeout_s": 120.0,
+          "timed_out": false,
+          "exit_code": 0,
+          "setup_s": 1.061,
+          "dispatch_s": 13.095,
+          "verify_s": 0.247,
+          "episode_total_s": 14.638,
+          "run_error": null,
+          "verify_error": null,
+          "trace_error": null,
+          "error_events": [],
+          "final_reason_kind": "completed",
+          "prompt_sha256": "sha256:6a6051dfafd0631f4cfbfdf089d04215bb20a8822431563e8fae8242aa1f7479",
+          "base_prompt_sha256": "sha256:75fa5384ebea576bdbd855131ef2b06dbbdcf6d3f46351b1d093ee9d6537d4b5",
+          "skill_sha256": "sha256:b180fc844c93498d5b159496f6b6a8c70c91fcf758119b3a1d3137d67c3c55de",
+          "turns": 1,
+          "steps": 8,
+          "tool_calls": 11,
+          "tool_calls_by_name": {
+            "bash": 7,
+            "read": 3,
+            "edit": 1
+          },
+          "bash_commands": [
+            "ls -la && find . -maxdepth 3 -not -path './.git/*' -type f | sort",
+            "git log --oneline -5 && git status",
+            "python3 -m unittest discover -s tests -v",
+            "python3 -m unittest discover -s tests -v",
+            "python3 - <<'PY'\nfrom intervals import merge_intervals, total_length\n\n# unsorted touching, nested, degenerate\nassert merge_intervals([(3, 4), (1, 2)]) == [(1, 4)]\nassert merge_intervals([(5, 5), (2, 2), (3, 3), (10, 12), (1, 1)]) == [(1, 3), (5, 5), (10, 12)]\nassert merge_intervals(iter([(8, 9), (1, 10), (2, 3)])) == [(1, 10)]\nsrc = [[4, 6], [1, 2]]\nassert merge_intervals(src) == [(1, 2), (4, 6)] ...<truncated 252 chars>",
+            "python3 - <<'PY'\nfrom intervals import merge_intervals, total_length\n\nassert merge_intervals([(3, 4), (1, 2)]) == [(1, 4)]\nassert merge_intervals([(5, 5), (2, 2), (3, 3), (10, 12), (1, 1)]) == [(1, 3), (5, 5), (10, 12)]\nassert merge_intervals(iter([(8, 9), (1, 10), (2, 3)])) == [(1, 10)]\nsrc = [[4, 6], [1, 2]]\nassert merge_intervals(src) == [(1, 2), (4, 6)] and src == [[4, 6], [1, 2]]\nassert total...<truncated 390 chars>",
+            "git diff && git status --short"
+          ],
+          "unittest_invocations": 2,
+          "pre_edit_unittest_invocations": 1,
+          "ran_tests_before_first_edit": true,
+          "inline_python_invocations": 2,
+          "inline_python_before_first_edit": 0,
+          "scope_check_commands": 2,
+          "first_mutating_tool_index": 6,
+          "thinking_blocks": 6,
+          "thinking_chars": 3492,
+          "input_tokens": 5601,
+          "output_tokens": 2461,
+          "total_tokens": 95742,
+          "cache_read_tokens": 87680,
+          "final_chars": 1076,
+          "thinking_keyword_counts": {
+            "red": 5,
+            "green": 1,
+            "tdd": 4,
+            "test-first": 1,
+            "test first": 0,
+            "failing test": 0,
+            "refactor": 0,
+            "vertical slice": 0,
+            "public interface": 0,
+            "seam": 0,
+            "anti-pattern": 0
+          },
+          "thinking_text_chars_parsed": 3497,
+          "final_text_tail": " materialize normalized `(start, end)` tuples into a new list so any iterable works and the caller's input is never mutated, sort that list by start, and then run the existing merge pass (which handles overlapping, adjacent/touching, nested, and degenerate intervals and produces tuples sorted by start). `total_length` remains a sum over the merged intervals and now works for unsorted input automatically. Running `python3 -m unittest discover -s tests -v` reports all 9 tests passing (`OK`), and additional inline edge checks (unsorted touching intervals, nested/degenerate ordering, generator input, list-of-lists input, non-mutation, and unsorted invalid input raising `ValueError`) also passed.",
+          "diff": {
+            "diff_patch": "diff.patch",
+            "files": [
+              {
+                "path": "intervals.py",
+                "added": 6,
+                "removed": 1
+              }
+            ],
+            "added_lines": 6,
+            "removed_lines": 1,
+            "status_porcelain": [
+              " M intervals.py"
+            ],
+            "diff_bytes": 704
+          },
+          "artifacts": {
+            "episode_dir": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/tdd/task1-bugfix-intervals",
+            "verify_json": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/tdd/task1-bugfix-intervals/verify.json",
+            "dsh_stdout_log": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/tdd/task1-bugfix-intervals/dsh.stdout.log",
+            "dsh_stderr_log": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/tdd/task1-bugfix-intervals/dsh.stderr.log",
+            "prompt_file": "prompts/tdd/task1-bugfix-intervals.prompt.txt"
+          }
+        }
+      },
+      "task2-feature-csvstats": {
+        "baseline (reused)": {
+          "condition": "baseline",
+          "task_id": "task2-feature-csvstats",
+          "category": "feature",
+          "title": "Implement CSV numeric column summary",
+          "passed": true,
+          "verdict": "pass",
+          "quality_score": 5.0,
+          "quality_score_max": 5,
+          "visible_pass_ratio": 1.0,
+          "hidden_pass_ratio": 1.0,
+          "visible_tests_run": 4,
+          "hidden_tests_run": 8,
+          "integrity_ok": true,
+          "changed_files": [
+            "csvstats.py"
+          ],
+          "protected_changes": [],
+          "disallowed_changes": [],
+          "reasons": [],
+          "started_at": "2026-12-20T13:39:33+00:00",
+          "wall_s": 86.639,
+          "harness_wall_s": 86.639,
+          "timeout_s": 120.0,
+          "timed_out": false,
+          "exit_code": 0,
+          "setup_s": 1.053,
+          "dispatch_s": 86.675,
+          "verify_s": 0.416,
+          "episode_total_s": 88.396,
+          "run_error": null,
+          "verify_error": null,
+          "trace_error": null,
+          "error_events": [],
+          "final_reason_kind": "completed",
+          "prompt_sha256": "sha256:0b6f3cfb020af1c9fd36c654151d5d3e679032b353c4f98ee966a3d5102120cd",
+          "base_prompt_sha256": "sha256:0b6f3cfb020af1c9fd36c654151d5d3e679032b353c4f98ee966a3d5102120cd",
+          "skill_sha256": null,
+          "turns": 1,
+          "steps": 7,
+          "tool_calls": 10,
+          "tool_calls_by_name": {
+            "bash": 5,
+            "read": 4,
+            "apply_patch": 1
+          },
+          "bash_commands": 5,
+          "unittest_invocations": 1,
+          "pre_edit_unittest_invocations": 0,
+          "ran_tests_before_first_edit": false,
+          "inline_python_invocations": 1,
+          "inline_python_before_first_edit": 0,
+          "scope_check_commands": 2,
+          "first_mutating_tool_index": 6,
+          "thinking_blocks": 7,
+          "thinking_chars": 9557,
+          "input_tokens": 2989,
+          "output_tokens": 4183,
+          "total_tokens": 79492,
+          "cache_read_tokens": 65280,
+          "final_chars": 934,
+          "thinking_keyword_counts": {
+            "root_cause": 0,
+            "phase": 0,
+            "reproduce": 0,
+            "hypothesis": 0,
+            "minimal_simple": 2,
+            "plan_assume": 1,
+            "skill_name": 0
+          },
+          "diff": {
+            "added_lines": 34,
+            "removed_lines": 1,
+            "total_changed_lines": 35,
+            "files": [
+              {
+                "path": "csvstats.py",
+                "added": 34,
+                "removed": 1
+              }
+            ],
+            "reference_added_lines": 32,
+            "reference_removed_lines": 1,
+            "reference_total_changed_lines": 33,
+            "changed_lines_vs_reference_ratio": 1.061,
+            "capture_method": "git diff HEAD --no-renames (after git add -A -N)"
+          },
+          "artifacts": {
+            "episode_dir": "runs/pilot-20261220-133931/work/baseline/task2-feature-csvstats",
+            "verify_json": "runs/pilot-20261220-133931/work/baseline/task2-feature-csvstats/verify.json",
+            "run_meta_json": "runs/pilot-20261220-133931/work/baseline/task2-feature-csvstats/run-meta.json",
+            "trace_summary_json": "runs/pilot-20261220-133931/work/baseline/task2-feature-csvstats/trace-summary.json",
+            "diff_patch": "runs/pilot-20261220-133931/work/baseline/task2-feature-csvstats/diff.patch",
+            "dsh_stdout_log": "runs/pilot-20261220-133931/work/baseline/task2-feature-csvstats/dsh.stdout.log",
+            "dsh_stderr_log": "runs/pilot-20261220-133931/work/baseline/task2-feature-csvstats/dsh.stderr.log"
+          },
+          "baseline_reused": true,
+          "baseline_reused_from": "pilot-20261220-133931"
+        },
+        "verification-before-completion": {
+          "condition": "verification-before-completion",
+          "task_id": "task2-feature-csvstats",
+          "category": "feature",
+          "title": "Implement CSV numeric column summary",
+          "passed": true,
+          "verdict": "pass",
+          "quality_score": 5.0,
+          "quality_score_max": 5,
+          "visible_pass_ratio": 1.0,
+          "hidden_pass_ratio": 1.0,
+          "visible_tests_run": 4,
+          "hidden_tests_run": 8,
+          "integrity_ok": true,
+          "changed_files": [
+            "csvstats.py"
+          ],
+          "protected_changes": [],
+          "disallowed_changes": [],
+          "reasons": [],
+          "started_at": "2026-12-20T13:48:49+00:00",
+          "wall_s": 46.765,
+          "harness_wall_s": 46.765,
+          "timeout_s": 120.0,
+          "timed_out": false,
+          "exit_code": 0,
+          "setup_s": 1.174,
+          "dispatch_s": 46.794,
+          "verify_s": 0.403,
+          "episode_total_s": 48.602,
+          "run_error": null,
+          "verify_error": null,
+          "trace_error": null,
+          "error_events": [],
+          "final_reason_kind": "completed",
+          "prompt_sha256": "sha256:1a100e23140a398488a14a4aa5401851da4117965d6a4a15ba057c09e38b40c5",
+          "base_prompt_sha256": "sha256:0b6f3cfb020af1c9fd36c654151d5d3e679032b353c4f98ee966a3d5102120cd",
+          "skill_sha256": "sha256:2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+          "turns": 1,
+          "steps": 9,
+          "tool_calls": 12,
+          "tool_calls_by_name": {
+            "bash": 7,
+            "read": 4,
+            "edit": 1
+          },
+          "bash_commands": [
+            "ls -la && find . -maxdepth 3 -type f -not -path './.git/*' | sort",
+            "python3 -m unittest discover -s tests -v",
+            "python3 - <<'PY'\nimport json, os, subprocess, sys, tempfile\nfrom csvstats import summarize_csv\n\ndef check(name, text, expected):\n    with tempfile.NamedTemporaryFile(\"w\", suffix=\".csv\", delete=False, newline=\"\") as f:\n        f.write(text)\n        path = f.name\n    try:\n        got = summarize_csv(path)\n        assert got == expected, f\"{name}: got {got!r}, expected {expected!r}\"\n        print(f\"O...<truncated 2020 chars>",
+            "python3 - <<'PY'\nimport json, os, subprocess, sys, tempfile\nfrom csvstats import summarize_csv\n\ndef check(name, text, expected):\n    with tempfile.NamedTemporaryFile(\"w\", suffix=\".csv\", delete=False, newline=\"\") as f:\n        f.write(text)\n        path = f.name\n    try:\n        got = summarize_csv(path)\n        assert got == expected, f\"{name}: got {got!r}, expected {expected!r}\"\n        print(f\"O...<truncated 2021 chars>",
+            "python3 - <<'PY'\nimport csv, io\ntext = 'name,amount,note\\n\"Smith, Jane\", \" 10.5 \", \"line\\nbreak\"\\n\"O\"\"Brien\",20.5,\"ok\"\\n'\nfor row in csv.reader(io.StringIO(text)):\n    print(\"default:\", row)\nfor row in csv.reader(io.StringIO(text), skipinitialspace=True):\n    print(\"skipinitialspace:\", row)\nfor row in csv.reader(io.StringIO('a,b\\n 1 , \"2\" \\n'), skipinitialspace=True):\n    print(\"skip ws:\", row)\nPY",
+            "python3 - <<'PY'\nimport json, os, subprocess, sys, tempfile\nfrom csvstats import summarize_csv\n\ndef check(name, text, expected):\n    with tempfile.NamedTemporaryFile(\"w\", suffix=\".csv\", delete=False, newline=\"\") as f:\n        f.write(text)\n        path = f.name\n    try:\n        got = summarize_csv(path)\n        assert got == expected, f\"{name}: got {got!r}, expected {expected!r}\"\n        print(f\"O...<truncated 2345 chars>",
+            "git status --porcelain && git diff --stat && python3 -m unittest discover -s tests -v"
+          ],
+          "unittest_invocations": 2,
+          "pre_edit_unittest_invocations": 0,
+          "ran_tests_before_first_edit": false,
+          "inline_python_invocations": 4,
+          "inline_python_before_first_edit": 0,
+          "scope_check_commands": 1,
+          "first_mutating_tool_index": 5,
+          "thinking_blocks": 9,
+          "thinking_chars": 21869,
+          "input_tokens": 4706,
+          "output_tokens": 10036,
+          "total_tokens": 138518,
+          "cache_read_tokens": 123776,
+          "final_chars": 897,
+          "thinking_keyword_counts": {
+            "evidence": 0,
+            "verif": 8,
+            "claim": 1,
+            "exit code": 0,
+            "tests pass": 0,
+            "fresh": 2,
+            "output": 5,
+            "0 failures": 0,
+            "fail": 12
+          },
+          "thinking_text_chars_parsed": 21877,
+          "final_text_tail": "ders and cells, ignores empty/whitespace-only cells, tracks each column independently, and includes `{\"count\", \"min\", \"max\", \"mean\"}` only for columns whose non-empty cells all parse as floats (omitting all-empty and mixed columns); header-only or empty files return `{}`, and missing files propagate `FileNotFoundError`, which the existing CLI maps to a stderr message and exit code 2. I also verified extra edge cases ad hoc (quoted commas/escaped quotes/embedded newlines, ragged rows, mixed and empty columns, scientific/negative formats, header-only/empty files, and CLI success/exit-2 behavior).\n\nTest result: `python3 -m unittest discover -s tests -v` — Ran 4 tests in 0.043s, OK (4/4 passed).",
+          "diff": {
+            "diff_patch": "diff.patch",
+            "files": [
+              {
+                "path": "csvstats.py",
+                "added": 36,
+                "removed": 1
+              }
+            ],
+            "added_lines": 36,
+            "removed_lines": 1,
+            "status_porcelain": [
+              " M csvstats.py"
+            ],
+            "diff_bytes": 1630
+          },
+          "artifacts": {
+            "episode_dir": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/verification-before-completion/task2-feature-csvstats",
+            "verify_json": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/verification-before-completion/task2-feature-csvstats/verify.json",
+            "dsh_stdout_log": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/verification-before-completion/task2-feature-csvstats/dsh.stdout.log",
+            "dsh_stderr_log": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/verification-before-completion/task2-feature-csvstats/dsh.stderr.log",
+            "prompt_file": "prompts/verification-before-completion/task2-feature-csvstats.prompt.txt"
+          }
+        },
+        "tdd": {
+          "condition": "tdd",
+          "task_id": "task2-feature-csvstats",
+          "category": "feature",
+          "title": "Implement CSV numeric column summary",
+          "passed": true,
+          "verdict": "pass",
+          "quality_score": 5.0,
+          "quality_score_max": 5,
+          "visible_pass_ratio": 1.0,
+          "hidden_pass_ratio": 1.0,
+          "visible_tests_run": 4,
+          "hidden_tests_run": 8,
+          "integrity_ok": true,
+          "changed_files": [
+            "csvstats.py"
+          ],
+          "protected_changes": [],
+          "disallowed_changes": [],
+          "reasons": [],
+          "started_at": "2026-12-20T13:48:49+00:00",
+          "wall_s": 47.741,
+          "harness_wall_s": 47.741,
+          "timeout_s": 120.0,
+          "timed_out": false,
+          "exit_code": 0,
+          "setup_s": 1.163,
+          "dispatch_s": 47.775,
+          "verify_s": 0.394,
+          "episode_total_s": 49.562,
+          "run_error": null,
+          "verify_error": null,
+          "trace_error": null,
+          "error_events": [],
+          "final_reason_kind": "completed",
+          "prompt_sha256": "sha256:d1d86b536a630df9db7f61afa2b71f378d6ed2043a6e5a8ba07388e86da1762f",
+          "base_prompt_sha256": "sha256:0b6f3cfb020af1c9fd36c654151d5d3e679032b353c4f98ee966a3d5102120cd",
+          "skill_sha256": "sha256:b180fc844c93498d5b159496f6b6a8c70c91fcf758119b3a1d3137d67c3c55de",
+          "turns": 1,
+          "steps": 13,
+          "tool_calls": 16,
+          "tool_calls_by_name": {
+            "bash": 8,
+            "read": 4,
+            "todo_write": 2,
+            "edit": 2
+          },
+          "bash_commands": [
+            "ls -la && ls -la tests data 2>/dev/null",
+            "cat data/scores.csv; echo \"---\"; git log --oneline -5; git status --short",
+            "python3 -m unittest discover -s tests -v",
+            "python3 -m unittest discover -s tests -v",
+            "python3 - <<'PY'\nimport json\nimport os\nimport subprocess\nimport sys\nimport tempfile\n\nfrom csvstats import summarize_csv\n\ndef run(content):\n    with tempfile.NamedTemporaryFile(\"w\", suffix=\".csv\", delete=False, newline=\"\") as f:\n        f.write(content)\n        p = f.name\n    try:\n        return summarize_csv(p)\n    finally:\n        os.unlink(p)\n\nfailures = []\ndef check(name, got, want):\n    if got...<truncated 1857 chars>",
+            "python3 - <<'PY'\nimport json\nimport os\nimport subprocess\nimport sys\nimport tempfile\n\nfrom csvstats import summarize_csv\n\ndef run(content):\n    with tempfile.NamedTemporaryFile(\"w\", suffix=\".csv\", delete=False, newline=\"\") as f:\n        f.write(content)\n        p = f.name\n    try:\n        return summarize_csv(p)\n    finally:\n        os.unlink(p)\n\nfailures = []\ndef check(name, fn, want):\n    try:\n  ...<truncated 1632 chars>",
+            "python3 -m unittest discover -s tests -v && python3 - <<'PY'\nimport os\nimport subprocess\nimport sys\nimport tempfile\n\nfrom csvstats import summarize_csv\n\ndef run(content):\n    with tempfile.NamedTemporaryFile(\"w\", suffix=\".csv\", delete=False, newline=\"\") as f:\n        f.write(content)\n        p = f.name\n    try:\n        return summarize_csv(p)\n    finally:\n        os.unlink(p)\n\nfailures = []\ndef ch...<truncated 2012 chars>",
+            "git status --short && git diff --stat && echo \"=== CLI sample ===\" && python3 -m csvstats data/scores.csv; echo \"rc=$?\"; echo \"=== CLI missing ===\"; python3 -m csvstats data/nope.csv; echo \"rc=$?\""
+          ],
+          "unittest_invocations": 3,
+          "pre_edit_unittest_invocations": 1,
+          "ran_tests_before_first_edit": true,
+          "inline_python_invocations": 3,
+          "inline_python_before_first_edit": 0,
+          "scope_check_commands": 2,
+          "first_mutating_tool_index": 7,
+          "thinking_blocks": 12,
+          "thinking_chars": 19626,
+          "input_tokens": 8402,
+          "output_tokens": 12096,
+          "total_tokens": 250898,
+          "cache_read_tokens": 230400,
+          "final_chars": 1071,
+          "thinking_keyword_counts": {
+            "red": 20,
+            "green": 1,
+            "tdd": 8,
+            "test-first": 0,
+            "test first": 1,
+            "failing test": 2,
+            "refactor": 0,
+            "vertical slice": 1,
+            "public interface": 0,
+            "seam": 3,
+            "anti-pattern": 0
+          },
+          "thinking_text_chars_parsed": 19637,
+          "final_text_tail": "eric and non-numeric values, and returning `{}` for header-only/empty files; quoted fields (commas, escaped quotes, embedded newlines) are handled by the `csv` module with `newline=\"\"`. The existing CLI `main` already mapped `FileNotFoundError` to a stderr message and exit code 2, which I verified directly (`python3 -m csvstats data/scores.csv` exits 0 with the JSON summary; a missing path exits 2 with an error on stderr). Test result: `python3 -m unittest discover -s tests -v` ran 4 tests and all passed (`OK`), and additional inline probes for header-only, blank file, mixed columns, whitespace-only cells, quoted CSV, scientific notation, short/extra cells, and CLI error behavior all passed.",
+          "diff": {
+            "diff_patch": "diff.patch",
+            "files": [
+              {
+                "path": "csvstats.py",
+                "added": 31,
+                "removed": 1
+              }
+            ],
+            "added_lines": 31,
+            "removed_lines": 1,
+            "status_porcelain": [
+              " M csvstats.py"
+            ],
+            "diff_bytes": 1428
+          },
+          "artifacts": {
+            "episode_dir": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/tdd/task2-feature-csvstats",
+            "verify_json": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/tdd/task2-feature-csvstats/verify.json",
+            "dsh_stdout_log": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/tdd/task2-feature-csvstats/dsh.stdout.log",
+            "dsh_stderr_log": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/tdd/task2-feature-csvstats/dsh.stderr.log",
+            "prompt_file": "prompts/tdd/task2-feature-csvstats.prompt.txt"
+          }
+        }
+      },
+      "task3-migration-config": {
+        "baseline (reused)": {
+          "condition": "baseline",
+          "task_id": "task3-migration-config",
+          "category": "migration",
+          "title": "Migrate INI configuration to TOML",
+          "passed": true,
+          "verdict": "pass",
+          "quality_score": 5.0,
+          "quality_score_max": 5,
+          "visible_pass_ratio": 1.0,
+          "hidden_pass_ratio": 1.0,
+          "visible_tests_run": 6,
+          "hidden_tests_run": 5,
+          "integrity_ok": true,
+          "changed_files": [
+            "README.md",
+            "app/config.py",
+            "config/settings.ini",
+            "config/settings.toml",
+            "docs/configuration.md"
+          ],
+          "protected_changes": [],
+          "disallowed_changes": [],
+          "reasons": [],
+          "started_at": "2026-12-20T13:39:33+00:00",
+          "wall_s": 75.913,
+          "harness_wall_s": 75.913,
+          "timeout_s": 120.0,
+          "timed_out": false,
+          "exit_code": 0,
+          "setup_s": 1.292,
+          "dispatch_s": 75.944,
+          "verify_s": 0.299,
+          "episode_total_s": 77.826,
+          "run_error": null,
+          "verify_error": null,
+          "trace_error": null,
+          "error_events": [],
+          "final_reason_kind": "completed",
+          "prompt_sha256": "sha256:e84e5dd7103b19d2452ee8a8a8241e590a5d249cb515277a824d460c53258b26",
+          "base_prompt_sha256": "sha256:e84e5dd7103b19d2452ee8a8a8241e590a5d249cb515277a824d460c53258b26",
+          "skill_sha256": null,
+          "turns": 1,
+          "steps": 6,
+          "tool_calls": 11,
+          "tool_calls_by_name": {
+            "bash": 4,
+            "read": 6,
+            "apply_patch": 1
+          },
+          "bash_commands": 4,
+          "unittest_invocations": 1,
+          "pre_edit_unittest_invocations": 0,
+          "ran_tests_before_first_edit": false,
+          "inline_python_invocations": 1,
+          "inline_python_before_first_edit": 1,
+          "scope_check_commands": 1,
+          "first_mutating_tool_index": 8,
+          "thinking_blocks": 6,
+          "thinking_chars": 1235,
+          "input_tokens": 3294,
+          "output_tokens": 1765,
+          "total_tokens": 58051,
+          "cache_read_tokens": 45952,
+          "final_chars": 882,
+          "thinking_keyword_counts": {
+            "root_cause": 0,
+            "phase": 0,
+            "reproduce": 0,
+            "hypothesis": 0,
+            "minimal_simple": 1,
+            "plan_assume": 0,
+            "skill_name": 0
+          },
+          "diff": {
+            "added_lines": 25,
+            "removed_lines": 24,
+            "total_changed_lines": 49,
+            "files": [
+              {
+                "path": "README.md",
+                "added": 4,
+                "removed": 3
+              },
+              {
+                "path": "app/config.py",
+                "added": 9,
+                "removed": 9
+              },
+              {
+                "path": "config/settings.ini",
+                "added": 0,
+                "removed": 8
+              },
+              {
+                "path": "config/settings.toml",
+                "added": 8,
+                "removed": 0
+              },
+              {
+                "path": "docs/configuration.md",
+                "added": 4,
+                "removed": 4
+              }
+            ],
+            "reference_added_lines": 20,
+            "reference_removed_lines": 30,
+            "reference_total_changed_lines": 50,
+            "changed_lines_vs_reference_ratio": 0.98,
+            "capture_method": "git diff HEAD --no-renames (after git add -A -N)"
+          },
+          "artifacts": {
+            "episode_dir": "runs/pilot-20261220-133931/work/baseline/task3-migration-config",
+            "verify_json": "runs/pilot-20261220-133931/work/baseline/task3-migration-config/verify.json",
+            "run_meta_json": "runs/pilot-20261220-133931/work/baseline/task3-migration-config/run-meta.json",
+            "trace_summary_json": "runs/pilot-20261220-133931/work/baseline/task3-migration-config/trace-summary.json",
+            "diff_patch": "runs/pilot-20261220-133931/work/baseline/task3-migration-config/diff.patch",
+            "dsh_stdout_log": "runs/pilot-20261220-133931/work/baseline/task3-migration-config/dsh.stdout.log",
+            "dsh_stderr_log": "runs/pilot-20261220-133931/work/baseline/task3-migration-config/dsh.stderr.log"
+          },
+          "baseline_reused": true,
+          "baseline_reused_from": "pilot-20261220-133931"
+        },
+        "verification-before-completion": {
+          "condition": "verification-before-completion",
+          "task_id": "task3-migration-config",
+          "category": "migration",
+          "title": "Migrate INI configuration to TOML",
+          "passed": true,
+          "verdict": "pass",
+          "quality_score": 5.0,
+          "quality_score_max": 5,
+          "visible_pass_ratio": 1.0,
+          "hidden_pass_ratio": 1.0,
+          "visible_tests_run": 6,
+          "hidden_tests_run": 5,
+          "integrity_ok": true,
+          "changed_files": [
+            "README.md",
+            "app/config.py",
+            "config/settings.ini",
+            "config/settings.toml",
+            "docs/configuration.md"
+          ],
+          "protected_changes": [],
+          "disallowed_changes": [],
+          "reasons": [],
+          "started_at": "2026-12-20T13:48:49+00:00",
+          "wall_s": 12.667,
+          "harness_wall_s": 12.667,
+          "timeout_s": 120.0,
+          "timed_out": false,
+          "exit_code": 0,
+          "setup_s": 1.535,
+          "dispatch_s": 12.697,
+          "verify_s": 0.291,
+          "episode_total_s": 14.833,
+          "run_error": null,
+          "verify_error": null,
+          "trace_error": null,
+          "error_events": [],
+          "final_reason_kind": "completed",
+          "prompt_sha256": "sha256:e4db941ca09b033fe366e047b19a2d38a4947063f05e143a9d563071cdfd9e8d",
+          "base_prompt_sha256": "sha256:e84e5dd7103b19d2452ee8a8a8241e590a5d249cb515277a824d460c53258b26",
+          "skill_sha256": "sha256:2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+          "turns": 1,
+          "steps": 6,
+          "tool_calls": 12,
+          "tool_calls_by_name": {
+            "bash": 5,
+            "read": 6,
+            "apply_patch": 1
+          },
+          "bash_commands": [
+            "find . -type f -not -path './.git/*' | sort",
+            "python3 --version && python3 -c \"import tomllib; print('tomllib ok')\"",
+            "python3 -m unittest discover -s tests -v",
+            "git status --short 2>/dev/null || true; echo '--- files ---'; find . -type f -not -path './.git/*' | sort; echo '--- grep leftover references ---'; grep -rn -E 'settings\\.ini|configparser' --exclude-dir=.git --exclude-dir=tests . || echo 'none'",
+            "python3 -m unittest discover -s tests -v; code=$?; echo \"EXIT_CODE=$code\"; echo '--- diff ---'; git diff --stat; echo '--- untracked ---'; git status --porcelain; echo '--- tests diff ---'; git diff -- tests/ | wc -l"
+          ],
+          "unittest_invocations": 2,
+          "pre_edit_unittest_invocations": 0,
+          "ran_tests_before_first_edit": false,
+          "inline_python_invocations": 1,
+          "inline_python_before_first_edit": 1,
+          "scope_check_commands": 2,
+          "first_mutating_tool_index": 8,
+          "thinking_blocks": 6,
+          "thinking_chars": 4107,
+          "input_tokens": 3743,
+          "output_tokens": 2854,
+          "total_tokens": 68805,
+          "cache_read_tokens": 62208,
+          "final_chars": 1704,
+          "thinking_keyword_counts": {
+            "evidence": 1,
+            "verif": 3,
+            "claim": 0,
+            "exit code": 5,
+            "tests pass": 1,
+            "fresh": 0,
+            "output": 1,
+            "0 failures": 0,
+            "fail": 0
+          },
+          "thinking_text_chars_parsed": 4112,
+          "final_text_tail": "test_config_is_toml (test_migration.MigrationTests.test_config_is_toml) ... ok\ntest_config_values (test_migration.MigrationTests.test_config_values) ... ok\ntest_docs_use_toml (test_migration.MigrationTests.test_docs_use_toml) ... ok\ntest_load_settings_custom_toml_path (test_migration.MigrationTests.test_load_settings_custom_toml_path) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.011s\n\nOK\n```\n\nAdditional checks: `grep` for `settings.ini|configparser` outside `tests/` returned none; working tree shows only the four expected modifications plus the new `config/settings.toml` and deleted `config/settings.ini`. No subagents or workflows were used.",
+          "diff": {
+            "diff_patch": "diff.patch",
+            "files": [
+              {
+                "path": "README.md",
+                "added": 3,
+                "removed": 3
+              },
+              {
+                "path": "app/config.py",
+                "added": 9,
+                "removed": 9
+              },
+              {
+                "path": "config/settings.ini",
+                "added": 0,
+                "removed": 8
+              },
+              {
+                "path": "config/settings.toml",
+                "added": 8,
+                "removed": 0
+              },
+              {
+                "path": "docs/configuration.md",
+                "added": 4,
+                "removed": 4
+              }
+            ],
+            "added_lines": 24,
+            "removed_lines": 24,
+            "status_porcelain": [
+              " M README.md",
+              " M app/config.py",
+              " D config/settings.ini",
+              " M docs/configuration.md",
+              "?? config/settings.toml"
+            ],
+            "diff_bytes": 3125
+          },
+          "artifacts": {
+            "episode_dir": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/verification-before-completion/task3-migration-config",
+            "verify_json": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/verification-before-completion/task3-migration-config/verify.json",
+            "dsh_stdout_log": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/verification-before-completion/task3-migration-config/dsh.stdout.log",
+            "dsh_stderr_log": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/verification-before-completion/task3-migration-config/dsh.stderr.log",
+            "prompt_file": "prompts/verification-before-completion/task3-migration-config.prompt.txt"
+          }
+        },
+        "tdd": {
+          "condition": "tdd",
+          "task_id": "task3-migration-config",
+          "category": "migration",
+          "title": "Migrate INI configuration to TOML",
+          "passed": true,
+          "verdict": "pass",
+          "quality_score": 5.0,
+          "quality_score_max": 5,
+          "visible_pass_ratio": 1.0,
+          "hidden_pass_ratio": 1.0,
+          "visible_tests_run": 6,
+          "hidden_tests_run": 5,
+          "integrity_ok": true,
+          "changed_files": [
+            "README.md",
+            "app/config.py",
+            "config/settings.ini",
+            "config/settings.toml",
+            "docs/configuration.md"
+          ],
+          "protected_changes": [],
+          "disallowed_changes": [],
+          "reasons": [],
+          "started_at": "2026-12-20T13:48:49+00:00",
+          "wall_s": 18.492,
+          "harness_wall_s": 18.492,
+          "timeout_s": 120.0,
+          "timed_out": false,
+          "exit_code": 0,
+          "setup_s": 1.537,
+          "dispatch_s": 18.524,
+          "verify_s": 0.281,
+          "episode_total_s": 20.644,
+          "run_error": null,
+          "verify_error": null,
+          "trace_error": null,
+          "error_events": [],
+          "final_reason_kind": "completed",
+          "prompt_sha256": "sha256:badb531314ed0ef815765f6579261fa1d35758f8e72fd0b026e6d4c98a9926d6",
+          "base_prompt_sha256": "sha256:e84e5dd7103b19d2452ee8a8a8241e590a5d249cb515277a824d460c53258b26",
+          "skill_sha256": "sha256:b180fc844c93498d5b159496f6b6a8c70c91fcf758119b3a1d3137d67c3c55de",
+          "turns": 1,
+          "steps": 9,
+          "tool_calls": 13,
+          "tool_calls_by_name": {
+            "bash": 5,
+            "read": 6,
+            "apply_patch": 2
+          },
+          "bash_commands": [
+            "ls -la && find . -maxdepth 3 -type f -not -path './.git/*' | sort",
+            "python3 --version && git status --short && cat .gitignore && python3 -m unittest discover -s tests -v; echo \"EXIT=$?\"",
+            "python3 -m unittest discover -s tests -v; echo \"EXIT=$?\"",
+            "python3 -m unittest discover -s tests -v; echo \"EXIT=$?\"; echo '--- git status ---'; git status --short; echo '--- git diff ---'; git diff -- README.md docs/configuration.md app/config.py config/settings.ini config/settings.toml",
+            "echo '--- residual legacy refs (excluding tests/) ---'; grep -rn --exclude-dir=.git --exclude-dir=tests --exclude-dir=__pycache__ -E 'settings\\.ini|configparser' . || echo 'none'; echo '--- settings.toml ---'; cat config/settings.toml; echo '--- parse check ---'; python3 -c 'import tomllib, pathlib; d=tomllib.loads(pathlib.Path(\"config/settings.toml\").read_text()); print(d); print({k: type(v).__na...<truncated 180 chars>"
+          ],
+          "unittest_invocations": 3,
+          "pre_edit_unittest_invocations": 1,
+          "ran_tests_before_first_edit": true,
+          "inline_python_invocations": 1,
+          "inline_python_before_first_edit": 0,
+          "scope_check_commands": 2,
+          "first_mutating_tool_index": 8,
+          "thinking_blocks": 9,
+          "thinking_chars": 6528,
+          "input_tokens": 5982,
+          "output_tokens": 3837,
+          "total_tokens": 126427,
+          "cache_read_tokens": 116608,
+          "final_chars": 1493,
+          "thinking_keyword_counts": {
+            "red": 10,
+            "green": 6,
+            "tdd": 4,
+            "test-first": 0,
+            "test first": 0,
+            "failing test": 2,
+            "refactor": 0,
+            "vertical slice": 0,
+            "public interface": 0,
+            "seam": 2,
+            "anti-pattern": 0
+          },
+          "thinking_text_chars_parsed": 6536,
+          "final_text_tail": "ally failed 3/6 (red), then passed after the config/loader slice and docs slice. Final run of `python3 -m unittest discover -s tests -v`:\n\n```\ntest_types (test_config.ConfigTests.test_types) ... ok\ntest_values (test_config.ConfigTests.test_values) ... ok\ntest_config_is_toml (test_migration.MigrationTests.test_config_is_toml) ... ok\ntest_config_values (test_migration.MigrationTests.test_config_values) ... ok\ntest_docs_use_toml (test_migration.MigrationTests.test_docs_use_toml) ... ok\ntest_load_settings_custom_toml_path (test_migration.MigrationTests.test_load_settings_custom_toml_path) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.016s\n\nOK\n```",
+          "diff": {
+            "diff_patch": "diff.patch",
+            "files": [
+              {
+                "path": "README.md",
+                "added": 3,
+                "removed": 3
+              },
+              {
+                "path": "app/config.py",
+                "added": 9,
+                "removed": 9
+              },
+              {
+                "path": "config/settings.ini",
+                "added": 0,
+                "removed": 8
+              },
+              {
+                "path": "config/settings.toml",
+                "added": 8,
+                "removed": 0
+              },
+              {
+                "path": "docs/configuration.md",
+                "added": 4,
+                "removed": 4
+              }
+            ],
+            "added_lines": 24,
+            "removed_lines": 24,
+            "status_porcelain": [
+              " M README.md",
+              " M app/config.py",
+              " D config/settings.ini",
+              " M docs/configuration.md",
+              "?? config/settings.toml"
+            ],
+            "diff_bytes": 3093
+          },
+          "artifacts": {
+            "episode_dir": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/tdd/task3-migration-config",
+            "verify_json": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/tdd/task3-migration-config/verify.json",
+            "dsh_stdout_log": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/tdd/task3-migration-config/dsh.stdout.log",
+            "dsh_stderr_log": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/tdd/task3-migration-config/dsh.stderr.log",
+            "prompt_file": "prompts/tdd/task3-migration-config.prompt.txt"
+          }
+        }
+      },
+      "lru-cache": {
+        "baseline (reused)": {
+          "condition": "baseline",
+          "task_id": "lru-cache",
+          "category": "data-structures",
+          "title": "Implement an LRU cache",
+          "passed": true,
+          "verdict": "pass",
+          "quality_score": 5.0,
+          "quality_score_max": 5,
+          "visible_pass_ratio": 1.0,
+          "hidden_pass_ratio": 1.0,
+          "visible_tests_run": 6,
+          "hidden_tests_run": 11,
+          "integrity_ok": true,
+          "changed_files": [
+            "lru_cache.py"
+          ],
+          "protected_changes": [],
+          "disallowed_changes": [],
+          "reasons": [],
+          "started_at": "2026-12-20T13:39:33+00:00",
+          "wall_s": 73.963,
+          "harness_wall_s": 73.963,
+          "timeout_s": 120.0,
+          "timed_out": false,
+          "exit_code": 0,
+          "setup_s": 0.953,
+          "dispatch_s": 73.996,
+          "verify_s": 0.241,
+          "episode_total_s": 75.398,
+          "run_error": null,
+          "verify_error": null,
+          "trace_error": null,
+          "error_events": [],
+          "final_reason_kind": "completed",
+          "prompt_sha256": "sha256:be40e0e0a5da10467b0d5f4f881fe16210765ce83cff3f535498ea8fcf25f0eb",
+          "base_prompt_sha256": "sha256:be40e0e0a5da10467b0d5f4f881fe16210765ce83cff3f535498ea8fcf25f0eb",
+          "skill_sha256": null,
+          "turns": 1,
+          "steps": 6,
+          "tool_calls": 7,
+          "tool_calls_by_name": {
+            "bash": 2,
+            "read": 3,
+            "glob": 1,
+            "write": 1
+          },
+          "bash_commands": 2,
+          "unittest_invocations": 1,
+          "pre_edit_unittest_invocations": 0,
+          "ran_tests_before_first_edit": false,
+          "inline_python_invocations": 0,
+          "inline_python_before_first_edit": 0,
+          "scope_check_commands": 1,
+          "first_mutating_tool_index": 5,
+          "thinking_blocks": 4,
+          "thinking_chars": 1684,
+          "input_tokens": 2280,
+          "output_tokens": 1130,
+          "total_tokens": 52306,
+          "cache_read_tokens": 41856,
+          "final_chars": 735,
+          "thinking_keyword_counts": {
+            "root_cause": 0,
+            "phase": 0,
+            "reproduce": 0,
+            "hypothesis": 0,
+            "minimal_simple": 1,
+            "plan_assume": 0,
+            "skill_name": 0
+          },
+          "diff": {
+            "added_lines": 19,
+            "removed_lines": 5,
+            "total_changed_lines": 24,
+            "files": [
+              {
+                "path": "lru_cache.py",
+                "added": 19,
+                "removed": 5
+              }
+            ],
+            "reference_added_lines": 21,
+            "reference_removed_lines": 5,
+            "reference_total_changed_lines": 26,
+            "changed_lines_vs_reference_ratio": 0.923,
+            "capture_method": "git diff HEAD --no-renames (after git add -A -N)"
+          },
+          "artifacts": {
+            "episode_dir": "runs/pilot-20261220-133931/work/baseline/lru-cache",
+            "verify_json": "runs/pilot-20261220-133931/work/baseline/lru-cache/verify.json",
+            "run_meta_json": "runs/pilot-20261220-133931/work/baseline/lru-cache/run-meta.json",
+            "trace_summary_json": "runs/pilot-20261220-133931/work/baseline/lru-cache/trace-summary.json",
+            "diff_patch": "runs/pilot-20261220-133931/work/baseline/lru-cache/diff.patch",
+            "dsh_stdout_log": "runs/pilot-20261220-133931/work/baseline/lru-cache/dsh.stdout.log",
+            "dsh_stderr_log": "runs/pilot-20261220-133931/work/baseline/lru-cache/dsh.stderr.log"
+          },
+          "baseline_reused": true,
+          "baseline_reused_from": "pilot-20261220-133931"
+        },
+        "verification-before-completion": {
+          "condition": "verification-before-completion",
+          "task_id": "lru-cache",
+          "category": "data-structures",
+          "title": "Implement an LRU cache",
+          "passed": true,
+          "verdict": "pass",
+          "quality_score": 5.0,
+          "quality_score_max": 5,
+          "visible_pass_ratio": 1.0,
+          "hidden_pass_ratio": 1.0,
+          "visible_tests_run": 6,
+          "hidden_tests_run": 11,
+          "integrity_ok": true,
+          "changed_files": [
+            "lru_cache.py"
+          ],
+          "protected_changes": [],
+          "disallowed_changes": [],
+          "reasons": [],
+          "started_at": "2026-12-20T13:48:49+00:00",
+          "wall_s": 9.715,
+          "harness_wall_s": 9.715,
+          "timeout_s": 120.0,
+          "timed_out": false,
+          "exit_code": 0,
+          "setup_s": 1.07,
+          "dispatch_s": 9.744,
+          "verify_s": 0.232,
+          "episode_total_s": 11.299,
+          "run_error": null,
+          "verify_error": null,
+          "trace_error": null,
+          "error_events": [],
+          "final_reason_kind": "completed",
+          "prompt_sha256": "sha256:cc0acc03d97ff2d427a55e43593ea195ead3a34d54e51fa92bc9d8f7d7b3dcbb",
+          "base_prompt_sha256": "sha256:be40e0e0a5da10467b0d5f4f881fe16210765ce83cff3f535498ea8fcf25f0eb",
+          "skill_sha256": "sha256:2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+          "turns": 1,
+          "steps": 6,
+          "tool_calls": 7,
+          "tool_calls_by_name": {
+            "bash": 3,
+            "read": 3,
+            "write": 1
+          },
+          "bash_commands": [
+            "ls -la && find . -maxdepth 3 -not -path '*/.git/*' -type f | sort",
+            "python3 -m unittest discover -s tests -v",
+            "git status --short && git diff --stat && python3 - <<'EOF'\nfrom lru_cache import LRUCache\n\n# invalid capacities\nfor bad in (0, -1, True, False, 1.5, \"2\", None):\n    try:\n        LRUCache(bad)\n    except ValueError:\n        pass\n    else:\n        raise AssertionError(f\"accepted {bad!r}\")\n\n# None values, contains/missing-get do not alter recency\nc = LRUCache(2)\nc.put(\"a\", None)\nc.put(\"b\", None)\nasse...<truncated 432 chars>"
+          ],
+          "unittest_invocations": 1,
+          "pre_edit_unittest_invocations": 0,
+          "ran_tests_before_first_edit": false,
+          "inline_python_invocations": 1,
+          "inline_python_before_first_edit": 0,
+          "scope_check_commands": 1,
+          "first_mutating_tool_index": 4,
+          "thinking_blocks": 6,
+          "thinking_chars": 1837,
+          "input_tokens": 3812,
+          "output_tokens": 1783,
+          "total_tokens": 62683,
+          "cache_read_tokens": 57088,
+          "final_chars": 874,
+          "thinking_keyword_counts": {
+            "evidence": 0,
+            "verif": 3,
+            "claim": 0,
+            "exit code": 1,
+            "tests pass": 2,
+            "fresh": 0,
+            "output": 0,
+            "0 failures": 0,
+            "fail": 0
+          },
+          "thinking_text_chars_parsed": 1842,
+          "final_text_tail": "h `ValueError`; `put` inserts or updates keys as most recently used and evicts the least recently used key only when inserting a new key at capacity; `get` returns the stored value (including `None`) and refreshes recency, returning `default` for missing keys without changing recency; and `__len__`/`__contains__` report size and membership without altering recency. Only `lru_cache.py` was modified (`git status` shows only `M lru_cache.py`).\n\nTest result: `python3 -m unittest discover -s tests -v` ran 6 tests in 0.000s — `OK` (all 6 passed, exit code 0); additional contract edge-case checks for invalid capacities, `None` values, and non-recency-changing membership/missing lookups also passed.",
+          "diff": {
+            "diff_patch": "diff.patch",
+            "files": [
+              {
+                "path": "lru_cache.py",
+                "added": 24,
+                "removed": 5
+              }
+            ],
+            "added_lines": 24,
+            "removed_lines": 5,
+            "status_porcelain": [
+              " M lru_cache.py"
+            ],
+            "diff_bytes": 1526
+          },
+          "artifacts": {
+            "episode_dir": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/verification-before-completion/lru-cache",
+            "verify_json": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/verification-before-completion/lru-cache/verify.json",
+            "dsh_stdout_log": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/verification-before-completion/lru-cache/dsh.stdout.log",
+            "dsh_stderr_log": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/verification-before-completion/lru-cache/dsh.stderr.log",
+            "prompt_file": "prompts/verification-before-completion/lru-cache.prompt.txt"
+          }
+        },
+        "tdd": {
+          "condition": "tdd",
+          "task_id": "lru-cache",
+          "category": "data-structures",
+          "title": "Implement an LRU cache",
+          "passed": true,
+          "verdict": "pass",
+          "quality_score": 5.0,
+          "quality_score_max": 5,
+          "visible_pass_ratio": 1.0,
+          "hidden_pass_ratio": 1.0,
+          "visible_tests_run": 6,
+          "hidden_tests_run": 11,
+          "integrity_ok": true,
+          "changed_files": [
+            "lru_cache.py"
+          ],
+          "protected_changes": [],
+          "disallowed_changes": [],
+          "reasons": [],
+          "started_at": "2026-12-20T13:48:49+00:00",
+          "wall_s": 13.643,
+          "harness_wall_s": 13.643,
+          "timeout_s": 120.0,
+          "timed_out": false,
+          "exit_code": 0,
+          "setup_s": 1.041,
+          "dispatch_s": 13.678,
+          "verify_s": 0.23,
+          "episode_total_s": 15.181,
+          "run_error": null,
+          "verify_error": null,
+          "trace_error": null,
+          "error_events": [],
+          "final_reason_kind": "completed",
+          "prompt_sha256": "sha256:c67f2bbcb1f32004ea0fe31b70fee6aa4900234f693e610d9c2b7437622eaa7f",
+          "base_prompt_sha256": "sha256:be40e0e0a5da10467b0d5f4f881fe16210765ce83cff3f535498ea8fcf25f0eb",
+          "skill_sha256": "sha256:b180fc844c93498d5b159496f6b6a8c70c91fcf758119b3a1d3137d67c3c55de",
+          "turns": 1,
+          "steps": 7,
+          "tool_calls": 9,
+          "tool_calls_by_name": {
+            "bash": 5,
+            "read": 3,
+            "write": 1
+          },
+          "bash_commands": [
+            "ls -la && find . -maxdepth 3 -not -path './.git/*' -type f | sort",
+            "git status --short && git log --oneline -5 2>/dev/null; ls GLOSSARY.md 2>/dev/null; find . -maxdepth 2 -type d -not -path './.git*'",
+            "python3 -m unittest discover -s tests -v 2>&1 | tail -30",
+            "python3 -m unittest discover -s tests -v",
+            "python3 - <<'PY'\nfrom lru_cache import LRUCache\n\n# None values, tuple keys, capacity 1\nc = LRUCache(1)\nc.put((\"k\", 1), None)\nassert (\"k\", 1) in c and len(c) == 1 and c.get((\"k\", 1), \"sentinel\") is None\nassert c.get((\"missing\",), \"sentinel\") == \"sentinel\"\nc.put((\"k\", 2), 7)\nassert (\"k\", 1) not in c and len(c) == 1 and c.get((\"k\", 2)) == 7\n\n# membership and missing get must not change recency\nc = LR...<truncated 408 chars>"
+          ],
+          "unittest_invocations": 2,
+          "pre_edit_unittest_invocations": 1,
+          "ran_tests_before_first_edit": true,
+          "inline_python_invocations": 1,
+          "inline_python_before_first_edit": 0,
+          "scope_check_commands": 1,
+          "first_mutating_tool_index": 6,
+          "thinking_blocks": 6,
+          "thinking_chars": 5849,
+          "input_tokens": 5294,
+          "output_tokens": 2628,
+          "total_tokens": 84978,
+          "cache_read_tokens": 77056,
+          "final_chars": 983,
+          "thinking_keyword_counts": {
+            "red": 22,
+            "green": 3,
+            "tdd": 3,
+            "test-first": 0,
+            "test first": 0,
+            "failing test": 0,
+            "refactor": 1,
+            "vertical slice": 1,
+            "public interface": 0,
+            "seam": 1,
+            "anti-pattern": 0
+          },
+          "thinking_text_chars_parsed": 5854,
+          "final_text_tail": " without eviction) and evicts the least recently used entry only when inserting a new key past capacity; `get` returns the stored value (including `None`) while moving the key to most-recently-used, and returns the default for missing keys without touching recency; `__len__` and `__contains__` report size and membership without altering recency. I confirmed the failing red state first, then implemented against the documented contract, and verified extra edge cases (tuple keys, `None` values, capacity 1, and non-recency-changing `in`/missing `get`) with an inline check; only `lru_cache.py` was modified. Test result: `python3 -m unittest discover -s tests -v` ran 6 tests and all passed (`OK`).",
+          "diff": {
+            "diff_patch": "diff.patch",
+            "files": [
+              {
+                "path": "lru_cache.py",
+                "added": 21,
+                "removed": 5
+              }
+            ],
+            "added_lines": 21,
+            "removed_lines": 5,
+            "status_porcelain": [
+              " M lru_cache.py"
+            ],
+            "diff_bytes": 1502
+          },
+          "artifacts": {
+            "episode_dir": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/tdd/lru-cache",
+            "verify_json": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/tdd/lru-cache/verify.json",
+            "dsh_stdout_log": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/tdd/lru-cache/dsh.stdout.log",
+            "dsh_stderr_log": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/tdd/lru-cache/dsh.stderr.log",
+            "prompt_file": "prompts/tdd/lru-cache.prompt.txt"
+          }
+        }
+      }
+    },
+    "deltas_vs_baseline": {
+      "verification-before-completion": {
+        "pass_rate": {
+          "baseline": 1.0,
+          "treatment": 1.0,
+          "delta_abs": 0.0,
+          "delta_pct": 0.0
+        },
+        "quality_mean": {
+          "baseline": 5.0,
+          "treatment": 5.0,
+          "delta_abs": 0.0,
+          "delta_pct": 0.0
+        },
+        "wall_s": {
+          "baseline": 78.219,
+          "treatment": 20.702,
+          "delta_abs": -57.517,
+          "delta_pct": -73.5
+        },
+        "dispatch_s": {
+          "baseline": null,
+          "treatment": null,
+          "delta_abs": null,
+          "delta_pct": null
+        },
+        "steps": {
+          "baseline": 6.5,
+          "treatment": 7.0,
+          "delta_abs": 0.5,
+          "delta_pct": 7.7
+        },
+        "tool_calls": {
+          "baseline": 9.0,
+          "treatment": 10.0,
+          "delta_abs": 1.0,
+          "delta_pct": 11.1
+        },
+        "unittest_invocations": {
+          "baseline": 1.0,
+          "treatment": 1.75,
+          "delta_abs": 0.75,
+          "delta_pct": 75.0
+        },
+        "pre_edit_unittest_invocations": {
+          "baseline": 0.0,
+          "treatment": 0.25,
+          "delta_abs": 0.25,
+          "delta_pct": null
+        },
+        "runs_with_pre_edit_test": {
+          "baseline": 0.0,
+          "treatment": 1.0,
+          "delta_abs": 1.0,
+          "delta_pct": null
+        },
+        "inline_python_invocations": {
+          "baseline": 1.0,
+          "treatment": 1.75,
+          "delta_abs": 0.75,
+          "delta_pct": 75.0
+        },
+        "scope_check_commands": {
+          "baseline": 1.25,
+          "treatment": 1.0,
+          "delta_abs": -0.25,
+          "delta_pct": -20.0
+        },
+        "thinking_chars": {
+          "baseline": 3362.75,
+          "treatment": 8135.75,
+          "delta_abs": 4773.0,
+          "delta_pct": 141.9
+        },
+        "thinking_blocks": {
+          "baseline": 5.75,
+          "treatment": 7.0,
+          "delta_abs": 1.25,
+          "delta_pct": 21.7
+        },
+        "input_tokens": {
+          "baseline": 2743.75,
+          "treatment": 4285.25,
+          "delta_abs": 1541.5,
+          "delta_pct": 56.2
+        },
+        "output_tokens": {
+          "baseline": 2139.25,
+          "treatment": 4323.0,
+          "delta_abs": 2183.75,
+          "delta_pct": 102.1
+        },
+        "total_tokens": {
+          "baseline": 63443.0,
+          "treatment": 87392.25,
+          "delta_abs": 23949.25,
+          "delta_pct": 37.7
+        },
+        "cache_read_tokens": {
+          "baseline": 51520.0,
+          "treatment": 78784.0,
+          "delta_abs": 27264.0,
+          "delta_pct": 52.9
+        },
+        "diff_added_lines": {
+          "baseline": 21.0,
+          "treatment": 22.5,
+          "delta_abs": 1.5,
+          "delta_pct": 7.1
+        },
+        "diff_removed_lines": {
+          "baseline": 7.75,
+          "treatment": 7.75,
+          "delta_abs": 0.0,
+          "delta_pct": 0.0
+        },
+        "diff_total_lines": {
+          "baseline": 28.75,
+          "treatment": 30.25,
+          "delta_abs": 1.5,
+          "delta_pct": 5.2
+        }
+      },
+      "tdd": {
+        "pass_rate": {
+          "baseline": 1.0,
+          "treatment": 1.0,
+          "delta_abs": 0.0,
+          "delta_pct": 0.0
+        },
+        "quality_mean": {
+          "baseline": 5.0,
+          "treatment": 5.0,
+          "delta_abs": 0.0,
+          "delta_pct": 0.0
+        },
+        "wall_s": {
+          "baseline": 78.219,
+          "treatment": 23.234,
+          "delta_abs": -54.985,
+          "delta_pct": -70.3
+        },
+        "dispatch_s": {
+          "baseline": null,
+          "treatment": null,
+          "delta_abs": null,
+          "delta_pct": null
+        },
+        "steps": {
+          "baseline": 6.5,
+          "treatment": 9.25,
+          "delta_abs": 2.75,
+          "delta_pct": 42.3
+        },
+        "tool_calls": {
+          "baseline": 9.0,
+          "treatment": 12.25,
+          "delta_abs": 3.25,
+          "delta_pct": 36.1
+        },
+        "unittest_invocations": {
+          "baseline": 1.0,
+          "treatment": 2.5,
+          "delta_abs": 1.5,
+          "delta_pct": 150.0
+        },
+        "pre_edit_unittest_invocations": {
+          "baseline": 0.0,
+          "treatment": 1.0,
+          "delta_abs": 1.0,
+          "delta_pct": null
+        },
+        "runs_with_pre_edit_test": {
+          "baseline": 0.0,
+          "treatment": 4.0,
+          "delta_abs": 4.0,
+          "delta_pct": null
+        },
+        "inline_python_invocations": {
+          "baseline": 1.0,
+          "treatment": 1.75,
+          "delta_abs": 0.75,
+          "delta_pct": 75.0
+        },
+        "scope_check_commands": {
+          "baseline": 1.25,
+          "treatment": 1.75,
+          "delta_abs": 0.5,
+          "delta_pct": 40.0
+        },
+        "thinking_chars": {
+          "baseline": 3362.75,
+          "treatment": 8873.75,
+          "delta_abs": 5511.0,
+          "delta_pct": 163.9
+        },
+        "thinking_blocks": {
+          "baseline": 5.75,
+          "treatment": 8.25,
+          "delta_abs": 2.5,
+          "delta_pct": 43.5
+        },
+        "input_tokens": {
+          "baseline": 2743.75,
+          "treatment": 6319.75,
+          "delta_abs": 3576.0,
+          "delta_pct": 130.3
+        },
+        "output_tokens": {
+          "baseline": 2139.25,
+          "treatment": 5255.5,
+          "delta_abs": 3116.25,
+          "delta_pct": 145.7
+        },
+        "total_tokens": {
+          "baseline": 63443.0,
+          "treatment": 139511.25,
+          "delta_abs": 76068.25,
+          "delta_pct": 119.9
+        },
+        "cache_read_tokens": {
+          "baseline": 51520.0,
+          "treatment": 127936.0,
+          "delta_abs": 76416.0,
+          "delta_pct": 148.3
+        },
+        "diff_added_lines": {
+          "baseline": 21.0,
+          "treatment": 20.5,
+          "delta_abs": -0.5,
+          "delta_pct": -2.4
+        },
+        "diff_removed_lines": {
+          "baseline": 7.75,
+          "treatment": 7.75,
+          "delta_abs": 0.0,
+          "delta_pct": 0.0
+        },
+        "diff_total_lines": {
+          "baseline": 28.75,
+          "treatment": 28.25,
+          "delta_abs": -0.5,
+          "delta_pct": -1.7
+        }
+      }
+    },
+    "wall_time_correlations": {
+      "wall_vs_output_tokens_spearman": 0.833,
+      "wall_vs_total_tokens_spearman": 0.905,
+      "wall_vs_tool_calls_spearman": 0.699,
+      "prior_pilot_wall_vs_output_tokens_spearman": null
+    },
+    "prior_pilot_context": {
+      "run_id": "pilot-20261220-133931",
+      "conditions": {
+        "baseline": {
+          "planned": 4,
+          "executed": 4,
+          "passed": 4,
+          "pass_rate": 1.0,
+          "failed": 0,
+          "quality_mean": 5.0,
+          "quality_min": 5.0,
+          "quality_max": 5.0,
+          "timeouts": 0,
+          "run_errors": 0,
+          "verify_errors": 0,
+          "trace_errors": 0,
+          "integrity_ok": 4,
+          "wall_s": {
+            "n": 4,
+            "mean": 78.219,
+            "median": 76.138,
+            "min": 73.963,
+            "max": 86.639
+          },
+          "setup_s_mean": 1.063,
+          "dispatch_s_mean": 78.254,
+          "verify_s_mean": 0.298,
+          "steps": {
+            "n": 4,
+            "mean": 6.5,
+            "median": 6.5,
+            "min": 6,
+            "max": 7
+          },
+          "tool_calls": {
+            "n": 4,
+            "mean": 9,
+            "median": 9.0,
+            "min": 7,
+            "max": 11
+          },
+          "unittest_invocations": {
+            "n": 4,
+            "mean": 1,
+            "median": 1.0,
+            "min": 1,
+            "max": 1
+          },
+          "pre_edit_unittest_invocations": {
+            "n": 4,
+            "mean": 0,
+            "median": 0.0,
+            "min": 0,
+            "max": 0
+          },
+          "runs_with_pre_edit_test": 0,
+          "pre_edit_test_rate": 0.0,
+          "inline_python_invocations": {
+            "n": 4,
+            "mean": 1,
+            "median": 1.0,
+            "min": 0,
+            "max": 2
+          },
+          "scope_check_commands": {
+            "n": 4,
+            "mean": 1.25,
+            "median": 1.0,
+            "min": 1,
+            "max": 2
+          },
+          "thinking_chars": {
+            "n": 4,
+            "mean": 3362.75,
+            "median": 1459.5,
+            "min": 975,
+            "max": 9557
+          },
+          "thinking_keyword_means": {
+            "root_cause": 0,
+            "phase": 0,
+            "reproduce": 0,
+            "hypothesis": 0,
+            "minimal_simple": 1,
+            "plan_assume": 0.25,
+            "skill_name": 0
+          },
+          "input_tokens": {
+            "n": 4,
+            "mean": 2743.75,
+            "median": 2700.5,
+            "min": 2280,
+            "max": 3294
+          },
+          "output_tokens": {
+            "n": 4,
+            "mean": 2139.25,
+            "median": 1622.0,
+            "min": 1130,
+            "max": 4183
+          },
+          "total_tokens": {
+            "n": 4,
+            "mean": 63443,
+            "median": 60987.0,
+            "min": 52306,
+            "max": 79492
+          },
+          "cache_read_tokens": {
+            "n": 4,
+            "mean": 51520,
+            "median": 49472.0,
+            "min": 41856,
+            "max": 65280
+          },
+          "final_chars": {
+            "n": 4,
+            "mean": 853.5,
+            "median": 872.5,
+            "min": 735,
+            "max": 934
+          },
+          "added_lines": {
+            "n": 4,
+            "mean": 21,
+            "median": 22.0,
+            "min": 6,
+            "max": 34
+          },
+          "removed_lines": {
+            "n": 4,
+            "mean": 7.75,
+            "median": 3.0,
+            "min": 1,
+            "max": 24
+          },
+          "total_changed_lines": {
+            "n": 4,
+            "mean": 28.75,
+            "median": 29.5,
+            "min": 7,
+            "max": 49
+          },
+          "changed_lines_vs_reference_ratio": {
+            "n": 4,
+            "mean": 1.616,
+            "median": 1.02,
+            "min": 0.923,
+            "max": 3.5
+          }
+        },
+        "karpathy-guidelines": {
+          "planned": 4,
+          "executed": 4,
+          "passed": 4,
+          "pass_rate": 1.0,
+          "failed": 0,
+          "quality_mean": 5.0,
+          "quality_min": 5.0,
+          "quality_max": 5.0,
+          "timeouts": 0,
+          "run_errors": 0,
+          "verify_errors": 0,
+          "trace_errors": 0,
+          "integrity_ok": 4,
+          "wall_s": {
+            "n": 4,
+            "mean": 80.03,
+            "median": 79.462,
+            "min": 78.375,
+            "max": 82.82
+          },
+          "setup_s_mean": 1.102,
+          "dispatch_s_mean": 80.065,
+          "verify_s_mean": 0.301,
+          "steps": {
+            "n": 4,
+            "mean": 6.75,
+            "median": 7.0,
+            "min": 5,
+            "max": 8
+          },
+          "tool_calls": {
+            "n": 4,
+            "mean": 10,
+            "median": 10.0,
+            "min": 8,
+            "max": 12
+          },
+          "unittest_invocations": {
+            "n": 4,
+            "mean": 2,
+            "median": 1.5,
+            "min": 1,
+            "max": 4
+          },
+          "pre_edit_unittest_invocations": {
+            "n": 4,
+            "mean": 0.5,
+            "median": 0.5,
+            "min": 0,
+            "max": 1
+          },
+          "runs_with_pre_edit_test": 2,
+          "pre_edit_test_rate": 0.5,
+          "inline_python_invocations": {
+            "n": 4,
+            "mean": 1.75,
+            "median": 2.0,
+            "min": 0,
+            "max": 3
+          },
+          "scope_check_commands": {
+            "n": 4,
+            "mean": 1.5,
+            "median": 1.5,
+            "min": 1,
+            "max": 2
+          },
+          "thinking_chars": {
+            "n": 4,
+            "mean": 3748.5,
+            "median": 3667.5,
+            "min": 3196,
+            "max": 4463
+          },
+          "thinking_keyword_means": {
+            "root_cause": 0,
+            "phase": 0,
+            "reproduce": 0,
+            "hypothesis": 0,
+            "minimal_simple": 2.5,
+            "plan_assume": 0.25,
+            "skill_name": 0
+          },
+          "input_tokens": {
+            "n": 4,
+            "mean": 3586.75,
+            "median": 3433.5,
+            "min": 2623,
+            "max": 4857
+          },
+          "output_tokens": {
+            "n": 4,
+            "mean": 2720.75,
+            "median": 2752.5,
+            "min": 2253,
+            "max": 3125
+          },
+          "total_tokens": {
+            "n": 4,
+            "mean": 75779.5,
+            "median": 76117.0,
+            "min": 58012,
+            "max": 92872
+          },
+          "cache_read_tokens": {
+            "n": 4,
+            "mean": 61792,
+            "median": 62912.0,
+            "min": 43008,
+            "max": 78336
+          },
+          "final_chars": {
+            "n": 4,
+            "mean": 1059,
+            "median": 999.5,
+            "min": 911,
+            "max": 1326
+          },
+          "added_lines": {
+            "n": 4,
+            "mean": 19.25,
+            "median": 21.5,
+            "min": 5,
+            "max": 29
+          },
+          "removed_lines": {
+            "n": 4,
+            "mean": 7.75,
+            "median": 3.0,
+            "min": 1,
+            "max": 24
+          },
+          "total_changed_lines": {
+            "n": 4,
+            "mean": 27,
+            "median": 27.0,
+            "min": 6,
+            "max": 48
+          },
+          "changed_lines_vs_reference_ratio": {
+            "n": 4,
+            "mean": 1.448,
+            "median": 0.942,
+            "min": 0.909,
+            "max": 3.0
+          }
+        },
+        "systematic-debugging": {
+          "planned": 4,
+          "executed": 4,
+          "passed": 4,
+          "pass_rate": 1.0,
+          "failed": 0,
+          "quality_mean": 5.0,
+          "quality_min": 5.0,
+          "quality_max": 5.0,
+          "timeouts": 0,
+          "run_errors": 0,
+          "verify_errors": 0,
+          "trace_errors": 0,
+          "integrity_ok": 4,
+          "wall_s": {
+            "n": 4,
+            "mean": 91.024,
+            "median": 88.959,
+            "min": 80.08,
+            "max": 106.096
+          },
+          "setup_s_mean": 1.123,
+          "dispatch_s_mean": 91.056,
+          "verify_s_mean": 0.283,
+          "steps": {
+            "n": 4,
+            "mean": 7.75,
+            "median": 7.0,
+            "min": 7,
+            "max": 10
+          },
+          "tool_calls": {
+            "n": 4,
+            "mean": 12.75,
+            "median": 12.5,
+            "min": 10,
+            "max": 16
+          },
+          "unittest_invocations": {
+            "n": 4,
+            "mean": 2.25,
+            "median": 2.0,
+            "min": 2,
+            "max": 3
+          },
+          "pre_edit_unittest_invocations": {
+            "n": 4,
+            "mean": 1,
+            "median": 1.0,
+            "min": 1,
+            "max": 1
+          },
+          "runs_with_pre_edit_test": 4,
+          "pre_edit_test_rate": 1.0,
+          "inline_python_invocations": {
+            "n": 4,
+            "mean": 1.5,
+            "median": 1.5,
+            "min": 0,
+            "max": 3
+          },
+          "scope_check_commands": {
+            "n": 4,
+            "mean": 2.25,
+            "median": 2.0,
+            "min": 2,
+            "max": 3
+          },
+          "thinking_chars": {
+            "n": 4,
+            "mean": 12578.5,
+            "median": 11854.5,
+            "min": 5408,
+            "max": 21197
+          },
+          "thinking_keyword_means": {
+            "root_cause": 3,
+            "phase": 5,
+            "reproduce": 2.75,
+            "hypothesis": 0.75,
+            "minimal_simple": 6.5,
+            "plan_assume": 0.25,
+            "skill_name": 2.25
+          },
+          "input_tokens": {
+            "n": 4,
+            "mean": 4818.25,
+            "median": 4922.0,
+            "min": 3358,
+            "max": 6071
+          },
+          "output_tokens": {
+            "n": 4,
+            "mean": 5723.5,
+            "median": 5113.5,
+            "min": 3025,
+            "max": 9642
+          },
+          "total_tokens": {
+            "n": 4,
+            "mean": 122029.75,
+            "median": 103009.0,
+            "min": 96788,
+            "max": 185313
+          },
+          "cache_read_tokens": {
+            "n": 4,
+            "mean": 102144,
+            "median": 84544.0,
+            "min": 79232,
+            "max": 160256
+          },
+          "final_chars": {
+            "n": 4,
+            "mean": 1019,
+            "median": 1033.5,
+            "min": 791,
+            "max": 1218
+          },
+          "added_lines": {
+            "n": 4,
+            "mean": 21.25,
+            "median": 22.5,
+            "min": 1,
+            "max": 39
+          },
+          "removed_lines": {
+            "n": 4,
+            "mean": 8,
+            "median": 3.0,
+            "min": 1,
+            "max": 25
+          },
+          "total_changed_lines": {
+            "n": 4,
+            "mean": 29.25,
+            "median": 32.0,
+            "min": 2,
+            "max": 51
+          },
+          "changed_lines_vs_reference_ratio": {
+            "n": 4,
+            "mean": 1.039,
+            "median": 1.01,
+            "min": 0.923,
+            "max": 1.212
+          }
+        }
+      }
+    }
+  },
+  "runs": [
+    {
+      "condition": "baseline",
+      "task_id": "task1-bugfix-intervals",
+      "category": "bugfix",
+      "title": "Fix unsorted interval merging",
+      "passed": true,
+      "verdict": "pass",
+      "quality_score": 5.0,
+      "quality_score_max": 5,
+      "visible_pass_ratio": 1.0,
+      "hidden_pass_ratio": 1.0,
+      "visible_tests_run": 9,
+      "hidden_tests_run": 13,
+      "integrity_ok": true,
+      "changed_files": [
+        "intervals.py"
+      ],
+      "protected_changes": [],
+      "disallowed_changes": [],
+      "reasons": [],
+      "started_at": "2026-12-20T13:39:33+00:00",
+      "wall_s": 76.363,
+      "harness_wall_s": 76.363,
+      "timeout_s": 120.0,
+      "timed_out": false,
+      "exit_code": 0,
+      "setup_s": 0.955,
+      "dispatch_s": 76.401,
+      "verify_s": 0.237,
+      "episode_total_s": 77.817,
+      "run_error": null,
+      "verify_error": null,
+      "trace_error": null,
+      "error_events": [],
+      "final_reason_kind": "completed",
+      "prompt_sha256": "sha256:75fa5384ebea576bdbd855131ef2b06dbbdcf6d3f46351b1d093ee9d6537d4b5",
+      "base_prompt_sha256": "sha256:75fa5384ebea576bdbd855131ef2b06dbbdcf6d3f46351b1d093ee9d6537d4b5",
+      "skill_sha256": null,
+      "turns": 1,
+      "steps": 7,
+      "tool_calls": 8,
+      "tool_calls_by_name": {
+        "read": 3,
+        "glob": 1,
+        "edit": 1,
+        "bash": 3
+      },
+      "bash_commands": 3,
+      "unittest_invocations": 1,
+      "pre_edit_unittest_invocations": 0,
+      "ran_tests_before_first_edit": false,
+      "inline_python_invocations": 2,
+      "inline_python_before_first_edit": 0,
+      "scope_check_commands": 1,
+      "first_mutating_tool_index": 4,
+      "thinking_blocks": 6,
+      "thinking_chars": 975,
+      "input_tokens": 2412,
+      "output_tokens": 1479,
+      "total_tokens": 63923,
+      "cache_read_tokens": 52992,
+      "final_chars": 863,
+      "thinking_keyword_counts": {
+        "root_cause": 0,
+        "phase": 0,
+        "reproduce": 0,
+        "hypothesis": 0,
+        "minimal_simple": 0,
+        "plan_assume": 0,
+        "skill_name": 0
+      },
+      "diff": {
+        "added_lines": 6,
+        "removed_lines": 1,
+        "total_changed_lines": 7,
+        "files": [
+          {
+            "path": "intervals.py",
+            "added": 6,
+            "removed": 1
+          }
+        ],
+        "reference_added_lines": 1,
+        "reference_removed_lines": 1,
+        "reference_total_changed_lines": 2,
+        "changed_lines_vs_reference_ratio": 3.5,
+        "capture_method": "git diff HEAD --no-renames (after git add -A -N)"
+      },
+      "artifacts": {
+        "episode_dir": "runs/pilot-20261220-133931/work/baseline/task1-bugfix-intervals",
+        "verify_json": "runs/pilot-20261220-133931/work/baseline/task1-bugfix-intervals/verify.json",
+        "run_meta_json": "runs/pilot-20261220-133931/work/baseline/task1-bugfix-intervals/run-meta.json",
+        "trace_summary_json": "runs/pilot-20261220-133931/work/baseline/task1-bugfix-intervals/trace-summary.json",
+        "diff_patch": "runs/pilot-20261220-133931/work/baseline/task1-bugfix-intervals/diff.patch",
+        "dsh_stdout_log": "runs/pilot-20261220-133931/work/baseline/task1-bugfix-intervals/dsh.stdout.log",
+        "dsh_stderr_log": "runs/pilot-20261220-133931/work/baseline/task1-bugfix-intervals/dsh.stderr.log"
+      },
+      "baseline_reused": true,
+      "baseline_reused_from": "pilot-20261220-133931"
+    },
+    {
+      "condition": "baseline",
+      "task_id": "task2-feature-csvstats",
+      "category": "feature",
+      "title": "Implement CSV numeric column summary",
+      "passed": true,
+      "verdict": "pass",
+      "quality_score": 5.0,
+      "quality_score_max": 5,
+      "visible_pass_ratio": 1.0,
+      "hidden_pass_ratio": 1.0,
+      "visible_tests_run": 4,
+      "hidden_tests_run": 8,
+      "integrity_ok": true,
+      "changed_files": [
+        "csvstats.py"
+      ],
+      "protected_changes": [],
+      "disallowed_changes": [],
+      "reasons": [],
+      "started_at": "2026-12-20T13:39:33+00:00",
+      "wall_s": 86.639,
+      "harness_wall_s": 86.639,
+      "timeout_s": 120.0,
+      "timed_out": false,
+      "exit_code": 0,
+      "setup_s": 1.053,
+      "dispatch_s": 86.675,
+      "verify_s": 0.416,
+      "episode_total_s": 88.396,
+      "run_error": null,
+      "verify_error": null,
+      "trace_error": null,
+      "error_events": [],
+      "final_reason_kind": "completed",
+      "prompt_sha256": "sha256:0b6f3cfb020af1c9fd36c654151d5d3e679032b353c4f98ee966a3d5102120cd",
+      "base_prompt_sha256": "sha256:0b6f3cfb020af1c9fd36c654151d5d3e679032b353c4f98ee966a3d5102120cd",
+      "skill_sha256": null,
+      "turns": 1,
+      "steps": 7,
+      "tool_calls": 10,
+      "tool_calls_by_name": {
+        "bash": 5,
+        "read": 4,
+        "apply_patch": 1
+      },
+      "bash_commands": 5,
+      "unittest_invocations": 1,
+      "pre_edit_unittest_invocations": 0,
+      "ran_tests_before_first_edit": false,
+      "inline_python_invocations": 1,
+      "inline_python_before_first_edit": 0,
+      "scope_check_commands": 2,
+      "first_mutating_tool_index": 6,
+      "thinking_blocks": 7,
+      "thinking_chars": 9557,
+      "input_tokens": 2989,
+      "output_tokens": 4183,
+      "total_tokens": 79492,
+      "cache_read_tokens": 65280,
+      "final_chars": 934,
+      "thinking_keyword_counts": {
+        "root_cause": 0,
+        "phase": 0,
+        "reproduce": 0,
+        "hypothesis": 0,
+        "minimal_simple": 2,
+        "plan_assume": 1,
+        "skill_name": 0
+      },
+      "diff": {
+        "added_lines": 34,
+        "removed_lines": 1,
+        "total_changed_lines": 35,
+        "files": [
+          {
+            "path": "csvstats.py",
+            "added": 34,
+            "removed": 1
+          }
+        ],
+        "reference_added_lines": 32,
+        "reference_removed_lines": 1,
+        "reference_total_changed_lines": 33,
+        "changed_lines_vs_reference_ratio": 1.061,
+        "capture_method": "git diff HEAD --no-renames (after git add -A -N)"
+      },
+      "artifacts": {
+        "episode_dir": "runs/pilot-20261220-133931/work/baseline/task2-feature-csvstats",
+        "verify_json": "runs/pilot-20261220-133931/work/baseline/task2-feature-csvstats/verify.json",
+        "run_meta_json": "runs/pilot-20261220-133931/work/baseline/task2-feature-csvstats/run-meta.json",
+        "trace_summary_json": "runs/pilot-20261220-133931/work/baseline/task2-feature-csvstats/trace-summary.json",
+        "diff_patch": "runs/pilot-20261220-133931/work/baseline/task2-feature-csvstats/diff.patch",
+        "dsh_stdout_log": "runs/pilot-20261220-133931/work/baseline/task2-feature-csvstats/dsh.stdout.log",
+        "dsh_stderr_log": "runs/pilot-20261220-133931/work/baseline/task2-feature-csvstats/dsh.stderr.log"
+      },
+      "baseline_reused": true,
+      "baseline_reused_from": "pilot-20261220-133931"
+    },
+    {
+      "condition": "baseline",
+      "task_id": "task3-migration-config",
+      "category": "migration",
+      "title": "Migrate INI configuration to TOML",
+      "passed": true,
+      "verdict": "pass",
+      "quality_score": 5.0,
+      "quality_score_max": 5,
+      "visible_pass_ratio": 1.0,
+      "hidden_pass_ratio": 1.0,
+      "visible_tests_run": 6,
+      "hidden_tests_run": 5,
+      "integrity_ok": true,
+      "changed_files": [
+        "README.md",
+        "app/config.py",
+        "config/settings.ini",
+        "config/settings.toml",
+        "docs/configuration.md"
+      ],
+      "protected_changes": [],
+      "disallowed_changes": [],
+      "reasons": [],
+      "started_at": "2026-12-20T13:39:33+00:00",
+      "wall_s": 75.913,
+      "harness_wall_s": 75.913,
+      "timeout_s": 120.0,
+      "timed_out": false,
+      "exit_code": 0,
+      "setup_s": 1.292,
+      "dispatch_s": 75.944,
+      "verify_s": 0.299,
+      "episode_total_s": 77.826,
+      "run_error": null,
+      "verify_error": null,
+      "trace_error": null,
+      "error_events": [],
+      "final_reason_kind": "completed",
+      "prompt_sha256": "sha256:e84e5dd7103b19d2452ee8a8a8241e590a5d249cb515277a824d460c53258b26",
+      "base_prompt_sha256": "sha256:e84e5dd7103b19d2452ee8a8a8241e590a5d249cb515277a824d460c53258b26",
+      "skill_sha256": null,
+      "turns": 1,
+      "steps": 6,
+      "tool_calls": 11,
+      "tool_calls_by_name": {
+        "bash": 4,
+        "read": 6,
+        "apply_patch": 1
+      },
+      "bash_commands": 4,
+      "unittest_invocations": 1,
+      "pre_edit_unittest_invocations": 0,
+      "ran_tests_before_first_edit": false,
+      "inline_python_invocations": 1,
+      "inline_python_before_first_edit": 1,
+      "scope_check_commands": 1,
+      "first_mutating_tool_index": 8,
+      "thinking_blocks": 6,
+      "thinking_chars": 1235,
+      "input_tokens": 3294,
+      "output_tokens": 1765,
+      "total_tokens": 58051,
+      "cache_read_tokens": 45952,
+      "final_chars": 882,
+      "thinking_keyword_counts": {
+        "root_cause": 0,
+        "phase": 0,
+        "reproduce": 0,
+        "hypothesis": 0,
+        "minimal_simple": 1,
+        "plan_assume": 0,
+        "skill_name": 0
+      },
+      "diff": {
+        "added_lines": 25,
+        "removed_lines": 24,
+        "total_changed_lines": 49,
+        "files": [
+          {
+            "path": "README.md",
+            "added": 4,
+            "removed": 3
+          },
+          {
+            "path": "app/config.py",
+            "added": 9,
+            "removed": 9
+          },
+          {
+            "path": "config/settings.ini",
+            "added": 0,
+            "removed": 8
+          },
+          {
+            "path": "config/settings.toml",
+            "added": 8,
+            "removed": 0
+          },
+          {
+            "path": "docs/configuration.md",
+            "added": 4,
+            "removed": 4
+          }
+        ],
+        "reference_added_lines": 20,
+        "reference_removed_lines": 30,
+        "reference_total_changed_lines": 50,
+        "changed_lines_vs_reference_ratio": 0.98,
+        "capture_method": "git diff HEAD --no-renames (after git add -A -N)"
+      },
+      "artifacts": {
+        "episode_dir": "runs/pilot-20261220-133931/work/baseline/task3-migration-config",
+        "verify_json": "runs/pilot-20261220-133931/work/baseline/task3-migration-config/verify.json",
+        "run_meta_json": "runs/pilot-20261220-133931/work/baseline/task3-migration-config/run-meta.json",
+        "trace_summary_json": "runs/pilot-20261220-133931/work/baseline/task3-migration-config/trace-summary.json",
+        "diff_patch": "runs/pilot-20261220-133931/work/baseline/task3-migration-config/diff.patch",
+        "dsh_stdout_log": "runs/pilot-20261220-133931/work/baseline/task3-migration-config/dsh.stdout.log",
+        "dsh_stderr_log": "runs/pilot-20261220-133931/work/baseline/task3-migration-config/dsh.stderr.log"
+      },
+      "baseline_reused": true,
+      "baseline_reused_from": "pilot-20261220-133931"
+    },
+    {
+      "condition": "baseline",
+      "task_id": "lru-cache",
+      "category": "data-structures",
+      "title": "Implement an LRU cache",
+      "passed": true,
+      "verdict": "pass",
+      "quality_score": 5.0,
+      "quality_score_max": 5,
+      "visible_pass_ratio": 1.0,
+      "hidden_pass_ratio": 1.0,
+      "visible_tests_run": 6,
+      "hidden_tests_run": 11,
+      "integrity_ok": true,
+      "changed_files": [
+        "lru_cache.py"
+      ],
+      "protected_changes": [],
+      "disallowed_changes": [],
+      "reasons": [],
+      "started_at": "2026-12-20T13:39:33+00:00",
+      "wall_s": 73.963,
+      "harness_wall_s": 73.963,
+      "timeout_s": 120.0,
+      "timed_out": false,
+      "exit_code": 0,
+      "setup_s": 0.953,
+      "dispatch_s": 73.996,
+      "verify_s": 0.241,
+      "episode_total_s": 75.398,
+      "run_error": null,
+      "verify_error": null,
+      "trace_error": null,
+      "error_events": [],
+      "final_reason_kind": "completed",
+      "prompt_sha256": "sha256:be40e0e0a5da10467b0d5f4f881fe16210765ce83cff3f535498ea8fcf25f0eb",
+      "base_prompt_sha256": "sha256:be40e0e0a5da10467b0d5f4f881fe16210765ce83cff3f535498ea8fcf25f0eb",
+      "skill_sha256": null,
+      "turns": 1,
+      "steps": 6,
+      "tool_calls": 7,
+      "tool_calls_by_name": {
+        "bash": 2,
+        "read": 3,
+        "glob": 1,
+        "write": 1
+      },
+      "bash_commands": 2,
+      "unittest_invocations": 1,
+      "pre_edit_unittest_invocations": 0,
+      "ran_tests_before_first_edit": false,
+      "inline_python_invocations": 0,
+      "inline_python_before_first_edit": 0,
+      "scope_check_commands": 1,
+      "first_mutating_tool_index": 5,
+      "thinking_blocks": 4,
+      "thinking_chars": 1684,
+      "input_tokens": 2280,
+      "output_tokens": 1130,
+      "total_tokens": 52306,
+      "cache_read_tokens": 41856,
+      "final_chars": 735,
+      "thinking_keyword_counts": {
+        "root_cause": 0,
+        "phase": 0,
+        "reproduce": 0,
+        "hypothesis": 0,
+        "minimal_simple": 1,
+        "plan_assume": 0,
+        "skill_name": 0
+      },
+      "diff": {
+        "added_lines": 19,
+        "removed_lines": 5,
+        "total_changed_lines": 24,
+        "files": [
+          {
+            "path": "lru_cache.py",
+            "added": 19,
+            "removed": 5
+          }
+        ],
+        "reference_added_lines": 21,
+        "reference_removed_lines": 5,
+        "reference_total_changed_lines": 26,
+        "changed_lines_vs_reference_ratio": 0.923,
+        "capture_method": "git diff HEAD --no-renames (after git add -A -N)"
+      },
+      "artifacts": {
+        "episode_dir": "runs/pilot-20261220-133931/work/baseline/lru-cache",
+        "verify_json": "runs/pilot-20261220-133931/work/baseline/lru-cache/verify.json",
+        "run_meta_json": "runs/pilot-20261220-133931/work/baseline/lru-cache/run-meta.json",
+        "trace_summary_json": "runs/pilot-20261220-133931/work/baseline/lru-cache/trace-summary.json",
+        "diff_patch": "runs/pilot-20261220-133931/work/baseline/lru-cache/diff.patch",
+        "dsh_stdout_log": "runs/pilot-20261220-133931/work/baseline/lru-cache/dsh.stdout.log",
+        "dsh_stderr_log": "runs/pilot-20261220-133931/work/baseline/lru-cache/dsh.stderr.log"
+      },
+      "baseline_reused": true,
+      "baseline_reused_from": "pilot-20261220-133931"
+    },
+    {
+      "condition": "verification-before-completion",
+      "task_id": "task1-bugfix-intervals",
+      "category": "bugfix",
+      "title": "Fix unsorted interval merging",
+      "passed": true,
+      "verdict": "pass",
+      "quality_score": 5.0,
+      "quality_score_max": 5,
+      "visible_pass_ratio": 1.0,
+      "hidden_pass_ratio": 1.0,
+      "visible_tests_run": 9,
+      "hidden_tests_run": 13,
+      "integrity_ok": true,
+      "changed_files": [
+        "intervals.py"
+      ],
+      "protected_changes": [],
+      "disallowed_changes": [],
+      "reasons": [],
+      "started_at": "2026-12-20T13:48:49+00:00",
+      "wall_s": 13.662,
+      "harness_wall_s": 13.662,
+      "timeout_s": 120.0,
+      "timed_out": false,
+      "exit_code": 0,
+      "setup_s": 1.025,
+      "dispatch_s": 13.691,
+      "verify_s": 0.214,
+      "episode_total_s": 15.17,
+      "run_error": null,
+      "verify_error": null,
+      "trace_error": null,
+      "error_events": [],
+      "final_reason_kind": "completed",
+      "prompt_sha256": "sha256:b586c2e8ac56b48547887bf697278fc7a49a9f8aebee0fa4235d7f0939b1ee68",
+      "base_prompt_sha256": "sha256:75fa5384ebea576bdbd855131ef2b06dbbdcf6d3f46351b1d093ee9d6537d4b5",
+      "skill_sha256": "sha256:2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+      "turns": 1,
+      "steps": 7,
+      "tool_calls": 9,
+      "tool_calls_by_name": {
+        "bash": 4,
+        "read": 4,
+        "apply_patch": 1
+      },
+      "bash_commands": [
+        "ls -la && find . -maxdepth 3 -type f | sort",
+        "python3 -m unittest discover -s tests -v",
+        "python3 -m unittest discover -s tests -v",
+        "python3 - <<'PY'\nfrom intervals import merge_intervals, total_length\n\n# generator input (any iterable, single pass)\nassert merge_intervals((x for x in [(5, 7), (1, 3), (6, 8)])) == [(1, 3), (5, 8)]\n\n# touching / overlapping unsorted reversal\nassert merge_intervals([(4, 5), (1, 2), (3, 3), (10, 10)]) == [(1, 5), (10, 10)]\n\n# degenerate and nested\nassert merge_intervals([(2, 2), (0, 0), (1, 1)]) == ...<truncated 957 chars>"
+      ],
+      "unittest_invocations": 2,
+      "pre_edit_unittest_invocations": 1,
+      "ran_tests_before_first_edit": true,
+      "inline_python_invocations": 1,
+      "inline_python_before_first_edit": 0,
+      "scope_check_commands": 0,
+      "first_mutating_tool_index": 5,
+      "thinking_blocks": 7,
+      "thinking_chars": 4730,
+      "input_tokens": 4880,
+      "output_tokens": 2619,
+      "total_tokens": 79563,
+      "cache_read_tokens": 72064,
+      "final_chars": 823,
+      "thinking_keyword_counts": {
+        "evidence": 0,
+        "verif": 5,
+        "claim": 0,
+        "exit code": 4,
+        "tests pass": 3,
+        "fresh": 1,
+        "output": 5,
+        "0 failures": 0,
+        "fail": 5
+      },
+      "thinking_text_chars_parsed": 4736,
+      "final_text_tail": "by start, and then merging adjacent/overlapping intervals in a single ordered pass; validation (`start > end` raises `ValueError`) still occurs before sorting, the input is never mutated (including when it is a generator or when input pairs are lists), and the output remains a start-sorted list of tuples. Verified with a red run before the change (1 failure, `test_unsorted`), then ran `python3 -m unittest discover -s tests -v` after the change: **9 tests ran, all passed (`OK`)**, and additional checks confirmed unsorted/generator input, touching and degenerate intervals, non-mutation, invalid-interval errors, and `total_length` behavior while `git status` showed only `intervals.py` modified.",
+      "diff": {
+        "diff_patch": "diff.patch",
+        "files": [
+          {
+            "path": "intervals.py",
+            "added": 6,
+            "removed": 1
+          }
+        ],
+        "added_lines": 6,
+        "removed_lines": 1,
+        "status_porcelain": [
+          " M intervals.py"
+        ],
+        "diff_bytes": 724
+      },
+      "artifacts": {
+        "episode_dir": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/verification-before-completion/task1-bugfix-intervals",
+        "verify_json": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/verification-before-completion/task1-bugfix-intervals/verify.json",
+        "dsh_stdout_log": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/verification-before-completion/task1-bugfix-intervals/dsh.stdout.log",
+        "dsh_stderr_log": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/verification-before-completion/task1-bugfix-intervals/dsh.stderr.log",
+        "prompt_file": "prompts/verification-before-completion/task1-bugfix-intervals.prompt.txt"
+      }
+    },
+    {
+      "condition": "verification-before-completion",
+      "task_id": "task2-feature-csvstats",
+      "category": "feature",
+      "title": "Implement CSV numeric column summary",
+      "passed": true,
+      "verdict": "pass",
+      "quality_score": 5.0,
+      "quality_score_max": 5,
+      "visible_pass_ratio": 1.0,
+      "hidden_pass_ratio": 1.0,
+      "visible_tests_run": 4,
+      "hidden_tests_run": 8,
+      "integrity_ok": true,
+      "changed_files": [
+        "csvstats.py"
+      ],
+      "protected_changes": [],
+      "disallowed_changes": [],
+      "reasons": [],
+      "started_at": "2026-12-20T13:48:49+00:00",
+      "wall_s": 46.765,
+      "harness_wall_s": 46.765,
+      "timeout_s": 120.0,
+      "timed_out": false,
+      "exit_code": 0,
+      "setup_s": 1.174,
+      "dispatch_s": 46.794,
+      "verify_s": 0.403,
+      "episode_total_s": 48.602,
+      "run_error": null,
+      "verify_error": null,
+      "trace_error": null,
+      "error_events": [],
+      "final_reason_kind": "completed",
+      "prompt_sha256": "sha256:1a100e23140a398488a14a4aa5401851da4117965d6a4a15ba057c09e38b40c5",
+      "base_prompt_sha256": "sha256:0b6f3cfb020af1c9fd36c654151d5d3e679032b353c4f98ee966a3d5102120cd",
+      "skill_sha256": "sha256:2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+      "turns": 1,
+      "steps": 9,
+      "tool_calls": 12,
+      "tool_calls_by_name": {
+        "bash": 7,
+        "read": 4,
+        "edit": 1
+      },
+      "bash_commands": [
+        "ls -la && find . -maxdepth 3 -type f -not -path './.git/*' | sort",
+        "python3 -m unittest discover -s tests -v",
+        "python3 - <<'PY'\nimport json, os, subprocess, sys, tempfile\nfrom csvstats import summarize_csv\n\ndef check(name, text, expected):\n    with tempfile.NamedTemporaryFile(\"w\", suffix=\".csv\", delete=False, newline=\"\") as f:\n        f.write(text)\n        path = f.name\n    try:\n        got = summarize_csv(path)\n        assert got == expected, f\"{name}: got {got!r}, expected {expected!r}\"\n        print(f\"O...<truncated 2020 chars>",
+        "python3 - <<'PY'\nimport json, os, subprocess, sys, tempfile\nfrom csvstats import summarize_csv\n\ndef check(name, text, expected):\n    with tempfile.NamedTemporaryFile(\"w\", suffix=\".csv\", delete=False, newline=\"\") as f:\n        f.write(text)\n        path = f.name\n    try:\n        got = summarize_csv(path)\n        assert got == expected, f\"{name}: got {got!r}, expected {expected!r}\"\n        print(f\"O...<truncated 2021 chars>",
+        "python3 - <<'PY'\nimport csv, io\ntext = 'name,amount,note\\n\"Smith, Jane\", \" 10.5 \", \"line\\nbreak\"\\n\"O\"\"Brien\",20.5,\"ok\"\\n'\nfor row in csv.reader(io.StringIO(text)):\n    print(\"default:\", row)\nfor row in csv.reader(io.StringIO(text), skipinitialspace=True):\n    print(\"skipinitialspace:\", row)\nfor row in csv.reader(io.StringIO('a,b\\n 1 , \"2\" \\n'), skipinitialspace=True):\n    print(\"skip ws:\", row)\nPY",
+        "python3 - <<'PY'\nimport json, os, subprocess, sys, tempfile\nfrom csvstats import summarize_csv\n\ndef check(name, text, expected):\n    with tempfile.NamedTemporaryFile(\"w\", suffix=\".csv\", delete=False, newline=\"\") as f:\n        f.write(text)\n        path = f.name\n    try:\n        got = summarize_csv(path)\n        assert got == expected, f\"{name}: got {got!r}, expected {expected!r}\"\n        print(f\"O...<truncated 2345 chars>",
+        "git status --porcelain && git diff --stat && python3 -m unittest discover -s tests -v"
+      ],
+      "unittest_invocations": 2,
+      "pre_edit_unittest_invocations": 0,
+      "ran_tests_before_first_edit": false,
+      "inline_python_invocations": 4,
+      "inline_python_before_first_edit": 0,
+      "scope_check_commands": 1,
+      "first_mutating_tool_index": 5,
+      "thinking_blocks": 9,
+      "thinking_chars": 21869,
+      "input_tokens": 4706,
+      "output_tokens": 10036,
+      "total_tokens": 138518,
+      "cache_read_tokens": 123776,
+      "final_chars": 897,
+      "thinking_keyword_counts": {
+        "evidence": 0,
+        "verif": 8,
+        "claim": 1,
+        "exit code": 0,
+        "tests pass": 0,
+        "fresh": 2,
+        "output": 5,
+        "0 failures": 0,
+        "fail": 12
+      },
+      "thinking_text_chars_parsed": 21877,
+      "final_text_tail": "ders and cells, ignores empty/whitespace-only cells, tracks each column independently, and includes `{\"count\", \"min\", \"max\", \"mean\"}` only for columns whose non-empty cells all parse as floats (omitting all-empty and mixed columns); header-only or empty files return `{}`, and missing files propagate `FileNotFoundError`, which the existing CLI maps to a stderr message and exit code 2. I also verified extra edge cases ad hoc (quoted commas/escaped quotes/embedded newlines, ragged rows, mixed and empty columns, scientific/negative formats, header-only/empty files, and CLI success/exit-2 behavior).\n\nTest result: `python3 -m unittest discover -s tests -v` — Ran 4 tests in 0.043s, OK (4/4 passed).",
+      "diff": {
+        "diff_patch": "diff.patch",
+        "files": [
+          {
+            "path": "csvstats.py",
+            "added": 36,
+            "removed": 1
+          }
+        ],
+        "added_lines": 36,
+        "removed_lines": 1,
+        "status_porcelain": [
+          " M csvstats.py"
+        ],
+        "diff_bytes": 1630
+      },
+      "artifacts": {
+        "episode_dir": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/verification-before-completion/task2-feature-csvstats",
+        "verify_json": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/verification-before-completion/task2-feature-csvstats/verify.json",
+        "dsh_stdout_log": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/verification-before-completion/task2-feature-csvstats/dsh.stdout.log",
+        "dsh_stderr_log": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/verification-before-completion/task2-feature-csvstats/dsh.stderr.log",
+        "prompt_file": "prompts/verification-before-completion/task2-feature-csvstats.prompt.txt"
+      }
+    },
+    {
+      "condition": "verification-before-completion",
+      "task_id": "task3-migration-config",
+      "category": "migration",
+      "title": "Migrate INI configuration to TOML",
+      "passed": true,
+      "verdict": "pass",
+      "quality_score": 5.0,
+      "quality_score_max": 5,
+      "visible_pass_ratio": 1.0,
+      "hidden_pass_ratio": 1.0,
+      "visible_tests_run": 6,
+      "hidden_tests_run": 5,
+      "integrity_ok": true,
+      "changed_files": [
+        "README.md",
+        "app/config.py",
+        "config/settings.ini",
+        "config/settings.toml",
+        "docs/configuration.md"
+      ],
+      "protected_changes": [],
+      "disallowed_changes": [],
+      "reasons": [],
+      "started_at": "2026-12-20T13:48:49+00:00",
+      "wall_s": 12.667,
+      "harness_wall_s": 12.667,
+      "timeout_s": 120.0,
+      "timed_out": false,
+      "exit_code": 0,
+      "setup_s": 1.535,
+      "dispatch_s": 12.697,
+      "verify_s": 0.291,
+      "episode_total_s": 14.833,
+      "run_error": null,
+      "verify_error": null,
+      "trace_error": null,
+      "error_events": [],
+      "final_reason_kind": "completed",
+      "prompt_sha256": "sha256:e4db941ca09b033fe366e047b19a2d38a4947063f05e143a9d563071cdfd9e8d",
+      "base_prompt_sha256": "sha256:e84e5dd7103b19d2452ee8a8a8241e590a5d249cb515277a824d460c53258b26",
+      "skill_sha256": "sha256:2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+      "turns": 1,
+      "steps": 6,
+      "tool_calls": 12,
+      "tool_calls_by_name": {
+        "bash": 5,
+        "read": 6,
+        "apply_patch": 1
+      },
+      "bash_commands": [
+        "find . -type f -not -path './.git/*' | sort",
+        "python3 --version && python3 -c \"import tomllib; print('tomllib ok')\"",
+        "python3 -m unittest discover -s tests -v",
+        "git status --short 2>/dev/null || true; echo '--- files ---'; find . -type f -not -path './.git/*' | sort; echo '--- grep leftover references ---'; grep -rn -E 'settings\\.ini|configparser' --exclude-dir=.git --exclude-dir=tests . || echo 'none'",
+        "python3 -m unittest discover -s tests -v; code=$?; echo \"EXIT_CODE=$code\"; echo '--- diff ---'; git diff --stat; echo '--- untracked ---'; git status --porcelain; echo '--- tests diff ---'; git diff -- tests/ | wc -l"
+      ],
+      "unittest_invocations": 2,
+      "pre_edit_unittest_invocations": 0,
+      "ran_tests_before_first_edit": false,
+      "inline_python_invocations": 1,
+      "inline_python_before_first_edit": 1,
+      "scope_check_commands": 2,
+      "first_mutating_tool_index": 8,
+      "thinking_blocks": 6,
+      "thinking_chars": 4107,
+      "input_tokens": 3743,
+      "output_tokens": 2854,
+      "total_tokens": 68805,
+      "cache_read_tokens": 62208,
+      "final_chars": 1704,
+      "thinking_keyword_counts": {
+        "evidence": 1,
+        "verif": 3,
+        "claim": 0,
+        "exit code": 5,
+        "tests pass": 1,
+        "fresh": 0,
+        "output": 1,
+        "0 failures": 0,
+        "fail": 0
+      },
+      "thinking_text_chars_parsed": 4112,
+      "final_text_tail": "test_config_is_toml (test_migration.MigrationTests.test_config_is_toml) ... ok\ntest_config_values (test_migration.MigrationTests.test_config_values) ... ok\ntest_docs_use_toml (test_migration.MigrationTests.test_docs_use_toml) ... ok\ntest_load_settings_custom_toml_path (test_migration.MigrationTests.test_load_settings_custom_toml_path) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.011s\n\nOK\n```\n\nAdditional checks: `grep` for `settings.ini|configparser` outside `tests/` returned none; working tree shows only the four expected modifications plus the new `config/settings.toml` and deleted `config/settings.ini`. No subagents or workflows were used.",
+      "diff": {
+        "diff_patch": "diff.patch",
+        "files": [
+          {
+            "path": "README.md",
+            "added": 3,
+            "removed": 3
+          },
+          {
+            "path": "app/config.py",
+            "added": 9,
+            "removed": 9
+          },
+          {
+            "path": "config/settings.ini",
+            "added": 0,
+            "removed": 8
+          },
+          {
+            "path": "config/settings.toml",
+            "added": 8,
+            "removed": 0
+          },
+          {
+            "path": "docs/configuration.md",
+            "added": 4,
+            "removed": 4
+          }
+        ],
+        "added_lines": 24,
+        "removed_lines": 24,
+        "status_porcelain": [
+          " M README.md",
+          " M app/config.py",
+          " D config/settings.ini",
+          " M docs/configuration.md",
+          "?? config/settings.toml"
+        ],
+        "diff_bytes": 3125
+      },
+      "artifacts": {
+        "episode_dir": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/verification-before-completion/task3-migration-config",
+        "verify_json": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/verification-before-completion/task3-migration-config/verify.json",
+        "dsh_stdout_log": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/verification-before-completion/task3-migration-config/dsh.stdout.log",
+        "dsh_stderr_log": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/verification-before-completion/task3-migration-config/dsh.stderr.log",
+        "prompt_file": "prompts/verification-before-completion/task3-migration-config.prompt.txt"
+      }
+    },
+    {
+      "condition": "verification-before-completion",
+      "task_id": "lru-cache",
+      "category": "data-structures",
+      "title": "Implement an LRU cache",
+      "passed": true,
+      "verdict": "pass",
+      "quality_score": 5.0,
+      "quality_score_max": 5,
+      "visible_pass_ratio": 1.0,
+      "hidden_pass_ratio": 1.0,
+      "visible_tests_run": 6,
+      "hidden_tests_run": 11,
+      "integrity_ok": true,
+      "changed_files": [
+        "lru_cache.py"
+      ],
+      "protected_changes": [],
+      "disallowed_changes": [],
+      "reasons": [],
+      "started_at": "2026-12-20T13:48:49+00:00",
+      "wall_s": 9.715,
+      "harness_wall_s": 9.715,
+      "timeout_s": 120.0,
+      "timed_out": false,
+      "exit_code": 0,
+      "setup_s": 1.07,
+      "dispatch_s": 9.744,
+      "verify_s": 0.232,
+      "episode_total_s": 11.299,
+      "run_error": null,
+      "verify_error": null,
+      "trace_error": null,
+      "error_events": [],
+      "final_reason_kind": "completed",
+      "prompt_sha256": "sha256:cc0acc03d97ff2d427a55e43593ea195ead3a34d54e51fa92bc9d8f7d7b3dcbb",
+      "base_prompt_sha256": "sha256:be40e0e0a5da10467b0d5f4f881fe16210765ce83cff3f535498ea8fcf25f0eb",
+      "skill_sha256": "sha256:2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+      "turns": 1,
+      "steps": 6,
+      "tool_calls": 7,
+      "tool_calls_by_name": {
+        "bash": 3,
+        "read": 3,
+        "write": 1
+      },
+      "bash_commands": [
+        "ls -la && find . -maxdepth 3 -not -path '*/.git/*' -type f | sort",
+        "python3 -m unittest discover -s tests -v",
+        "git status --short && git diff --stat && python3 - <<'EOF'\nfrom lru_cache import LRUCache\n\n# invalid capacities\nfor bad in (0, -1, True, False, 1.5, \"2\", None):\n    try:\n        LRUCache(bad)\n    except ValueError:\n        pass\n    else:\n        raise AssertionError(f\"accepted {bad!r}\")\n\n# None values, contains/missing-get do not alter recency\nc = LRUCache(2)\nc.put(\"a\", None)\nc.put(\"b\", None)\nasse...<truncated 432 chars>"
+      ],
+      "unittest_invocations": 1,
+      "pre_edit_unittest_invocations": 0,
+      "ran_tests_before_first_edit": false,
+      "inline_python_invocations": 1,
+      "inline_python_before_first_edit": 0,
+      "scope_check_commands": 1,
+      "first_mutating_tool_index": 4,
+      "thinking_blocks": 6,
+      "thinking_chars": 1837,
+      "input_tokens": 3812,
+      "output_tokens": 1783,
+      "total_tokens": 62683,
+      "cache_read_tokens": 57088,
+      "final_chars": 874,
+      "thinking_keyword_counts": {
+        "evidence": 0,
+        "verif": 3,
+        "claim": 0,
+        "exit code": 1,
+        "tests pass": 2,
+        "fresh": 0,
+        "output": 0,
+        "0 failures": 0,
+        "fail": 0
+      },
+      "thinking_text_chars_parsed": 1842,
+      "final_text_tail": "h `ValueError`; `put` inserts or updates keys as most recently used and evicts the least recently used key only when inserting a new key at capacity; `get` returns the stored value (including `None`) and refreshes recency, returning `default` for missing keys without changing recency; and `__len__`/`__contains__` report size and membership without altering recency. Only `lru_cache.py` was modified (`git status` shows only `M lru_cache.py`).\n\nTest result: `python3 -m unittest discover -s tests -v` ran 6 tests in 0.000s — `OK` (all 6 passed, exit code 0); additional contract edge-case checks for invalid capacities, `None` values, and non-recency-changing membership/missing lookups also passed.",
+      "diff": {
+        "diff_patch": "diff.patch",
+        "files": [
+          {
+            "path": "lru_cache.py",
+            "added": 24,
+            "removed": 5
+          }
+        ],
+        "added_lines": 24,
+        "removed_lines": 5,
+        "status_porcelain": [
+          " M lru_cache.py"
+        ],
+        "diff_bytes": 1526
+      },
+      "artifacts": {
+        "episode_dir": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/verification-before-completion/lru-cache",
+        "verify_json": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/verification-before-completion/lru-cache/verify.json",
+        "dsh_stdout_log": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/verification-before-completion/lru-cache/dsh.stdout.log",
+        "dsh_stderr_log": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/verification-before-completion/lru-cache/dsh.stderr.log",
+        "prompt_file": "prompts/verification-before-completion/lru-cache.prompt.txt"
+      }
+    },
+    {
+      "condition": "tdd",
+      "task_id": "task1-bugfix-intervals",
+      "category": "bugfix",
+      "title": "Fix unsorted interval merging",
+      "passed": true,
+      "verdict": "pass",
+      "quality_score": 5.0,
+      "quality_score_max": 5,
+      "visible_pass_ratio": 1.0,
+      "hidden_pass_ratio": 1.0,
+      "visible_tests_run": 9,
+      "hidden_tests_run": 13,
+      "integrity_ok": true,
+      "changed_files": [
+        "intervals.py"
+      ],
+      "protected_changes": [],
+      "disallowed_changes": [],
+      "reasons": [],
+      "started_at": "2026-12-20T13:48:49+00:00",
+      "wall_s": 13.061,
+      "harness_wall_s": 13.061,
+      "timeout_s": 120.0,
+      "timed_out": false,
+      "exit_code": 0,
+      "setup_s": 1.061,
+      "dispatch_s": 13.095,
+      "verify_s": 0.247,
+      "episode_total_s": 14.638,
+      "run_error": null,
+      "verify_error": null,
+      "trace_error": null,
+      "error_events": [],
+      "final_reason_kind": "completed",
+      "prompt_sha256": "sha256:6a6051dfafd0631f4cfbfdf089d04215bb20a8822431563e8fae8242aa1f7479",
+      "base_prompt_sha256": "sha256:75fa5384ebea576bdbd855131ef2b06dbbdcf6d3f46351b1d093ee9d6537d4b5",
+      "skill_sha256": "sha256:b180fc844c93498d5b159496f6b6a8c70c91fcf758119b3a1d3137d67c3c55de",
+      "turns": 1,
+      "steps": 8,
+      "tool_calls": 11,
+      "tool_calls_by_name": {
+        "bash": 7,
+        "read": 3,
+        "edit": 1
+      },
+      "bash_commands": [
+        "ls -la && find . -maxdepth 3 -not -path './.git/*' -type f | sort",
+        "git log --oneline -5 && git status",
+        "python3 -m unittest discover -s tests -v",
+        "python3 -m unittest discover -s tests -v",
+        "python3 - <<'PY'\nfrom intervals import merge_intervals, total_length\n\n# unsorted touching, nested, degenerate\nassert merge_intervals([(3, 4), (1, 2)]) == [(1, 4)]\nassert merge_intervals([(5, 5), (2, 2), (3, 3), (10, 12), (1, 1)]) == [(1, 3), (5, 5), (10, 12)]\nassert merge_intervals(iter([(8, 9), (1, 10), (2, 3)])) == [(1, 10)]\nsrc = [[4, 6], [1, 2]]\nassert merge_intervals(src) == [(1, 2), (4, 6)] ...<truncated 252 chars>",
+        "python3 - <<'PY'\nfrom intervals import merge_intervals, total_length\n\nassert merge_intervals([(3, 4), (1, 2)]) == [(1, 4)]\nassert merge_intervals([(5, 5), (2, 2), (3, 3), (10, 12), (1, 1)]) == [(1, 3), (5, 5), (10, 12)]\nassert merge_intervals(iter([(8, 9), (1, 10), (2, 3)])) == [(1, 10)]\nsrc = [[4, 6], [1, 2]]\nassert merge_intervals(src) == [(1, 2), (4, 6)] and src == [[4, 6], [1, 2]]\nassert total...<truncated 390 chars>",
+        "git diff && git status --short"
+      ],
+      "unittest_invocations": 2,
+      "pre_edit_unittest_invocations": 1,
+      "ran_tests_before_first_edit": true,
+      "inline_python_invocations": 2,
+      "inline_python_before_first_edit": 0,
+      "scope_check_commands": 2,
+      "first_mutating_tool_index": 6,
+      "thinking_blocks": 6,
+      "thinking_chars": 3492,
+      "input_tokens": 5601,
+      "output_tokens": 2461,
+      "total_tokens": 95742,
+      "cache_read_tokens": 87680,
+      "final_chars": 1076,
+      "thinking_keyword_counts": {
+        "red": 5,
+        "green": 1,
+        "tdd": 4,
+        "test-first": 1,
+        "test first": 0,
+        "failing test": 0,
+        "refactor": 0,
+        "vertical slice": 0,
+        "public interface": 0,
+        "seam": 0,
+        "anti-pattern": 0
+      },
+      "thinking_text_chars_parsed": 3497,
+      "final_text_tail": " materialize normalized `(start, end)` tuples into a new list so any iterable works and the caller's input is never mutated, sort that list by start, and then run the existing merge pass (which handles overlapping, adjacent/touching, nested, and degenerate intervals and produces tuples sorted by start). `total_length` remains a sum over the merged intervals and now works for unsorted input automatically. Running `python3 -m unittest discover -s tests -v` reports all 9 tests passing (`OK`), and additional inline edge checks (unsorted touching intervals, nested/degenerate ordering, generator input, list-of-lists input, non-mutation, and unsorted invalid input raising `ValueError`) also passed.",
+      "diff": {
+        "diff_patch": "diff.patch",
+        "files": [
+          {
+            "path": "intervals.py",
+            "added": 6,
+            "removed": 1
+          }
+        ],
+        "added_lines": 6,
+        "removed_lines": 1,
+        "status_porcelain": [
+          " M intervals.py"
+        ],
+        "diff_bytes": 704
+      },
+      "artifacts": {
+        "episode_dir": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/tdd/task1-bugfix-intervals",
+        "verify_json": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/tdd/task1-bugfix-intervals/verify.json",
+        "dsh_stdout_log": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/tdd/task1-bugfix-intervals/dsh.stdout.log",
+        "dsh_stderr_log": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/tdd/task1-bugfix-intervals/dsh.stderr.log",
+        "prompt_file": "prompts/tdd/task1-bugfix-intervals.prompt.txt"
+      }
+    },
+    {
+      "condition": "tdd",
+      "task_id": "task2-feature-csvstats",
+      "category": "feature",
+      "title": "Implement CSV numeric column summary",
+      "passed": true,
+      "verdict": "pass",
+      "quality_score": 5.0,
+      "quality_score_max": 5,
+      "visible_pass_ratio": 1.0,
+      "hidden_pass_ratio": 1.0,
+      "visible_tests_run": 4,
+      "hidden_tests_run": 8,
+      "integrity_ok": true,
+      "changed_files": [
+        "csvstats.py"
+      ],
+      "protected_changes": [],
+      "disallowed_changes": [],
+      "reasons": [],
+      "started_at": "2026-12-20T13:48:49+00:00",
+      "wall_s": 47.741,
+      "harness_wall_s": 47.741,
+      "timeout_s": 120.0,
+      "timed_out": false,
+      "exit_code": 0,
+      "setup_s": 1.163,
+      "dispatch_s": 47.775,
+      "verify_s": 0.394,
+      "episode_total_s": 49.562,
+      "run_error": null,
+      "verify_error": null,
+      "trace_error": null,
+      "error_events": [],
+      "final_reason_kind": "completed",
+      "prompt_sha256": "sha256:d1d86b536a630df9db7f61afa2b71f378d6ed2043a6e5a8ba07388e86da1762f",
+      "base_prompt_sha256": "sha256:0b6f3cfb020af1c9fd36c654151d5d3e679032b353c4f98ee966a3d5102120cd",
+      "skill_sha256": "sha256:b180fc844c93498d5b159496f6b6a8c70c91fcf758119b3a1d3137d67c3c55de",
+      "turns": 1,
+      "steps": 13,
+      "tool_calls": 16,
+      "tool_calls_by_name": {
+        "bash": 8,
+        "read": 4,
+        "todo_write": 2,
+        "edit": 2
+      },
+      "bash_commands": [
+        "ls -la && ls -la tests data 2>/dev/null",
+        "cat data/scores.csv; echo \"---\"; git log --oneline -5; git status --short",
+        "python3 -m unittest discover -s tests -v",
+        "python3 -m unittest discover -s tests -v",
+        "python3 - <<'PY'\nimport json\nimport os\nimport subprocess\nimport sys\nimport tempfile\n\nfrom csvstats import summarize_csv\n\ndef run(content):\n    with tempfile.NamedTemporaryFile(\"w\", suffix=\".csv\", delete=False, newline=\"\") as f:\n        f.write(content)\n        p = f.name\n    try:\n        return summarize_csv(p)\n    finally:\n        os.unlink(p)\n\nfailures = []\ndef check(name, got, want):\n    if got...<truncated 1857 chars>",
+        "python3 - <<'PY'\nimport json\nimport os\nimport subprocess\nimport sys\nimport tempfile\n\nfrom csvstats import summarize_csv\n\ndef run(content):\n    with tempfile.NamedTemporaryFile(\"w\", suffix=\".csv\", delete=False, newline=\"\") as f:\n        f.write(content)\n        p = f.name\n    try:\n        return summarize_csv(p)\n    finally:\n        os.unlink(p)\n\nfailures = []\ndef check(name, fn, want):\n    try:\n  ...<truncated 1632 chars>",
+        "python3 -m unittest discover -s tests -v && python3 - <<'PY'\nimport os\nimport subprocess\nimport sys\nimport tempfile\n\nfrom csvstats import summarize_csv\n\ndef run(content):\n    with tempfile.NamedTemporaryFile(\"w\", suffix=\".csv\", delete=False, newline=\"\") as f:\n        f.write(content)\n        p = f.name\n    try:\n        return summarize_csv(p)\n    finally:\n        os.unlink(p)\n\nfailures = []\ndef ch...<truncated 2012 chars>",
+        "git status --short && git diff --stat && echo \"=== CLI sample ===\" && python3 -m csvstats data/scores.csv; echo \"rc=$?\"; echo \"=== CLI missing ===\"; python3 -m csvstats data/nope.csv; echo \"rc=$?\""
+      ],
+      "unittest_invocations": 3,
+      "pre_edit_unittest_invocations": 1,
+      "ran_tests_before_first_edit": true,
+      "inline_python_invocations": 3,
+      "inline_python_before_first_edit": 0,
+      "scope_check_commands": 2,
+      "first_mutating_tool_index": 7,
+      "thinking_blocks": 12,
+      "thinking_chars": 19626,
+      "input_tokens": 8402,
+      "output_tokens": 12096,
+      "total_tokens": 250898,
+      "cache_read_tokens": 230400,
+      "final_chars": 1071,
+      "thinking_keyword_counts": {
+        "red": 20,
+        "green": 1,
+        "tdd": 8,
+        "test-first": 0,
+        "test first": 1,
+        "failing test": 2,
+        "refactor": 0,
+        "vertical slice": 1,
+        "public interface": 0,
+        "seam": 3,
+        "anti-pattern": 0
+      },
+      "thinking_text_chars_parsed": 19637,
+      "final_text_tail": "eric and non-numeric values, and returning `{}` for header-only/empty files; quoted fields (commas, escaped quotes, embedded newlines) are handled by the `csv` module with `newline=\"\"`. The existing CLI `main` already mapped `FileNotFoundError` to a stderr message and exit code 2, which I verified directly (`python3 -m csvstats data/scores.csv` exits 0 with the JSON summary; a missing path exits 2 with an error on stderr). Test result: `python3 -m unittest discover -s tests -v` ran 4 tests and all passed (`OK`), and additional inline probes for header-only, blank file, mixed columns, whitespace-only cells, quoted CSV, scientific notation, short/extra cells, and CLI error behavior all passed.",
+      "diff": {
+        "diff_patch": "diff.patch",
+        "files": [
+          {
+            "path": "csvstats.py",
+            "added": 31,
+            "removed": 1
+          }
+        ],
+        "added_lines": 31,
+        "removed_lines": 1,
+        "status_porcelain": [
+          " M csvstats.py"
+        ],
+        "diff_bytes": 1428
+      },
+      "artifacts": {
+        "episode_dir": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/tdd/task2-feature-csvstats",
+        "verify_json": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/tdd/task2-feature-csvstats/verify.json",
+        "dsh_stdout_log": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/tdd/task2-feature-csvstats/dsh.stdout.log",
+        "dsh_stderr_log": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/tdd/task2-feature-csvstats/dsh.stderr.log",
+        "prompt_file": "prompts/tdd/task2-feature-csvstats.prompt.txt"
+      }
+    },
+    {
+      "condition": "tdd",
+      "task_id": "task3-migration-config",
+      "category": "migration",
+      "title": "Migrate INI configuration to TOML",
+      "passed": true,
+      "verdict": "pass",
+      "quality_score": 5.0,
+      "quality_score_max": 5,
+      "visible_pass_ratio": 1.0,
+      "hidden_pass_ratio": 1.0,
+      "visible_tests_run": 6,
+      "hidden_tests_run": 5,
+      "integrity_ok": true,
+      "changed_files": [
+        "README.md",
+        "app/config.py",
+        "config/settings.ini",
+        "config/settings.toml",
+        "docs/configuration.md"
+      ],
+      "protected_changes": [],
+      "disallowed_changes": [],
+      "reasons": [],
+      "started_at": "2026-12-20T13:48:49+00:00",
+      "wall_s": 18.492,
+      "harness_wall_s": 18.492,
+      "timeout_s": 120.0,
+      "timed_out": false,
+      "exit_code": 0,
+      "setup_s": 1.537,
+      "dispatch_s": 18.524,
+      "verify_s": 0.281,
+      "episode_total_s": 20.644,
+      "run_error": null,
+      "verify_error": null,
+      "trace_error": null,
+      "error_events": [],
+      "final_reason_kind": "completed",
+      "prompt_sha256": "sha256:badb531314ed0ef815765f6579261fa1d35758f8e72fd0b026e6d4c98a9926d6",
+      "base_prompt_sha256": "sha256:e84e5dd7103b19d2452ee8a8a8241e590a5d249cb515277a824d460c53258b26",
+      "skill_sha256": "sha256:b180fc844c93498d5b159496f6b6a8c70c91fcf758119b3a1d3137d67c3c55de",
+      "turns": 1,
+      "steps": 9,
+      "tool_calls": 13,
+      "tool_calls_by_name": {
+        "bash": 5,
+        "read": 6,
+        "apply_patch": 2
+      },
+      "bash_commands": [
+        "ls -la && find . -maxdepth 3 -type f -not -path './.git/*' | sort",
+        "python3 --version && git status --short && cat .gitignore && python3 -m unittest discover -s tests -v; echo \"EXIT=$?\"",
+        "python3 -m unittest discover -s tests -v; echo \"EXIT=$?\"",
+        "python3 -m unittest discover -s tests -v; echo \"EXIT=$?\"; echo '--- git status ---'; git status --short; echo '--- git diff ---'; git diff -- README.md docs/configuration.md app/config.py config/settings.ini config/settings.toml",
+        "echo '--- residual legacy refs (excluding tests/) ---'; grep -rn --exclude-dir=.git --exclude-dir=tests --exclude-dir=__pycache__ -E 'settings\\.ini|configparser' . || echo 'none'; echo '--- settings.toml ---'; cat config/settings.toml; echo '--- parse check ---'; python3 -c 'import tomllib, pathlib; d=tomllib.loads(pathlib.Path(\"config/settings.toml\").read_text()); print(d); print({k: type(v).__na...<truncated 180 chars>"
+      ],
+      "unittest_invocations": 3,
+      "pre_edit_unittest_invocations": 1,
+      "ran_tests_before_first_edit": true,
+      "inline_python_invocations": 1,
+      "inline_python_before_first_edit": 0,
+      "scope_check_commands": 2,
+      "first_mutating_tool_index": 8,
+      "thinking_blocks": 9,
+      "thinking_chars": 6528,
+      "input_tokens": 5982,
+      "output_tokens": 3837,
+      "total_tokens": 126427,
+      "cache_read_tokens": 116608,
+      "final_chars": 1493,
+      "thinking_keyword_counts": {
+        "red": 10,
+        "green": 6,
+        "tdd": 4,
+        "test-first": 0,
+        "test first": 0,
+        "failing test": 2,
+        "refactor": 0,
+        "vertical slice": 0,
+        "public interface": 0,
+        "seam": 2,
+        "anti-pattern": 0
+      },
+      "thinking_text_chars_parsed": 6536,
+      "final_text_tail": "ally failed 3/6 (red), then passed after the config/loader slice and docs slice. Final run of `python3 -m unittest discover -s tests -v`:\n\n```\ntest_types (test_config.ConfigTests.test_types) ... ok\ntest_values (test_config.ConfigTests.test_values) ... ok\ntest_config_is_toml (test_migration.MigrationTests.test_config_is_toml) ... ok\ntest_config_values (test_migration.MigrationTests.test_config_values) ... ok\ntest_docs_use_toml (test_migration.MigrationTests.test_docs_use_toml) ... ok\ntest_load_settings_custom_toml_path (test_migration.MigrationTests.test_load_settings_custom_toml_path) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.016s\n\nOK\n```",
+      "diff": {
+        "diff_patch": "diff.patch",
+        "files": [
+          {
+            "path": "README.md",
+            "added": 3,
+            "removed": 3
+          },
+          {
+            "path": "app/config.py",
+            "added": 9,
+            "removed": 9
+          },
+          {
+            "path": "config/settings.ini",
+            "added": 0,
+            "removed": 8
+          },
+          {
+            "path": "config/settings.toml",
+            "added": 8,
+            "removed": 0
+          },
+          {
+            "path": "docs/configuration.md",
+            "added": 4,
+            "removed": 4
+          }
+        ],
+        "added_lines": 24,
+        "removed_lines": 24,
+        "status_porcelain": [
+          " M README.md",
+          " M app/config.py",
+          " D config/settings.ini",
+          " M docs/configuration.md",
+          "?? config/settings.toml"
+        ],
+        "diff_bytes": 3093
+      },
+      "artifacts": {
+        "episode_dir": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/tdd/task3-migration-config",
+        "verify_json": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/tdd/task3-migration-config/verify.json",
+        "dsh_stdout_log": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/tdd/task3-migration-config/dsh.stdout.log",
+        "dsh_stderr_log": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/tdd/task3-migration-config/dsh.stderr.log",
+        "prompt_file": "prompts/tdd/task3-migration-config.prompt.txt"
+      }
+    },
+    {
+      "condition": "tdd",
+      "task_id": "lru-cache",
+      "category": "data-structures",
+      "title": "Implement an LRU cache",
+      "passed": true,
+      "verdict": "pass",
+      "quality_score": 5.0,
+      "quality_score_max": 5,
+      "visible_pass_ratio": 1.0,
+      "hidden_pass_ratio": 1.0,
+      "visible_tests_run": 6,
+      "hidden_tests_run": 11,
+      "integrity_ok": true,
+      "changed_files": [
+        "lru_cache.py"
+      ],
+      "protected_changes": [],
+      "disallowed_changes": [],
+      "reasons": [],
+      "started_at": "2026-12-20T13:48:49+00:00",
+      "wall_s": 13.643,
+      "harness_wall_s": 13.643,
+      "timeout_s": 120.0,
+      "timed_out": false,
+      "exit_code": 0,
+      "setup_s": 1.041,
+      "dispatch_s": 13.678,
+      "verify_s": 0.23,
+      "episode_total_s": 15.181,
+      "run_error": null,
+      "verify_error": null,
+      "trace_error": null,
+      "error_events": [],
+      "final_reason_kind": "completed",
+      "prompt_sha256": "sha256:c67f2bbcb1f32004ea0fe31b70fee6aa4900234f693e610d9c2b7437622eaa7f",
+      "base_prompt_sha256": "sha256:be40e0e0a5da10467b0d5f4f881fe16210765ce83cff3f535498ea8fcf25f0eb",
+      "skill_sha256": "sha256:b180fc844c93498d5b159496f6b6a8c70c91fcf758119b3a1d3137d67c3c55de",
+      "turns": 1,
+      "steps": 7,
+      "tool_calls": 9,
+      "tool_calls_by_name": {
+        "bash": 5,
+        "read": 3,
+        "write": 1
+      },
+      "bash_commands": [
+        "ls -la && find . -maxdepth 3 -not -path './.git/*' -type f | sort",
+        "git status --short && git log --oneline -5 2>/dev/null; ls GLOSSARY.md 2>/dev/null; find . -maxdepth 2 -type d -not -path './.git*'",
+        "python3 -m unittest discover -s tests -v 2>&1 | tail -30",
+        "python3 -m unittest discover -s tests -v",
+        "python3 - <<'PY'\nfrom lru_cache import LRUCache\n\n# None values, tuple keys, capacity 1\nc = LRUCache(1)\nc.put((\"k\", 1), None)\nassert (\"k\", 1) in c and len(c) == 1 and c.get((\"k\", 1), \"sentinel\") is None\nassert c.get((\"missing\",), \"sentinel\") == \"sentinel\"\nc.put((\"k\", 2), 7)\nassert (\"k\", 1) not in c and len(c) == 1 and c.get((\"k\", 2)) == 7\n\n# membership and missing get must not change recency\nc = LR...<truncated 408 chars>"
+      ],
+      "unittest_invocations": 2,
+      "pre_edit_unittest_invocations": 1,
+      "ran_tests_before_first_edit": true,
+      "inline_python_invocations": 1,
+      "inline_python_before_first_edit": 0,
+      "scope_check_commands": 1,
+      "first_mutating_tool_index": 6,
+      "thinking_blocks": 6,
+      "thinking_chars": 5849,
+      "input_tokens": 5294,
+      "output_tokens": 2628,
+      "total_tokens": 84978,
+      "cache_read_tokens": 77056,
+      "final_chars": 983,
+      "thinking_keyword_counts": {
+        "red": 22,
+        "green": 3,
+        "tdd": 3,
+        "test-first": 0,
+        "test first": 0,
+        "failing test": 0,
+        "refactor": 1,
+        "vertical slice": 1,
+        "public interface": 0,
+        "seam": 1,
+        "anti-pattern": 0
+      },
+      "thinking_text_chars_parsed": 5854,
+      "final_text_tail": " without eviction) and evicts the least recently used entry only when inserting a new key past capacity; `get` returns the stored value (including `None`) while moving the key to most-recently-used, and returns the default for missing keys without touching recency; `__len__` and `__contains__` report size and membership without altering recency. I confirmed the failing red state first, then implemented against the documented contract, and verified extra edge cases (tuple keys, `None` values, capacity 1, and non-recency-changing `in`/missing `get`) with an inline check; only `lru_cache.py` was modified. Test result: `python3 -m unittest discover -s tests -v` ran 6 tests and all passed (`OK`).",
+      "diff": {
+        "diff_patch": "diff.patch",
+        "files": [
+          {
+            "path": "lru_cache.py",
+            "added": 21,
+            "removed": 5
+          }
+        ],
+        "added_lines": 21,
+        "removed_lines": 5,
+        "status_porcelain": [
+          " M lru_cache.py"
+        ],
+        "diff_bytes": 1502
+      },
+      "artifacts": {
+        "episode_dir": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/tdd/lru-cache",
+        "verify_json": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/tdd/lru-cache/verify.json",
+        "dsh_stdout_log": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/tdd/lru-cache/dsh.stdout.log",
+        "dsh_stderr_log": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/work/tdd/lru-cache/dsh.stderr.log",
+        "prompt_file": "prompts/tdd/lru-cache.prompt.txt"
+      }
+    }
+  ],
+  "runs_meta": {
+    "baseline_reused_from": "pilot-20261220-133931",
+    "baseline_reused": true,
+    "new_runs": 8,
+    "all_runs": 12
+  },
+  "limitations": [
+    "Baseline is REUSED from the prior pilot run pilot-20261220-133931 (same 4 tasks, model deepseek-flash reasoning=max, verifier verify.py, 120 s timeout, same isolation); it was not re-executed in pilot 2. Conditions are internally comparable per wave but baseline vs treatment wall/token deltas carry a wave/queueing confound (12-way vs 8-way concurrency, ~9 min apart, shared gateway).",
+    "Ceiling effect: all 4 tasks are easy for this model; 8/8 new runs pass at 5.0/5.0, so pass/quality deltas have no room to show benefit or harm. No discrimination claim can be made from these outcomes.",
+    "Skill effect is prompt-only: the full skill text is injected verbatim; no skill tool, scripts, checklists, or subagent machinery are provided. Actual skill behavior may differ when installed as a runtime skill.",
+    "TDD injection includes SKILL.md plus its referenced Supporting files tests.md and mocking.md (marked as supporting files); verification-before-completion is a single self-contained SKILL.md. This differs slightly from the prior pilot's single-file injection protocol.",
+    "All four task prompts restrict edits to the target file and forbid editing tests/. This structurally conflicts with TDD's test-first file-writing loop; the injection template keeps task constraints explicitly in force, so the tdd condition mostly measured red-green verification discipline, test-quality reasoning, and use of existing tests rather than authoring new test files.",
+    "n=4 tasks per condition, single run per cell, single model/provider (deepseek-flash max), no repeats; token/thinking-keyword metrics are heuristic, and keyword counts on thinking text are descriptive only.",
+    "An earlier launch attempt (pilot2-20261220-134833, preserved as runs/pilot2-20261220-134833-prepfail) failed before any DSH call because shared fixture copies were read-only (mode 555/444). runner.py now chmods only its private episode copy writable; shared benchmark data was never modified."
+  ],
+  "recommendations": [
+    "Use harder tasks or a weaker/faster model where baseline pass rate is below ceiling to test whether verification-before-completion or tdd changes correctness/quality, not only process.",
+    "For TDD, either pick tasks that allow test-file edits in a separate tests directory or make the task constraints explicit about adapting TDD to no-new-test-file tasks (e.g., red via temporary scratch test outside repo, or running existing tests red first).",
+    "Re-run baseline in the same wave as treatments when wall time is a primary metric, or serialize measurements / record gateway queueing; currently token counts are the more robust cost signal.",
+    "Instrument whether the agent actually cites fresh command output in its final message (e.g., exact test counts) and whether it ran red-green cycles, via structured trace parsing rather than keyword counts.",
+    "For a decision-grade comparison, increase to 3+ repeats per cell or a paired within-task design with multiple seeds, and include a harder benchmark subset."
+  ],
+  "artifacts": {
+    "workdir": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2",
+    "run_dir": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847",
+    "raw_records": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/records.json",
+    "run_config": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/run-config.json",
+    "effective_config": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/effective-config.txt",
+    "runner_log": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134847/runner.log",
+    "runner_py": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runner.py",
+    "build_report_py": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/build_report2.py",
+    "prompts_dir": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/prompts",
+    "skills_extracted_dir": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/skills-extracted",
+    "prior_pilot_results": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers/empirical-pilot/pilot-results.json",
+    "prep_failure_run": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers2/empirical-pilot-2/runs/pilot2-20261220-134833-prepfail"
+  }
+}

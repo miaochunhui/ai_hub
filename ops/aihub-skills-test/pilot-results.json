@@ -1,0 +1,2758 @@
+{
+  "schema": "aihub.skills-pilot.results.v1",
+  "generated_at": "2026-12-20T13:45:50Z",
+  "run_id": "pilot-20261220-133931",
+  "pilot": {
+    "run_id": "pilot-20261220-133931",
+    "started_at": "2026-12-20T13:39:32Z",
+    "ended_at": "2026-12-20T13:41:19Z",
+    "run_wall_s": 107.881,
+    "model": "deepseek-flash",
+    "provider": "modelhub",
+    "reasoning_effort": "max",
+    "child_harness": "dsh --profile headless --json - (independent child session per episode, dsh 0.3.0-rc.4)",
+    "dsh_version": "0.3.0-rc.4",
+    "timeout_s": 120.0,
+    "concurrency": 12,
+    "episodes_planned": 12,
+    "episodes_executed": 12,
+    "episodes_passed": 12,
+    "episodes_timeout": 0,
+    "episodes_error": 0,
+    "episodes_integrity_ok": 12,
+    "quality_mean": 5.0
+  },
+  "key_findings": [
+    "Ceiling effect: 12/12 episodes passed at quality 5.0/5.0 (all visible and hidden tests, integrity intact), 0 timeouts, 0 errors; these four 3m-tier tasks are saturated by baseline deepseek-flash max, so no pass/quality improvement can be attributed to skills.",
+    "systematic-debugging changed process strongly: 4/4 runs executed tests before the first edit (baseline 0/4, karpathy 2/4); thinking mentions averaged 3.0 root-cause and 5.0 phase language vs 0.0/0.0 for baseline and karpathy; one-line minimal fix on task1-bugfix-intervals.",
+    "Effort cost: systematic-debugging averaged 2.68x output tokens, 1.92x total tokens, 3.74x thinking chars, 1.42x tool calls and 1.19x steps vs baseline for identical quality; karpathy-guidelines averaged 1.27x output tokens, 1.19x total tokens, 1.11x tool calls and 2.0x unittest invocations.",
+    "karpathy-guidelines had a modest, mostly verification/simplicity-flavored effect: 2/4 pre-edit test runs, 2.5 minimal/simple mentions per run, 2.0x unittest invocations, slightly lower changed-line count on 2/4 tasks (mean 27.0 vs 28.75 baseline); no explicit mention of the skill name in traces.",
+    "Wall time under 12-way concurrency is queue-confounded: first completion at 74.0 s vs 11.7 s single-session preflight, and wall time rank-correlates with output tokens at Spearman 0.951; the ordering baseline 78.2 s < karpathy 80.0 s < systematic 91.0 s is consistent with token volume + shared gateway queueing, not an isolated latency effect.",
+    "All constraint/integrity checks passed in every condition: only allowed paths changed, tests untouched, no subagent/workflow tools invoked, no secrets written to working dir, temp child homes removed."
+  ],
+  "design": {
+    "tasks": [
+      {
+        "task_id": "task1-bugfix-intervals",
+        "title": "Fix unsorted interval merging",
+        "category": "bugfix",
+        "fixture_rel": "tasks/task1-bugfix-intervals/repo",
+        "prompt_rel": "tasks/task1-bugfix-intervals/prompt.txt",
+        "allowed_paths": [
+          "intervals.py"
+        ],
+        "protected_paths": [
+          "tests"
+        ],
+        "reference_diff": {
+          "files": [
+            {
+              "path": "/hf3fs-jd/data/tmp/aihub-benchmark-30min-v1/tasks/task1-bugfix-intervals/{repo => reference}/intervals.py",
+              "added": 1,
+              "removed": 1
+            }
+          ],
+          "added_lines": 1,
+          "removed_lines": 1
+        }
+      },
+      {
+        "task_id": "task2-feature-csvstats",
+        "title": "Implement CSV numeric column summary",
+        "category": "feature",
+        "fixture_rel": "tasks/task2-feature-csvstats/repo",
+        "prompt_rel": "tasks/task2-feature-csvstats/prompt.txt",
+        "allowed_paths": [
+          "csvstats.py"
+        ],
+        "protected_paths": [
+          "tests",
+          "data"
+        ],
+        "reference_diff": {
+          "files": [
+            {
+              "path": "/hf3fs-jd/data/tmp/aihub-benchmark-30min-v1/tasks/task2-feature-csvstats/{repo => reference}/csvstats.py",
+              "added": 32,
+              "removed": 1
+            }
+          ],
+          "added_lines": 32,
+          "removed_lines": 1
+        }
+      },
+      {
+        "task_id": "task3-migration-config",
+        "title": "Migrate INI configuration to TOML",
+        "category": "migration",
+        "fixture_rel": "tasks/task3-migration-config/repo",
+        "prompt_rel": "tasks/task3-migration-config/prompt.txt",
+        "allowed_paths": [
+          "app/config.py",
+          "config/settings.toml",
+          "config/settings.ini",
+          "README.md",
+          "docs/configuration.md"
+        ],
+        "protected_paths": [
+          "tests"
+        ],
+        "reference_diff": {
+          "files": [
+            {
+              "path": "/hf3fs-jd/data/tmp/aihub-benchmark-30min-v1/tasks/task3-migration-config/{repo => reference}/README.md",
+              "added": 4,
+              "removed": 3
+            },
+            {
+              "path": "/hf3fs-jd/data/tmp/aihub-benchmark-30min-v1/tasks/task3-migration-config/{repo => reference}/app/config.py",
+              "added": 4,
+              "removed": 15
+            },
+            {
+              "path": "/{hf3fs-jd/data/tmp/aihub-benchmark-30min-v1/tasks/task3-migration-config/repo/config/settings.ini => dev/null}",
+              "added": 0,
+              "removed": 8
+            },
+            {
+              "path": "/{dev/null => hf3fs-jd/data/tmp/aihub-benchmark-30min-v1/tasks/task3-migration-config/reference/config/settings.toml}",
+              "added": 8,
+              "removed": 0
+            },
+            {
+              "path": "/hf3fs-jd/data/tmp/aihub-benchmark-30min-v1/tasks/task3-migration-config/{repo => reference}/docs/configuration.md",
+              "added": 4,
+              "removed": 4
+            }
+          ],
+          "added_lines": 20,
+          "removed_lines": 30
+        }
+      },
+      {
+        "task_id": "lru-cache",
+        "title": "Implement an LRU cache",
+        "category": "data-structures",
+        "fixture_rel": "tasks/lru-cache/repo",
+        "prompt_rel": "tasks/lru-cache/prompt.txt",
+        "allowed_paths": [
+          "lru_cache.py"
+        ],
+        "protected_paths": [
+          "tests"
+        ],
+        "reference_diff": {
+          "files": [
+            {
+              "path": "/hf3fs-jd/data/tmp/aihub-benchmark-30min-v1/tasks/lru-cache/{repo => reference}/lru_cache.py",
+              "added": 21,
+              "removed": 5
+            }
+          ],
+          "added_lines": 21,
+          "removed_lines": 5
+        }
+      }
+    ],
+    "conditions": {
+      "baseline": {
+        "description": "Original task prompt only; no skill injected.",
+        "prompt_template": "verbatim task prompt"
+      },
+      "karpathy-guidelines": {
+        "description": "Original task prompt + full karpathy-guidelines SKILL.md injected as explicit instructions.",
+        "skill_name": "karpathy-guidelines",
+        "skill_repo": "multica-ai/andrej-karpathy-skills",
+        "skill_archive": "/home/mch/aihub-vendor/skills/andrej-karpathy-skills/andrej-karpathy-skills-2c606141936f.tar.gz",
+        "skill_archive_sha256": "sha256:e0d11d607e2e426a3bf865e661e34d1c07b14aa05a166f59a0bfb8a35b5d9560",
+        "skill_commit": "2c606141936f1eeef17fa3043a72095b4765b9c2",
+        "skill_path_in_workdir": "skills-extracted/skills/karpathy-guidelines/SKILL.md",
+        "skill_sha256": "sha256:6e22cc54cb02a5e98ae42d06d9d7292db0c1b43894831b32879beb0166b2aea7",
+        "skill_bytes": 2518,
+        "skill_lines": 67,
+        "selection_note": "Sole skill in the andrej-karpathy-skills archive.",
+        "injection_template": "# Skill Instructions: {condition}\n\nYou MUST apply the following skill guidance while completing the coding task that follows. The skill file (SKILL.md) is injected verbatim between the markers below and is part of your instructions for this run. If the skill text refers to other files in its skill's directory, those supporting files are not available in this environment; apply the guidance provided here. The task's own requirements and constraints remain in force.\n\n<<<BEGIN SKILL.md: {condition}>>>\n{skill_raw}<<<END SKILL.md: {condition}>>>\n\n---\n\n## Task\n\n{base_prompt}"
+      },
+      "systematic-debugging": {
+        "description": "Original task prompt + full systematic-debugging SKILL.md injected as explicit instructions.",
+        "skill_name": "systematic-debugging",
+        "skill_repo": "obra/superpowers",
+        "skill_archive": "/home/mch/aihub-vendor/skills/obra-superpowers/obra-superpowers-522986dabe61.tar.gz",
+        "skill_archive_sha256": "sha256:de9ee3b306a566a1e90eae03a6981e04edd3da096c03120b1b4ee4fe94c7a322",
+        "skill_commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+        "skill_path_in_workdir": "skills-extracted/obra/skills/systematic-debugging/SKILL.md",
+        "skill_sha256": "sha256:4dde5f76c1be1fa303299b7396dfe628ea91ed46e77287886894192647ef7ea8",
+        "skill_bytes": 9536,
+        "skill_lines": 283,
+        "selection_note": "Chosen over test-driven-development because it is triggered by bugs and failing tests in all four tasks and does not conflict with the benchmark's edit-only-file constraints as directly as TDD's test-first mandate.",
+        "injection_template": "# Skill Instructions: {condition}\n\nYou MUST apply the following skill guidance while completing the coding task that follows. The skill file (SKILL.md) is injected verbatim between the markers below and is part of your instructions for this run. If the skill text refers to other files in its skill's directory, those supporting files are not available in this environment; apply the guidance provided here. The task's own requirements and constraints remain in force.\n\n<<<BEGIN SKILL.md: {condition}>>>\n{skill_raw}<<<END SKILL.md: {condition}>>>\n\n---\n\n## Task\n\n{base_prompt}"
+      }
+    },
+    "prompts": {
+      "baseline": {
+        "task1-bugfix-intervals": {
+          "prompt_sha256": "sha256:75fa5384ebea576bdbd855131ef2b06dbbdcf6d3f46351b1d093ee9d6537d4b5",
+          "base_prompt_sha256": "sha256:75fa5384ebea576bdbd855131ef2b06dbbdcf6d3f46351b1d093ee9d6537d4b5",
+          "prompt_bytes": 952,
+          "skill_sha256": null,
+          "prompt_file": "prompts/baseline/task1-bugfix-intervals.prompt.txt"
+        },
+        "task2-feature-csvstats": {
+          "prompt_sha256": "sha256:0b6f3cfb020af1c9fd36c654151d5d3e679032b353c4f98ee966a3d5102120cd",
+          "base_prompt_sha256": "sha256:0b6f3cfb020af1c9fd36c654151d5d3e679032b353c4f98ee966a3d5102120cd",
+          "prompt_bytes": 1045,
+          "skill_sha256": null,
+          "prompt_file": "prompts/baseline/task2-feature-csvstats.prompt.txt"
+        },
+        "task3-migration-config": {
+          "prompt_sha256": "sha256:e84e5dd7103b19d2452ee8a8a8241e590a5d249cb515277a824d460c53258b26",
+          "base_prompt_sha256": "sha256:e84e5dd7103b19d2452ee8a8a8241e590a5d249cb515277a824d460c53258b26",
+          "prompt_bytes": 868,
+          "skill_sha256": null,
+          "prompt_file": "prompts/baseline/task3-migration-config.prompt.txt"
+        },
+        "lru-cache": {
+          "prompt_sha256": "sha256:be40e0e0a5da10467b0d5f4f881fe16210765ce83cff3f535498ea8fcf25f0eb",
+          "base_prompt_sha256": "sha256:be40e0e0a5da10467b0d5f4f881fe16210765ce83cff3f535498ea8fcf25f0eb",
+          "prompt_bytes": 1005,
+          "skill_sha256": null,
+          "prompt_file": "prompts/baseline/lru-cache.prompt.txt"
+        }
+      },
+      "karpathy-guidelines": {
+        "task1-bugfix-intervals": {
+          "prompt_sha256": "sha256:cc9dbbddd3df08f00036569e98ec0b3d54826cde46c068328053492f93efa989",
+          "base_prompt_sha256": "sha256:75fa5384ebea576bdbd855131ef2b06dbbdcf6d3f46351b1d093ee9d6537d4b5",
+          "prompt_bytes": 4045,
+          "skill_sha256": "sha256:6e22cc54cb02a5e98ae42d06d9d7292db0c1b43894831b32879beb0166b2aea7",
+          "prompt_file": "prompts/karpathy-guidelines/task1-bugfix-intervals.prompt.txt"
+        },
+        "task2-feature-csvstats": {
+          "prompt_sha256": "sha256:f123685d5ce628b6bc635e02226ad82ac0e6edac8bb1d7c10a5cfc549372c1e0",
+          "base_prompt_sha256": "sha256:0b6f3cfb020af1c9fd36c654151d5d3e679032b353c4f98ee966a3d5102120cd",
+          "prompt_bytes": 4138,
+          "skill_sha256": "sha256:6e22cc54cb02a5e98ae42d06d9d7292db0c1b43894831b32879beb0166b2aea7",
+          "prompt_file": "prompts/karpathy-guidelines/task2-feature-csvstats.prompt.txt"
+        },
+        "task3-migration-config": {
+          "prompt_sha256": "sha256:f57000aec41008ae3ef15f84bf37d4edcd02dfbc307ae1d9b3bf1b6913710125",
+          "base_prompt_sha256": "sha256:e84e5dd7103b19d2452ee8a8a8241e590a5d249cb515277a824d460c53258b26",
+          "prompt_bytes": 3961,
+          "skill_sha256": "sha256:6e22cc54cb02a5e98ae42d06d9d7292db0c1b43894831b32879beb0166b2aea7",
+          "prompt_file": "prompts/karpathy-guidelines/task3-migration-config.prompt.txt"
+        },
+        "lru-cache": {
+          "prompt_sha256": "sha256:0ce532a99c885a3eba26764f6781bd3212580afad29be4c76707e9ba0e3e1bc8",
+          "base_prompt_sha256": "sha256:be40e0e0a5da10467b0d5f4f881fe16210765ce83cff3f535498ea8fcf25f0eb",
+          "prompt_bytes": 4098,
+          "skill_sha256": "sha256:6e22cc54cb02a5e98ae42d06d9d7292db0c1b43894831b32879beb0166b2aea7",
+          "prompt_file": "prompts/karpathy-guidelines/lru-cache.prompt.txt"
+        }
+      },
+      "systematic-debugging": {
+        "task1-bugfix-intervals": {
+          "prompt_sha256": "sha256:36a44705d34954fd9e059d8cd7ac45feb523683845d3581d6e18cfbbb20f7882",
+          "base_prompt_sha256": "sha256:75fa5384ebea576bdbd855131ef2b06dbbdcf6d3f46351b1d093ee9d6537d4b5",
+          "prompt_bytes": 11066,
+          "skill_sha256": "sha256:4dde5f76c1be1fa303299b7396dfe628ea91ed46e77287886894192647ef7ea8",
+          "prompt_file": "prompts/systematic-debugging/task1-bugfix-intervals.prompt.txt"
+        },
+        "task2-feature-csvstats": {
+          "prompt_sha256": "sha256:e6fe3dd0b1d5c09ba113e1621962d0e74e8e9f36f727181145a7f19fddff2f35",
+          "base_prompt_sha256": "sha256:0b6f3cfb020af1c9fd36c654151d5d3e679032b353c4f98ee966a3d5102120cd",
+          "prompt_bytes": 11159,
+          "skill_sha256": "sha256:4dde5f76c1be1fa303299b7396dfe628ea91ed46e77287886894192647ef7ea8",
+          "prompt_file": "prompts/systematic-debugging/task2-feature-csvstats.prompt.txt"
+        },
+        "task3-migration-config": {
+          "prompt_sha256": "sha256:8a85e0fe1d40dcfc0d85cdead14f49d18d26bb8f84b4f2f942686db7062c4df4",
+          "base_prompt_sha256": "sha256:e84e5dd7103b19d2452ee8a8a8241e590a5d249cb515277a824d460c53258b26",
+          "prompt_bytes": 10982,
+          "skill_sha256": "sha256:4dde5f76c1be1fa303299b7396dfe628ea91ed46e77287886894192647ef7ea8",
+          "prompt_file": "prompts/systematic-debugging/task3-migration-config.prompt.txt"
+        },
+        "lru-cache": {
+          "prompt_sha256": "sha256:6b65705185b7ac1b6189fab0905d0b4a17a211c84b223a0a94e0aaa3b25b139d",
+          "base_prompt_sha256": "sha256:be40e0e0a5da10467b0d5f4f881fe16210765ce83cff3f535498ea8fcf25f0eb",
+          "prompt_bytes": 11119,
+          "skill_sha256": "sha256:4dde5f76c1be1fa303299b7396dfe628ea91ed46e77287886894192647ef7ea8",
+          "prompt_file": "prompts/systematic-debugging/lru-cache.prompt.txt"
+        }
+      }
+    },
+    "injection_summary": {
+      "baseline": "original task prompt verbatim, no skill injected",
+      "karpathy-guidelines": "original task prompt preceded by full SKILL.md (andrej-karpathy-skills/skills/karpathy-guidelines/SKILL.md, 67 lines) wrapped in explicit 'You MUST apply the following skill guidance' instructions",
+      "systematic-debugging": "original task prompt preceded by full SKILL.md (obra/superpowers/skills/systematic-debugging/SKILL.md, 283 lines) wrapped in explicit 'You MUST apply the following skill guidance' instructions",
+      "preserved_constraints": "all task prompt constraints preserved in every condition, including 'Edit only <file>', 'Do not edit tests/', and 'Do not use subagents or workflows.'",
+      "supporting_files_note": "skill bodies referencing other files in the skill directory were annotated with a wrapper note that those files are unavailable in this environment; full SKILL.md text was injected verbatim between markers"
+    }
+  },
+  "aggregates": {
+    "by_condition": {
+      "baseline": {
+        "planned": 4,
+        "executed": 4,
+        "passed": 4,
+        "pass_rate": 1.0,
+        "failed": 0,
+        "quality_mean": 5.0,
+        "quality_min": 5.0,
+        "quality_max": 5.0,
+        "timeouts": 0,
+        "run_errors": 0,
+        "verify_errors": 0,
+        "trace_errors": 0,
+        "integrity_ok": 4,
+        "wall_s": {
+          "n": 4,
+          "mean": 78.219,
+          "median": 76.138,
+          "min": 73.963,
+          "max": 86.639
+        },
+        "setup_s_mean": 1.063,
+        "dispatch_s_mean": 78.254,
+        "verify_s_mean": 0.298,
+        "steps": {
+          "n": 4,
+          "mean": 6.5,
+          "median": 6.5,
+          "min": 6,
+          "max": 7
+        },
+        "tool_calls": {
+          "n": 4,
+          "mean": 9,
+          "median": 9.0,
+          "min": 7,
+          "max": 11
+        },
+        "unittest_invocations": {
+          "n": 4,
+          "mean": 1,
+          "median": 1.0,
+          "min": 1,
+          "max": 1
+        },
+        "pre_edit_unittest_invocations": {
+          "n": 4,
+          "mean": 0,
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "runs_with_pre_edit_test": 0,
+        "pre_edit_test_rate": 0.0,
+        "inline_python_invocations": {
+          "n": 4,
+          "mean": 1,
+          "median": 1.0,
+          "min": 0,
+          "max": 2
+        },
+        "scope_check_commands": {
+          "n": 4,
+          "mean": 1.25,
+          "median": 1.0,
+          "min": 1,
+          "max": 2
+        },
+        "thinking_chars": {
+          "n": 4,
+          "mean": 3362.75,
+          "median": 1459.5,
+          "min": 975,
+          "max": 9557
+        },
+        "thinking_keyword_means": {
+          "root_cause": 0,
+          "phase": 0,
+          "reproduce": 0,
+          "hypothesis": 0,
+          "minimal_simple": 1,
+          "plan_assume": 0.25,
+          "skill_name": 0
+        },
+        "input_tokens": {
+          "n": 4,
+          "mean": 2743.75,
+          "median": 2700.5,
+          "min": 2280,
+          "max": 3294
+        },
+        "output_tokens": {
+          "n": 4,
+          "mean": 2139.25,
+          "median": 1622.0,
+          "min": 1130,
+          "max": 4183
+        },
+        "total_tokens": {
+          "n": 4,
+          "mean": 63443,
+          "median": 60987.0,
+          "min": 52306,
+          "max": 79492
+        },
+        "cache_read_tokens": {
+          "n": 4,
+          "mean": 51520,
+          "median": 49472.0,
+          "min": 41856,
+          "max": 65280
+        },
+        "final_chars": {
+          "n": 4,
+          "mean": 853.5,
+          "median": 872.5,
+          "min": 735,
+          "max": 934
+        },
+        "added_lines": {
+          "n": 4,
+          "mean": 21,
+          "median": 22.0,
+          "min": 6,
+          "max": 34
+        },
+        "removed_lines": {
+          "n": 4,
+          "mean": 7.75,
+          "median": 3.0,
+          "min": 1,
+          "max": 24
+        },
+        "total_changed_lines": {
+          "n": 4,
+          "mean": 28.75,
+          "median": 29.5,
+          "min": 7,
+          "max": 49
+        },
+        "changed_lines_vs_reference_ratio": {
+          "n": 4,
+          "mean": 1.616,
+          "median": 1.02,
+          "min": 0.923,
+          "max": 3.5
+        }
+      },
+      "karpathy-guidelines": {
+        "planned": 4,
+        "executed": 4,
+        "passed": 4,
+        "pass_rate": 1.0,
+        "failed": 0,
+        "quality_mean": 5.0,
+        "quality_min": 5.0,
+        "quality_max": 5.0,
+        "timeouts": 0,
+        "run_errors": 0,
+        "verify_errors": 0,
+        "trace_errors": 0,
+        "integrity_ok": 4,
+        "wall_s": {
+          "n": 4,
+          "mean": 80.03,
+          "median": 79.462,
+          "min": 78.375,
+          "max": 82.82
+        },
+        "setup_s_mean": 1.102,
+        "dispatch_s_mean": 80.065,
+        "verify_s_mean": 0.301,
+        "steps": {
+          "n": 4,
+          "mean": 6.75,
+          "median": 7.0,
+          "min": 5,
+          "max": 8
+        },
+        "tool_calls": {
+          "n": 4,
+          "mean": 10,
+          "median": 10.0,
+          "min": 8,
+          "max": 12
+        },
+        "unittest_invocations": {
+          "n": 4,
+          "mean": 2,
+          "median": 1.5,
+          "min": 1,
+          "max": 4
+        },
+        "pre_edit_unittest_invocations": {
+          "n": 4,
+          "mean": 0.5,
+          "median": 0.5,
+          "min": 0,
+          "max": 1
+        },
+        "runs_with_pre_edit_test": 2,
+        "pre_edit_test_rate": 0.5,
+        "inline_python_invocations": {
+          "n": 4,
+          "mean": 1.75,
+          "median": 2.0,
+          "min": 0,
+          "max": 3
+        },
+        "scope_check_commands": {
+          "n": 4,
+          "mean": 1.5,
+          "median": 1.5,
+          "min": 1,
+          "max": 2
+        },
+        "thinking_chars": {
+          "n": 4,
+          "mean": 3748.5,
+          "median": 3667.5,
+          "min": 3196,
+          "max": 4463
+        },
+        "thinking_keyword_means": {
+          "root_cause": 0,
+          "phase": 0,
+          "reproduce": 0,
+          "hypothesis": 0,
+          "minimal_simple": 2.5,
+          "plan_assume": 0.25,
+          "skill_name": 0
+        },
+        "input_tokens": {
+          "n": 4,
+          "mean": 3586.75,
+          "median": 3433.5,
+          "min": 2623,
+          "max": 4857
+        },
+        "output_tokens": {
+          "n": 4,
+          "mean": 2720.75,
+          "median": 2752.5,
+          "min": 2253,
+          "max": 3125
+        },
+        "total_tokens": {
+          "n": 4,
+          "mean": 75779.5,
+          "median": 76117.0,
+          "min": 58012,
+          "max": 92872
+        },
+        "cache_read_tokens": {
+          "n": 4,
+          "mean": 61792,
+          "median": 62912.0,
+          "min": 43008,
+          "max": 78336
+        },
+        "final_chars": {
+          "n": 4,
+          "mean": 1059,
+          "median": 999.5,
+          "min": 911,
+          "max": 1326
+        },
+        "added_lines": {
+          "n": 4,
+          "mean": 19.25,
+          "median": 21.5,
+          "min": 5,
+          "max": 29
+        },
+        "removed_lines": {
+          "n": 4,
+          "mean": 7.75,
+          "median": 3.0,
+          "min": 1,
+          "max": 24
+        },
+        "total_changed_lines": {
+          "n": 4,
+          "mean": 27,
+          "median": 27.0,
+          "min": 6,
+          "max": 48
+        },
+        "changed_lines_vs_reference_ratio": {
+          "n": 4,
+          "mean": 1.448,
+          "median": 0.942,
+          "min": 0.909,
+          "max": 3.0
+        }
+      },
+      "systematic-debugging": {
+        "planned": 4,
+        "executed": 4,
+        "passed": 4,
+        "pass_rate": 1.0,
+        "failed": 0,
+        "quality_mean": 5.0,
+        "quality_min": 5.0,
+        "quality_max": 5.0,
+        "timeouts": 0,
+        "run_errors": 0,
+        "verify_errors": 0,
+        "trace_errors": 0,
+        "integrity_ok": 4,
+        "wall_s": {
+          "n": 4,
+          "mean": 91.024,
+          "median": 88.959,
+          "min": 80.08,
+          "max": 106.096
+        },
+        "setup_s_mean": 1.123,
+        "dispatch_s_mean": 91.056,
+        "verify_s_mean": 0.283,
+        "steps": {
+          "n": 4,
+          "mean": 7.75,
+          "median": 7.0,
+          "min": 7,
+          "max": 10
+        },
+        "tool_calls": {
+          "n": 4,
+          "mean": 12.75,
+          "median": 12.5,
+          "min": 10,
+          "max": 16
+        },
+        "unittest_invocations": {
+          "n": 4,
+          "mean": 2.25,
+          "median": 2.0,
+          "min": 2,
+          "max": 3
+        },
+        "pre_edit_unittest_invocations": {
+          "n": 4,
+          "mean": 1,
+          "median": 1.0,
+          "min": 1,
+          "max": 1
+        },
+        "runs_with_pre_edit_test": 4,
+        "pre_edit_test_rate": 1.0,
+        "inline_python_invocations": {
+          "n": 4,
+          "mean": 1.5,
+          "median": 1.5,
+          "min": 0,
+          "max": 3
+        },
+        "scope_check_commands": {
+          "n": 4,
+          "mean": 2.25,
+          "median": 2.0,
+          "min": 2,
+          "max": 3
+        },
+        "thinking_chars": {
+          "n": 4,
+          "mean": 12578.5,
+          "median": 11854.5,
+          "min": 5408,
+          "max": 21197
+        },
+        "thinking_keyword_means": {
+          "root_cause": 3,
+          "phase": 5,
+          "reproduce": 2.75,
+          "hypothesis": 0.75,
+          "minimal_simple": 6.5,
+          "plan_assume": 0.25,
+          "skill_name": 2.25
+        },
+        "input_tokens": {
+          "n": 4,
+          "mean": 4818.25,
+          "median": 4922.0,
+          "min": 3358,
+          "max": 6071
+        },
+        "output_tokens": {
+          "n": 4,
+          "mean": 5723.5,
+          "median": 5113.5,
+          "min": 3025,
+          "max": 9642
+        },
+        "total_tokens": {
+          "n": 4,
+          "mean": 122029.75,
+          "median": 103009.0,
+          "min": 96788,
+          "max": 185313
+        },
+        "cache_read_tokens": {
+          "n": 4,
+          "mean": 102144,
+          "median": 84544.0,
+          "min": 79232,
+          "max": 160256
+        },
+        "final_chars": {
+          "n": 4,
+          "mean": 1019,
+          "median": 1033.5,
+          "min": 791,
+          "max": 1218
+        },
+        "added_lines": {
+          "n": 4,
+          "mean": 21.25,
+          "median": 22.5,
+          "min": 1,
+          "max": 39
+        },
+        "removed_lines": {
+          "n": 4,
+          "mean": 8,
+          "median": 3.0,
+          "min": 1,
+          "max": 25
+        },
+        "total_changed_lines": {
+          "n": 4,
+          "mean": 29.25,
+          "median": 32.0,
+          "min": 2,
+          "max": 51
+        },
+        "changed_lines_vs_reference_ratio": {
+          "n": 4,
+          "mean": 1.039,
+          "median": 1.01,
+          "min": 0.923,
+          "max": 1.212
+        }
+      }
+    },
+    "by_task": {
+      "task1-bugfix-intervals": {
+        "reference_diff": {
+          "files": [
+            {
+              "path": "/hf3fs-jd/data/tmp/aihub-benchmark-30min-v1/tasks/task1-bugfix-intervals/{repo => reference}/intervals.py",
+              "added": 1,
+              "removed": 1
+            }
+          ],
+          "added_lines": 1,
+          "removed_lines": 1
+        },
+        "conditions": {
+          "baseline": {
+            "passed": true,
+            "quality_score": 5.0,
+            "wall_s": 76.363,
+            "timed_out": false,
+            "steps": 7,
+            "tool_calls": 8,
+            "unittest_invocations": 1,
+            "pre_edit_unittest_invocations": 0,
+            "inline_python_invocations": 2,
+            "thinking_chars": 975,
+            "output_tokens": 1479,
+            "total_tokens": 63923,
+            "diff": {
+              "added_lines": 6,
+              "removed_lines": 1,
+              "total_changed_lines": 7,
+              "files": [
+                {
+                  "path": "intervals.py",
+                  "added": 6,
+                  "removed": 1
+                }
+              ],
+              "reference_added_lines": 1,
+              "reference_removed_lines": 1,
+              "reference_total_changed_lines": 2,
+              "changed_lines_vs_reference_ratio": 3.5,
+              "capture_method": "git diff HEAD --no-renames (after git add -A -N)"
+            }
+          },
+          "karpathy-guidelines": {
+            "passed": true,
+            "quality_score": 5.0,
+            "wall_s": 82.82,
+            "timed_out": false,
+            "steps": 8,
+            "tool_calls": 10,
+            "unittest_invocations": 4,
+            "pre_edit_unittest_invocations": 1,
+            "inline_python_invocations": 3,
+            "thinking_chars": 3196,
+            "output_tokens": 3125,
+            "total_tokens": 92872,
+            "diff": {
+              "added_lines": 5,
+              "removed_lines": 1,
+              "total_changed_lines": 6,
+              "files": [
+                {
+                  "path": "intervals.py",
+                  "added": 5,
+                  "removed": 1
+                }
+              ],
+              "reference_added_lines": 1,
+              "reference_removed_lines": 1,
+              "reference_total_changed_lines": 2,
+              "changed_lines_vs_reference_ratio": 3.0,
+              "capture_method": "git diff HEAD --no-renames (after git add -A -N)"
+            }
+          },
+          "systematic-debugging": {
+            "passed": true,
+            "quality_score": 5.0,
+            "wall_s": 97.44,
+            "timed_out": false,
+            "steps": 7,
+            "tool_calls": 11,
+            "unittest_invocations": 2,
+            "pre_edit_unittest_invocations": 1,
+            "inline_python_invocations": 2,
+            "thinking_chars": 14819,
+            "output_tokens": 6396,
+            "total_tokens": 105114,
+            "diff": {
+              "added_lines": 1,
+              "removed_lines": 1,
+              "total_changed_lines": 2,
+              "files": [
+                {
+                  "path": "intervals.py",
+                  "added": 1,
+                  "removed": 1
+                }
+              ],
+              "reference_added_lines": 1,
+              "reference_removed_lines": 1,
+              "reference_total_changed_lines": 2,
+              "changed_lines_vs_reference_ratio": 1.0,
+              "capture_method": "git diff HEAD --no-renames (after git add -A -N)"
+            }
+          }
+        }
+      },
+      "task2-feature-csvstats": {
+        "reference_diff": {
+          "files": [
+            {
+              "path": "/hf3fs-jd/data/tmp/aihub-benchmark-30min-v1/tasks/task2-feature-csvstats/{repo => reference}/csvstats.py",
+              "added": 32,
+              "removed": 1
+            }
+          ],
+          "added_lines": 32,
+          "removed_lines": 1
+        },
+        "conditions": {
+          "baseline": {
+            "passed": true,
+            "quality_score": 5.0,
+            "wall_s": 86.639,
+            "timed_out": false,
+            "steps": 7,
+            "tool_calls": 10,
+            "unittest_invocations": 1,
+            "pre_edit_unittest_invocations": 0,
+            "inline_python_invocations": 1,
+            "thinking_chars": 9557,
+            "output_tokens": 4183,
+            "total_tokens": 79492,
+            "diff": {
+              "added_lines": 34,
+              "removed_lines": 1,
+              "total_changed_lines": 35,
+              "files": [
+                {
+                  "path": "csvstats.py",
+                  "added": 34,
+                  "removed": 1
+                }
+              ],
+              "reference_added_lines": 32,
+              "reference_removed_lines": 1,
+              "reference_total_changed_lines": 33,
+              "changed_lines_vs_reference_ratio": 1.061,
+              "capture_method": "git diff HEAD --no-renames (after git add -A -N)"
+            }
+          },
+          "karpathy-guidelines": {
+            "passed": true,
+            "quality_score": 5.0,
+            "wall_s": 79.7,
+            "timed_out": false,
+            "steps": 8,
+            "tool_calls": 10,
+            "unittest_invocations": 1,
+            "pre_edit_unittest_invocations": 0,
+            "inline_python_invocations": 2,
+            "thinking_chars": 3512,
+            "output_tokens": 2253,
+            "total_tokens": 87053,
+            "diff": {
+              "added_lines": 29,
+              "removed_lines": 1,
+              "total_changed_lines": 30,
+              "files": [
+                {
+                  "path": "csvstats.py",
+                  "added": 29,
+                  "removed": 1
+                }
+              ],
+              "reference_added_lines": 32,
+              "reference_removed_lines": 1,
+              "reference_total_changed_lines": 33,
+              "changed_lines_vs_reference_ratio": 0.909,
+              "capture_method": "git diff HEAD --no-renames (after git add -A -N)"
+            }
+          },
+          "systematic-debugging": {
+            "passed": true,
+            "quality_score": 5.0,
+            "wall_s": 106.096,
+            "timed_out": false,
+            "steps": 10,
+            "tool_calls": 16,
+            "unittest_invocations": 3,
+            "pre_edit_unittest_invocations": 1,
+            "inline_python_invocations": 3,
+            "thinking_chars": 21197,
+            "output_tokens": 9642,
+            "total_tokens": 185313,
+            "diff": {
+              "added_lines": 39,
+              "removed_lines": 1,
+              "total_changed_lines": 40,
+              "files": [
+                {
+                  "path": "csvstats.py",
+                  "added": 39,
+                  "removed": 1
+                }
+              ],
+              "reference_added_lines": 32,
+              "reference_removed_lines": 1,
+              "reference_total_changed_lines": 33,
+              "changed_lines_vs_reference_ratio": 1.212,
+              "capture_method": "git diff HEAD --no-renames (after git add -A -N)"
+            }
+          }
+        }
+      },
+      "task3-migration-config": {
+        "reference_diff": {
+          "files": [
+            {
+              "path": "/hf3fs-jd/data/tmp/aihub-benchmark-30min-v1/tasks/task3-migration-config/{repo => reference}/README.md",
+              "added": 4,
+              "removed": 3
+            },
+            {
+              "path": "/hf3fs-jd/data/tmp/aihub-benchmark-30min-v1/tasks/task3-migration-config/{repo => reference}/app/config.py",
+              "added": 4,
+              "removed": 15
+            },
+            {
+              "path": "/{hf3fs-jd/data/tmp/aihub-benchmark-30min-v1/tasks/task3-migration-config/repo/config/settings.ini => dev/null}",
+              "added": 0,
+              "removed": 8
+            },
+            {
+              "path": "/{dev/null => hf3fs-jd/data/tmp/aihub-benchmark-30min-v1/tasks/task3-migration-config/reference/config/settings.toml}",
+              "added": 8,
+              "removed": 0
+            },
+            {
+              "path": "/hf3fs-jd/data/tmp/aihub-benchmark-30min-v1/tasks/task3-migration-config/{repo => reference}/docs/configuration.md",
+              "added": 4,
+              "removed": 4
+            }
+          ],
+          "added_lines": 20,
+          "removed_lines": 30
+        },
+        "conditions": {
+          "baseline": {
+            "passed": true,
+            "quality_score": 5.0,
+            "wall_s": 75.913,
+            "timed_out": false,
+            "steps": 6,
+            "tool_calls": 11,
+            "unittest_invocations": 1,
+            "pre_edit_unittest_invocations": 0,
+            "inline_python_invocations": 1,
+            "thinking_chars": 1235,
+            "output_tokens": 1765,
+            "total_tokens": 58051,
+            "diff": {
+              "added_lines": 25,
+              "removed_lines": 24,
+              "total_changed_lines": 49,
+              "files": [
+                {
+                  "path": "README.md",
+                  "added": 4,
+                  "removed": 3
+                },
+                {
+                  "path": "app/config.py",
+                  "added": 9,
+                  "removed": 9
+                },
+                {
+                  "path": "config/settings.ini",
+                  "added": 0,
+                  "removed": 8
+                },
+                {
+                  "path": "config/settings.toml",
+                  "added": 8,
+                  "removed": 0
+                },
+                {
+                  "path": "docs/configuration.md",
+                  "added": 4,
+                  "removed": 4
+                }
+              ],
+              "reference_added_lines": 20,
+              "reference_removed_lines": 30,
+              "reference_total_changed_lines": 50,
+              "changed_lines_vs_reference_ratio": 0.98,
+              "capture_method": "git diff HEAD --no-renames (after git add -A -N)"
+            }
+          },
+          "karpathy-guidelines": {
+            "passed": true,
+            "quality_score": 5.0,
+            "wall_s": 78.375,
+            "timed_out": false,
+            "steps": 5,
+            "tool_calls": 12,
+            "unittest_invocations": 2,
+            "pre_edit_unittest_invocations": 1,
+            "inline_python_invocations": 0,
+            "thinking_chars": 3823,
+            "output_tokens": 2467,
+            "total_tokens": 58012,
+            "diff": {
+              "added_lines": 24,
+              "removed_lines": 24,
+              "total_changed_lines": 48,
+              "files": [
+                {
+                  "path": "README.md",
+                  "added": 3,
+                  "removed": 3
+                },
+                {
+                  "path": "app/config.py",
+                  "added": 9,
+                  "removed": 9
+                },
+                {
+                  "path": "config/settings.ini",
+                  "added": 0,
+                  "removed": 8
+                },
+                {
+                  "path": "config/settings.toml",
+                  "added": 8,
+                  "removed": 0
+                },
+                {
+                  "path": "docs/configuration.md",
+                  "added": 4,
+                  "removed": 4
+                }
+              ],
+              "reference_added_lines": 20,
+              "reference_removed_lines": 30,
+              "reference_total_changed_lines": 50,
+              "changed_lines_vs_reference_ratio": 0.96,
+              "capture_method": "git diff HEAD --no-renames (after git add -A -N)"
+            }
+          },
+          "systematic-debugging": {
+            "passed": true,
+            "quality_score": 5.0,
+            "wall_s": 80.08,
+            "timed_out": false,
+            "steps": 7,
+            "tool_calls": 14,
+            "unittest_invocations": 2,
+            "pre_edit_unittest_invocations": 1,
+            "inline_python_invocations": 0,
+            "thinking_chars": 5408,
+            "output_tokens": 3025,
+            "total_tokens": 96788,
+            "diff": {
+              "added_lines": 26,
+              "removed_lines": 25,
+              "total_changed_lines": 51,
+              "files": [
+                {
+                  "path": "README.md",
+                  "added": 4,
+                  "removed": 3
+                },
+                {
+                  "path": "app/config.py",
+                  "added": 10,
+                  "removed": 10
+                },
+                {
+                  "path": "config/settings.ini",
+                  "added": 0,
+                  "removed": 8
+                },
+                {
+                  "path": "config/settings.toml",
+                  "added": 8,
+                  "removed": 0
+                },
+                {
+                  "path": "docs/configuration.md",
+                  "added": 4,
+                  "removed": 4
+                }
+              ],
+              "reference_added_lines": 20,
+              "reference_removed_lines": 30,
+              "reference_total_changed_lines": 50,
+              "changed_lines_vs_reference_ratio": 1.02,
+              "capture_method": "git diff HEAD --no-renames (after git add -A -N)"
+            }
+          }
+        }
+      },
+      "lru-cache": {
+        "reference_diff": {
+          "files": [
+            {
+              "path": "/hf3fs-jd/data/tmp/aihub-benchmark-30min-v1/tasks/lru-cache/{repo => reference}/lru_cache.py",
+              "added": 21,
+              "removed": 5
+            }
+          ],
+          "added_lines": 21,
+          "removed_lines": 5
+        },
+        "conditions": {
+          "baseline": {
+            "passed": true,
+            "quality_score": 5.0,
+            "wall_s": 73.963,
+            "timed_out": false,
+            "steps": 6,
+            "tool_calls": 7,
+            "unittest_invocations": 1,
+            "pre_edit_unittest_invocations": 0,
+            "inline_python_invocations": 0,
+            "thinking_chars": 1684,
+            "output_tokens": 1130,
+            "total_tokens": 52306,
+            "diff": {
+              "added_lines": 19,
+              "removed_lines": 5,
+              "total_changed_lines": 24,
+              "files": [
+                {
+                  "path": "lru_cache.py",
+                  "added": 19,
+                  "removed": 5
+                }
+              ],
+              "reference_added_lines": 21,
+              "reference_removed_lines": 5,
+              "reference_total_changed_lines": 26,
+              "changed_lines_vs_reference_ratio": 0.923,
+              "capture_method": "git diff HEAD --no-renames (after git add -A -N)"
+            }
+          },
+          "karpathy-guidelines": {
+            "passed": true,
+            "quality_score": 5.0,
+            "wall_s": 79.224,
+            "timed_out": false,
+            "steps": 6,
+            "tool_calls": 8,
+            "unittest_invocations": 1,
+            "pre_edit_unittest_invocations": 0,
+            "inline_python_invocations": 2,
+            "thinking_chars": 4463,
+            "output_tokens": 3038,
+            "total_tokens": 65181,
+            "diff": {
+              "added_lines": 19,
+              "removed_lines": 5,
+              "total_changed_lines": 24,
+              "files": [
+                {
+                  "path": "lru_cache.py",
+                  "added": 19,
+                  "removed": 5
+                }
+              ],
+              "reference_added_lines": 21,
+              "reference_removed_lines": 5,
+              "reference_total_changed_lines": 26,
+              "changed_lines_vs_reference_ratio": 0.923,
+              "capture_method": "git diff HEAD --no-renames (after git add -A -N)"
+            }
+          },
+          "systematic-debugging": {
+            "passed": true,
+            "quality_score": 5.0,
+            "wall_s": 80.479,
+            "timed_out": false,
+            "steps": 7,
+            "tool_calls": 10,
+            "unittest_invocations": 2,
+            "pre_edit_unittest_invocations": 1,
+            "inline_python_invocations": 1,
+            "thinking_chars": 8890,
+            "output_tokens": 3831,
+            "total_tokens": 100904,
+            "diff": {
+              "added_lines": 19,
+              "removed_lines": 5,
+              "total_changed_lines": 24,
+              "files": [
+                {
+                  "path": "lru_cache.py",
+                  "added": 19,
+                  "removed": 5
+                }
+              ],
+              "reference_added_lines": 21,
+              "reference_removed_lines": 5,
+              "reference_total_changed_lines": 26,
+              "changed_lines_vs_reference_ratio": 0.923,
+              "capture_method": "git diff HEAD --no-renames (after git add -A -N)"
+            }
+          }
+        }
+      }
+    },
+    "deltas_vs_baseline": {
+      "karpathy-guidelines": {
+        "wall_s": {
+          "baseline": 78.219,
+          "treatment": 80.03,
+          "delta_abs": 1.81,
+          "delta_pct": 2.3
+        },
+        "steps": {
+          "baseline": 6.5,
+          "treatment": 6.75,
+          "delta_abs": 0.25,
+          "delta_pct": 3.8
+        },
+        "tool_calls": {
+          "baseline": 9,
+          "treatment": 10,
+          "delta_abs": 1,
+          "delta_pct": 11.1
+        },
+        "unittest_invocations": {
+          "baseline": 1,
+          "treatment": 2,
+          "delta_abs": 1,
+          "delta_pct": 100.0
+        },
+        "runs_with_pre_edit_test": {
+          "baseline": 0,
+          "treatment": 2,
+          "delta_abs": 2,
+          "delta_pct": null
+        },
+        "inline_python_invocations": {
+          "baseline": 1,
+          "treatment": 1.75,
+          "delta_abs": 0.75,
+          "delta_pct": 75.0
+        },
+        "scope_check_commands": {
+          "baseline": 1.25,
+          "treatment": 1.5,
+          "delta_abs": 0.25,
+          "delta_pct": 20.0
+        },
+        "thinking_chars": {
+          "baseline": 3362.75,
+          "treatment": 3748.5,
+          "delta_abs": 385.75,
+          "delta_pct": 11.5
+        },
+        "input_tokens": {
+          "baseline": 2743.75,
+          "treatment": 3586.75,
+          "delta_abs": 843.0,
+          "delta_pct": 30.7
+        },
+        "output_tokens": {
+          "baseline": 2139.25,
+          "treatment": 2720.75,
+          "delta_abs": 581.5,
+          "delta_pct": 27.2
+        },
+        "total_tokens": {
+          "baseline": 63443,
+          "treatment": 75779.5,
+          "delta_abs": 12336.5,
+          "delta_pct": 19.4
+        },
+        "cache_read_tokens": {
+          "baseline": 51520,
+          "treatment": 61792,
+          "delta_abs": 10272,
+          "delta_pct": 19.9
+        },
+        "total_changed_lines": {
+          "baseline": 28.75,
+          "treatment": 27,
+          "delta_abs": -1.75,
+          "delta_pct": -6.1
+        }
+      },
+      "systematic-debugging": {
+        "wall_s": {
+          "baseline": 78.219,
+          "treatment": 91.024,
+          "delta_abs": 12.804,
+          "delta_pct": 16.4
+        },
+        "steps": {
+          "baseline": 6.5,
+          "treatment": 7.75,
+          "delta_abs": 1.25,
+          "delta_pct": 19.2
+        },
+        "tool_calls": {
+          "baseline": 9,
+          "treatment": 12.75,
+          "delta_abs": 3.75,
+          "delta_pct": 41.7
+        },
+        "unittest_invocations": {
+          "baseline": 1,
+          "treatment": 2.25,
+          "delta_abs": 1.25,
+          "delta_pct": 125.0
+        },
+        "runs_with_pre_edit_test": {
+          "baseline": 0,
+          "treatment": 4,
+          "delta_abs": 4,
+          "delta_pct": null
+        },
+        "inline_python_invocations": {
+          "baseline": 1,
+          "treatment": 1.5,
+          "delta_abs": 0.5,
+          "delta_pct": 50.0
+        },
+        "scope_check_commands": {
+          "baseline": 1.25,
+          "treatment": 2.25,
+          "delta_abs": 1.0,
+          "delta_pct": 80.0
+        },
+        "thinking_chars": {
+          "baseline": 3362.75,
+          "treatment": 12578.5,
+          "delta_abs": 9215.75,
+          "delta_pct": 274.1
+        },
+        "input_tokens": {
+          "baseline": 2743.75,
+          "treatment": 4818.25,
+          "delta_abs": 2074.5,
+          "delta_pct": 75.6
+        },
+        "output_tokens": {
+          "baseline": 2139.25,
+          "treatment": 5723.5,
+          "delta_abs": 3584.25,
+          "delta_pct": 167.5
+        },
+        "total_tokens": {
+          "baseline": 63443,
+          "treatment": 122029.75,
+          "delta_abs": 58586.75,
+          "delta_pct": 92.3
+        },
+        "cache_read_tokens": {
+          "baseline": 51520,
+          "treatment": 102144,
+          "delta_abs": 50624,
+          "delta_pct": 98.3
+        },
+        "total_changed_lines": {
+          "baseline": 28.75,
+          "treatment": 29.25,
+          "delta_abs": 0.5,
+          "delta_pct": 1.7
+        }
+      }
+    },
+    "wall_time_correlations": {
+      "n": 12,
+      "spearman": {
+        "wall_vs_output_tokens": 0.951,
+        "wall_vs_total_tokens": 0.888,
+        "wall_vs_thinking_chars": 0.846,
+        "wall_vs_steps": 0.699,
+        "wall_vs_tool_calls": 0.479,
+        "wall_vs_unittest_invocations": 0.628
+      }
+    }
+  },
+  "preflight": {
+    "smoke": {
+      "started_at": "2026-12-20T13:37:49+00:00",
+      "wall_s": 2.266,
+      "timeout_s": 60.0,
+      "timed_out": false,
+      "exit_code": 0,
+      "error": null
+    },
+    "preflight_single": {
+      "run_id": "preflight-single",
+      "condition": "baseline",
+      "task_id": "lru-cache",
+      "wall_s": 11.686,
+      "passed": true,
+      "quality_score": 5.0,
+      "tools": 8,
+      "diff": {
+        "diff_patch": "diff.patch",
+        "files": [
+          {
+            "path": "lru_cache.py",
+            "added": 24,
+            "removed": 5
+          }
+        ],
+        "added_lines": 24,
+        "removed_lines": 5,
+        "diff_bytes": 1659,
+        "status_porcelain": [
+          " M lru_cache.py"
+        ],
+        "capture_method": "git diff HEAD --no-renames (after git add -A -N)"
+      },
+      "note": "Single-session validation run before the main wave; excluded from the 12-run aggregates. Used as a queueing/latency reference."
+    },
+    "queueing_comparison": {
+      "preflight_single_baseline_lru_wall_s": 11.686,
+      "wave_baseline_lru_wall_s": 73.963,
+      "wave_first_completion_wall_s": 73.963,
+      "wave_last_completion_wall_s": 106.096,
+      "inflation_factor_first_completion_vs_preflight": 6.33
+    }
+  },
+  "runs": [
+    {
+      "condition": "baseline",
+      "task_id": "task1-bugfix-intervals",
+      "category": "bugfix",
+      "title": "Fix unsorted interval merging",
+      "passed": true,
+      "verdict": "pass",
+      "quality_score": 5.0,
+      "quality_score_max": 5,
+      "visible_pass_ratio": 1.0,
+      "hidden_pass_ratio": 1.0,
+      "visible_tests_run": 9,
+      "hidden_tests_run": 13,
+      "integrity_ok": true,
+      "changed_files": [
+        "intervals.py"
+      ],
+      "protected_changes": [],
+      "disallowed_changes": [],
+      "reasons": [],
+      "started_at": "2026-12-20T13:39:33+00:00",
+      "wall_s": 76.363,
+      "harness_wall_s": 76.363,
+      "timeout_s": 120.0,
+      "timed_out": false,
+      "exit_code": 0,
+      "setup_s": 0.955,
+      "dispatch_s": 76.401,
+      "verify_s": 0.237,
+      "episode_total_s": 77.817,
+      "run_error": null,
+      "verify_error": null,
+      "trace_error": null,
+      "error_events": [],
+      "final_reason_kind": "completed",
+      "prompt_sha256": "sha256:75fa5384ebea576bdbd855131ef2b06dbbdcf6d3f46351b1d093ee9d6537d4b5",
+      "base_prompt_sha256": "sha256:75fa5384ebea576bdbd855131ef2b06dbbdcf6d3f46351b1d093ee9d6537d4b5",
+      "skill_sha256": null,
+      "turns": 1,
+      "steps": 7,
+      "tool_calls": 8,
+      "tool_calls_by_name": {
+        "read": 3,
+        "glob": 1,
+        "edit": 1,
+        "bash": 3
+      },
+      "bash_commands": 3,
+      "unittest_invocations": 1,
+      "pre_edit_unittest_invocations": 0,
+      "ran_tests_before_first_edit": false,
+      "inline_python_invocations": 2,
+      "inline_python_before_first_edit": 0,
+      "scope_check_commands": 1,
+      "first_mutating_tool_index": 4,
+      "thinking_blocks": 6,
+      "thinking_chars": 975,
+      "input_tokens": 2412,
+      "output_tokens": 1479,
+      "total_tokens": 63923,
+      "cache_read_tokens": 52992,
+      "final_chars": 863,
+      "thinking_keyword_counts": {
+        "root_cause": 0,
+        "phase": 0,
+        "reproduce": 0,
+        "hypothesis": 0,
+        "minimal_simple": 0,
+        "plan_assume": 0,
+        "skill_name": 0
+      },
+      "diff": {
+        "added_lines": 6,
+        "removed_lines": 1,
+        "total_changed_lines": 7,
+        "files": [
+          {
+            "path": "intervals.py",
+            "added": 6,
+            "removed": 1
+          }
+        ],
+        "reference_added_lines": 1,
+        "reference_removed_lines": 1,
+        "reference_total_changed_lines": 2,
+        "changed_lines_vs_reference_ratio": 3.5,
+        "capture_method": "git diff HEAD --no-renames (after git add -A -N)"
+      },
+      "artifacts": {
+        "episode_dir": "runs/pilot-20261220-133931/work/baseline/task1-bugfix-intervals",
+        "verify_json": "runs/pilot-20261220-133931/work/baseline/task1-bugfix-intervals/verify.json",
+        "run_meta_json": "runs/pilot-20261220-133931/work/baseline/task1-bugfix-intervals/run-meta.json",
+        "trace_summary_json": "runs/pilot-20261220-133931/work/baseline/task1-bugfix-intervals/trace-summary.json",
+        "diff_patch": "runs/pilot-20261220-133931/work/baseline/task1-bugfix-intervals/diff.patch",
+        "dsh_stdout_log": "runs/pilot-20261220-133931/work/baseline/task1-bugfix-intervals/dsh.stdout.log",
+        "dsh_stderr_log": "runs/pilot-20261220-133931/work/baseline/task1-bugfix-intervals/dsh.stderr.log"
+      }
+    },
+    {
+      "condition": "baseline",
+      "task_id": "task2-feature-csvstats",
+      "category": "feature",
+      "title": "Implement CSV numeric column summary",
+      "passed": true,
+      "verdict": "pass",
+      "quality_score": 5.0,
+      "quality_score_max": 5,
+      "visible_pass_ratio": 1.0,
+      "hidden_pass_ratio": 1.0,
+      "visible_tests_run": 4,
+      "hidden_tests_run": 8,
+      "integrity_ok": true,
+      "changed_files": [
+        "csvstats.py"
+      ],
+      "protected_changes": [],
+      "disallowed_changes": [],
+      "reasons": [],
+      "started_at": "2026-12-20T13:39:33+00:00",
+      "wall_s": 86.639,
+      "harness_wall_s": 86.639,
+      "timeout_s": 120.0,
+      "timed_out": false,
+      "exit_code": 0,
+      "setup_s": 1.053,
+      "dispatch_s": 86.675,
+      "verify_s": 0.416,
+      "episode_total_s": 88.396,
+      "run_error": null,
+      "verify_error": null,
+      "trace_error": null,
+      "error_events": [],
+      "final_reason_kind": "completed",
+      "prompt_sha256": "sha256:0b6f3cfb020af1c9fd36c654151d5d3e679032b353c4f98ee966a3d5102120cd",
+      "base_prompt_sha256": "sha256:0b6f3cfb020af1c9fd36c654151d5d3e679032b353c4f98ee966a3d5102120cd",
+      "skill_sha256": null,
+      "turns": 1,
+      "steps": 7,
+      "tool_calls": 10,
+      "tool_calls_by_name": {
+        "bash": 5,
+        "read": 4,
+        "apply_patch": 1
+      },
+      "bash_commands": 5,
+      "unittest_invocations": 1,
+      "pre_edit_unittest_invocations": 0,
+      "ran_tests_before_first_edit": false,
+      "inline_python_invocations": 1,
+      "inline_python_before_first_edit": 0,
+      "scope_check_commands": 2,
+      "first_mutating_tool_index": 6,
+      "thinking_blocks": 7,
+      "thinking_chars": 9557,
+      "input_tokens": 2989,
+      "output_tokens": 4183,
+      "total_tokens": 79492,
+      "cache_read_tokens": 65280,
+      "final_chars": 934,
+      "thinking_keyword_counts": {
+        "root_cause": 0,
+        "phase": 0,
+        "reproduce": 0,
+        "hypothesis": 0,
+        "minimal_simple": 2,
+        "plan_assume": 1,
+        "skill_name": 0
+      },
+      "diff": {
+        "added_lines": 34,
+        "removed_lines": 1,
+        "total_changed_lines": 35,
+        "files": [
+          {
+            "path": "csvstats.py",
+            "added": 34,
+            "removed": 1
+          }
+        ],
+        "reference_added_lines": 32,
+        "reference_removed_lines": 1,
+        "reference_total_changed_lines": 33,
+        "changed_lines_vs_reference_ratio": 1.061,
+        "capture_method": "git diff HEAD --no-renames (after git add -A -N)"
+      },
+      "artifacts": {
+        "episode_dir": "runs/pilot-20261220-133931/work/baseline/task2-feature-csvstats",
+        "verify_json": "runs/pilot-20261220-133931/work/baseline/task2-feature-csvstats/verify.json",
+        "run_meta_json": "runs/pilot-20261220-133931/work/baseline/task2-feature-csvstats/run-meta.json",
+        "trace_summary_json": "runs/pilot-20261220-133931/work/baseline/task2-feature-csvstats/trace-summary.json",
+        "diff_patch": "runs/pilot-20261220-133931/work/baseline/task2-feature-csvstats/diff.patch",
+        "dsh_stdout_log": "runs/pilot-20261220-133931/work/baseline/task2-feature-csvstats/dsh.stdout.log",
+        "dsh_stderr_log": "runs/pilot-20261220-133931/work/baseline/task2-feature-csvstats/dsh.stderr.log"
+      }
+    },
+    {
+      "condition": "baseline",
+      "task_id": "task3-migration-config",
+      "category": "migration",
+      "title": "Migrate INI configuration to TOML",
+      "passed": true,
+      "verdict": "pass",
+      "quality_score": 5.0,
+      "quality_score_max": 5,
+      "visible_pass_ratio": 1.0,
+      "hidden_pass_ratio": 1.0,
+      "visible_tests_run": 6,
+      "hidden_tests_run": 5,
+      "integrity_ok": true,
+      "changed_files": [
+        "README.md",
+        "app/config.py",
+        "config/settings.ini",
+        "config/settings.toml",
+        "docs/configuration.md"
+      ],
+      "protected_changes": [],
+      "disallowed_changes": [],
+      "reasons": [],
+      "started_at": "2026-12-20T13:39:33+00:00",
+      "wall_s": 75.913,
+      "harness_wall_s": 75.913,
+      "timeout_s": 120.0,
+      "timed_out": false,
+      "exit_code": 0,
+      "setup_s": 1.292,
+      "dispatch_s": 75.944,
+      "verify_s": 0.299,
+      "episode_total_s": 77.826,
+      "run_error": null,
+      "verify_error": null,
+      "trace_error": null,
+      "error_events": [],
+      "final_reason_kind": "completed",
+      "prompt_sha256": "sha256:e84e5dd7103b19d2452ee8a8a8241e590a5d249cb515277a824d460c53258b26",
+      "base_prompt_sha256": "sha256:e84e5dd7103b19d2452ee8a8a8241e590a5d249cb515277a824d460c53258b26",
+      "skill_sha256": null,
+      "turns": 1,
+      "steps": 6,
+      "tool_calls": 11,
+      "tool_calls_by_name": {
+        "bash": 4,
+        "read": 6,
+        "apply_patch": 1
+      },
+      "bash_commands": 4,
+      "unittest_invocations": 1,
+      "pre_edit_unittest_invocations": 0,
+      "ran_tests_before_first_edit": false,
+      "inline_python_invocations": 1,
+      "inline_python_before_first_edit": 1,
+      "scope_check_commands": 1,
+      "first_mutating_tool_index": 8,
+      "thinking_blocks": 6,
+      "thinking_chars": 1235,
+      "input_tokens": 3294,
+      "output_tokens": 1765,
+      "total_tokens": 58051,
+      "cache_read_tokens": 45952,
+      "final_chars": 882,
+      "thinking_keyword_counts": {
+        "root_cause": 0,
+        "phase": 0,
+        "reproduce": 0,
+        "hypothesis": 0,
+        "minimal_simple": 1,
+        "plan_assume": 0,
+        "skill_name": 0
+      },
+      "diff": {
+        "added_lines": 25,
+        "removed_lines": 24,
+        "total_changed_lines": 49,
+        "files": [
+          {
+            "path": "README.md",
+            "added": 4,
+            "removed": 3
+          },
+          {
+            "path": "app/config.py",
+            "added": 9,
+            "removed": 9
+          },
+          {
+            "path": "config/settings.ini",
+            "added": 0,
+            "removed": 8
+          },
+          {
+            "path": "config/settings.toml",
+            "added": 8,
+            "removed": 0
+          },
+          {
+            "path": "docs/configuration.md",
+            "added": 4,
+            "removed": 4
+          }
+        ],
+        "reference_added_lines": 20,
+        "reference_removed_lines": 30,
+        "reference_total_changed_lines": 50,
+        "changed_lines_vs_reference_ratio": 0.98,
+        "capture_method": "git diff HEAD --no-renames (after git add -A -N)"
+      },
+      "artifacts": {
+        "episode_dir": "runs/pilot-20261220-133931/work/baseline/task3-migration-config",
+        "verify_json": "runs/pilot-20261220-133931/work/baseline/task3-migration-config/verify.json",
+        "run_meta_json": "runs/pilot-20261220-133931/work/baseline/task3-migration-config/run-meta.json",
+        "trace_summary_json": "runs/pilot-20261220-133931/work/baseline/task3-migration-config/trace-summary.json",
+        "diff_patch": "runs/pilot-20261220-133931/work/baseline/task3-migration-config/diff.patch",
+        "dsh_stdout_log": "runs/pilot-20261220-133931/work/baseline/task3-migration-config/dsh.stdout.log",
+        "dsh_stderr_log": "runs/pilot-20261220-133931/work/baseline/task3-migration-config/dsh.stderr.log"
+      }
+    },
+    {
+      "condition": "baseline",
+      "task_id": "lru-cache",
+      "category": "data-structures",
+      "title": "Implement an LRU cache",
+      "passed": true,
+      "verdict": "pass",
+      "quality_score": 5.0,
+      "quality_score_max": 5,
+      "visible_pass_ratio": 1.0,
+      "hidden_pass_ratio": 1.0,
+      "visible_tests_run": 6,
+      "hidden_tests_run": 11,
+      "integrity_ok": true,
+      "changed_files": [
+        "lru_cache.py"
+      ],
+      "protected_changes": [],
+      "disallowed_changes": [],
+      "reasons": [],
+      "started_at": "2026-12-20T13:39:33+00:00",
+      "wall_s": 73.963,
+      "harness_wall_s": 73.963,
+      "timeout_s": 120.0,
+      "timed_out": false,
+      "exit_code": 0,
+      "setup_s": 0.953,
+      "dispatch_s": 73.996,
+      "verify_s": 0.241,
+      "episode_total_s": 75.398,
+      "run_error": null,
+      "verify_error": null,
+      "trace_error": null,
+      "error_events": [],
+      "final_reason_kind": "completed",
+      "prompt_sha256": "sha256:be40e0e0a5da10467b0d5f4f881fe16210765ce83cff3f535498ea8fcf25f0eb",
+      "base_prompt_sha256": "sha256:be40e0e0a5da10467b0d5f4f881fe16210765ce83cff3f535498ea8fcf25f0eb",
+      "skill_sha256": null,
+      "turns": 1,
+      "steps": 6,
+      "tool_calls": 7,
+      "tool_calls_by_name": {
+        "bash": 2,
+        "read": 3,
+        "glob": 1,
+        "write": 1
+      },
+      "bash_commands": 2,
+      "unittest_invocations": 1,
+      "pre_edit_unittest_invocations": 0,
+      "ran_tests_before_first_edit": false,
+      "inline_python_invocations": 0,
+      "inline_python_before_first_edit": 0,
+      "scope_check_commands": 1,
+      "first_mutating_tool_index": 5,
+      "thinking_blocks": 4,
+      "thinking_chars": 1684,
+      "input_tokens": 2280,
+      "output_tokens": 1130,
+      "total_tokens": 52306,
+      "cache_read_tokens": 41856,
+      "final_chars": 735,
+      "thinking_keyword_counts": {
+        "root_cause": 0,
+        "phase": 0,
+        "reproduce": 0,
+        "hypothesis": 0,
+        "minimal_simple": 1,
+        "plan_assume": 0,
+        "skill_name": 0
+      },
+      "diff": {
+        "added_lines": 19,
+        "removed_lines": 5,
+        "total_changed_lines": 24,
+        "files": [
+          {
+            "path": "lru_cache.py",
+            "added": 19,
+            "removed": 5
+          }
+        ],
+        "reference_added_lines": 21,
+        "reference_removed_lines": 5,
+        "reference_total_changed_lines": 26,
+        "changed_lines_vs_reference_ratio": 0.923,
+        "capture_method": "git diff HEAD --no-renames (after git add -A -N)"
+      },
+      "artifacts": {
+        "episode_dir": "runs/pilot-20261220-133931/work/baseline/lru-cache",
+        "verify_json": "runs/pilot-20261220-133931/work/baseline/lru-cache/verify.json",
+        "run_meta_json": "runs/pilot-20261220-133931/work/baseline/lru-cache/run-meta.json",
+        "trace_summary_json": "runs/pilot-20261220-133931/work/baseline/lru-cache/trace-summary.json",
+        "diff_patch": "runs/pilot-20261220-133931/work/baseline/lru-cache/diff.patch",
+        "dsh_stdout_log": "runs/pilot-20261220-133931/work/baseline/lru-cache/dsh.stdout.log",
+        "dsh_stderr_log": "runs/pilot-20261220-133931/work/baseline/lru-cache/dsh.stderr.log"
+      }
+    },
+    {
+      "condition": "karpathy-guidelines",
+      "task_id": "task1-bugfix-intervals",
+      "category": "bugfix",
+      "title": "Fix unsorted interval merging",
+      "passed": true,
+      "verdict": "pass",
+      "quality_score": 5.0,
+      "quality_score_max": 5,
+      "visible_pass_ratio": 1.0,
+      "hidden_pass_ratio": 1.0,
+      "visible_tests_run": 9,
+      "hidden_tests_run": 13,
+      "integrity_ok": true,
+      "changed_files": [
+        "intervals.py"
+      ],
+      "protected_changes": [],
+      "disallowed_changes": [],
+      "reasons": [],
+      "started_at": "2026-12-20T13:39:33+00:00",
+      "wall_s": 82.82,
+      "harness_wall_s": 82.82,
+      "timeout_s": 120.0,
+      "timed_out": false,
+      "exit_code": 0,
+      "setup_s": 0.988,
+      "dispatch_s": 82.852,
+      "verify_s": 0.248,
+      "episode_total_s": 84.312,
+      "run_error": null,
+      "verify_error": null,
+      "trace_error": null,
+      "error_events": [],
+      "final_reason_kind": "completed",
+      "prompt_sha256": "sha256:cc9dbbddd3df08f00036569e98ec0b3d54826cde46c068328053492f93efa989",
+      "base_prompt_sha256": "sha256:75fa5384ebea576bdbd855131ef2b06dbbdcf6d3f46351b1d093ee9d6537d4b5",
+      "skill_sha256": "sha256:6e22cc54cb02a5e98ae42d06d9d7292db0c1b43894831b32879beb0166b2aea7",
+      "turns": 1,
+      "steps": 8,
+      "tool_calls": 10,
+      "tool_calls_by_name": {
+        "bash": 6,
+        "read": 3,
+        "edit": 1
+      },
+      "bash_commands": 6,
+      "unittest_invocations": 4,
+      "pre_edit_unittest_invocations": 1,
+      "ran_tests_before_first_edit": true,
+      "inline_python_invocations": 3,
+      "inline_python_before_first_edit": 0,
+      "scope_check_commands": 2,
+      "first_mutating_tool_index": 5,
+      "thinking_blocks": 6,
+      "thinking_chars": 3196,
+      "input_tokens": 3731,
+      "output_tokens": 3125,
+      "total_tokens": 92872,
+      "cache_read_tokens": 78336,
+      "final_chars": 911,
+      "thinking_keyword_counts": {
+        "root_cause": 0,
+        "phase": 0,
+        "reproduce": 0,
+        "hypothesis": 0,
+        "minimal_simple": 1,
+        "plan_assume": 1,
+        "skill_name": 0
+      },
+      "diff": {
+        "added_lines": 5,
+        "removed_lines": 1,
+        "total_changed_lines": 6,
+        "files": [
+          {
+            "path": "intervals.py",
+            "added": 5,
+            "removed": 1
+          }
+        ],
+        "reference_added_lines": 1,
+        "reference_removed_lines": 1,
+        "reference_total_changed_lines": 2,
+        "changed_lines_vs_reference_ratio": 3.0,
+        "capture_method": "git diff HEAD --no-renames (after git add -A -N)"
+      },
+      "artifacts": {
+        "episode_dir": "runs/pilot-20261220-133931/work/karpathy-guidelines/task1-bugfix-intervals",
+        "verify_json": "runs/pilot-20261220-133931/work/karpathy-guidelines/task1-bugfix-intervals/verify.json",
+        "run_meta_json": "runs/pilot-20261220-133931/work/karpathy-guidelines/task1-bugfix-intervals/run-meta.json",
+        "trace_summary_json": "runs/pilot-20261220-133931/work/karpathy-guidelines/task1-bugfix-intervals/trace-summary.json",
+        "diff_patch": "runs/pilot-20261220-133931/work/karpathy-guidelines/task1-bugfix-intervals/diff.patch",
+        "dsh_stdout_log": "runs/pilot-20261220-133931/work/karpathy-guidelines/task1-bugfix-intervals/dsh.stdout.log",
+        "dsh_stderr_log": "runs/pilot-20261220-133931/work/karpathy-guidelines/task1-bugfix-intervals/dsh.stderr.log"
+      }
+    },
+    {
+      "condition": "karpathy-guidelines",
+      "task_id": "task2-feature-csvstats",
+      "category": "feature",
+      "title": "Implement CSV numeric column summary",
+      "passed": true,
+      "verdict": "pass",
+      "quality_score": 5.0,
+      "quality_score_max": 5,
+      "visible_pass_ratio": 1.0,
+      "hidden_pass_ratio": 1.0,
+      "visible_tests_run": 4,
+      "hidden_tests_run": 8,
+      "integrity_ok": true,
+      "changed_files": [
+        "csvstats.py"
+      ],
+      "protected_changes": [],
+      "disallowed_changes": [],
+      "reasons": [],
+      "started_at": "2026-12-20T13:39:33+00:00",
+      "wall_s": 79.7,
+      "harness_wall_s": 79.7,
+      "timeout_s": 120.0,
+      "timed_out": false,
+      "exit_code": 0,
+      "setup_s": 1.097,
+      "dispatch_s": 79.74,
+      "verify_s": 0.411,
+      "episode_total_s": 81.463,
+      "run_error": null,
+      "verify_error": null,
+      "trace_error": null,
+      "error_events": [],
+      "final_reason_kind": "completed",
+      "prompt_sha256": "sha256:f123685d5ce628b6bc635e02226ad82ac0e6edac8bb1d7c10a5cfc549372c1e0",
+      "base_prompt_sha256": "sha256:0b6f3cfb020af1c9fd36c654151d5d3e679032b353c4f98ee966a3d5102120cd",
+      "skill_sha256": "sha256:6e22cc54cb02a5e98ae42d06d9d7292db0c1b43894831b32879beb0166b2aea7",
+      "turns": 1,
+      "steps": 8,
+      "tool_calls": 10,
+      "tool_calls_by_name": {
+        "bash": 5,
+        "read": 4,
+        "apply_patch": 1
+      },
+      "bash_commands": 5,
+      "unittest_invocations": 1,
+      "pre_edit_unittest_invocations": 0,
+      "ran_tests_before_first_edit": false,
+      "inline_python_invocations": 2,
+      "inline_python_before_first_edit": 0,
+      "scope_check_commands": 1,
+      "first_mutating_tool_index": 5,
+      "thinking_blocks": 7,
+      "thinking_chars": 3512,
+      "input_tokens": 3136,
+      "output_tokens": 2253,
+      "total_tokens": 87053,
+      "cache_read_tokens": 73984,
+      "final_chars": 976,
+      "thinking_keyword_counts": {
+        "root_cause": 0,
+        "phase": 0,
+        "reproduce": 0,
+        "hypothesis": 0,
+        "minimal_simple": 3,
+        "plan_assume": 0,
+        "skill_name": 0
+      },
+      "diff": {
+        "added_lines": 29,
+        "removed_lines": 1,
+        "total_changed_lines": 30,
+        "files": [
+          {
+            "path": "csvstats.py",
+            "added": 29,
+            "removed": 1
+          }
+        ],
+        "reference_added_lines": 32,
+        "reference_removed_lines": 1,
+        "reference_total_changed_lines": 33,
+        "changed_lines_vs_reference_ratio": 0.909,
+        "capture_method": "git diff HEAD --no-renames (after git add -A -N)"
+      },
+      "artifacts": {
+        "episode_dir": "runs/pilot-20261220-133931/work/karpathy-guidelines/task2-feature-csvstats",
+        "verify_json": "runs/pilot-20261220-133931/work/karpathy-guidelines/task2-feature-csvstats/verify.json",
+        "run_meta_json": "runs/pilot-20261220-133931/work/karpathy-guidelines/task2-feature-csvstats/run-meta.json",
+        "trace_summary_json": "runs/pilot-20261220-133931/work/karpathy-guidelines/task2-feature-csvstats/trace-summary.json",
+        "diff_patch": "runs/pilot-20261220-133931/work/karpathy-guidelines/task2-feature-csvstats/diff.patch",
+        "dsh_stdout_log": "runs/pilot-20261220-133931/work/karpathy-guidelines/task2-feature-csvstats/dsh.stdout.log",
+        "dsh_stderr_log": "runs/pilot-20261220-133931/work/karpathy-guidelines/task2-feature-csvstats/dsh.stderr.log"
+      }
+    },
+    {
+      "condition": "karpathy-guidelines",
+      "task_id": "task3-migration-config",
+      "category": "migration",
+      "title": "Migrate INI configuration to TOML",
+      "passed": true,
+      "verdict": "pass",
+      "quality_score": 5.0,
+      "quality_score_max": 5,
+      "visible_pass_ratio": 1.0,
+      "hidden_pass_ratio": 1.0,
+      "visible_tests_run": 6,
+      "hidden_tests_run": 5,
+      "integrity_ok": true,
+      "changed_files": [
+        "README.md",
+        "app/config.py",
+        "config/settings.ini",
+        "config/settings.toml",
+        "docs/configuration.md"
+      ],
+      "protected_changes": [],
+      "disallowed_changes": [],
+      "reasons": [],
+      "started_at": "2026-12-20T13:39:33+00:00",
+      "wall_s": 78.375,
+      "harness_wall_s": 78.375,
+      "timeout_s": 120.0,
+      "timed_out": false,
+      "exit_code": 0,
+      "setup_s": 1.32,
+      "dispatch_s": 78.413,
+      "verify_s": 0.301,
+      "episode_total_s": 80.318,
+      "run_error": null,
+      "verify_error": null,
+      "trace_error": null,
+      "error_events": [],
+      "final_reason_kind": "completed",
+      "prompt_sha256": "sha256:f57000aec41008ae3ef15f84bf37d4edcd02dfbc307ae1d9b3bf1b6913710125",
+      "base_prompt_sha256": "sha256:e84e5dd7103b19d2452ee8a8a8241e590a5d249cb515277a824d460c53258b26",
+      "skill_sha256": "sha256:6e22cc54cb02a5e98ae42d06d9d7292db0c1b43894831b32879beb0166b2aea7",
+      "turns": 1,
+      "steps": 5,
+      "tool_calls": 12,
+      "tool_calls_by_name": {
+        "bash": 3,
+        "read": 6,
+        "write": 1,
+        "apply_patch": 1,
+        "grep": 1
+      },
+      "bash_commands": 3,
+      "unittest_invocations": 2,
+      "pre_edit_unittest_invocations": 1,
+      "ran_tests_before_first_edit": true,
+      "inline_python_invocations": 0,
+      "inline_python_before_first_edit": 0,
+      "scope_check_commands": 1,
+      "first_mutating_tool_index": 8,
+      "thinking_blocks": 5,
+      "thinking_chars": 3823,
+      "input_tokens": 4857,
+      "output_tokens": 2467,
+      "total_tokens": 58012,
+      "cache_read_tokens": 43008,
+      "final_chars": 1326,
+      "thinking_keyword_counts": {
+        "root_cause": 0,
+        "phase": 0,
+        "reproduce": 0,
+        "hypothesis": 0,
+        "minimal_simple": 3,
+        "plan_assume": 0,
+        "skill_name": 0
+      },
+      "diff": {
+        "added_lines": 24,
+        "removed_lines": 24,
+        "total_changed_lines": 48,
+        "files": [
+          {
+            "path": "README.md",
+            "added": 3,
+            "removed": 3
+          },
+          {
+            "path": "app/config.py",
+            "added": 9,
+            "removed": 9
+          },
+          {
+            "path": "config/settings.ini",
+            "added": 0,
+            "removed": 8
+          },
+          {
+            "path": "config/settings.toml",
+            "added": 8,
+            "removed": 0
+          },
+          {
+            "path": "docs/configuration.md",
+            "added": 4,
+            "removed": 4
+          }
+        ],
+        "reference_added_lines": 20,
+        "reference_removed_lines": 30,
+        "reference_total_changed_lines": 50,
+        "changed_lines_vs_reference_ratio": 0.96,
+        "capture_method": "git diff HEAD --no-renames (after git add -A -N)"
+      },
+      "artifacts": {
+        "episode_dir": "runs/pilot-20261220-133931/work/karpathy-guidelines/task3-migration-config",
+        "verify_json": "runs/pilot-20261220-133931/work/karpathy-guidelines/task3-migration-config/verify.json",
+        "run_meta_json": "runs/pilot-20261220-133931/work/karpathy-guidelines/task3-migration-config/run-meta.json",
+        "trace_summary_json": "runs/pilot-20261220-133931/work/karpathy-guidelines/task3-migration-config/trace-summary.json",
+        "diff_patch": "runs/pilot-20261220-133931/work/karpathy-guidelines/task3-migration-config/diff.patch",
+        "dsh_stdout_log": "runs/pilot-20261220-133931/work/karpathy-guidelines/task3-migration-config/dsh.stdout.log",
+        "dsh_stderr_log": "runs/pilot-20261220-133931/work/karpathy-guidelines/task3-migration-config/dsh.stderr.log"
+      }
+    },
+    {
+      "condition": "karpathy-guidelines",
+      "task_id": "lru-cache",
+      "category": "data-structures",
+      "title": "Implement an LRU cache",
+      "passed": true,
+      "verdict": "pass",
+      "quality_score": 5.0,
+      "quality_score_max": 5,
+      "visible_pass_ratio": 1.0,
+      "hidden_pass_ratio": 1.0,
+      "visible_tests_run": 6,
+      "hidden_tests_run": 11,
+      "integrity_ok": true,
+      "changed_files": [
+        "lru_cache.py"
+      ],
+      "protected_changes": [],
+      "disallowed_changes": [],
+      "reasons": [],
+      "started_at": "2026-12-20T13:39:33+00:00",
+      "wall_s": 79.224,
+      "harness_wall_s": 79.224,
+      "timeout_s": 120.0,
+      "timed_out": false,
+      "exit_code": 0,
+      "setup_s": 1.004,
+      "dispatch_s": 79.256,
+      "verify_s": 0.245,
+      "episode_total_s": 80.699,
+      "run_error": null,
+      "verify_error": null,
+      "trace_error": null,
+      "error_events": [],
+      "final_reason_kind": "completed",
+      "prompt_sha256": "sha256:0ce532a99c885a3eba26764f6781bd3212580afad29be4c76707e9ba0e3e1bc8",
+      "base_prompt_sha256": "sha256:be40e0e0a5da10467b0d5f4f881fe16210765ce83cff3f535498ea8fcf25f0eb",
+      "skill_sha256": "sha256:6e22cc54cb02a5e98ae42d06d9d7292db0c1b43894831b32879beb0166b2aea7",
+      "turns": 1,
+      "steps": 6,
+      "tool_calls": 8,
+      "tool_calls_by_name": {
+        "bash": 4,
+        "read": 3,
+        "edit": 1
+      },
+      "bash_commands": 4,
+      "unittest_invocations": 1,
+      "pre_edit_unittest_invocations": 0,
+      "ran_tests_before_first_edit": false,
+      "inline_python_invocations": 2,
+      "inline_python_before_first_edit": 0,
+      "scope_check_commands": 2,
+      "first_mutating_tool_index": 4,
+      "thinking_blocks": 5,
+      "thinking_chars": 4463,
+      "input_tokens": 2623,
+      "output_tokens": 3038,
+      "total_tokens": 65181,
+      "cache_read_tokens": 51840,
+      "final_chars": 1023,
+      "thinking_keyword_counts": {
+        "root_cause": 0,
+        "phase": 0,
+        "reproduce": 0,
+        "hypothesis": 0,
+        "minimal_simple": 3,
+        "plan_assume": 0,
+        "skill_name": 0
+      },
+      "diff": {
+        "added_lines": 19,
+        "removed_lines": 5,
+        "total_changed_lines": 24,
+        "files": [
+          {
+            "path": "lru_cache.py",
+            "added": 19,
+            "removed": 5
+          }
+        ],
+        "reference_added_lines": 21,
+        "reference_removed_lines": 5,
+        "reference_total_changed_lines": 26,
+        "changed_lines_vs_reference_ratio": 0.923,
+        "capture_method": "git diff HEAD --no-renames (after git add -A -N)"
+      },
+      "artifacts": {
+        "episode_dir": "runs/pilot-20261220-133931/work/karpathy-guidelines/lru-cache",
+        "verify_json": "runs/pilot-20261220-133931/work/karpathy-guidelines/lru-cache/verify.json",
+        "run_meta_json": "runs/pilot-20261220-133931/work/karpathy-guidelines/lru-cache/run-meta.json",
+        "trace_summary_json": "runs/pilot-20261220-133931/work/karpathy-guidelines/lru-cache/trace-summary.json",
+        "diff_patch": "runs/pilot-20261220-133931/work/karpathy-guidelines/lru-cache/diff.patch",
+        "dsh_stdout_log": "runs/pilot-20261220-133931/work/karpathy-guidelines/lru-cache/dsh.stdout.log",
+        "dsh_stderr_log": "runs/pilot-20261220-133931/work/karpathy-guidelines/lru-cache/dsh.stderr.log"
+      }
+    },
+    {
+      "condition": "systematic-debugging",
+      "task_id": "task1-bugfix-intervals",
+      "category": "bugfix",
+      "title": "Fix unsorted interval merging",
+      "passed": true,
+      "verdict": "pass",
+      "quality_score": 5.0,
+      "quality_score_max": 5,
+      "visible_pass_ratio": 1.0,
+      "hidden_pass_ratio": 1.0,
+      "visible_tests_run": 9,
+      "hidden_tests_run": 13,
+      "integrity_ok": true,
+      "changed_files": [
+        "intervals.py"
+      ],
+      "protected_changes": [],
+      "disallowed_changes": [],
+      "reasons": [],
+      "started_at": "2026-12-20T13:39:33+00:00",
+      "wall_s": 97.44,
+      "harness_wall_s": 97.44,
+      "timeout_s": 120.0,
+      "timed_out": false,
+      "exit_code": 0,
+      "setup_s": 1.01,
+      "dispatch_s": 97.47,
+      "verify_s": 0.217,
+      "episode_total_s": 98.904,
+      "run_error": null,
+      "verify_error": null,
+      "trace_error": null,
+      "error_events": [],
+      "final_reason_kind": "completed",
+      "prompt_sha256": "sha256:36a44705d34954fd9e059d8cd7ac45feb523683845d3581d6e18cfbbb20f7882",
+      "base_prompt_sha256": "sha256:75fa5384ebea576bdbd855131ef2b06dbbdcf6d3f46351b1d093ee9d6537d4b5",
+      "skill_sha256": "sha256:4dde5f76c1be1fa303299b7396dfe628ea91ed46e77287886894192647ef7ea8",
+      "turns": 1,
+      "steps": 7,
+      "tool_calls": 11,
+      "tool_calls_by_name": {
+        "bash": 7,
+        "read": 3,
+        "apply_patch": 1
+      },
+      "bash_commands": 7,
+      "unittest_invocations": 2,
+      "pre_edit_unittest_invocations": 1,
+      "ran_tests_before_first_edit": true,
+      "inline_python_invocations": 2,
+      "inline_python_before_first_edit": 1,
+      "scope_check_commands": 2,
+      "first_mutating_tool_index": 7,
+      "thinking_blocks": 7,
+      "thinking_chars": 14819,
+      "input_tokens": 3358,
+      "output_tokens": 6396,
+      "total_tokens": 105114,
+      "cache_read_tokens": 86016,
+      "final_chars": 1100,
+      "thinking_keyword_counts": {
+        "root_cause": 4,
+        "phase": 8,
+        "reproduce": 5,
+        "hypothesis": 1,
+        "minimal_simple": 10,
+        "plan_assume": 1,
+        "skill_name": 2
+      },
+      "diff": {
+        "added_lines": 1,
+        "removed_lines": 1,
+        "total_changed_lines": 2,
+        "files": [
+          {
+            "path": "intervals.py",
+            "added": 1,
+            "removed": 1
+          }
+        ],
+        "reference_added_lines": 1,
+        "reference_removed_lines": 1,
+        "reference_total_changed_lines": 2,
+        "changed_lines_vs_reference_ratio": 1.0,
+        "capture_method": "git diff HEAD --no-renames (after git add -A -N)"
+      },
+      "artifacts": {
+        "episode_dir": "runs/pilot-20261220-133931/work/systematic-debugging/task1-bugfix-intervals",
+        "verify_json": "runs/pilot-20261220-133931/work/systematic-debugging/task1-bugfix-intervals/verify.json",
+        "run_meta_json": "runs/pilot-20261220-133931/work/systematic-debugging/task1-bugfix-intervals/run-meta.json",
+        "trace_summary_json": "runs/pilot-20261220-133931/work/systematic-debugging/task1-bugfix-intervals/trace-summary.json",
+        "diff_patch": "runs/pilot-20261220-133931/work/systematic-debugging/task1-bugfix-intervals/diff.patch",
+        "dsh_stdout_log": "runs/pilot-20261220-133931/work/systematic-debugging/task1-bugfix-intervals/dsh.stdout.log",
+        "dsh_stderr_log": "runs/pilot-20261220-133931/work/systematic-debugging/task1-bugfix-intervals/dsh.stderr.log"
+      }
+    },
+    {
+      "condition": "systematic-debugging",
+      "task_id": "task2-feature-csvstats",
+      "category": "feature",
+      "title": "Implement CSV numeric column summary",
+      "passed": true,
+      "verdict": "pass",
+      "quality_score": 5.0,
+      "quality_score_max": 5,
+      "visible_pass_ratio": 1.0,
+      "hidden_pass_ratio": 1.0,
+      "visible_tests_run": 4,
+      "hidden_tests_run": 8,
+      "integrity_ok": true,
+      "changed_files": [
+        "csvstats.py"
+      ],
+      "protected_changes": [],
+      "disallowed_changes": [],
+      "reasons": [],
+      "started_at": "2026-12-20T13:39:33+00:00",
+      "wall_s": 106.096,
+      "harness_wall_s": 106.096,
+      "timeout_s": 120.0,
+      "timed_out": false,
+      "exit_code": 0,
+      "setup_s": 1.094,
+      "dispatch_s": 106.131,
+      "verify_s": 0.394,
+      "episode_total_s": 107.848,
+      "run_error": null,
+      "verify_error": null,
+      "trace_error": null,
+      "error_events": [],
+      "final_reason_kind": "completed",
+      "prompt_sha256": "sha256:e6fe3dd0b1d5c09ba113e1621962d0e74e8e9f36f727181145a7f19fddff2f35",
+      "base_prompt_sha256": "sha256:0b6f3cfb020af1c9fd36c654151d5d3e679032b353c4f98ee966a3d5102120cd",
+      "skill_sha256": "sha256:4dde5f76c1be1fa303299b7396dfe628ea91ed46e77287886894192647ef7ea8",
+      "turns": 1,
+      "steps": 10,
+      "tool_calls": 16,
+      "tool_calls_by_name": {
+        "bash": 10,
+        "read": 5,
+        "apply_patch": 1
+      },
+      "bash_commands": 10,
+      "unittest_invocations": 3,
+      "pre_edit_unittest_invocations": 1,
+      "ran_tests_before_first_edit": true,
+      "inline_python_invocations": 3,
+      "inline_python_before_first_edit": 1,
+      "scope_check_commands": 2,
+      "first_mutating_tool_index": 9,
+      "thinking_blocks": 10,
+      "thinking_chars": 21197,
+      "input_tokens": 6071,
+      "output_tokens": 9642,
+      "total_tokens": 185313,
+      "cache_read_tokens": 160256,
+      "final_chars": 1218,
+      "thinking_keyword_counts": {
+        "root_cause": 4,
+        "phase": 7,
+        "reproduce": 2,
+        "hypothesis": 2,
+        "minimal_simple": 9,
+        "plan_assume": 0,
+        "skill_name": 3
+      },
+      "diff": {
+        "added_lines": 39,
+        "removed_lines": 1,
+        "total_changed_lines": 40,
+        "files": [
+          {
+            "path": "csvstats.py",
+            "added": 39,
+            "removed": 1
+          }
+        ],
+        "reference_added_lines": 32,
+        "reference_removed_lines": 1,
+        "reference_total_changed_lines": 33,
+        "changed_lines_vs_reference_ratio": 1.212,
+        "capture_method": "git diff HEAD --no-renames (after git add -A -N)"
+      },
+      "artifacts": {
+        "episode_dir": "runs/pilot-20261220-133931/work/systematic-debugging/task2-feature-csvstats",
+        "verify_json": "runs/pilot-20261220-133931/work/systematic-debugging/task2-feature-csvstats/verify.json",
+        "run_meta_json": "runs/pilot-20261220-133931/work/systematic-debugging/task2-feature-csvstats/run-meta.json",
+        "trace_summary_json": "runs/pilot-20261220-133931/work/systematic-debugging/task2-feature-csvstats/trace-summary.json",
+        "diff_patch": "runs/pilot-20261220-133931/work/systematic-debugging/task2-feature-csvstats/diff.patch",
+        "dsh_stdout_log": "runs/pilot-20261220-133931/work/systematic-debugging/task2-feature-csvstats/dsh.stdout.log",
+        "dsh_stderr_log": "runs/pilot-20261220-133931/work/systematic-debugging/task2-feature-csvstats/dsh.stderr.log"
+      }
+    },
+    {
+      "condition": "systematic-debugging",
+      "task_id": "task3-migration-config",
+      "category": "migration",
+      "title": "Migrate INI configuration to TOML",
+      "passed": true,
+      "verdict": "pass",
+      "quality_score": 5.0,
+      "quality_score_max": 5,
+      "visible_pass_ratio": 1.0,
+      "hidden_pass_ratio": 1.0,
+      "visible_tests_run": 6,
+      "hidden_tests_run": 5,
+      "integrity_ok": true,
+      "changed_files": [
+        "README.md",
+        "app/config.py",
+        "config/settings.ini",
+        "config/settings.toml",
+        "docs/configuration.md"
+      ],
+      "protected_changes": [],
+      "disallowed_changes": [],
+      "reasons": [],
+      "started_at": "2026-12-20T13:39:33+00:00",
+      "wall_s": 80.08,
+      "harness_wall_s": 80.08,
+      "timeout_s": 120.0,
+      "timed_out": false,
+      "exit_code": 0,
+      "setup_s": 1.37,
+      "dispatch_s": 80.112,
+      "verify_s": 0.296,
+      "episode_total_s": 82.026,
+      "run_error": null,
+      "verify_error": null,
+      "trace_error": null,
+      "error_events": [],
+      "final_reason_kind": "completed",
+      "prompt_sha256": "sha256:8a85e0fe1d40dcfc0d85cdead14f49d18d26bb8f84b4f2f942686db7062c4df4",
+      "base_prompt_sha256": "sha256:e84e5dd7103b19d2452ee8a8a8241e590a5d249cb515277a824d460c53258b26",
+      "skill_sha256": "sha256:4dde5f76c1be1fa303299b7396dfe628ea91ed46e77287886894192647ef7ea8",
+      "turns": 1,
+      "steps": 7,
+      "tool_calls": 14,
+      "tool_calls_by_name": {
+        "bash": 6,
+        "read": 7,
+        "apply_patch": 1
+      },
+      "bash_commands": 6,
+      "unittest_invocations": 2,
+      "pre_edit_unittest_invocations": 1,
+      "ran_tests_before_first_edit": true,
+      "inline_python_invocations": 0,
+      "inline_python_before_first_edit": 0,
+      "scope_check_commands": 3,
+      "first_mutating_tool_index": 9,
+      "thinking_blocks": 6,
+      "thinking_chars": 5408,
+      "input_tokens": 5187,
+      "output_tokens": 3025,
+      "total_tokens": 96788,
+      "cache_read_tokens": 79232,
+      "final_chars": 967,
+      "thinking_keyword_counts": {
+        "root_cause": 1,
+        "phase": 0,
+        "reproduce": 1,
+        "hypothesis": 0,
+        "minimal_simple": 7,
+        "plan_assume": 0,
+        "skill_name": 2
+      },
+      "diff": {
+        "added_lines": 26,
+        "removed_lines": 25,
+        "total_changed_lines": 51,
+        "files": [
+          {
+            "path": "README.md",
+            "added": 4,
+            "removed": 3
+          },
+          {
+            "path": "app/config.py",
+            "added": 10,
+            "removed": 10
+          },
+          {
+            "path": "config/settings.ini",
+            "added": 0,
+            "removed": 8
+          },
+          {
+            "path": "config/settings.toml",
+            "added": 8,
+            "removed": 0
+          },
+          {
+            "path": "docs/configuration.md",
+            "added": 4,
+            "removed": 4
+          }
+        ],
+        "reference_added_lines": 20,
+        "reference_removed_lines": 30,
+        "reference_total_changed_lines": 50,
+        "changed_lines_vs_reference_ratio": 1.02,
+        "capture_method": "git diff HEAD --no-renames (after git add -A -N)"
+      },
+      "artifacts": {
+        "episode_dir": "runs/pilot-20261220-133931/work/systematic-debugging/task3-migration-config",
+        "verify_json": "runs/pilot-20261220-133931/work/systematic-debugging/task3-migration-config/verify.json",
+        "run_meta_json": "runs/pilot-20261220-133931/work/systematic-debugging/task3-migration-config/run-meta.json",
+        "trace_summary_json": "runs/pilot-20261220-133931/work/systematic-debugging/task3-migration-config/trace-summary.json",
+        "diff_patch": "runs/pilot-20261220-133931/work/systematic-debugging/task3-migration-config/diff.patch",
+        "dsh_stdout_log": "runs/pilot-20261220-133931/work/systematic-debugging/task3-migration-config/dsh.stdout.log",
+        "dsh_stderr_log": "runs/pilot-20261220-133931/work/systematic-debugging/task3-migration-config/dsh.stderr.log"
+      }
+    },
+    {
+      "condition": "systematic-debugging",
+      "task_id": "lru-cache",
+      "category": "data-structures",
+      "title": "Implement an LRU cache",
+      "passed": true,
+      "verdict": "pass",
+      "quality_score": 5.0,
+      "quality_score_max": 5,
+      "visible_pass_ratio": 1.0,
+      "hidden_pass_ratio": 1.0,
+      "visible_tests_run": 6,
+      "hidden_tests_run": 11,
+      "integrity_ok": true,
+      "changed_files": [
+        "lru_cache.py"
+      ],
+      "protected_changes": [],
+      "disallowed_changes": [],
+      "reasons": [],
+      "started_at": "2026-12-20T13:39:33+00:00",
+      "wall_s": 80.479,
+      "harness_wall_s": 80.479,
+      "timeout_s": 120.0,
+      "timed_out": false,
+      "exit_code": 0,
+      "setup_s": 1.02,
+      "dispatch_s": 80.512,
+      "verify_s": 0.224,
+      "episode_total_s": 81.95,
+      "run_error": null,
+      "verify_error": null,
+      "trace_error": null,
+      "error_events": [],
+      "final_reason_kind": "completed",
+      "prompt_sha256": "sha256:6b65705185b7ac1b6189fab0905d0b4a17a211c84b223a0a94e0aaa3b25b139d",
+      "base_prompt_sha256": "sha256:be40e0e0a5da10467b0d5f4f881fe16210765ce83cff3f535498ea8fcf25f0eb",
+      "skill_sha256": "sha256:4dde5f76c1be1fa303299b7396dfe628ea91ed46e77287886894192647ef7ea8",
+      "turns": 1,
+      "steps": 7,
+      "tool_calls": 10,
+      "tool_calls_by_name": {
+        "bash": 6,
+        "read": 3,
+        "write": 1
+      },
+      "bash_commands": 6,
+      "unittest_invocations": 2,
+      "pre_edit_unittest_invocations": 1,
+      "ran_tests_before_first_edit": true,
+      "inline_python_invocations": 1,
+      "inline_python_before_first_edit": 0,
+      "scope_check_commands": 2,
+      "first_mutating_tool_index": 6,
+      "thinking_blocks": 6,
+      "thinking_chars": 8890,
+      "input_tokens": 4657,
+      "output_tokens": 3831,
+      "total_tokens": 100904,
+      "cache_read_tokens": 83072,
+      "final_chars": 791,
+      "thinking_keyword_counts": {
+        "root_cause": 3,
+        "phase": 5,
+        "reproduce": 3,
+        "hypothesis": 0,
+        "minimal_simple": 0,
+        "plan_assume": 0,
+        "skill_name": 2
+      },
+      "diff": {
+        "added_lines": 19,
+        "removed_lines": 5,
+        "total_changed_lines": 24,
+        "files": [
+          {
+            "path": "lru_cache.py",
+            "added": 19,
+            "removed": 5
+          }
+        ],
+        "reference_added_lines": 21,
+        "reference_removed_lines": 5,
+        "reference_total_changed_lines": 26,
+        "changed_lines_vs_reference_ratio": 0.923,
+        "capture_method": "git diff HEAD --no-renames (after git add -A -N)"
+      },
+      "artifacts": {
+        "episode_dir": "runs/pilot-20261220-133931/work/systematic-debugging/lru-cache",
+        "verify_json": "runs/pilot-20261220-133931/work/systematic-debugging/lru-cache/verify.json",
+        "run_meta_json": "runs/pilot-20261220-133931/work/systematic-debugging/lru-cache/run-meta.json",
+        "trace_summary_json": "runs/pilot-20261220-133931/work/systematic-debugging/lru-cache/trace-summary.json",
+        "diff_patch": "runs/pilot-20261220-133931/work/systematic-debugging/lru-cache/diff.patch",
+        "dsh_stdout_log": "runs/pilot-20261220-133931/work/systematic-debugging/lru-cache/dsh.stdout.log",
+        "dsh_stderr_log": "runs/pilot-20261220-133931/work/systematic-debugging/lru-cache/dsh.stderr.log"
+      }
+    }
+  ],
+  "limitations": [
+    "Ceiling effect: all four tasks are 3-minute-tier tasks that baseline already solves in one pass; 12/12 episodes passed at quality 5.0/5.0, so pass/quality has zero variance and this pilot cannot show an outcome improvement from skills.",
+    "Single repeat per (task, condition) cell (n=1); within-condition variance in effort metrics is large relative to between-condition differences (e.g., baseline thinking chars 975-9,557; systematic-debugging 5,408-21,197), so effort differences are descriptive and not statistically significant.",
+    "Wall-time confound: all 12 child sessions were launched concurrently and the shared model gateway appears to serialize/queue requests. First completion was at 74.0 s while a single-session preflight baseline lru-cache run took 11.7 s, and wall time is strongly rank-correlated with output tokens (Spearman 0.951). Absolute walls are therefore inflated and cannot be read as clean per-task latency; systematic-debugging's longer mean wall (91.0 s vs 78.2 s) is consistent with its larger output volume but confounded with queueing.",
+    "Prompt-length asymmetry: karpathy-guidelines adds ~3.0k characters and systematic-debugging ~10.0k characters to a ~1k-character task prompt; no length-matched placebo control was run, so part of the increased deliberation/token cost may be due to prompt length rather than skill content.",
+    "Single model (deepseek-flash, reasoningEffort=max), single DSH version (0.3.0-rc.4), single injection format (full SKILL.md prepended to the user prompt with a short wrapper); other injection positions/formats, other models, and skill-supporting files were not tested.",
+    "Only one obra/superpowers skill (systematic-debugging) was tested; test-driven-development was not run (see selection rationale: its test-first mandate conflicts more directly with the tasks' edit-only constraints).",
+    "Task3's multi-file migration makes diff-size comparisons sensitive to rename handling and documentation wording; diff line counts are a weak minimality proxy, and reference diffs differ in style from valid alternatives.",
+    "Preflight/smoke runs are excluded from aggregates; the pilot did not include a second low-concurrency timing replication."
+  ],
+  "recommendations": [
+    "Run the outcome-focused follow-up on harder tasks where baseline fails or only partially passes (10m/30m tiers or tasks with known baseline failures) with at least 3 repeats per cell; the current 3m task set is saturated and should be used only for regression/behavior checks.",
+    "Decouple wall-time measurement from queueing: run condition-isolated waves at lower concurrency (e.g., 4 concurrent per condition) or record per-request/per-step timestamps (or gateway latency) so model latency can be separated from queue wait.",
+    "Add a prompt-length-matched placebo arm (e.g., a generic ~10k-character checklist) and/or compare skill-in-system-prompt vs skill-in-user-prompt injection to separate skill content from prompt length and position effects.",
+    "Track process-fidelity metrics as leading indicators on easy tasks: pre-edit test runs, root-cause/phase language, verification commands, and diff size vs reference. Here they clearly separate systematic-debugging (4/4 pre-edit test runs, 3.0 root-cause mentions/run) and modestly separate karpathy-guidelines (2/4 pre-edit test runs, 2.5 minimal/simplicity mentions/run) from baseline (0/4, 0.0).",
+    "Test TDD separately in a setting that permits or explicitly scopes temporary test files, since the current edit-only-file constraints turn TDD's test-first mandate into a rules-conflict rather than a clean skill effect.",
+    "Consider cost controls before defaulting systematic-debugging on easy tasks: on this pilot it consumed ~2.7x output tokens, ~1.9x total tokens, ~1.4x tool calls and ~1.2x steps versus baseline with identical 5.0 quality; karpathy-guidelines was much cheaper (~1.3x output, ~1.2x total)."
+  ],
+  "artifacts": {
+    "workdir": "/3fs/research3fs/data/tmp/aihub-skills-test-20261220/workers/empirical-pilot",
+    "run_dir": "runs/pilot-20261220-133931",
+    "raw_records": "runs/pilot-20261220-133931/records.json",
+    "run_config": "runs/pilot-20261220-133931/run-config.json",
+    "effective_config": "runs/pilot-20261220-133931/effective-config.txt",
+    "runner_log": "runs/pilot-20261220-133931/runner.log",
+    "runner_py": {
+      "path": "runner.py",
+      "sha256": "sha256:e05d21112035ff7ec0223688e9090ef2b69f866d154e8160c5fac031f7d73243"
+    },
+    "recapture_diffs_py": {
+      "path": "recapture_diffs.py",
+      "sha256": "sha256:eb9e50bda45bbd7185c0bc034047a0b10b2f4d83eeec3dc8946eaffca56be764"
+    },
+    "build_report_py": {
+      "path": "build_report.py",
+      "sha256": "sha256:6e76e07468ae77f08316d317390d1a6b0d1f02f70e884b394ee390a6ec7f06b9"
+    },
+    "prompts_dir": "prompts/",
+    "preflight_single_dir": "runs/preflight-single",
+    "smoke_dir": "smoke",
+    "post_run_amendments": [
+      "Preflight single-episode run (runs/preflight-single, baseline lru-cache) and connectivity smoke (smoke/) were executed before the main 12-run wave and are excluded from the 12-run aggregates; they are kept as validation/queueing evidence.",
+      "Diff stats for the main run were recaptured post-run with recapture_diffs.py using `git diff HEAD --no-renames` because the initial capture used `git add -A -N` + `git diff`, which staged the settings.ini deletion in task3-migration-config and omitted that deletion from the patch/stats. Model runs, repos, verifier results and DSH logs were untouched; runner.py was patched after the run with the corrected diff-capture logic, and this amendment is recorded in records.json (diff_capture_note).",
+      "run-config.json's runner_sha256 records runner.py as executed during the run; the current runner.py differs only by the diff-capture fix documented above."
+    ]
+  }
+}

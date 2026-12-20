@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIHub 详细：Skills 系统化测试 · 开源项目</title>
+<meta name="description" content="Skills 系统化测试：静态评估、DSH pilot1/pilot2、过程/成本指标、局限与扩展测试计划。">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2430;--ink2:#5b6472;--line:#dfe3e9;--accent:#1d4ed8;--code:#f2f4f7;--soft:#eef3ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,32px)}
+nav.topnav{max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,28px) clamp(16px,3vw,32px) 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.9rem}
+nav.topnav a{color:var(--accent);text-decoration:none;font-weight:700}
+nav.topnav .sep{color:var(--ink2)}
+nav.topnav span[aria-current]{color:var(--ink)}
+header.page,article.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.5vw,26px);margin:0 0 18px}
+header.page h1{margin:0 0 8px;font-size:clamp(1.5rem,3.2vw,2.05rem);line-height:1.25}
+.kicker{margin:0 0 8px;color:var(--ink2);font-size:.85rem;font-weight:700;letter-spacing:.02em}
+.sub{color:var(--ink2);margin:0;max-width:84ch}
+.ai-links{margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line);font-size:.9rem}
+.ai-links a{font-weight:700;text-decoration:none;margin-right:12px}
+.ai-links .current{font-weight:800;color:var(--ink)}
+h2{margin:1.5em 0 .5em;font-size:1.28rem;line-height:1.3;scroll-margin-top:12px}
+h3{margin:1.15em 0 .4em;font-size:1.08rem;scroll-margin-top:12px}
+h4{margin:1em 0 .35em;font-size:1rem}
+p,li{line-height:1.72;overflow-wrap:anywhere;word-break:normal}
+p{margin:.65em 0}
+ul,ol{margin:.45em 0;padding-left:1.4em}
+li{margin:.28em 0}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+code{background:var(--code);border-radius:4px;padding:1px 5px;word-break:break-word;font-size:.9em}
+pre{margin:.7em 0;padding:12px 14px;background:var(--code);border:1px solid var(--line);border-radius:8px;overflow-x:hidden;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.82rem;line-height:1.55}
+pre code{background:transparent;padding:0}
+blockquote{margin:.8em 0;padding:.6em 1em;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+blockquote p{margin:.3em 0}
+.table-wrap{overflow-x:auto;margin:.8em 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.86rem;min-width:680px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--code);font-weight:700;white-space:normal}
+tr:last-child td{border-bottom:0}
+td:last-child,th:last-child{border-right:0}
+td,th{overflow-wrap:anywhere}
+.toc{margin:14px 0 0;color:var(--ink2);font-size:.9rem}
+.toc summary{cursor:pointer;font-weight:700;color:var(--ink2)}
+.toc ol{margin:.5em 0 0;columns:2;column-gap:28px}
+@media(max-width:720px){.toc ol{columns:1}}
+details.fold{margin:1em 0;border:1px solid var(--line);border-radius:8px;padding:.45em .8em;background:var(--card)}
+details.fold summary{cursor:pointer;font-weight:700;color:var(--ink)}
+details.fold[open] summary{margin-bottom:.35em}
+details.fold .fold-body{font-size:.95em}
+footer.doc-updated{max-width:1080px;margin:0 auto;padding:14px clamp(16px,3vw,32px) 36px;border-top:1px solid var(--line);color:var(--ink2);font-size:.85rem}
+footer.doc-updated p{margin:0}
+.page-changelog{max-width:1080px;margin:0 auto;padding:10px clamp(16px,3vw,32px) 30px;border-top:1px solid var(--line);color:var(--ink2);font-size:.78rem}
+.page-changelog h2{font-size:.95rem;margin:.2em 0 .4em;color:var(--ink2)}
+.page-changelog-table{min-width:0;font-size:.74rem}
+.page-changelog-table td,.page-changelog-table th{padding:3px 6px}
+.page-changelog .pv-note{font-size:.7rem;margin:.35em 0 0}
+
+@media print{
+@page{size:A4;margin:14mm}
+body{background:#fff;font-size:10.5pt;line-height:1.5}
+.wrap{max-width:none;padding:0}
+nav.topnav,.toc,.ai-links,footer.doc-updated{display:none}
+header.page,article.card{border:0;border-radius:0;padding:0;margin:0 0 8mm}
+header.page h1{font-size:18pt}
+.kicker{font-size:8pt}
+h2{font-size:13pt;margin:1em 0 .35em;break-after:avoid}
+h3{font-size:11.5pt;margin:.85em 0 .3em;break-after:avoid}
+p,li{line-height:1.5}
+pre,table,.table-wrap,blockquote{break-inside:avoid}
+.page-changelog{display:block;padding:.4mm 0 0;margin:0;font-size:5.6pt;line-height:1.1;border-top:1px solid #ddd;break-inside:auto}
+.page-changelog h2{display:inline;font-size:6.2pt;margin:0 .5em 0 0;line-height:1.1}
+.page-changelog-table{display:inline-table;width:auto;font-size:5.6pt;min-width:0;line-height:1.1}
+.page-changelog-table thead{display:none}
+.page-changelog-table td,.page-changelog-table th{padding:0 2px;border:0}
+.page-changelog tbody tr:nth-child(n+2){display:none}
+.page-changelog .pv-note{display:none}
+.page-changelog.no-print{display:none}
+}
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="栏目路径">
+<a href="../../../index.html">开源项目</a><span class="sep">/</span><a href="../../../index.html#ai">AI</a><span class="sep">/</span><span aria-current="page">AIHub 详细：Skills 系统化测试</span>
+</nav>
+<main class="wrap">
+<header class="page">
+<p class="kicker">开源项目 · AI 板块 · 数据/调研截至 2026-12-20</p>
+<h1>AIHub 详细：Skills 系统化测试</h1>
+<p class="sub">对《Skill》专栏开源 skills 的静态评估与两轮 DSH 实测 pilot：20 个 episodes、4 个技能条件全部通过 Q5；技能主要改变验证过程与 token 成本，未改变简单任务结果。</p>
+<p class="ai-links">AI 板块：<span class="current">AIHub</span> · <a href="../../../ai/harness/index.html">harness</a> · <a href="../../../ai/model/index.html">model</a></p>
+<details class="toc" open><summary>本页目录</summary><ol><li><a href="#sec-1">1. 静态评估</a></li><li><a href="#sec-2">2. DSH 实测（4 个 3m 任务，20 episodes）</a></li><li><a href="#sec-3">3. 结论、局限与下一步</a></li></ol></details>
+</header>
+<article class="card">
+<p><strong>所属总览。</strong> <a href="../../index.html">返回 AIHub 总览</a> · <a href="../index.html">竞品分析（Skill 专栏）</a> · <a href="../../data-sharing/index.html">数据共享</a></p>
+<p><strong>方法。</strong> 独立下属 DSH worker 分别完成：① 静态评估（解压归档、读取来源与 SKILL.md、评分/风险）；② 两轮 DSH headless 实测（4 个 3m 任务；模型 <code>deepseek-flash</code> max；同 verifier；120s/任务；隔离 fixture/git；记录 pass/quality、token、工具、思考量、修改、失败）。</p>
+<h2 id="sec-1">1. 静态评估</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">仓库</th><th scope="col">版本/技能数/许可</th><th scope="col">清晰/可执行/验证/可移植/风险（1–5）</th><th scope="col">结论</th></tr></thead><tbody><tr><td><strong>obra/superpowers</strong></td><td>v7.1.0 / 15 / MIT</td><td>4/5/5/5/风险 4</td><td>综合 4.35/5；强制型工程方法论：验证闭环、TDD、系统调试、计划、子代理编排（SDD/并行/worktree）与评审最强；成本高、行为覆盖强、需适配 SessionStart/工作区/遥测开关。</td></tr><tr><td><strong>mattpocock/skills</strong></td><td>v1.3.2 / 39 / MIT</td><td>5/4/4/3/风险 3</td><td>综合 3.90/5；组合式工程纪律库：清晰度、上下文工程、触发式 description、双轴评审；24/39 为 user-invoked，部分依赖 <code>gh</code>/<code>glab</code> 与 repo setup。</td></tr><tr><td><strong>addyosmani/agent-skills</strong></td><td>26 / MIT</td><td>—</td><td>生产工程规范：API/接口、上下文工程、代码评审、测试、调试、文档/ADRs、CI/CD；含多 harness 适配与 slash commands。</td></tr><tr><td><strong>anthropics/skills</strong></td><td>20 / Apache-2.0</td><td>—</td><td>官方 Agent Skills 格式与规范/template；docx/pdf/pptx/xlsx、mcp-builder、frontend-design、claude-api；18/20 有逐技能许可。</td></tr><tr><td><strong>wshobson/agents</strong></td><td>186 / MIT</td><td>—</td><td>94 plugins、162 带 references、199 agents、103 commands；全栈工程技能最广，非递归发现需 2 层目录支持。</td></tr></tbody></table></div>
+<p><strong>高价值技能（静态建议）：</strong> <code>obra verification-before-completion</code> → <code>mp tdd</code> → <code>mp diagnosing-bugs</code> → <code>mp writing-for-agents</code> → <code>obra writing-plans</code> → <code>mp code-review</code> → <code>obra dispatching-parallel-agents</code> → <code>mp grilling</code>。<strong>策略：</strong> obra 做骨架、mp 做刀刃；先短小零硬依赖技能，再计划/评审/并行，最后 SDD/worktree/tracker；不直接全量导入。三库 232 个 SKILL.md name 全部 kebab-case、无重名。<strong>DSH 缺口：</strong> SessionStart hook 缺失使自动触发退化；user-invoked 的 slash/disable-model-invocation 需映射；缺 <code>gh</code>/<code>glab</code>/<code>uv</code> 时 tracker/evals 退化；需限制 worktree/commit/PR 写入、遥测（<code>SUPERPOWERS_DISABLE_TELEMETRY=1</code>）、子代理递归与高 token 成本。</p>
+<h2 id="sec-2">2. DSH 实测（4 个 3m 任务，20 episodes）</h2>
+<p>任务：<code>task1-bugfix-intervals</code>、<code>task2-feature-csvstats</code>、<code>task3-migration-config</code>、<code>lru-cache</code>。<strong>Pilot 1</strong>：baseline、<code>karpathy-guidelines</code>、<code>obra systematic-debugging</code>（各 4 runs，共 12）；<strong>Pilot 2</strong>：<code>obra verification-before-completion</code>、<code>mattpocock tdd</code>（各 4 runs，共 8；baseline 复用 pilot1，未重跑）。</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">条件</th><th scope="col">通过/Quality</th><th scope="col">首次编辑前测试</th><th scope="col">output tokens</th><th scope="col">total tokens</th><th scope="col">工具/思考</th><th scope="col">wall 均值*</th></tr></thead><tbody><tr><td>baseline（pilot1）</td><td>4/4，Q5.0</td><td>0/4</td><td>2,139</td><td>63,443</td><td>9.0 tools / 3,363</td><td>78.2s</td></tr><tr><td>karpathy-guidelines</td><td>4/4，Q5.0</td><td>2/4</td><td>1.27×</td><td>1.19×</td><td>—</td><td>80.0s</td></tr><tr><td>systematic-debugging</td><td>4/4，Q5.0</td><td>4/4</td><td>2.68×（5,724）</td><td>1.92×</td><td>1.42× tools / 3.74× think</td><td>91.0s</td></tr><tr><td>verification-before-completion</td><td>4/4，Q5.0</td><td>1/4</td><td>2.02×（4,323）</td><td>1.38×（87,392）</td><td>10.0 tools / 8,136 think</td><td>20.7s*</td></tr><tr><td>mattpocock tdd</td><td>4/4，Q5.0</td><td>4/4</td><td>2.46×（5,256）</td><td>2.20×（139,511）</td><td>12.25 tools / 8,874 think；unittest 2.5/run</td><td>23.2s*</td></tr></tbody></table></div>
+<p>\* Wall 受并发/队列混杂：pilot1 是 12 run 波次，pilot2 是 8 run 波次（baseline 复用）；不能把 pilot2 较低墙钟当作技能延迟效应。<strong>结果：</strong> 20/20 episodes 通过、Q5、0 超时；所有技能未改变已饱和简单任务的结果，但 <code>systematic-debugging</code> 4/4 先测试、<code>tdd</code> 4/4 先测试且 unittest 2.5×、<code>karpathy</code> 2/4 先测试；输出/总 token 上升 1.2–2.7×。</p>
+<h2 id="sec-3">3. 结论、局限与下一步</h2>
+<ul>
+<li><strong>结论：</strong> 简单任务上 skills 主要改变过程保真与成本（先验证、先写测试、更多工具/思考/token），没有带来结果提升；应按任务难度/风险按需启用并设预算；高价值验证必须换成非饱和任务（10m/30m）与 k≥3。
+</li>
+<li><strong>局限：</strong> pilot 只覆盖 4 个 3m 简单任务与 4 个技能，k=1；baseline 复用；wall 队列混杂；未测 TDD 与现有 edit-only 约束的冲突（pilot2 在测试受限下仍 4/4 先测试）；未测原生 DSH skill 加载 vs prompt 注入；未测多技能组合/多模型/harness。
+</li>
+<li>**下一步（见 <code>skill-test-plan.md</code>）：** 8 技能 × 5 任务族（bugfix/feature/migration/cli/data-structures）× baseline+长度匹配 placebo；pilot→扩展(k=2)→确认(k≥3/5)；指标含 pass/quality、pass^k、过程保真、token/成本、墙钟 p50/p95、失败/违规；先加任务变体解决 TDD/子代理/计划/评审与任务约束冲突。
+</li>
+<li><strong>证据：</strong> 共享数据 <code>/hf3fs-jd/shared/aihub/aihub-skills-test-20261220/</code>（<code>workers/skill-methodology/report.md|json</code>、<code>workers/empirical-pilot/pilot-results.md|json</code>、<code>workers2/empirical-pilot-2/pilot2-results.md|json</code>、<code>workers2/skill-engineering-v2/report.md</code>、<code>workers2/skill-test-plan-v2/skill-test-plan.md</code>）；仓库副本 <code>ops/aihub-skills-test/</code>。
+</li></ul>
+</article>
+</main>
+<footer class="doc-updated">
+  <p>最后修改：2026-12-20 21:52:02 +08:00</p>
+  <p>本页版本：<strong>v1</strong>（2026-12-20，<a href="#page-changelog">变更记录</a>）</p>
+</footer>
+<section class="page-changelog" id="page-changelog">
+<h2>本页变更记录</h2>
+<table class="page-changelog-table"><thead><tr><th>版本</th><th>日期</th><th>变更原因</th></tr></thead><tbody><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/c329cf758d7a733e628f045a0991024f93ce14bb" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v1</a></td><td>2026-12-20</td><td>新增《Skills 系统化测试》子页：静态评估与 DSH 12-run pilot 结果</td></tr></tbody></table>
+<p class="pv-note">版本号只增不减；每个版本号链接到对应 GitLab 提交；每次修改正文须同步更新本表与页脚版本。</p>
+</section>
+</body>
+</html>

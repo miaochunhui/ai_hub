@@ -31,6 +31,8 @@ asof: 2026-12-19
 
 ## Skill
 
+**系统化测试：** 详见 [Skills 系统化测试](./skill-tests/index.html)：静态评估 + DSH 12-run pilot（12/12 Q5，技能主要改变过程/成本）。
+
 **口径。** GitHub 检索 `claude skills`、`agent skills`、`codex skills`、`awesome claude skills` 高星仓库，筛选直接提升编码/agent harness 效率者，按热度与覆盖编辑排序；未逐一实测。代码归档已提交 GitLab `mch/aihub-vendor:skills/`（commit `2d76b0f`），清单见 `skills/skills-manifest.json`、`SKILLS.md`、`SKILLS.sha256`。
 
 | # | Skill 仓库（规模） | 简要分析 / 对 harness 效率的价值 |

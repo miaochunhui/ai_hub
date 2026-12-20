@@ -95,10 +95,10 @@ pre,table,.table-wrap,blockquote{break-inside:avoid}
 <details class="toc" open><summary>本页目录</summary><ol><li><a href="#sec-1">四档基准</a></li><li><a href="#sec-2">验证与质量门</a></li><li><a href="#sec-3">统计与报告规则</a></li><li><a href="#sec-4">复现</a></li></ol></details>
 </header>
 <article class="card">
-<p><strong>所属总览。</strong> <a href="../index.html">返回 AIHub 总览</a> · <a href="../architecture/benchmark/index.html">Benchmark 入口</a> · <a href="./full-tests/index.html">全量测试</a></p>
+<p><strong>所属总览。</strong> <a href="../index.html">返回 AIHub 总览</a> · <a href="../architecture/benchmark/index.html">Benchmark 入口</a> · <a href="./full-tests/index.html">全量测试</a> · <a href="../data-sharing/index.html">数据共享</a></p>
 <h2 id="sec-1">四档基准</h2>
 <div class="table-wrap"><table><thead><tr><th scope="col">档位</th><th scope="col">目标 DSH 时间</th><th scope="col">任务集</th><th scope="col">协议与上限</th><th scope="col">状态</th></tr></thead><tbody><tr><td><code>3m</code></td><td>3 分钟</td><td>8 个基础任务（分类各 1）×1</td><td>单臂顺序；120s/episode，180s 上限</td><td>实测 149.469s</td></tr><tr><td><code>10m</code></td><td>10 分钟</td><td>24 个 fast 子集任务（8 类×3）×1</td><td>单臂顺序；120s/episode，600s 上限</td><td>按历史耗时校准约 9.6 分钟，未端到端实跑</td></tr><tr><td><code>30m</code></td><td>30 分钟</td><td>64 个 fast 任务（8 类×8）×1</td><td>单臂顺序；120s/episode，1800s 上限</td><td>实测 1685.517s（28.09 分钟）</td></tr><tr><td><code>100m</code></td><td>100 分钟</td><td>88 个任务 = fast 64 + hard 24，×1</td><td>单臂顺序；1800s/episode，6000s 上限</td><td>参考解 88/88 校验；按分量估算约 95–99 分钟，未端到端实跑</td></tr></tbody></table></div>
-<p>外部高知名度题库清单、Top 10 排序、简要分析与聚类映射见 <a href="./full-tests/index.html">全量测试</a>。</p>
+<p>外部高知名度题库清单、Top 10 排序、简要分析与聚类映射见 <a href="./full-tests/index.html">全量测试</a> · <a href="../data-sharing/index.html">数据共享</a>。</p>
 <p>档位按 <strong>DSH 单臂、顺序运行</strong> 时间命名；<code>smoke</code>/<code>quick</code>/<code>fast</code>/<code>deep</code> 为别名。不同 harness 使用相同任务集和 verifier，但墙钟时间不强制相同；多 Agent 协议必须单列，不能与单 Agent 混算。</p>
 <h2 id="sec-2">验证与质量门</h2>
 <ul>
@@ -126,12 +126,12 @@ python3 ops/aihub-benchmark/run_sixarm.py --tier 30m --run-id my-sixarm</code></
 </article>
 </main>
 <footer class="doc-updated">
-  <p>最后修改：2026-12-19 23:41:27 +08:00</p>
-  <p>本页版本：<strong>v3</strong>（2026-12-19，<a href="#page-changelog">变更记录</a>）</p>
+  <p>最后修改：2026-12-20 21:52:02 +08:00</p>
+  <p>本页版本：<strong>v4</strong>（2026-12-20，<a href="#page-changelog">变更记录</a>）</p>
 </footer>
 <section class="page-changelog" id="page-changelog">
 <h2>本页变更记录</h2>
-<table class="page-changelog-table"><thead><tr><th>版本</th><th>日期</th><th>变更原因</th></tr></thead><tbody><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/741e2fcffc30a34f06ccd6ee5a382cfad77cfbe8" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v3</a></td><td>2026-12-19</td><td>增加子网页《全量测试》链接：Top 10 benchmark 题库、简要分析与聚类映射</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/6c6a4e8d452293014803af04210b7e8a89239d7b" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v2</a></td><td>2026-12-19</td><td>增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/d7ad19e32f6283b0dda3363b68121499a045a6b6" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v1</a></td><td>2026-12-19</td><td>docs(aihub): restructure overview into five sections and record harness comparison</td></tr></tbody></table>
+<table class="page-changelog-table"><thead><tr><th>版本</th><th>日期</th><th>变更原因</th></tr></thead><tbody><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/c329cf758d7a733e628f045a0991024f93ce14bb" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v4</a></td><td>2026-12-20</td><td>增加《数据共享》链接</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/741e2fcffc30a34f06ccd6ee5a382cfad77cfbe8" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v3</a></td><td>2026-12-19</td><td>增加子网页《全量测试》链接：Top 10 benchmark 题库、简要分析与聚类映射</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/6c6a4e8d452293014803af04210b7e8a89239d7b" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v2</a></td><td>2026-12-19</td><td>增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/d7ad19e32f6283b0dda3363b68121499a045a6b6" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v1</a></td><td>2026-12-19</td><td>docs(aihub): restructure overview into five sections and record harness comparison</td></tr></tbody></table>
 <p class="pv-note">版本号只增不减；每个版本号链接到对应 GitLab 提交；每次修改正文须同步更新本表与页脚版本。</p>
 </section>
 </body>

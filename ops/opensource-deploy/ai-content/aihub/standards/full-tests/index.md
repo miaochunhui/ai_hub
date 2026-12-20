@@ -5,7 +5,7 @@ description: 全量测试题库：Top 10 benchmark 排序、简要分析、聚�
 asof: 2026-12-19
 ---
 
-**所属总览。** [返回 AIHub 总览](../../index.html) · [测评标准](../index.html)
+**所属总览。** [返回 AIHub 总览](../../index.html) · [测评标准](../index.html) · [数据共享](../../data-sharing/index.html)
 
 **口径。** Top 10 按公开知名度与覆盖广度编辑排序，非严格计量；版本/许可/题量以官方为准。外部题库已尽量下载（路径见下），但尚未在 AIHub 全量跑分；当前实测仍为自建 3m/10m/30m 套件（[测评结果](../../results/index.html)）。
 
@@ -26,7 +26,7 @@ asof: 2026-12-19
 
 ## 本地资产路径
 
-**3FS 根：** `/hf3fs-jd/data/tmp/aihub-benchmarks-full-20261219/`；**GitLab：** `mch/aihub-vendor:benchmarks/`（`https://gitlab.ai4everyone.top/mch/aihub-vendor/-/tree/main/benchmarks`，commit `82479fe`/`3c805c4`）；完整清单见 3FS `assets-manifest.json` 与 GitLab `benchmarks/BENCHMARKS.md`。
+**3FS 根：** `/hf3fs-jd/shared/aihub/aihub-benchmarks-full-20261219/`；**GitLab：** `mch/aihub-vendor:benchmarks/`（`https://gitlab.ai4everyone.top/mch/aihub-vendor/-/tree/main/benchmarks`，commit `82479fe`/`3c805c4`）；完整清单见 3FS `assets-manifest.json` 与 GitLab `benchmarks/BENCHMARKS.md`。
 
 | # | Benchmark | 3FS 数据（相对根） | GitLab 代码（相对 benchmarks/） | 状态/边界 |
 | ---: | --- | --- | --- | --- |
