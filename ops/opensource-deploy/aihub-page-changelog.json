@@ -2027,7 +2027,7 @@
         "version": "v2",
         "date": "2026-12-20",
         "reason": "统一迁入其余 aihub-* 历史/研究/工具目录到共享目录（私有凭证隔离区除外），更新目录说明与权限边界",
-        "commit": "c176b19bc0623f6d77b7f3f1d61c7040542a4c66"
+        "commit": "5caf38e9540b3b9c14d3da3a86a7084a72603992"
       }
     ],
     "aihub/competitive/skill-tests/index.html": [
