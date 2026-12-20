@@ -31,7 +31,7 @@
         "version": "v5",
         "date": "2026-12-20",
         "reason": "总览增加《数据共享》入口",
-        "commit": "c329cf758d7a733e628f045a0991024f93ce14bb"
+        "commit": "58ce57f86e8664dcf4f24716c124c55da7fc593c"
       }
     ],
     "aihub/positioning/index.html": [
@@ -83,7 +83,7 @@
         "version": "v6",
         "date": "2026-12-20",
         "reason": "Skill 专栏增加系统化测试链接（静态评估 + DSH pilot）",
-        "commit": "c329cf758d7a733e628f045a0991024f93ce14bb"
+        "commit": "58ce57f86e8664dcf4f24716c124c55da7fc593c"
       }
     ],
     "aihub/standards/index.html": [
@@ -109,7 +109,7 @@
         "version": "v4",
         "date": "2026-12-20",
         "reason": "增加《数据共享》链接",
-        "commit": "c329cf758d7a733e628f045a0991024f93ce14bb"
+        "commit": "58ce57f86e8664dcf4f24716c124c55da7fc593c"
       }
     ],
     "aihub/results/index.html": [
@@ -2013,7 +2013,7 @@
         "version": "v5",
         "date": "2026-12-20",
         "reason": "更新共享数据路径到 /hf3fs-jd/shared/aihub/ 并链接数据共享页",
-        "commit": "c329cf758d7a733e628f045a0991024f93ce14bb"
+        "commit": "58ce57f86e8664dcf4f24716c124c55da7fc593c"
       }
     ],
     "aihub/data-sharing/index.html": [
@@ -2021,7 +2021,7 @@
         "version": "v1",
         "date": "2026-12-20",
         "reason": "新增《数据共享》子页：3FS 只读共享目录 /hf3fs-jd/shared/aihub/ 的目录、获取/复制/校验、权限与更新流程",
-        "commit": "c329cf758d7a733e628f045a0991024f93ce14bb"
+        "commit": "58ce57f86e8664dcf4f24716c124c55da7fc593c"
       }
     ],
     "aihub/competitive/skill-tests/index.html": [
@@ -2029,7 +2029,7 @@
         "version": "v1",
         "date": "2026-12-20",
         "reason": "新增《Skills 系统化测试》子页：静态评估与 DSH 12-run pilot 结果",
-        "commit": "c329cf758d7a733e628f045a0991024f93ce14bb"
+        "commit": "58ce57f86e8664dcf4f24716c124c55da7fc593c"
       }
     ]
   }
