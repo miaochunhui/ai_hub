@@ -153,7 +153,7 @@
         "version": "v7",
         "date": "2026-12-20",
         "reason": "增加两层架构标准 10m 与 SOTA 对比摘要",
-        "commit": "dfc92124534391111d026865725e97c6dd4047ca"
+        "commit": "c57dae98c0a8e3c0c79d6b6e653ebee6a5a043a2"
       }
     ],
     "aihub/roadmap/index.html": [
@@ -1993,7 +1993,7 @@
         "version": "v3",
         "date": "2026-12-20",
         "reason": "增加标准 10m 实测摘要与链接",
-        "commit": "dfc92124534391111d026865725e97c6dd4047ca"
+        "commit": "c57dae98c0a8e3c0c79d6b6e653ebee6a5a043a2"
       }
     ],
     "aihub/standards/full-tests/index.html": [
@@ -2045,7 +2045,7 @@
         "version": "v3",
         "date": "2026-12-20",
         "reason": "增加 aihub-mesh-10m-20261220 测试证据目录",
-        "commit": "dfc92124534391111d026865725e97c6dd4047ca"
+        "commit": "c57dae98c0a8e3c0c79d6b6e653ebee6a5a043a2"
       }
     ],
     "aihub/competitive/skill-tests/index.html": [
@@ -2061,7 +2061,7 @@
         "version": "v1",
         "date": "2026-12-20",
         "reason": "新增两层架构标准 10m 实测页（SOTA pi 同协议 k=3 对比、开销分解与结论）",
-        "commit": "dfc92124534391111d026865725e97c6dd4047ca"
+        "commit": "c57dae98c0a8e3c0c79d6b6e653ebee6a5a043a2"
       }
     ]
   }
