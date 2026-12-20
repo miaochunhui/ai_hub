@@ -127,6 +127,18 @@ def arm_command(arm: str, prompt: str, home: Path, env: dict[str, str]) -> tuple
 
 def copy_fixture(src: Path, dst: Path) -> None:
     shutil.copytree(src, dst, ignore=shutil.ignore_patterns('.git', '__pycache__', '*.pyc'))
+    # Shared task data is read-only; make the private working copy writable.
+    import stat as _stat
+    for root, dirs, files in os.walk(dst):
+        m = os.stat(root).st_mode
+        os.chmod(root, m | _stat.S_IWUSR | _stat.S_IXUSR)
+        for fn in files:
+            fp = Path(root) / fn
+            try:
+                fm = os.stat(fp).st_mode
+                os.chmod(fp, fm | _stat.S_IWUSR)
+            except OSError:
+                pass
 
 def pctl(values: list[float], q: float) -> float:
     if not values: return 0.0

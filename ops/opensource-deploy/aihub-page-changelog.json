@@ -148,6 +148,12 @@
         "date": "2026-12-19",
         "reason": "整合排名稳定性内容到《单 Agent》；SOTA 更新为 10m/30m × k=3，移除 3m 排名展示与独立稳定性子页",
         "commit": "e256ec86349b3521b41d2ac9b91215ea1764ab32"
+      },
+      {
+        "version": "v7",
+        "date": "2026-12-20",
+        "reason": "增加两层架构标准 10m 与 SOTA 对比摘要",
+        "commit": "dfc92124534391111d026865725e97c6dd4047ca"
       }
     ],
     "aihub/roadmap/index.html": [
@@ -1982,6 +1988,12 @@
         "date": "2026-12-19",
         "reason": "更新技术方案：MVP 已实现 LLM 任务拆解器与 LLM 监督器；记录 LLM mesh 1.33× 对比与差距",
         "commit": "a1fc5f81249ecf97751f5071874e6a1b4cb8724b"
+      },
+      {
+        "version": "v3",
+        "date": "2026-12-20",
+        "reason": "增加标准 10m 实测摘要与链接",
+        "commit": "dfc92124534391111d026865725e97c6dd4047ca"
       }
     ],
     "aihub/standards/full-tests/index.html": [
@@ -2028,6 +2040,12 @@
         "date": "2026-12-20",
         "reason": "统一迁入其余 aihub-* 历史/研究/工具目录到共享目录（私有凭证隔离区除外），更新目录说明与权限边界",
         "commit": "5caf38e9540b3b9c14d3da3a86a7084a72603992"
+      },
+      {
+        "version": "v3",
+        "date": "2026-12-20",
+        "reason": "增加 aihub-mesh-10m-20261220 测试证据目录",
+        "commit": "dfc92124534391111d026865725e97c6dd4047ca"
       }
     ],
     "aihub/competitive/skill-tests/index.html": [
@@ -2036,6 +2054,14 @@
         "date": "2026-12-20",
         "reason": "新增《Skills 系统化测试》子页：静态评估与 DSH 12-run pilot 结果",
         "commit": "58ce57f86e8664dcf4f24716c124c55da7fc593c"
+      }
+    ],
+    "aihub/technical/mesh-10m/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-20",
+        "reason": "新增两层架构标准 10m 实测页（SOTA pi 同协议 k=3 对比、开销分解与结论）",
+        "commit": "dfc92124534391111d026865725e97c6dd4047ca"
       }
     ]
   }

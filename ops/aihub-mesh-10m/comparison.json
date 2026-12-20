@@ -1,0 +1,289 @@
+{
+  "schema": "aihub.mesh-10m-comparison.v1",
+  "date": "2026-12-20",
+  "tier": "10m",
+  "tasks": 24,
+  "per_episode_timeout_s": 120,
+  "global_wall_cap_s": 600,
+  "model": "modelhub/deepseek-flash",
+  "reasoning_effort": "max",
+  "k": 3,
+  "workers_per_arm": 4,
+  "prompt_policy": "preserved verbatim (including Do not use subagents or workflows) for both pi and mesh",
+  "protocol_note": "standalone single-arm runs for pi and mesh; published SOTA seven-arm runs used 7 arms concurrent, 4 workers/arm, 28 concurrency; pi standalone mean matches published pi mean within noise",
+  "sota_definition": "current 10m SOTA mean rank #1: pi; published seven-arm table retained as reference",
+  "pi": [
+    {
+      "repeat": 1,
+      "run_id": "standard-10m-sota-pi-r1-20261220",
+      "makespan_s": 56.597,
+      "total_wall_s": 57.64,
+      "passed": 24,
+      "planned": 24,
+      "quality_mean": 5.0,
+      "p50_s": 6.793,
+      "p95_s": 11.916,
+      "quality_gate": true
+    },
+    {
+      "repeat": 2,
+      "run_id": "standard-10m-sota-pi-r2-20261220",
+      "makespan_s": 56.97,
+      "total_wall_s": 58.337,
+      "passed": 24,
+      "planned": 24,
+      "quality_mean": 5.0,
+      "p50_s": 6.651,
+      "p95_s": 9.97,
+      "quality_gate": true
+    },
+    {
+      "repeat": 3,
+      "run_id": "standard-10m-sota-pi-r3-20261220",
+      "makespan_s": 52.405,
+      "total_wall_s": 53.55,
+      "passed": 24,
+      "planned": 24,
+      "quality_mean": 5.0,
+      "p50_s": 5.608,
+      "p95_s": 10.393,
+      "quality_gate": true
+    }
+  ],
+  "pi_mean_makespan_s": 55.324,
+  "mesh": [
+    {
+      "repeat": 1,
+      "run_id": "standard-10m-mesh-llm-r1-20261220",
+      "makespan_s": 169.361,
+      "passed": 24,
+      "planned": 24,
+      "quality_mean": 5.0,
+      "planner_s": 6.165,
+      "setup_s": 27.746,
+      "dispatch_s": 135.342,
+      "supervisor_total_wall_s": 17.819,
+      "attempts": 24,
+      "quality_gate": true
+    },
+    {
+      "repeat": 2,
+      "run_id": "standard-10m-mesh-llm-r2-20261220",
+      "makespan_s": 181.594,
+      "passed": 24,
+      "planned": 24,
+      "quality_mean": 5.0,
+      "planner_s": 4.947,
+      "setup_s": 26.845,
+      "dispatch_s": 149.689,
+      "supervisor_total_wall_s": 22.756,
+      "attempts": 24,
+      "quality_gate": true
+    },
+    {
+      "repeat": 3,
+      "run_id": "standard-10m-mesh-llm-r3-20261220",
+      "makespan_s": 174.603,
+      "passed": 24,
+      "planned": 24,
+      "quality_mean": 5.0,
+      "planner_s": 7.235,
+      "setup_s": 26.159,
+      "dispatch_s": 141.107,
+      "supervisor_total_wall_s": 21.912,
+      "attempts": 24,
+      "quality_gate": true
+    }
+  ],
+  "mesh_mean_makespan_s": 175.186,
+  "mesh_over_pi_ratio": 3.167,
+  "published_fair_10m": [
+    {
+      "run": "fair-7harness-10m-r1-20261219",
+      "total_wall_s": 303.877,
+      "arms": {
+        "pi": {
+          "makespan_s": 54.432,
+          "passed": 24,
+          "planned": 24,
+          "quality_mean": 5.0,
+          "p50_s": 6.432,
+          "p95_s": 11.416
+        },
+        "opencode": {
+          "makespan_s": 65.931,
+          "passed": 24,
+          "planned": 24,
+          "quality_mean": 5.0,
+          "p50_s": 8.356,
+          "p95_s": 12.931
+        },
+        "claude-code": {
+          "makespan_s": 68.406,
+          "passed": 24,
+          "planned": 24,
+          "quality_mean": 5.0,
+          "p50_s": 8.247,
+          "p95_s": 20.406
+        },
+        "dsh": {
+          "makespan_s": 142.094,
+          "passed": 24,
+          "planned": 24,
+          "quality_mean": 5.0,
+          "p50_s": 17.685,
+          "p95_s": 40.018
+        },
+        "codex": {
+          "makespan_s": 301.191,
+          "passed": 23,
+          "planned": 24,
+          "quality_mean": 5.0,
+          "p50_s": 38.404,
+          "p95_s": 85.191
+        },
+        "antigravity": {
+          "makespan_s": 70.029,
+          "passed": 24,
+          "planned": 24,
+          "quality_mean": 5.0,
+          "p50_s": 9.033,
+          "p95_s": 15.37
+        },
+        "openworker": {
+          "makespan_s": 93.341,
+          "passed": 24,
+          "planned": 24,
+          "quality_mean": 5.0,
+          "p50_s": 12.704,
+          "p95_s": 21.053
+        }
+      }
+    },
+    {
+      "run": "fair-7harness-10m-r2-20261219",
+      "total_wall_s": 273.529,
+      "arms": {
+        "pi": {
+          "makespan_s": 51.741,
+          "passed": 24,
+          "planned": 24,
+          "quality_mean": 5.0,
+          "p50_s": 6.048,
+          "p95_s": 11.148
+        },
+        "opencode": {
+          "makespan_s": 66.514,
+          "passed": 24,
+          "planned": 24,
+          "quality_mean": 5.0,
+          "p50_s": 8.563,
+          "p95_s": 14.436
+        },
+        "claude-code": {
+          "makespan_s": 64.759,
+          "passed": 24,
+          "planned": 24,
+          "quality_mean": 5.0,
+          "p50_s": 7.759,
+          "p95_s": 17.919
+        },
+        "dsh": {
+          "makespan_s": 235.701,
+          "passed": 24,
+          "planned": 24,
+          "quality_mean": 5.0,
+          "p50_s": 17.387,
+          "p95_s": 79.061
+        },
+        "codex": {
+          "makespan_s": 271.296,
+          "passed": 23,
+          "planned": 24,
+          "quality_mean": 5.0,
+          "p50_s": 31.24,
+          "p95_s": 81.296
+        },
+        "antigravity": {
+          "makespan_s": 65.718,
+          "passed": 24,
+          "planned": 24,
+          "quality_mean": 5.0,
+          "p50_s": 8.678,
+          "p95_s": 11.718
+        },
+        "openworker": {
+          "makespan_s": 96.541,
+          "passed": 24,
+          "planned": 24,
+          "quality_mean": 5.0,
+          "p50_s": 12.175,
+          "p95_s": 17.541
+        }
+      }
+    },
+    {
+      "run": "fair-7harness-10m-r3-20261219",
+      "total_wall_s": 195.243,
+      "arms": {
+        "pi": {
+          "makespan_s": 65.054,
+          "passed": 24,
+          "planned": 24,
+          "quality_mean": 5.0,
+          "p50_s": 5.906,
+          "p95_s": 15.852
+        },
+        "opencode": {
+          "makespan_s": 61.134,
+          "passed": 24,
+          "planned": 24,
+          "quality_mean": 5.0,
+          "p50_s": 8.34,
+          "p95_s": 10.741
+        },
+        "claude-code": {
+          "makespan_s": 77.0,
+          "passed": 24,
+          "planned": 24,
+          "quality_mean": 5.0,
+          "p50_s": 8.84,
+          "p95_s": 15.112
+        },
+        "dsh": {
+          "makespan_s": 165.361,
+          "passed": 24,
+          "planned": 24,
+          "quality_mean": 5.0,
+          "p50_s": 15.031,
+          "p95_s": 57.361
+        },
+        "codex": {
+          "makespan_s": 193.618,
+          "passed": 24,
+          "planned": 24,
+          "quality_mean": 5.0,
+          "p50_s": 21.227,
+          "p95_s": 65.618
+        },
+        "antigravity": {
+          "makespan_s": 65.407,
+          "passed": 24,
+          "planned": 24,
+          "quality_mean": 5.0,
+          "p50_s": 7.808,
+          "p95_s": 13.246
+        },
+        "openworker": {
+          "makespan_s": 97.969,
+          "passed": 24,
+          "planned": 24,
+          "quality_mean": 5.0,
+          "p50_s": 12.561,
+          "p95_s": 17.969
+        }
+      }
+    }
+  ],
+  "conclusion": "Both pass 24/24 Q5 in all 3 repeats; two-layer mesh is ~3.17x slower than SOTA pi (mean 175.2s vs 55.3s), no pass/quality advantage on saturated 10m; setup/planner/supervisor overhead and DSH child latency dominate."
+}

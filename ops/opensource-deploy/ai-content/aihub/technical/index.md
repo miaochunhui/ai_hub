@@ -42,14 +42,16 @@ asof: 2026-12-19
 | **主控 LLM 拆解 + LLM 监督 + 8 个 DSH child** | **8/8** | **5.0** | **186.896s** | 9.479s | 168.682s | 7.072s |
 | 确定性清单 ablation（`mesh-mvp-3m`） | 8/8 | 5.0 | 88.146s | — | 76.589s | — |
 
-**结果：** 含 LLM 拆解器/监督器的主控相对 DSH 单 session 基线总墙钟缩短 **1.33×**（247.92s → 186.896s），dispatch 缩短 **1.40×**；setup 8.698s；planner 1 次调用 9.479s；supervisor 合计调用墙钟 7.072s；通过率/quality 相同（8/8、Q5.0）。`gradebook` 首次 child 在 120s 被超时终止（verifier 仍报 pass 与 Q5，但 child 未正常退出），LLM 监督器决定 retry，第二次 45.518s 成功。
+**结果：** LLM 版相对 DSH 单 session 基线总墙钟缩短 **1.33×**（247.92→186.896s），dispatch 1.40×；planner 9.479s、supervisor 7.072s；均 8/8、Q5.0。`gradebook` 首次 child 120s 超时，监督器 retry 后 45.518s 成功。
 
-**与确定性清单 ablation 的差距：** 确定性清单版 88.146s（2.81×），LLM 版 186.896s；差距约 98.75s，主要来自 `gradebook` 首次 120s 超时重试链（+~165s 关键路径）以及 planner+supervisor 的 LLM 开销；LLM 监督器虽正确触发 retry，但**监督发生在子任务结束后，无法在 120s 超时前提前干预或缩小子任务**。
+**ablation 差距：** 确定性版 88.146s（2.81×），差距主要来自 `gradebook` 首次超时重试与 planner+supervisor 开销；监督发生在子任务结束后，无法提前干预超时。
+
+**标准 10m 实测（2026-12-20）。** 按标准 10m 档（24 个 fast 任务、120s/题、600s cap、4 worker、task prompt 原样保留、k=3）与 SOTA 方案 pi 同协议复测：SOTA pi 均 55.32s、两层 LLM mesh 均 175.19s，均 72/72 通过 Q5；mesh 为 pi 的 3.17× 耗时、无速度/质量优势；mesh 均开销 planner 6.12s、setup 26.92s、supervisor 20.83s、dispatch 142.05s。详见 [两层架构标准 10m 实测](./mesh-10m/index.html)。
 
 ## 5. MVP 差距与下一步
 
-- LLM 拆解/监督已实现并实测，但拆解器输入是主控提供的 workspace 任务清单与 TASK.md（尚无自主工具探索/会话式读文件），依赖关系仍简单（8 个独立包、无真实 DAG/合并冲突）。
-- 监督器是**完成后审查**（post-completion），尚无实时心跳/进行中进度审查/中间输出干预/动态缩小子任务或提前取消；无法阻止本次 `gradebook` 首次超时。
-- 8 个任务恰好等于单 session 的 8 个 subagent 上限；未验证 >8 工作包（16–32）、k=1、仅 3m 小任务、仅 DSH child adapter；无混合 harness（OpenWorker/Claude Code/Codex）异构路由与质量方差。
-- 固定线程池并发；无动态调度/优先级/心跳重试/预算记账/token 成本/API 配额准入/证据重放；无生产安全隔离。
-- 下一步（详见 [发展规划](../roadmap/index.html)）：实时监督器与超时预算、>8 工作包与 10m/30m k≥3、多 child harness adapter、真实依赖 DAG 与冲突集成、预算/重试/成本与证据重放。
+- 拆解器输入仍是主控提供的任务清单与 TASK.md（无自主工具探索/会话式读文件），依赖关系仍简单（无真实 DAG/合并冲突）。
+- 监督器是**完成后审查**；无实时心跳/进行中审查/提前取消/动态缩小子任务。
+- 10m 24 任务、24 工作包与 k=3 已验证；仅 DSH child adapter、独立单臂 4 worker、仅 SOTA 代表 pi 同协议复测；未测 >24 工作包/30m/100m、混合 harness（OpenWorker/Claude Code/Codex）异构路由与质量方差。
+- 固定线程池并发；无动态调度/优先级/心跳重试/预算记账/token 成本/配额准入/证据重放；无生产安全隔离。
+- 下一步（详见 [发展规划](../roadmap/index.html)）：实时监督器与超时预算、30m/100m k≥3、多 child harness adapter、真实依赖 DAG 与冲突集成、预算/重试/成本与证据重放。

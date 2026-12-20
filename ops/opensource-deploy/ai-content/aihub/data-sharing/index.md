@@ -17,6 +17,7 @@ asof: 2026-12-20
 - `aihub-openworker-20261218/`：OpenWorker 证据/脚本/源码；凭证 token 与 browser 运行时已移出，`node_modules` 不共享；`aihub-skills-full-20261219/`：skills 元数据（代码在 GitLab `mch/aihub-vendor:skills/`）。
 - `aihub-skills-test-20261220/`：Skills 系统化测试证据（静态评估、pilot1/pilot2 原始结果、工程评估、测试计划与日志）；只读。
 - 历史/研究与工具目录：`aihub-competitive-research-20261204/`、`aihub-competitor-sync-20261217/`、`aihub-dsh-baseline-20261218/`、`aihub-p0-adapters-20261217/`、`aihub-p1-20261217/`、`aihub-page-integration-20261205/`、`aihub-repo-sync-20261204/`、`aihub-research-20261204/`（证据/日志/staging）与 `aihub-a4-browser/`（A4 Chromium 只读执行工具）。
+- `aihub-mesh-10m-20261220/`：两层架构标准 10m 实测与 SOTA pi 同协议对比证据（`report.md`、`comparison.json`、`runs/`、运行日志）。
 - `manifests/`：`MANIFEST.json`、`benchmarks-assets-manifest.json`、`skills-manifest.json`、`SHA256SUMS`（**权威索引**）。
 
 ## 获取、复制与校验

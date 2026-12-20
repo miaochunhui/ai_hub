@@ -20,7 +20,7 @@ sys.path.insert(0, str(SCRIPT_DIR))
 import verify as verifier
 import run_sixarm as sixarm
 
-DATA_DIR = Path('/hf3fs-jd/data/tmp/aihub-benchmark-30min-v1')
+DATA_DIR = Path(os.environ.get('AIHUB_BENCHMARK_DATA', '/hf3fs-jd/data/tmp/aihub-benchmark-30min-v1'))
 TASKS_3M = ['task1-bugfix-intervals','task2-feature-csvstats','task3-migration-config','dedupe-events','gradebook','json-to-env','lru-cache','log-summary']
 MODEL = sixarm.MODEL
 
@@ -38,7 +38,7 @@ def load_tasks(ids):
     if missing: raise SystemExit('unknown tasks: ' + ','.join(missing))
     return [by[x] for x in ids]
 
-def prepare_episode(task, ep: Path):
+def prepare_episode(task, ep: Path, strip_subagent: bool = True):
     if ep.exists(): shutil.rmtree(ep)
     ep.mkdir(parents=True)
     repo = ep / 'repo'
@@ -49,7 +49,7 @@ def prepare_episode(task, ep: Path):
     subprocess.run(['git', 'add', '-A'], cwd=repo, check=True)
     subprocess.run(['git', 'commit', '-q', '-m', 'initial'], cwd=repo, check=True)
     raw = (DATA_DIR / task['prompt_rel']).read_text(encoding='utf-8')
-    prompt = strip_subagent_constraint(raw)
+    prompt = strip_subagent_constraint(raw) if strip_subagent else raw
     (ep / 'prompt.txt').write_text(prompt, encoding='utf-8')
     (ep / 'TASK.md').write_text(prompt, encoding='utf-8')
     verifier.snapshot_episode(ep, ep / 'baseline.json', task['task_id'])
