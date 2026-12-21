@@ -33,7 +33,7 @@ asof: 2026-12-19
 
 **系统化测试：** 详见 [Skills 系统化测试](./skill-tests/index.html)：静态评估 + DSH 12-run pilot（12/12 Q5，技能主要改变过程/成本）。
 
-**口径。** GitHub 检索 `claude skills`、`agent skills`、`codex skills`、`awesome claude skills` 高星仓库，筛选直接提升编码/agent harness 效率者，按热度与覆盖编辑排序；未逐一实测。代码归档已提交 GitLab `mch/aihub-vendor:skills/`（commit `2d76b0f`），清单见 `skills/skills-manifest.json`、`SKILLS.md`、`SKILLS.sha256`。
+**口径。** GitHub 检索 `claude skills`、`agent skills`、`codex skills`、`awesome claude skills` 高星仓库，筛选直接提升编码/agent harness 效率者，按热度与覆盖编辑排序；未逐一实测。代码归档已提交 GitLab `mch/aihub-vendor:skills/`（commit `dd2c206`，18 个跟踪仓库全部镜像），清单见 `skills/skills-manifest.json`、`SKILLS.md`、`SKILLS.sha256`。
 
 | # | Skill 仓库（规模） | 简要分析 / 对 harness 效率的价值 |
 | ---: | --- | --- |
@@ -49,9 +49,9 @@ asof: 2026-12-19
 | 10 | **travisvn/awesome-claude-skills**（资源索引） | 精选 awesome 列表；覆盖 skills/resources/工具，适合快速浏览生态。 |
 
 ::: details Skill：镜像路径、其余 skills 与未镜像项（展开）
-- **已镜像（GitLab `skills/`）：** `mattpocock-skills`、`obra-superpowers`、`andrej-karpathy-skills`、`anthropics-skills`、`addyosmani-agent-skills`、`composio-awesome-claude-skills`、`wshobson-agents`、`hesreallyhim-awesome-claude-code`、`voltagent-claude-code-skills`、`travisvn-awesome-claude-skills`、`behisecc-awesome-claude-skills`；各仓库 commit/大小/归档见 `skills/skills-manifest.json`。
-- **未镜像/其余：** `affaan-m/ECC`（harness 性能优化；归档超时）、`Graphify-Labs/graphify`（代码库知识图谱；下载超时）、`sickn33/agentic-awesome-skills`（3823+ skills，约 552MB）、`Nutlope/hallmark`（设计）、`K-Dense-AI/scientific-agent-skills`（科研）、`tt-a1i/archify`（1.7GB）、`coreyhaines31/marketingskills`（营销）。
-- **分类：** 方法/流程（superpowers、mattpocock、addyosmani）、官方格式与文档/MCP（anthropics）、工程技能库（wshobson）、行为约束（karpathy）、目录聚合（Composio、hesreallyhim、VoltAgent、travisvn、BehiSecc）、上下文/知识图谱（Graphify、ECC 待补）。
+- **已镜像（GitLab `skills/`）：** 18 个跟踪仓库均已镜像（原 11 个 + 补齐 7 个：`affaan-m/ECC`、`Graphify-Labs/graphify`、`sickn33/agentic-awesome-skills`、`Nutlope/hallmark`、`K-Dense-AI/scientific-agent-skills`、`tt-a1i/archify`、`coreyhaines31/marketingskills`），合计 **14,805 个 SKILL.md**；各仓库 commit/大小/许可/归档见 `skills/skills-manifest.json`。
+- **未镜像/其余：** AIHub 跟踪范围内无未镜像；GitHub 长尾 skill 仓库（未列入本页候选清单）未收集。
+- **分类：** 方法/流程（superpowers、mattpocock、addyosmani）、官方格式与文档/MCP（anthropics）、工程技能库（wshobson）、行为约束（karpathy）、目录聚合（Composio、hesreallyhim、VoltAgent、travisvn、BehiSecc）、上下文/知识图谱（Graphify、ECC 已补齐）。
 :::
 
-**边界。** 产品事实快照截至 2026-12-20（竞品 2026-12-05）；四个控制面未安装实测；OpenWorker 为 CLI/ModelHub 验证，非安全审计/benchmark；Skill Top 10 为热度与相关性编辑判断，未逐一实测；未镜像仓库以上游为准。
+**边界。** 产品事实快照截至 2026-12-20（竞品 2026-12-05）；四个控制面未安装实测；OpenWorker 为 CLI/ModelHub 验证，非安全审计/benchmark；Skill Top 10 为热度与相关性编辑判断，未逐一实测；跟踪范围 18 个仓库已全部镜像，长尾未收录。

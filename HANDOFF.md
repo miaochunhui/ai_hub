@@ -48,3 +48,5 @@ Remaining aihub-* dirs unified (2026-12-20.1): all remaining aihub-* dirs moved 
 Standard 10m benchmark (2026-12-20.2): two-layer LLM mesh and SOTA pi under the same k=3 protocol (24 tasks, 120s/episode, 600s cap, 4 workers, prompt preserved) both 72/72 pass Q5; pi mean 55.32s vs mesh mean 175.19s (mesh 3.17x slower, no quality gain); new page added; evidence in shared aihub-mesh-10m-20261220/.
 
 Standard 30m benchmark (2026-12-21): two-layer LLM mesh with pi child vs SOTA pi under same k=3 protocol (64 tasks, 120s/episode, 1800s cap, 4 workers, prompt preserved): pi mean 165.76s, 192/192 Q5; mesh mean 293.25s, 190/192 Q4.9965 (log-summary hidden-test retry failed); mesh 1.77x slower, no quality gain; new page analyzes when mesh is effective; evidence in shared aihub-mesh-30m-20261221/.
+
+Full tracked skills archive (2026-12-21.1): added ECC, Graphify, sickn33, hallmark, scientific-agent-skills, archify, marketingskills; all 18 tracked GitHub skill repositories mirrored in GitLab mch/aihub-vendor:skills/ (commit dd2c206), 14,805 SKILL.md; manifests/SKILLS/SHA256, shared aihub-skills-full-20261221 metadata, competitive/data-sharing pages updated.

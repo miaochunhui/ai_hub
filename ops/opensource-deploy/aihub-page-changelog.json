@@ -84,6 +84,12 @@
         "date": "2026-12-20",
         "reason": "Skill 专栏增加系统化测试链接（静态评估 + DSH pilot）",
         "commit": "58ce57f86e8664dcf4f24716c124c55da7fc593c"
+      },
+      {
+        "version": "v7",
+        "date": "2026-12-21",
+        "reason": "Skills 专栏补齐 7 个仓库归档（18 个跟踪仓库全量镜像，14,805 个 SKILL.md），更新归档 commit dd2c206",
+        "commit": "127f3004fd8d685c3720c5a23dea04eda847954b"
       }
     ],
     "aihub/standards/index.html": [
@@ -2064,6 +2070,12 @@
         "date": "2026-12-21",
         "reason": "增加 aihub-mesh-30m-20261221 测试证据目录",
         "commit": "c9418f2a1094668c4aa8468d1eac3c8143802925"
+      },
+      {
+        "version": "v5",
+        "date": "2026-12-21",
+        "reason": "新增 aihub-skills-full-20261221 元数据目录；18 个跟踪 skills 仓库全量归档说明",
+        "commit": "127f3004fd8d685c3720c5a23dea04eda847954b"
       }
     ],
     "aihub/competitive/skill-tests/index.html": [
