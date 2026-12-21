@@ -95,7 +95,8 @@ pre,table,.table-wrap,blockquote{break-inside:avoid}
 <details class="toc" open><summary>本页目录</summary><ol><li><a href="#sec-1">1. 实测结果</a></li><li><a href="#sec-2">2. 解释与局限</a></li></ol></details>
 </header>
 <article class="card">
-<p><strong>所属总览。</strong> <a href="../../index.html">返回 AIHub 总览</a> · <a href="../index.html">技术方案</a> · <a href="../../results/index.html">测评结果</a> · <a href="../../data-sharing/index.html">数据共享</a></p>
+<p><strong>所属总览。</strong> <a href="../../index.html">返回 AIHub 总览</a> · <a href="../index.html">技术方案</a> · <a href="../../results/index.html">测评结果</a> · <a href="../../standards/index.html">测评标准</a> · <a href="../../data-sharing/index.html">数据共享</a></p>
+<p><strong>历史协议说明。</strong> 本页为 2026-12-20 的 120s 协议实测；2026-12-22 起 SOTA 相对排名采用 300s 安全超时的七臂公平重测（见 <a href="../../results/index.html">测评结果</a> 与 <a href="../../standards/index.html">测评标准</a>），本页两层架构结果不参与该排名。</p>
 <p><strong>口径。</strong> 标准 10m 档：24 个 fast 任务（8 类×3）、单题 120s、全局 600s、4 worker、<code>modelhub/deepseek-flash</code>（reasoning max）、同一独立 verifier、k=3 独立重复。任务 prompt 原样保留（含 <code>Do not use subagents or workflows</code>）。<strong>SOTA 方案</strong>取当前 10m 均值第 1 的 <code>pi</code>，按同一独立协议本轮复测；已发布七臂公平 10m SOTA（七臂并行、每臂 4 worker、28 并发、k=3）列作参考。</p>
 <h2 id="sec-1">1. 实测结果</h2>
 <div class="table-wrap"><table><thead><tr><th scope="col">方案</th><th scope="col">3 次 makespan（s）</th><th scope="col">均值</th><th scope="col">通过</th><th scope="col">Quality</th><th scope="col">3/3 质量门</th></tr></thead><tbody><tr><td><strong>SOTA pi（本轮同协议复测）</strong></td><td>56.60 / 56.97 / 52.41</td><td><strong>55.32s</strong></td><td>72/72</td><td>5.00</td><td>是</td></tr><tr><td><strong>两层架构 LLM mesh</strong>（LLM planner + LLM supervisor + DSH child）</td><td>169.36 / 181.59 / 174.60</td><td><strong>175.19s</strong></td><td>72/72</td><td>5.00</td><td>是</td></tr></tbody></table></div>
@@ -121,12 +122,12 @@ pre,table,.table-wrap,blockquote{break-inside:avoid}
 </article>
 </main>
 <footer class="doc-updated">
-  <p>最后修改：2026-12-21 16:59:02 +08:00</p>
-  <p>本页版本：<strong>v1</strong>（2026-12-20，<a href="#page-changelog">变更记录</a>）</p>
+  <p>最后修改：2026-12-22 00:40:51 +08:00</p>
+  <p>本页版本：<strong>v2</strong>（2026-12-22，<a href="#page-changelog">变更记录</a>）</p>
 </footer>
 <section class="page-changelog" id="page-changelog">
 <h2>本页变更记录</h2>
-<table class="page-changelog-table"><thead><tr><th>版本</th><th>日期</th><th>变更原因</th></tr></thead><tbody><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/c57dae98c0a8e3c0c79d6b6e653ebee6a5a043a2" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v1</a></td><td>2026-12-20</td><td>新增两层架构标准 10m 实测页（SOTA pi 同协议 k=3 对比、开销分解与结论）</td></tr></tbody></table>
+<table class="page-changelog-table"><thead><tr><th>版本</th><th>日期</th><th>变更原因</th></tr></thead><tbody><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/32d00e1b1e57a15d626f921a79f6a327363e6640" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v2</a></td><td>2026-12-22</td><td>增加历史 120s 协议说明，不参与 300s 公平重测排名</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/c57dae98c0a8e3c0c79d6b6e653ebee6a5a043a2" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v1</a></td><td>2026-12-20</td><td>新增两层架构标准 10m 实测页（SOTA pi 同协议 k=3 对比、开销分解与结论）</td></tr></tbody></table>
 <p class="pv-note">版本号只增不减；每个版本号链接到对应 GitLab 提交；每次修改正文须同步更新本表与页脚版本。</p>
 </section>
 </body>

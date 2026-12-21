@@ -1,0 +1,1210 @@
+{
+ "10m": {
+  "tier": "10m",
+  "runs": {
+   "1": {
+    "total_wall_s": 210.673,
+    "timeout_s": 300.0,
+    "arms": {
+     "antigravity": {
+      "passed": 24,
+      "planned": 24,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 67.891,
+      "p50": 8.16,
+      "p95": 16.65
+     },
+     "claude-code": {
+      "passed": 24,
+      "planned": 24,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 65.196,
+      "p50": 7.882,
+      "p95": 12.741
+     },
+     "codex": {
+      "passed": 24,
+      "planned": 24,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 209.127,
+      "p50": 20.415,
+      "p95": 68.127
+     },
+     "dsh": {
+      "passed": 24,
+      "planned": 24,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 147.918,
+      "p50": 15.061,
+      "p95": 46.918
+     },
+     "opencode": {
+      "passed": 24,
+      "planned": 24,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 56.65,
+      "p50": 7.445,
+      "p95": 11.662
+     },
+     "openworker": {
+      "passed": 24,
+      "planned": 24,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 87.43,
+      "p50": 11.721,
+      "p95": 17.633
+     },
+     "pi": {
+      "passed": 24,
+      "planned": 24,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 52.166,
+      "p50": 5.981,
+      "p95": 16.439
+     }
+    }
+   },
+   "2": {
+    "total_wall_s": 271.305,
+    "timeout_s": 300.0,
+    "arms": {
+     "antigravity": {
+      "passed": 24,
+      "planned": 24,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 72.81,
+      "p50": 9.503,
+      "p95": 14.61
+     },
+     "claude-code": {
+      "passed": 24,
+      "planned": 24,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 62.236,
+      "p50": 7.628,
+      "p95": 12.462
+     },
+     "codex": {
+      "passed": 24,
+      "planned": 24,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 269.173,
+      "p50": 34.892,
+      "p95": 69.095
+     },
+     "dsh": {
+      "passed": 24,
+      "planned": 24,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 187.768,
+      "p50": 14.262,
+      "p95": 72.39
+     },
+     "opencode": {
+      "passed": 24,
+      "planned": 24,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 61.198,
+      "p50": 7.768,
+      "p95": 12.417
+     },
+     "openworker": {
+      "passed": 24,
+      "planned": 24,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 108.304,
+      "p50": 11.87,
+      "p95": 18.099
+     },
+     "pi": {
+      "passed": 24,
+      "planned": 24,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 58.257,
+      "p50": 5.439,
+      "p95": 14.257
+     }
+    }
+   },
+   "3": {
+    "total_wall_s": 291.662,
+    "timeout_s": 300.0,
+    "arms": {
+     "antigravity": {
+      "passed": 24,
+      "planned": 24,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 75.375,
+      "p50": 8.65,
+      "p95": 18.375
+     },
+     "claude-code": {
+      "passed": 24,
+      "planned": 24,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 55.348,
+      "p50": 7.036,
+      "p95": 13.607
+     },
+     "codex": {
+      "passed": 24,
+      "planned": 24,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 289.609,
+      "p50": 33.383,
+      "p95": 85.182
+     },
+     "dsh": {
+      "passed": 24,
+      "planned": 24,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 116.61,
+      "p50": 13.363,
+      "p95": 39.61
+     },
+     "opencode": {
+      "passed": 24,
+      "planned": 24,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 59.461,
+      "p50": 7.09,
+      "p95": 9.248
+     },
+     "openworker": {
+      "passed": 24,
+      "planned": 24,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 89.886,
+      "p50": 11.24,
+      "p95": 15.861
+     },
+     "pi": {
+      "passed": 24,
+      "planned": 24,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 55.417,
+      "p50": 5.571,
+      "p95": 10.677
+     }
+    }
+   }
+  },
+  "arms": {
+   "antigravity": {
+    "runs": [
+     [
+      24,
+      24,
+      true,
+      0,
+      67.891
+     ],
+     [
+      24,
+      24,
+      true,
+      0,
+      72.81
+     ],
+     [
+      24,
+      24,
+      true,
+      0,
+      75.375
+     ]
+    ],
+    "gate3": true,
+    "total_passed": 72,
+    "total_planned": 72,
+    "makespan_mean": 72.025,
+    "mean_rank": 3.389,
+    "n_rank": 72,
+    "success_mean_s": 9.818,
+    "success_gmean_s": 8.945,
+    "success_p50_s": 8.504,
+    "success_p90_s": 14.579,
+    "success_p99_s": 32.386,
+    "n_success": 72,
+    "sla120_pass_rate": 0.0
+   },
+   "claude-code": {
+    "runs": [
+     [
+      24,
+      24,
+      true,
+      0,
+      65.196
+     ],
+     [
+      24,
+      24,
+      true,
+      0,
+      62.236
+     ],
+     [
+      24,
+      24,
+      true,
+      0,
+      55.348
+     ]
+    ],
+    "gate3": true,
+    "total_passed": 72,
+    "total_planned": 72,
+    "makespan_mean": 60.927,
+    "mean_rank": 2.722,
+    "n_rank": 72,
+    "success_mean_s": 8.425,
+    "success_gmean_s": 7.966,
+    "success_p50_s": 7.412,
+    "success_p90_s": 11.789,
+    "success_p99_s": 23.359,
+    "n_success": 72,
+    "sla120_pass_rate": 0.0
+   },
+   "codex": {
+    "runs": [
+     [
+      24,
+      24,
+      true,
+      0,
+      209.127
+     ],
+     [
+      24,
+      24,
+      true,
+      0,
+      269.173
+     ],
+     [
+      24,
+      24,
+      true,
+      0,
+      289.609
+     ]
+    ],
+    "gate3": true,
+    "total_passed": 72,
+    "total_planned": 72,
+    "makespan_mean": 255.97,
+    "mean_rank": 6.819,
+    "n_rank": 72,
+    "success_mean_s": 34.066,
+    "success_gmean_s": 29.614,
+    "success_p50_s": 30.665,
+    "success_p90_s": 57.812,
+    "success_p99_s": 85.182,
+    "n_success": 72,
+    "sla120_pass_rate": 0.0
+   },
+   "dsh": {
+    "runs": [
+     [
+      24,
+      24,
+      true,
+      0,
+      147.918
+     ],
+     [
+      24,
+      24,
+      true,
+      0,
+      187.768
+     ],
+     [
+      24,
+      24,
+      true,
+      0,
+      116.61
+     ]
+    ],
+    "gate3": true,
+    "total_passed": 72,
+    "total_planned": 72,
+    "makespan_mean": 150.765,
+    "mean_rank": 5.722,
+    "n_rank": 72,
+    "success_mean_s": 18.928,
+    "success_gmean_s": 15.05,
+    "success_p50_s": 13.521,
+    "success_p90_s": 29.635,
+    "success_p99_s": 93.768,
+    "n_success": 72,
+    "sla120_pass_rate": 0.0
+   },
+   "opencode": {
+    "runs": [
+     [
+      24,
+      24,
+      true,
+      0,
+      56.65
+     ],
+     [
+      24,
+      24,
+      true,
+      0,
+      61.198
+     ],
+     [
+      24,
+      24,
+      true,
+      0,
+      59.461
+     ]
+    ],
+    "gate3": true,
+    "total_passed": 72,
+    "total_planned": 72,
+    "makespan_mean": 59.103,
+    "mean_rank": 2.806,
+    "n_rank": 72,
+    "success_mean_s": 8.144,
+    "success_gmean_s": 7.831,
+    "success_p50_s": 7.433,
+    "success_p90_s": 10.956,
+    "success_p99_s": 19.058,
+    "n_success": 72,
+    "sla120_pass_rate": 0.0
+   },
+   "openworker": {
+    "runs": [
+     [
+      24,
+      24,
+      true,
+      0,
+      87.43
+     ],
+     [
+      24,
+      24,
+      true,
+      0,
+      108.304
+     ],
+     [
+      24,
+      24,
+      true,
+      0,
+      89.886
+     ]
+    ],
+    "gate3": true,
+    "total_passed": 72,
+    "total_planned": 72,
+    "makespan_mean": 95.207,
+    "mean_rank": 5.139,
+    "n_rank": 72,
+    "success_mean_s": 13.025,
+    "success_gmean_s": 12.353,
+    "success_p50_s": 11.671,
+    "success_p90_s": 15.861,
+    "success_p99_s": 38.304,
+    "n_success": 72,
+    "sla120_pass_rate": 0.0
+   },
+   "pi": {
+    "runs": [
+     [
+      24,
+      24,
+      true,
+      0,
+      52.166
+     ],
+     [
+      24,
+      24,
+      true,
+      0,
+      58.257
+     ],
+     [
+      24,
+      24,
+      true,
+      0,
+      55.417
+     ]
+    ],
+    "gate3": true,
+    "total_passed": 72,
+    "total_planned": 72,
+    "makespan_mean": 55.28,
+    "mean_rank": 1.403,
+    "n_rank": 72,
+    "success_mean_s": 7.02,
+    "success_gmean_s": 6.054,
+    "success_p50_s": 5.505,
+    "success_p90_s": 9.174,
+    "success_p99_s": 28.687,
+    "n_success": 72,
+    "sla120_pass_rate": 0.0
+   }
+  },
+  "failures": [],
+  "eligible": [
+   "pi",
+   "claude-code",
+   "opencode",
+   "antigravity",
+   "openworker",
+   "dsh",
+   "codex"
+  ],
+  "pairwise_vs": "pi",
+  "pairwise": {
+   "antigravity": {
+    "n_tasks": 24,
+    "base_faster_wins": 24,
+    "base_to_b_geomean": 0.658,
+    "b_to_base_geomean": 1.519,
+    "ci95": [
+     0.619,
+     0.695
+    ]
+   },
+   "claude-code": {
+    "n_tasks": 24,
+    "base_faster_wins": 21,
+    "base_to_b_geomean": 0.768,
+    "b_to_base_geomean": 1.302,
+    "ci95": [
+     0.722,
+     0.814
+    ]
+   },
+   "codex": {
+    "n_tasks": 24,
+    "base_faster_wins": 24,
+    "base_to_b_geomean": 0.181,
+    "b_to_base_geomean": 5.513,
+    "ci95": [
+     0.164,
+     0.202
+    ]
+   },
+   "dsh": {
+    "n_tasks": 24,
+    "base_faster_wins": 24,
+    "base_to_b_geomean": 0.404,
+    "b_to_base_geomean": 2.475,
+    "ci95": [
+     0.371,
+     0.438
+    ]
+   },
+   "opencode": {
+    "n_tasks": 24,
+    "base_faster_wins": 23,
+    "base_to_b_geomean": 0.751,
+    "b_to_base_geomean": 1.332,
+    "ci95": [
+     0.7,
+     0.802
+    ]
+   },
+   "openworker": {
+    "n_tasks": 24,
+    "base_faster_wins": 23,
+    "base_to_b_geomean": 0.486,
+    "b_to_base_geomean": 2.056,
+    "ci95": [
+     0.443,
+     0.544
+    ]
+   }
+  }
+ },
+ "30m": {
+  "tier": "30m",
+  "runs": {
+   "1": {
+    "total_wall_s": 679.732,
+    "timeout_s": 300.0,
+    "arms": {
+     "antigravity": {
+      "passed": 63,
+      "planned": 64,
+      "gate": false,
+      "timeouts": 0,
+      "makespan": 191.927,
+      "p50": 9.184,
+      "p95": 16.393
+     },
+     "claude-code": {
+      "passed": 63,
+      "planned": 64,
+      "gate": false,
+      "timeouts": 0,
+      "makespan": 164.99,
+      "p50": 7.659,
+      "p95": 14.335
+     },
+     "codex": {
+      "passed": 64,
+      "planned": 64,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 678.153,
+      "p50": 34.439,
+      "p95": 73.998
+     },
+     "dsh": {
+      "passed": 64,
+      "planned": 64,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 391.922,
+      "p50": 15.429,
+      "p95": 69.659
+     },
+     "opencode": {
+      "passed": 64,
+      "planned": 64,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 159.538,
+      "p50": 7.619,
+      "p95": 13.334
+     },
+     "openworker": {
+      "passed": 63,
+      "planned": 64,
+      "gate": false,
+      "timeouts": 0,
+      "makespan": 226.498,
+      "p50": 11.673,
+      "p95": 16.822
+     },
+     "pi": {
+      "passed": 64,
+      "planned": 64,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 144.001,
+      "p50": 6.014,
+      "p95": 14.717
+     }
+    }
+   },
+   "2": {
+    "total_wall_s": 686.218,
+    "timeout_s": 300.0,
+    "arms": {
+     "antigravity": {
+      "passed": 63,
+      "planned": 64,
+      "gate": false,
+      "timeouts": 0,
+      "makespan": 190.723,
+      "p50": 8.784,
+      "p95": 18.723
+     },
+     "claude-code": {
+      "passed": 64,
+      "planned": 64,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 167.268,
+      "p50": 7.722,
+      "p95": 15.589
+     },
+     "codex": {
+      "passed": 64,
+      "planned": 64,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 684.216,
+      "p50": 37.279,
+      "p95": 70.162
+     },
+     "dsh": {
+      "passed": 64,
+      "planned": 64,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 380.944,
+      "p50": 15.659,
+      "p95": 56.96
+     },
+     "opencode": {
+      "passed": 62,
+      "planned": 64,
+      "gate": false,
+      "timeouts": 0,
+      "makespan": 161.761,
+      "p50": 7.906,
+      "p95": 12.761
+     },
+     "openworker": {
+      "passed": 64,
+      "planned": 64,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 232.718,
+      "p50": 12.776,
+      "p95": 18.428
+     },
+     "pi": {
+      "passed": 64,
+      "planned": 64,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 132.105,
+      "p50": 5.885,
+      "p95": 11.347
+     }
+    }
+   },
+   "3": {
+    "total_wall_s": 714.841,
+    "timeout_s": 300.0,
+    "arms": {
+     "antigravity": {
+      "passed": 64,
+      "planned": 64,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 210.188,
+      "p50": 9.438,
+      "p95": 26.28
+     },
+     "claude-code": {
+      "passed": 64,
+      "planned": 64,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 165.494,
+      "p50": 8.161,
+      "p95": 12.738
+     },
+     "codex": {
+      "passed": 64,
+      "planned": 64,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 713.09,
+      "p50": 38.081,
+      "p95": 70.151
+     },
+     "dsh": {
+      "passed": 64,
+      "planned": 64,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 453.239,
+      "p50": 15.795,
+      "p95": 62.285
+     },
+     "opencode": {
+      "passed": 62,
+      "planned": 64,
+      "gate": false,
+      "timeouts": 0,
+      "makespan": 166.402,
+      "p50": 8.29,
+      "p95": 13.336
+     },
+     "openworker": {
+      "passed": 64,
+      "planned": 64,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 230.146,
+      "p50": 12.632,
+      "p95": 17.162
+     },
+     "pi": {
+      "passed": 64,
+      "planned": 64,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 140.159,
+      "p50": 6.388,
+      "p95": 13.555
+     }
+    }
+   }
+  },
+  "arms": {
+   "antigravity": {
+    "runs": [
+     [
+      63,
+      64,
+      false,
+      0,
+      191.927
+     ],
+     [
+      63,
+      64,
+      false,
+      0,
+      190.723
+     ],
+     [
+      64,
+      64,
+      true,
+      0,
+      210.188
+     ]
+    ],
+    "gate3": false,
+    "total_passed": 190,
+    "total_planned": 192,
+    "makespan_mean": 197.613,
+    "mean_rank": 3.421,
+    "n_rank": 190,
+    "success_mean_s": 10.475,
+    "success_gmean_s": 9.637,
+    "success_p50_s": 8.983,
+    "success_p90_s": 15.611,
+    "success_p99_s": 33.131,
+    "n_success": 190,
+    "sla120_pass_rate": 0.0
+   },
+   "claude-code": {
+    "runs": [
+     [
+      63,
+      64,
+      false,
+      0,
+      164.99
+     ],
+     [
+      64,
+      64,
+      true,
+      0,
+      167.268
+     ],
+     [
+      64,
+      64,
+      true,
+      0,
+      165.494
+     ]
+    ],
+    "gate3": false,
+    "total_passed": 191,
+    "total_planned": 192,
+    "makespan_mean": 165.917,
+    "mean_rank": 2.712,
+    "n_rank": 191,
+    "success_mean_s": 8.713,
+    "success_gmean_s": 8.275,
+    "success_p50_s": 7.827,
+    "success_p90_s": 12.088,
+    "success_p99_s": 20.735,
+    "n_success": 191,
+    "sla120_pass_rate": 0.0
+   },
+   "codex": {
+    "runs": [
+     [
+      64,
+      64,
+      true,
+      0,
+      678.153
+     ],
+     [
+      64,
+      64,
+      true,
+      0,
+      684.216
+     ],
+     [
+      64,
+      64,
+      true,
+      0,
+      713.09
+     ]
+    ],
+    "gate3": true,
+    "total_passed": 192,
+    "total_planned": 192,
+    "makespan_mean": 691.82,
+    "mean_rank": 6.896,
+    "n_rank": 192,
+    "success_mean_s": 41.019,
+    "success_gmean_s": 38.233,
+    "success_p50_s": 36.029,
+    "success_p90_s": 62.632,
+    "success_p99_s": 106.805,
+    "n_success": 192,
+    "sla120_pass_rate": 0.0
+   },
+   "dsh": {
+    "runs": [
+     [
+      64,
+      64,
+      true,
+      0,
+      391.922
+     ],
+     [
+      64,
+      64,
+      true,
+      0,
+      380.944
+     ],
+     [
+      64,
+      64,
+      true,
+      0,
+      453.239
+     ]
+    ],
+    "gate3": true,
+    "total_passed": 192,
+    "total_planned": 192,
+    "makespan_mean": 408.702,
+    "mean_rank": 5.63,
+    "n_rank": 192,
+    "success_mean_s": 21.934,
+    "success_gmean_s": 17.592,
+    "success_p50_s": 15.634,
+    "success_p90_s": 37.765,
+    "success_p99_s": 98.922,
+    "n_success": 192,
+    "sla120_pass_rate": 0.0104
+   },
+   "opencode": {
+    "runs": [
+     [
+      64,
+      64,
+      true,
+      0,
+      159.538
+     ],
+     [
+      62,
+      64,
+      false,
+      0,
+      161.761
+     ],
+     [
+      62,
+      64,
+      false,
+      0,
+      166.402
+     ]
+    ],
+    "gate3": false,
+    "total_passed": 188,
+    "total_planned": 192,
+    "makespan_mean": 162.567,
+    "mean_rank": 2.734,
+    "n_rank": 188,
+    "success_mean_s": 8.554,
+    "success_gmean_s": 8.278,
+    "success_p50_s": 7.932,
+    "success_p90_s": 11.52,
+    "success_p99_s": 18.052,
+    "n_success": 188,
+    "sla120_pass_rate": 0.0
+   },
+   "openworker": {
+    "runs": [
+     [
+      63,
+      64,
+      false,
+      0,
+      226.498
+     ],
+     [
+      64,
+      64,
+      true,
+      0,
+      232.718
+     ],
+     [
+      64,
+      64,
+      true,
+      0,
+      230.146
+     ]
+    ],
+    "gate3": false,
+    "total_passed": 191,
+    "total_planned": 192,
+    "makespan_mean": 229.787,
+    "mean_rank": 4.953,
+    "n_rank": 191,
+    "success_mean_s": 12.796,
+    "success_gmean_s": 12.544,
+    "success_p50_s": 12.152,
+    "success_p90_s": 16.161,
+    "success_p99_s": 21.223,
+    "n_success": 191,
+    "sla120_pass_rate": 0.0
+   },
+   "pi": {
+    "runs": [
+     [
+      64,
+      64,
+      true,
+      0,
+      144.001
+     ],
+     [
+      64,
+      64,
+      true,
+      0,
+      132.105
+     ],
+     [
+      64,
+      64,
+      true,
+      0,
+      140.159
+     ]
+    ],
+    "gate3": true,
+    "total_passed": 192,
+    "total_planned": 192,
+    "makespan_mean": 138.755,
+    "mean_rank": 1.5,
+    "n_rank": 192,
+    "success_mean_s": 7.082,
+    "success_gmean_s": 6.418,
+    "success_p50_s": 6.134,
+    "success_p90_s": 9.817,
+    "success_p99_s": 29.633,
+    "n_success": 192,
+    "sla120_pass_rate": 0.0
+   }
+  },
+  "failures": [
+   {
+    "arm": "antigravity",
+    "task_id": "log-summary",
+    "repeat": 1,
+    "quality_score": 4.67,
+    "reasons": [
+     "hidden tests failed"
+    ],
+    "timed_out": false,
+    "run_error": null,
+    "verify_error": null,
+    "harness_wall_s": 10.049
+   },
+   {
+    "arm": "claude-code",
+    "task_id": "cli-tool-08",
+    "repeat": 1,
+    "quality_score": 4.8,
+    "reasons": [
+     "hidden tests failed"
+    ],
+    "timed_out": false,
+    "run_error": null,
+    "verify_error": null,
+    "harness_wall_s": 9.28
+   },
+   {
+    "arm": "openworker",
+    "task_id": "bugfix-05",
+    "repeat": 1,
+    "quality_score": 2.69,
+    "reasons": [
+     "visible tests failed",
+     "hidden tests failed"
+    ],
+    "timed_out": false,
+    "run_error": null,
+    "verify_error": null,
+    "harness_wall_s": 5.888
+   },
+   {
+    "arm": "antigravity",
+    "task_id": "log-summary",
+    "repeat": 1,
+    "quality_score": 4.67,
+    "reasons": [
+     "hidden tests failed"
+    ],
+    "timed_out": false,
+    "run_error": null,
+    "verify_error": null,
+    "harness_wall_s": 7.852
+   },
+   {
+    "arm": "opencode",
+    "task_id": "data-structures-04",
+    "repeat": 1,
+    "quality_score": 4.25,
+    "reasons": [
+     "hidden tests failed"
+    ],
+    "timed_out": false,
+    "run_error": null,
+    "verify_error": null,
+    "harness_wall_s": 7.903
+   },
+   {
+    "arm": "opencode",
+    "task_id": "log-summary",
+    "repeat": 1,
+    "quality_score": 4.67,
+    "reasons": [
+     "hidden tests failed"
+    ],
+    "timed_out": false,
+    "run_error": null,
+    "verify_error": null,
+    "harness_wall_s": 9.849
+   },
+   {
+    "arm": "opencode",
+    "task_id": "log-summary",
+    "repeat": 1,
+    "quality_score": 4.67,
+    "reasons": [
+     "hidden tests failed"
+    ],
+    "timed_out": false,
+    "run_error": null,
+    "verify_error": null,
+    "harness_wall_s": 8.402
+   },
+   {
+    "arm": "opencode",
+    "task_id": "migration-03",
+    "repeat": 1,
+    "quality_score": 4.4,
+    "reasons": [
+     "hidden tests failed"
+    ],
+    "timed_out": false,
+    "run_error": null,
+    "verify_error": null,
+    "harness_wall_s": 7.727
+   }
+  ],
+  "eligible": [
+   "pi",
+   "dsh",
+   "codex"
+  ],
+  "pairwise_vs": "pi",
+  "pairwise": {
+   "antigravity": {
+    "n_tasks": 64,
+    "base_faster_wins": 62,
+    "base_to_b_geomean": 0.662,
+    "b_to_base_geomean": 1.511,
+    "ci95": [
+     0.635,
+     0.696
+    ]
+   },
+   "claude-code": {
+    "n_tasks": 64,
+    "base_faster_wins": 55,
+    "base_to_b_geomean": 0.776,
+    "b_to_base_geomean": 1.289,
+    "ci95": [
+     0.741,
+     0.811
+    ]
+   },
+   "codex": {
+    "n_tasks": 64,
+    "base_faster_wins": 64,
+    "base_to_b_geomean": 0.164,
+    "b_to_base_geomean": 6.094,
+    "ci95": [
+     0.156,
+     0.172
+    ]
+   },
+   "dsh": {
+    "n_tasks": 64,
+    "base_faster_wins": 64,
+    "base_to_b_geomean": 0.368,
+    "b_to_base_geomean": 2.715,
+    "ci95": [
+     0.342,
+     0.396
+    ]
+   },
+   "opencode": {
+    "n_tasks": 64,
+    "base_faster_wins": 56,
+    "base_to_b_geomean": 0.775,
+    "b_to_base_geomean": 1.291,
+    "ci95": [
+     0.739,
+     0.81
+    ]
+   },
+   "openworker": {
+    "n_tasks": 64,
+    "base_faster_wins": 63,
+    "base_to_b_geomean": 0.506,
+    "b_to_base_geomean": 1.975,
+    "ci95": [
+     0.484,
+     0.536
+    ]
+   }
+  }
+ }
+}

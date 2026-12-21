@@ -5,7 +5,9 @@ description: 两层架构 LLM mesh 标准 10m benchmark 实测与 SOTA pi 同协
 asof: 2026-12-20
 ---
 
-**所属总览。** [返回 AIHub 总览](../../index.html) · [技术方案](../index.html) · [测评结果](../../results/index.html) · [数据共享](../../data-sharing/index.html)
+**所属总览。** [返回 AIHub 总览](../../index.html) · [技术方案](../index.html) · [测评结果](../../results/index.html) · [测评标准](../../standards/index.html) · [数据共享](../../data-sharing/index.html)
+
+**历史协议说明。** 本页为 2026-12-20 的 120s 协议实测；2026-12-22 起 SOTA 相对排名采用 300s 安全超时的七臂公平重测（见 [测评结果](../../results/index.html) 与 [测评标准](../../standards/index.html)），本页两层架构结果不参与该排名。
 
 **口径。** 标准 10m 档：24 个 fast 任务（8 类×3）、单题 120s、全局 600s、4 worker、`modelhub/deepseek-flash`（reasoning max）、同一独立 verifier、k=3 独立重复。任务 prompt 原样保留（含 `Do not use subagents or workflows`）。**SOTA 方案**取当前 10m 均值第 1 的 `pi`，按同一独立协议本轮复测；已发布七臂公平 10m SOTA（七臂并行、每臂 4 worker、28 并发、k=3）列作参考。
 

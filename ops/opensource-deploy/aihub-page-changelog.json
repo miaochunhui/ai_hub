@@ -128,6 +128,12 @@
         "date": "2026-12-20",
         "reason": "增加《数据共享》链接",
         "commit": "58ce57f86e8664dcf4f24716c124c55da7fc593c"
+      },
+      {
+        "version": "v5",
+        "date": "2026-12-22",
+        "reason": "重写测评标准：正确性优先、3/3 质量门硬门槛、300s 安全超时、配对耗时相对排名、公平性与 SLA 辅助指标",
+        "commit": "32d00e1b1e57a15d626f921a79f6a327363e6640"
       }
     ],
     "aihub/results/index.html": [
@@ -202,6 +208,12 @@
         "date": "2026-12-21",
         "reason": "改为质量门优先：仅 3/3 质量门通过臂比较耗时；10m SOTA 基线 pi、30m 仅 claude-code 可作基线，撤回 30m 跨臂排名与 mesh 1.77× 对比",
         "commit": "b50a1924f014d774724479dc6bc9857e915fa83a"
+      },
+      {
+        "version": "v13",
+        "date": "2026-12-22",
+        "reason": "基于 300s 公平重测重写单 Agent 结果：10m 7/7 通过 3/3（pi 最快），30m pi/dsh/codex 通过 3/3（pi 最快），未通过臂不参与排名",
+        "commit": "32d00e1b1e57a15d626f921a79f6a327363e6640"
       }
     ],
     "aihub/roadmap/index.html": [
@@ -676,6 +688,12 @@
         "date": "2026-12-21",
         "reason": "SOTA 测试结果改为质量门优先：10m 6 臂通过、30m 仅 claude-code 3/3；30m 不排名",
         "commit": "b50a1924f014d774724479dc6bc9857e915fa83a"
+      },
+      {
+        "version": "v8",
+        "date": "2026-12-22",
+        "reason": "更新 300s 公平重测 SOTA 结果与复现命令、质量门优先口径",
+        "commit": "32d00e1b1e57a15d626f921a79f6a327363e6640"
       }
     ],
     "aihub/architecture/benchmarks/index.html": [
@@ -2066,6 +2084,12 @@
         "date": "2026-12-21",
         "reason": "标准 10m/30m 段落改为质量门优先口径：10m 可比较，30m mesh 未过 3/3、耗时对比无效",
         "commit": "b50a1924f014d774724479dc6bc9857e915fa83a"
+      },
+      {
+        "version": "v6",
+        "date": "2026-12-22",
+        "reason": "标注历史 120s 实测、链接测评标准与 300s 重测结果",
+        "commit": "32d00e1b1e57a15d626f921a79f6a327363e6640"
       }
     ],
     "aihub/standards/full-tests/index.html": [
@@ -2142,6 +2166,12 @@
         "date": "2026-12-21",
         "reason": "新增 aihub-harness-useful-20261221 元数据目录（103 个 sources + OpenWorker）",
         "commit": "cd65172eb6e093fd5cee5bb1b38b37ab3a2e4b21"
+      },
+      {
+        "version": "v8",
+        "date": "2026-12-22",
+        "reason": "新增 aihub-fair300-20261221 公平重测证据目录",
+        "commit": "32d00e1b1e57a15d626f921a79f6a327363e6640"
       }
     ],
     "aihub/competitive/skill-tests/index.html": [
@@ -2158,6 +2188,12 @@
         "date": "2026-12-20",
         "reason": "新增两层架构标准 10m 实测页（SOTA pi 同协议 k=3 对比、开销分解与结论）",
         "commit": "c57dae98c0a8e3c0c79d6b6e653ebee6a5a043a2"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-22",
+        "reason": "增加历史 120s 协议说明，不参与 300s 公平重测排名",
+        "commit": "32d00e1b1e57a15d626f921a79f6a327363e6640"
       }
     ],
     "aihub/technical/mesh-30m/index.html": [
@@ -2172,6 +2208,12 @@
         "date": "2026-12-21",
         "reason": "30m 对比因 mesh 未过 3/3 质量门撤回；30m SOTA 基线为 claude-code，原始耗时仅记录",
         "commit": "b50a1924f014d774724479dc6bc9857e915fa83a"
+      },
+      {
+        "version": "v3",
+        "date": "2026-12-22",
+        "reason": "增加历史 120s 协议说明，不参与 300s 公平重测排名",
+        "commit": "32d00e1b1e57a15d626f921a79f6a327363e6640"
       }
     ]
   }

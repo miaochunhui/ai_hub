@@ -5,7 +5,7 @@ description: AIHub 技术方案：harness-of-harnesses 架构、adapter 契约�
 asof: 2026-12-21
 ---
 
-**所属总览。** [返回 AIHub 总览](../index.html) · [发展规划](../roadmap/index.html)
+**所属总览。** [返回 AIHub 总览](../index.html) · [测评标准](../standards/index.html) · [发展规划](../roadmap/index.html)
 
 ## 1. 目标与问题
 
@@ -46,7 +46,7 @@ asof: 2026-12-21
 
 **ablation 差距：** 确定性版 88.146s（2.81×），差距主要来自 `gradebook` 首次超时重试与 planner+supervisor 开销；监督发生在子任务结束后，无法提前干预超时。
 
-**标准 10m/30m 实测（质量门优先）。** 同协议 k=3、prompt 原样保留：10m（24 题，DSH child）双方均 3/3 质量门（72/72 Q5），SOTA pi 55.32s vs mesh 175.19s，可比较（mesh 更慢 3.17×）；30m（64 题，pi child）mesh 190/192 Q4.9965（r1/r3 63/64，未过 3/3），30m 已发布 SOTA 基线仅 claude-code 通过 3/3（64/64 Q5）；双方未同时通过 3/3 质量门，30m 耗时对比无效（撤回此前 1.77× 对比；pi 独立复测 192/192 Q5 仅作记录）。详见 [10m](./mesh-10m/index.html)、[30m](./mesh-30m/index.html)。
+**历史 120s 标准 10m/30m 实测（质量门优先；不参与 2026-12-22 300s 公平重测排名）。** 同协议 k=3、prompt 原样保留：10m（24 题，DSH child）双方均 3/3 质量门（72/72 Q5），SOTA pi 55.32s vs mesh 175.19s，可比较（mesh 更慢 3.17×）；30m（64 题，pi child）mesh 190/192 Q4.9965（r1/r3 63/64，未过 3/3），30m 已发布 SOTA 基线仅 claude-code 通过 3/3（64/64 Q5）；双方未同时通过 3/3 质量门，30m 耗时对比无效（撤回此前 1.77× 对比；pi 独立复测 192/192 Q5 仅作记录）。详见 [10m](./mesh-10m/index.html)、[30m](./mesh-30m/index.html)。
 
 ## 5. MVP 差距与下一步
 

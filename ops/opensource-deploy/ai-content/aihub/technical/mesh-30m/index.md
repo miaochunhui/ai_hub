@@ -5,7 +5,9 @@ description: 两层架构 LLM mesh（pi child）标准 30m benchmark 原始结�
 asof: 2026-12-21
 ---
 
-**所属总览。** [返回 AIHub 总览](../../index.html) · [技术方案](../index.html) · [测评结果](../../results/index.html) · [数据共享](../../data-sharing/index.html)
+**所属总览。** [返回 AIHub 总览](../../index.html) · [技术方案](../index.html) · [测评结果](../../results/index.html) · [测评标准](../../standards/index.html) · [数据共享](../../data-sharing/index.html)
+
+**历史协议说明。** 本页为 2026-12-21 的 120s 协议实测；不参与 2026-12-22 300s 公平重测排名；其 30m 未通过 3/3 质量门，耗时对比无效。
 
 **口径。** 标准 30m 档：64 个 fast 任务（8 类×8）、单题 120s、全局 1800s cap、4 worker、`modelhub/deepseek-flash` max、同一独立 verifier、k=3 独立重复。task prompt 原样保留（含 `Do not use subagents or workflows`）；两层架构使用 **pi 作为 child harness**（`--child-arm pi --preserve-constraints`）。参照方案 `pi` 按同一独立协议复测（仅作记录，非 30m SOTA 基线）；已发布 30m SOTA 基线为 claude-code（唯一 3/3 64/64 Q5）；七臂 28 并发 k=3 仅列参考。
 
