@@ -101,7 +101,7 @@
         "version": "v9",
         "date": "2026-12-21",
         "reason": "按交付效率口径补齐 24 个工具/UI/应用/技能仓库并统一归档 OpenWorker（累计 103 个 scoped sources，commit 181f44a）",
-        "commit": "1693d7cd041edbbc2a8d30a20b4c0af9264bc107"
+        "commit": "cd65172eb6e093fd5cee5bb1b38b37ab3a2e4b21"
       }
     ],
     "aihub/standards/index.html": [
@@ -2099,7 +2099,7 @@
         "version": "v7",
         "date": "2026-12-21",
         "reason": "新增 aihub-harness-useful-20261221 元数据目录（103 个 sources + OpenWorker）",
-        "commit": "1693d7cd041edbbc2a8d30a20b4c0af9264bc107"
+        "commit": "cd65172eb6e093fd5cee5bb1b38b37ab3a2e4b21"
       }
     ],
     "aihub/competitive/skill-tests/index.html": [
