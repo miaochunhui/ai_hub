@@ -238,3 +238,5 @@ GitHub skills 全量归档（2026-12-21.1）：补齐 ECC、Graphify、sickn33�
 明确单 Agent SOTA 基线（2026-12-21.4）：测评结果页定义速度/总时间主 SOTA 基线为 pi（10m 57.1s、30m 157.4s，均第 1），质量门 SOTA 基线为 claude-code（30m 唯一 3/3 64/64 Q5，均 181.5s）；opencode/dsh/codex/antigravity/OpenWorker 为参照臂；两层架构主基线对比沿用 pi。
 
 SOTA 复现方法（2026-12-21.5）：测评结果页 SOTA 方案补充复现简述（共享只读数据复制到可写目录、MODELHUB_API_KEY、七臂并行/k=3/10m/30m 命令、summary/results 与质量门判据）；Benchmark 页更新完整复现步骤（含 OpenWorker/loopback、BIN 路径和新环境注意事项）。
+
+30m 排名排序（2026-12-21.6）：测评结果页单 Agent SOTA 对照表按 30m 排名升序（pi、antigravity、claude-code、opencode、OpenWorker、dsh、codex），明确排名为 3 次重复总时间名次均值。

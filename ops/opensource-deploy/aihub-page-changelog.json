@@ -190,6 +190,12 @@
         "date": "2026-12-21",
         "reason": "SOTA 方案增加复现方法简述（数据复制、密钥、七臂并行/k=3 命令、结果/质量门判据、Benchmark 链接）",
         "commit": "20ad7709ada92b715b36ec4acc17096c817247d9"
+      },
+      {
+        "version": "v11",
+        "date": "2026-12-21",
+        "reason": "SOTA 对照表按 30m 排名升序排列（pi/antigravity/claude-code/opencode/OpenWorker/dsh/codex），明确排名为 3 次重复总时间名次均值",
+        "commit": "c3ba5388b32afcaffd325a77a3dcef278e5d9766"
       }
     ],
     "aihub/roadmap/index.html": [
