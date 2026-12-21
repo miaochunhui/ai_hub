@@ -63,15 +63,15 @@ def verify_episode(task, ep: Path):
         result = {'verdict': 'error', 'quality_score': 0.0, 'error': str(exc)[:300]}
     return result
 
-def run_dsh(prompt: str, cwd: Path, home: Path, timeout_s: float, log_prefix: Path):
+def run_child(arm: str, prompt: str, cwd: Path, home: Path, timeout_s: float, log_prefix: Path):
     key = sixarm.load_key()
     if home.exists(): shutil.rmtree(home)
-    sixarm.prepare_home('dsh', home, key)
+    sixarm.prepare_home(arm, home, key)
     env = os.environ.copy()
     env['MODELHUB_API_KEY'] = key
     env['MODELHUB_BASE_URL'] = sixarm.BASE_URL
     env['MODELHUB_MODEL'] = MODEL
-    cmd, stdin_data, e = sixarm.arm_command('dsh', prompt, home, env)
+    cmd, stdin_data, e = sixarm.arm_command(arm, prompt, home, env)
     started = utc(); t0 = time.monotonic(); timed_out = False; err = None; stdout = b''; stderr = b''; code = None
     proc = subprocess.Popen(cmd, cwd=str(cwd), env=e, stdin=subprocess.PIPE if stdin_data is not None else subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, start_new_session=True)
     try:
@@ -88,11 +88,14 @@ def run_dsh(prompt: str, cwd: Path, home: Path, timeout_s: float, log_prefix: Pa
     (log_prefix.parent).mkdir(parents=True, exist_ok=True)
     (log_prefix.with_suffix('.stdout.log')).write_bytes(sixarm.redact(stdout or b'', key))
     (log_prefix.with_suffix('.stderr.log')).write_bytes(sixarm.redact(stderr or b'', key))
-    meta = {'started_at': started, 'wall_s': wall, 'timeout_s': timeout_s, 'timed_out': timed_out, 'exit_code': code, 'error': err}
+    meta = {'child_arm': arm, 'started_at': started, 'wall_s': wall, 'timeout_s': timeout_s, 'timed_out': timed_out, 'exit_code': code, 'error': err}
     (log_prefix.with_suffix('.meta.json')).write_text(json.dumps(meta, ensure_ascii=False, indent=2) + '\n')
     try: shutil.rmtree(home)
     except Exception: pass
     return meta
+
+def run_dsh(prompt: str, cwd: Path, home: Path, timeout_s: float, log_prefix: Path):
+    return run_child('dsh', prompt, cwd, home, timeout_s, log_prefix)
 
 def run_baseline(tasks, run_dir: Path, timeout_s: float):
     run_dir.mkdir(parents=True, exist_ok=True)

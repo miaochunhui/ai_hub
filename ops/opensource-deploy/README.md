@@ -10,4 +10,4 @@ python3 -B ops/opensource-deploy/gen_ai_pages.py --check
 python3 -B ops/opensource-deploy/gen_ai_pages.py --write
 ```
 
-背景：生成器从 `ai-content/` 生成 `docs/opensource/` 下的 AI 主页面、AIHub 的 131 个页面（1 总览 + 7 个一级页及其 123 个详细子页）和 harness/model 两页，共 133 个 AI 页面；全部 AIHub 页面经 Chrome print-to-PDF 实测 ≤2 页 A4；三个 module 的 `pages.source` 与 `projects/` 元数据供外部 opensource 发布系统使用，禁止手改生成 HTML。发布到站点需在发布系统仓库执行模块发布与 index 组合，不在本仓执行。
+背景：生成器从 `ai-content/` 生成 `docs/opensource/` 下的 AI 主页面、AIHub 的 132 个页面（1 总览 + 7 个一级页及其 124 个详细子页）和 harness/model 两页，共 134 个 AI 页面；全部 AIHub 页面经 Chrome print-to-PDF 实测 ≤2 页 A4；三个 module 的 `pages.source` 与 `projects/` 元数据供外部 opensource 发布系统使用，禁止手改生成 HTML。发布到站点需在发布系统仓库执行模块发布与 index 组合，不在本仓执行。

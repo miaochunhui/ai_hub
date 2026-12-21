@@ -1,0 +1,319 @@
+{
+  "schema": "aihub.mesh-30m-comparison.v1",
+  "date": "2026-12-21",
+  "tier": "30m",
+  "tasks": 64,
+  "per_episode_timeout_s": 120,
+  "global_wall_cap_s": 1800,
+  "model": "modelhub/deepseek-flash",
+  "reasoning_effort": "max",
+  "k": 3,
+  "workers_per_arm": 4,
+  "child_arm": "pi",
+  "prompt_policy": "preserved verbatim (including Do not use subagents or workflows) for both pi and mesh-pi",
+  "protocol_note": "standalone single-arm runs for pi and mesh-pi; published 30m SOTA seven-arm runs used 7 arms concurrent, 4 workers/arm, 28 concurrency; pi standalone mean 165.76s vs published 157.4s close",
+  "sota_definition": "current 10m/30m SOTA table; representative SOTA pi re-run under same protocol",
+  "pi": [
+    {
+      "repeat": 1,
+      "makespan_s": 145.189,
+      "total_wall_s": 146.965,
+      "passed": 64,
+      "planned": 64,
+      "quality_mean": 5.0,
+      "p50_s": 6.189,
+      "p95_s": 13.499,
+      "quality_gate": true
+    },
+    {
+      "repeat": 2,
+      "makespan_s": 183.158,
+      "total_wall_s": 185.652,
+      "passed": 64,
+      "planned": 64,
+      "quality_mean": 5.0,
+      "p50_s": 8.637,
+      "p95_s": 18.158,
+      "quality_gate": true
+    },
+    {
+      "repeat": 3,
+      "makespan_s": 168.927,
+      "total_wall_s": 171.206,
+      "passed": 64,
+      "planned": 64,
+      "quality_mean": 5.0,
+      "p50_s": 7.42,
+      "p95_s": 14.463,
+      "quality_gate": true
+    }
+  ],
+  "pi_mean_makespan_s": 165.758,
+  "mesh_pi": [
+    {
+      "repeat": 1,
+      "makespan_s": 319.517,
+      "passed": 63,
+      "planned": 64,
+      "quality_mean": 4.9948,
+      "planner_s": 17.419,
+      "setup_s": 81.826,
+      "dispatch_s": 220.043,
+      "supervisor_total_wall_s": 74.324,
+      "attempts": 65,
+      "quality_gate": false,
+      "failures": [
+        {
+          "task_id": "log-summary",
+          "verdict": "fail",
+          "quality_score": 4.67,
+          "attempts": 2,
+          "decision": "reject",
+          "child_wall_s": 53.575,
+          "timed_out": false,
+          "reasons": [
+            "hidden tests failed"
+          ]
+        }
+      ]
+    },
+    {
+      "repeat": 2,
+      "makespan_s": 274.2,
+      "passed": 64,
+      "planned": 64,
+      "quality_mean": 5.0,
+      "planner_s": 27.225,
+      "setup_s": 80.464,
+      "dispatch_s": 166.258,
+      "supervisor_total_wall_s": 64.219,
+      "attempts": 64,
+      "quality_gate": true,
+      "failures": []
+    },
+    {
+      "repeat": 3,
+      "makespan_s": 286.024,
+      "passed": 63,
+      "planned": 64,
+      "quality_mean": 4.9948,
+      "planner_s": 28.775,
+      "setup_s": 75.249,
+      "dispatch_s": 181.731,
+      "supervisor_total_wall_s": 62.804,
+      "attempts": 65,
+      "quality_gate": false,
+      "failures": [
+        {
+          "task_id": "log-summary",
+          "verdict": "fail",
+          "quality_score": 4.67,
+          "attempts": 2,
+          "decision": "reject",
+          "child_wall_s": 20.665,
+          "timed_out": false,
+          "reasons": [
+            "hidden tests failed"
+          ]
+        }
+      ]
+    }
+  ],
+  "mesh_pi_mean_makespan_s": 293.247,
+  "mesh_over_pi_ratio": 1.769,
+  "overhead_mean": {
+    "planner_s": 24.473,
+    "setup_s": 79.18,
+    "dispatch_s": 189.344,
+    "supervisor_total_wall_s": 67.116
+  },
+  "published_fair_30m": [
+    {
+      "run": "fair-7harness-30m-20261219",
+      "total_wall_s": 716.28,
+      "arms": {
+        "pi": {
+          "makespan_s": 141.508,
+          "passed": 64,
+          "planned": 64,
+          "quality_mean": 5.0,
+          "p50_s": 6.312,
+          "p95_s": 14.044
+        },
+        "opencode": {
+          "makespan_s": 184.105,
+          "passed": 63,
+          "planned": 64,
+          "quality_mean": 4.9948,
+          "p50_s": 8.908,
+          "p95_s": 12.451
+        },
+        "claude-code": {
+          "makespan_s": 167.219,
+          "passed": 64,
+          "planned": 64,
+          "quality_mean": 5.0,
+          "p50_s": 8.414,
+          "p95_s": 12.557
+        },
+        "dsh": {
+          "makespan_s": 381.937,
+          "passed": 64,
+          "planned": 64,
+          "quality_mean": 5.0,
+          "p50_s": 17.049,
+          "p95_s": 45.644
+        },
+        "codex": {
+          "makespan_s": 713.803,
+          "passed": 64,
+          "planned": 64,
+          "quality_mean": 5.0,
+          "p50_s": 36.881,
+          "p95_s": 69.937
+        },
+        "antigravity": {
+          "makespan_s": 186.113,
+          "passed": 64,
+          "planned": 64,
+          "quality_mean": 5.0,
+          "p50_s": 8.797,
+          "p95_s": 15.744
+        },
+        "openworker": {
+          "makespan_s": 245.41,
+          "passed": 64,
+          "planned": 64,
+          "quality_mean": 5.0,
+          "p50_s": 12.309,
+          "p95_s": 20.636
+        }
+      }
+    },
+    {
+      "run": "fair-7harness-30m-r2-20261219",
+      "total_wall_s": 653.566,
+      "arms": {
+        "pi": {
+          "makespan_s": 148.036,
+          "passed": 63,
+          "planned": 64,
+          "quality_mean": 4.9948,
+          "p50_s": 6.844,
+          "p95_s": 13.069
+        },
+        "opencode": {
+          "makespan_s": 175.784,
+          "passed": 64,
+          "planned": 64,
+          "quality_mean": 5.0,
+          "p50_s": 8.815,
+          "p95_s": 12.916
+        },
+        "claude-code": {
+          "makespan_s": 178.303,
+          "passed": 64,
+          "planned": 64,
+          "quality_mean": 5.0,
+          "p50_s": 8.182,
+          "p95_s": 14.303
+        },
+        "dsh": {
+          "makespan_s": 519.04,
+          "passed": 60,
+          "planned": 64,
+          "quality_mean": 4.9167,
+          "p50_s": 18.095,
+          "p95_s": 97.442
+        },
+        "codex": {
+          "makespan_s": 652.107,
+          "passed": 64,
+          "planned": 64,
+          "quality_mean": 5.0,
+          "p50_s": 33.73,
+          "p95_s": 69.795
+        },
+        "antigravity": {
+          "makespan_s": 174.242,
+          "passed": 63,
+          "planned": 64,
+          "quality_mean": 4.9948,
+          "p50_s": 8.739,
+          "p95_s": 14.318
+        },
+        "openworker": {
+          "makespan_s": 360.088,
+          "passed": 62,
+          "planned": 64,
+          "quality_mean": 4.8438,
+          "p50_s": 13.16,
+          "p95_s": 28.582
+        }
+      }
+    },
+    {
+      "run": "fair-7harness-30m-r3-20261219",
+      "total_wall_s": 833.352,
+      "arms": {
+        "pi": {
+          "makespan_s": 182.532,
+          "passed": 64,
+          "planned": 64,
+          "quality_mean": 5.0,
+          "p50_s": 6.514,
+          "p95_s": 26.136
+        },
+        "opencode": {
+          "makespan_s": 202.675,
+          "passed": 64,
+          "planned": 64,
+          "quality_mean": 5.0,
+          "p50_s": 8.336,
+          "p95_s": 18.482
+        },
+        "claude-code": {
+          "makespan_s": 199.091,
+          "passed": 64,
+          "planned": 64,
+          "quality_mean": 5.0,
+          "p50_s": 7.746,
+          "p95_s": 22.856
+        },
+        "dsh": {
+          "makespan_s": 424.605,
+          "passed": 63,
+          "planned": 64,
+          "quality_mean": 4.9297,
+          "p50_s": 15.861,
+          "p95_s": 91.151
+        },
+        "codex": {
+          "makespan_s": 832.025,
+          "passed": 61,
+          "planned": 64,
+          "quality_mean": 5.0,
+          "p50_s": 38.662,
+          "p95_s": 108.15
+        },
+        "antigravity": {
+          "makespan_s": 190.823,
+          "passed": 64,
+          "planned": 64,
+          "quality_mean": 5.0,
+          "p50_s": 8.504,
+          "p95_s": 19.676
+        },
+        "openworker": {
+          "makespan_s": 317.746,
+          "passed": 61,
+          "planned": 64,
+          "quality_mean": 4.793,
+          "p50_s": 12.531,
+          "p95_s": 22.408
+        }
+      }
+    }
+  ],
+  "conclusion": "Both complete 30m; SOTA pi re-run 192/192 Q5 (mean 165.76s), mesh-pi 190/192 (mean 293.25s, 1.77x slower); failures are log-summary hidden tests that survive one supervisor retry; no quality advantage on saturated 30m; mesh effective when tasks are long/hard, decomposable, failure-recoverable, or heterogeneous child routing/fallback is valuable."
+}

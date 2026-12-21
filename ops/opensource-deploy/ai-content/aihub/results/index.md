@@ -23,7 +23,7 @@ asof: 2026-12-19
 | antigravity | 70.0/65.7/65.4（67.1，3.33） | 8.7/13.2 | 186.1/174.2/190.8（183.7，2.67） | 8.7/15.7 | 64,63,64 | 否 |
 | **OpenWorker** | 93.3/96.5/98.0（95.9，5.00） | 12.6/18.0 | 245.4/360.1/317.7（307.7，5.00） | 12.5/22.4 | 64,62,61 | 否 |
 
-**两层架构（LLM mesh）标准 10m 同协议 k=3。** 24 题×3、120s/题、600s cap、4 worker、task prompt 原样保留：SOTA 方案 pi 均 55.32s，两层 LLM mesh 均 175.19s；均 72/72 通过 Q5；mesh 为 pi 的 3.17× 耗时、无质量优势；详见 [两层架构标准 10m 实测](../technical/mesh-10m/index.html)。
+**两层架构（LLM mesh）标准 10m/30m 同协议 k=3。** task prompt 原样保留、4 worker、120s/题：10m（24 题，DSH child）SOTA pi 55.32s vs mesh 175.19s，均 72/72 Q5；30m（64 题，pi child）SOTA pi 165.76s vs mesh 293.25s，pi 192/192 Q5、mesh 190/192 Q4.9965（log-summary 隐藏测试重试未修复）。详见 [10m](../technical/mesh-10m/index.html)、[30m](../technical/mesh-30m/index.html)。
 
 **排名稳定性（只有 10m/30m 参与 SOTA）。** 10m 重复间总时间 Spearman 0.893/0.929/0.750、30m 0.857/0.893/0.964；粗分组稳定：10m/30m 中 OpenWorker 三次均第 5、dsh 均第 6、codex 均第 7；30m 中 pi/claude-code/opencode/antigravity 占前 4，pi 三次均第 1。但精确排名不稳：10m 最好从 pi 变 opencode、10m/30m 第 2–4 名在 pi/opencode/claude-code/antigravity 间交换；3m 仅冒烟。质量门也不稳：30m 只有 claude-code 三次 64/64 Q5；10m 除 codex（两次 `algorithm-04` 超时，23/24）外均 24/24 Q5；30m 其余臂至少一次失败（pi/opencode/antigravity 191/192、codex 189/192、dsh 187/192、OpenWorker 187/192）。失败主要来自 `log-summary` 隐藏测试与 120s 超时；OpenWorker 超时还出现 `.openworker-coding.lock` 残留完整性失败（adapter 产物，已记录）。
 

@@ -95,11 +95,16 @@ def plan_with_llm(run_dir: Path, tasks):
         ep = run_dir / 'work' / t['task_id']
         task_md = (ep / 'TASK.md').read_text(encoding='utf-8')
         inv.append('### ' + t['task_id'] + '\n' + task_md)
-    base_user = 'Workspace task directories (each is an independent Python repository; TASK.md is at work/<id>/TASK.md):\n\n' + '\n\n'.join(inv) + '\n\nCreate work packages that cover every task dir exactly once. Prefer one package per independent task so child harness sessions can run in parallel; only add dependencies if truly required. Keep each package prompt concise (1-3 sentences, >=20 chars): the orchestrator automatically appends the canonical TASK.md for every task_dirs entry to the child prompt, including all allowed/forbidden path and testing constraints; do not restate the full TASK.md. Say to work only in that repo and ask for a final summary.\nReturn ONLY JSON: {"work_packages":[{"id":"wp-1","task_dirs":["task-id"],"prompt":"...","depends_on":[],"priority":1,"acceptance":"..."}]}'
+    base_user = 'Workspace task directories (each is an independent Python repository; TASK.md is at work/<id>/TASK.md):\n\n' + '\n\n'.join(inv) + '\n\nCreate work packages that cover every task dir exactly once. Prefer one package per independent task so child harness sessions can run in parallel; only add dependencies if truly required. Keep each package prompt concise (1 sentence, 20-160 chars) and acceptance short (<=120 chars): the orchestrator automatically appends the canonical TASK.md for every task_dirs entry to the child prompt, including all allowed/forbidden path and testing constraints; do not restate the full TASK.md. Say to work only in that repo and ask for a final summary.\nReturn ONLY JSON: {"work_packages":[{"id":"wp-1","task_dirs":["task-id"],"prompt":"...","depends_on":[],"priority":1,"acceptance":"..."}]}'
     attempts = []; planner_s = 0.0
     for attempt in range(1, 4):
         user = base_user + ('\n\nPrevious attempt was invalid; fix these errors:\n' + '\n'.join(attempts[-1]['errors']) if attempts else '')
-        data, meta = llm_json(PLANNER_SYSTEM, user, max_tokens=8000)
+        try:
+            data, meta = llm_json(PLANNER_SYSTEM, user, max_tokens=20000)
+        except Exception as exc:
+            errs = ['llm/JSON error: ' + str(exc)[:240]]
+            attempts.append({'attempt': attempt, 'meta': {}, 'errors': errs, 'raw_keys': []})
+            continue
         errs, valid = validate_plan(data, task_dirs)
         planner_s += meta['wall_s']
         attempts.append({'attempt': attempt, 'meta': meta, 'errors': errs, 'raw_keys': list(data.keys()) if isinstance(data, dict) else []})
@@ -130,7 +135,7 @@ def supervise_package(pkg, child_meta, verify_map, attempt, max_attempts, logs_t
             last_err = str(exc)[:200]
     return {'decision': 'reject', 'reason': 'supervisor invalid response: ' + str(last_err)[:200], 'prompt_adjustment': '', 'supervisor_wall_s': round(sup_s, 3)}, {}
 
-def run_llm_mesh(tasks, run_dir: Path, concurrency: int, child_timeout_s: float, max_attempts: int, max_wall_s: float | None = None, preserve_constraints: bool = False):
+def run_llm_mesh(tasks, run_dir: Path, concurrency: int, child_timeout_s: float, max_attempts: int, max_wall_s: float | None = None, preserve_constraints: bool = False, child_arm: str = 'dsh'):
     run_dir.mkdir(parents=True, exist_ok=True)
     t0 = time.monotonic(); deadline = (t0 + max_wall_s) if max_wall_s else None; eps = {}
     for task in tasks:
@@ -165,7 +170,7 @@ def run_llm_mesh(tasks, run_dir: Path, concurrency: int, child_timeout_s: float,
             home = Path('/tmp') / 'aihub-mesh-homes' / (run_dir.name + '-' + pid + '-a' + str(attempt))
             prefix = run_dir / 'packages' / pid / ('attempt-' + str(attempt)) / 'child_dsh'
             to = child_timeout_s if deadline is None else max(1.0, min(child_timeout_s, deadline - time.monotonic()))
-            child = base.run_dsh(prompt, cwd, home, to, prefix)
+            child = base.run_child(child_arm, prompt, cwd, home, to, prefix)
             verify_map = {tid: base.verify_episode(task_by_id[tid], eps[tid]) for tid in dirs}
             tail = ''
             try: tail = (prefix.with_suffix('.stdout.log')).read_text(errors='replace')[-1500:] + '\n' + (prefix.with_suffix('.stderr.log')).read_text(errors='replace')[-500:]
@@ -198,7 +203,7 @@ def run_llm_mesh(tasks, run_dir: Path, concurrency: int, child_timeout_s: float,
             results.append({'task_id': tid, 'package_id': pr['package_id'], 'passed': passed, 'verdict': v.get('verdict'), 'quality_score': v.get('quality_score'), 'attempts': len(pr['attempts']), 'decision': decision, 'child_wall_s': ch.get('wall_s'), 'timed_out': ch.get('timed_out'), 'verify': v})
     results.sort(key=lambda r: [t['task_id'] for t in tasks].index(r['task_id']))
     makespan = round(time.monotonic() - t0, 3)
-    summary = {'schema': 'aihub.mesh-mvp.v2', 'mode': 'llm-mesh', 'run_id': run_dir.name, 'max_wall_seconds': max_wall_s, 'model': MODEL, 'master': 'LLM planner + LLM supervisor + deterministic execution/verifier', 'planner_model': MODEL, 'supervisor_model': MODEL, 'child_harness': 'dsh-child-sessions', 'concurrency': concurrency, 'max_attempts': max_attempts, 'child_timeout_s': child_timeout_s, 'tasks': [t['task_id'] for t in tasks], 'work_packages': packages, 'planner_attempts': planner_attempts, 'planner_s': planner_s, 'plan_wall_s': plan_wall_s, 'setup_s': setup_s, 'dispatch_s': dispatch_s, 'supervisor_total_wall_s': round(sup_s_total, 3), 'makespan_s': makespan, 'passed': sum(1 for r in results if r['passed']), 'planned': len(results), 'quality_mean': round(sum(float(r.get('quality_score') or 0) for r in results) / max(1, len(results)), 4), 'results': results, 'package_results': [{'package_id': pr['package_id'], 'task_dirs': pr['task_dirs'], 'attempts': [{'attempt': a['attempt'], 'child_wall_s': a['child'].get('wall_s'), 'timed_out': a['child'].get('timed_out'), 'decision': a['supervisor'].get('decision'), 'reason': a['supervisor'].get('reason'), 'supervisor_wall_s': a['supervisor'].get('supervisor_wall_s'), 'verify': a['verify']} for a in pr['attempts']], 'final_decision': pr['final_decision']} for pr in pkg_results]}
+    summary = {'schema': 'aihub.mesh-mvp.v2', 'mode': 'llm-mesh', 'run_id': run_dir.name, 'max_wall_seconds': max_wall_s, 'model': MODEL, 'master': 'LLM planner + LLM supervisor + deterministic execution/verifier', 'planner_model': MODEL, 'supervisor_model': MODEL, 'child_harness': child_arm + '-child-sessions', 'child_arm': child_arm, 'concurrency': concurrency, 'max_attempts': max_attempts, 'child_timeout_s': child_timeout_s, 'tasks': [t['task_id'] for t in tasks], 'work_packages': packages, 'planner_attempts': planner_attempts, 'planner_s': planner_s, 'plan_wall_s': plan_wall_s, 'setup_s': setup_s, 'dispatch_s': dispatch_s, 'supervisor_total_wall_s': round(sup_s_total, 3), 'makespan_s': makespan, 'passed': sum(1 for r in results if r['passed']), 'planned': len(results), 'quality_mean': round(sum(float(r.get('quality_score') or 0) for r in results) / max(1, len(results)), 4), 'results': results, 'package_results': [{'package_id': pr['package_id'], 'task_dirs': pr['task_dirs'], 'attempts': [{'attempt': a['attempt'], 'child_wall_s': a['child'].get('wall_s'), 'timed_out': a['child'].get('timed_out'), 'decision': a['supervisor'].get('decision'), 'reason': a['supervisor'].get('reason'), 'supervisor_wall_s': a['supervisor'].get('supervisor_wall_s'), 'verify': a['verify']} for a in pr['attempts']], 'final_decision': pr['final_decision']} for pr in pkg_results]}
     (run_dir / 'summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2) + '\n')
     return summary
 
@@ -214,12 +219,13 @@ def main():
     ap.add_argument('--max-attempts', type=int, default=2)
     ap.add_argument('--max-wall-seconds', type=float, default=None)
     ap.add_argument('--preserve-constraints', action='store_true', help='preserve original TASK prompt constraints (standard benchmark mode)')
+    ap.add_argument('--child-arm', choices=['dsh', 'pi'], default='dsh')
     args = ap.parse_args()
     ids = args.tasks if args.tasks else base.TASKS_3M
     tasks = base.load_tasks(ids)
     run_dir = DATA_DIR / 'runs' / args.run_id
     if args.mode == 'baseline': summary = base.run_baseline(tasks, run_dir, args.baseline_timeout)
-    else: summary = run_llm_mesh(tasks, run_dir, args.concurrency, args.child_timeout, args.max_attempts, args.max_wall_seconds, args.preserve_constraints)
+    else: summary = run_llm_mesh(tasks, run_dir, args.concurrency, args.child_timeout, args.max_attempts, args.max_wall_seconds, args.preserve_constraints, args.child_arm)
     print(json.dumps({'run_id': args.run_id, 'mode': args.mode, 'passed': summary['passed'], 'planned': summary['planned'], 'quality_mean': summary['quality_mean'], 'makespan_s': summary['makespan_s'], 'planner_s': summary.get('planner_s'), 'setup_s': summary.get('setup_s'), 'dispatch_s': summary.get('dispatch_s'), 'supervisor_total_wall_s': summary.get('supervisor_total_wall_s')}, ensure_ascii=False))
     return 0
 

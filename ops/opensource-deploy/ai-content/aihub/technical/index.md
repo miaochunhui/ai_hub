@@ -46,12 +46,12 @@ asof: 2026-12-19
 
 **ablation 差距：** 确定性版 88.146s（2.81×），差距主要来自 `gradebook` 首次超时重试与 planner+supervisor 开销；监督发生在子任务结束后，无法提前干预超时。
 
-**标准 10m 实测（2026-12-20）。** 按标准 10m 档（24 个 fast 任务、120s/题、600s cap、4 worker、task prompt 原样保留、k=3）与 SOTA 方案 pi 同协议复测：SOTA pi 均 55.32s、两层 LLM mesh 均 175.19s，均 72/72 通过 Q5；mesh 为 pi 的 3.17× 耗时、无速度/质量优势；mesh 均开销 planner 6.12s、setup 26.92s、supervisor 20.83s、dispatch 142.05s。详见 [两层架构标准 10m 实测](./mesh-10m/index.html)。
+**标准 10m/30m 实测。** 同协议 k=3、prompt 原样保留：10m（24 题，DSH child）SOTA pi 55.32s vs mesh 175.19s，均 72/72 Q5；30m（64 题，pi child）SOTA pi 165.76s vs mesh 293.25s，pi 192/192 Q5、mesh 190/192 Q4.9965（log-summary 隐藏测试重试未修复）。详见 [10m](./mesh-10m/index.html)、[30m](./mesh-30m/index.html)。
 
 ## 5. MVP 差距与下一步
 
 - 拆解器输入仍是主控提供的任务清单与 TASK.md（无自主工具探索/会话式读文件），依赖关系仍简单（无真实 DAG/合并冲突）。
 - 监督器是**完成后审查**；无实时心跳/进行中审查/提前取消/动态缩小子任务。
-- 10m 24 任务、24 工作包与 k=3 已验证；仅 DSH child adapter、独立单臂 4 worker、仅 SOTA 代表 pi 同协议复测；未测 >24 工作包/30m/100m、混合 harness（OpenWorker/Claude Code/Codex）异构路由与质量方差。
+- 10m/30m、24/64 工作包与 k=3 已验证；10m 用 DSH child、30m 用 pi child；仅 SOTA 代表 pi 同协议复测；未测 100m、混合 harness（claude-code/OpenWorker/Codex）异构路由与质量方差。
 - 固定线程池并发；无动态调度/优先级/心跳重试/预算记账/token 成本/配额准入/证据重放；无生产安全隔离。
 - 下一步（详见 [发展规划](../roadmap/index.html)）：实时监督器与超时预算、30m/100m k≥3、多 child harness adapter、真实依赖 DAG 与冲突集成、预算/重试/成本与证据重放。
