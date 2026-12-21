@@ -189,7 +189,7 @@
         "version": "v10",
         "date": "2026-12-21",
         "reason": "SOTA 方案增加复现方法简述（数据复制、密钥、七臂并行/k=3 命令、结果/质量门判据、Benchmark 链接）",
-        "commit": "a61085a2016c736861ca4ce7977c2e13a94f393e"
+        "commit": "20ad7709ada92b715b36ec4acc17096c817247d9"
       }
     ],
     "aihub/roadmap/index.html": [
@@ -657,7 +657,7 @@
         "version": "v6",
         "date": "2026-12-21",
         "reason": "更新完整复现步骤：共享只读数据复制到可写目录、模型密钥、七臂并行 k=3 10m/30m 命令、环境说明",
-        "commit": "a61085a2016c736861ca4ce7977c2e13a94f393e"
+        "commit": "20ad7709ada92b715b36ec4acc17096c817247d9"
       }
     ],
     "aihub/architecture/benchmarks/index.html": [
