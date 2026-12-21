@@ -195,7 +195,7 @@
         "version": "v11",
         "date": "2026-12-21",
         "reason": "SOTA 对照表按 30m 排名升序排列（pi/antigravity/claude-code/opencode/OpenWorker/dsh/codex），明确排名为 3 次重复总时间名次均值",
-        "commit": "c3ba5388b32afcaffd325a77a3dcef278e5d9766"
+        "commit": "cd809d96976993af447f198dd171d60ce99e8e83"
       }
     ],
     "aihub/roadmap/index.html": [
