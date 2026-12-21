@@ -96,6 +96,12 @@
         "date": "2026-12-21",
         "reason": "补齐 19 个高星 harness/agent 框架源码归档（累计 78 个 scoped sources，commit a897d5a）",
         "commit": "7fd2e3e9937e341da6f42c1b67ef65bdf3e71203"
+      },
+      {
+        "version": "v9",
+        "date": "2026-12-21",
+        "reason": "按交付效率口径补齐 24 个工具/UI/应用/技能仓库并统一归档 OpenWorker（累计 103 个 scoped sources，commit 181f44a）",
+        "commit": "1693d7cd041edbbc2a8d30a20b4c0af9264bc107"
       }
     ],
     "aihub/standards/index.html": [
@@ -2088,6 +2094,12 @@
         "date": "2026-12-21",
         "reason": "新增 aihub-harness-highstar-20261221 元数据目录（78 个 harness 源码归档）",
         "commit": "7fd2e3e9937e341da6f42c1b67ef65bdf3e71203"
+      },
+      {
+        "version": "v7",
+        "date": "2026-12-21",
+        "reason": "新增 aihub-harness-useful-20261221 元数据目录（103 个 sources + OpenWorker）",
+        "commit": "1693d7cd041edbbc2a8d30a20b4c0af9264bc107"
       }
     ],
     "aihub/competitive/skill-tests/index.html": [

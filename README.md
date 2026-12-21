@@ -232,3 +232,5 @@ aihub-* 统一迁入共享目录（2026-12-20.1）：competitive-research/compet
 GitHub skills 全量归档（2026-12-21.1）：补齐 ECC、Graphify、sickn33、hallmark、scientific-agent-skills、archify、marketingskills 7 个仓库；AIHub 跟踪的 18 个 skills 仓库全部镜像到 GitLab mch/aihub-vendor:skills/（commit dd2c206），合计 14,805 个 SKILL.md；清单/SKILLS/SHA256、共享 aihub-skills-full-20261221/ 元数据、竞争分析与数据共享页已更新。
 
 高星 harness 源码归档（2026-12-21.2）：补入 pi、Aider、Roo Code、Continue、Hermes Agent、AutoGPT、Langflow、Browser Use、Semantic Kernel、smolagents、PydanticAI、Agno、Open Interpreter、MetaGPT、LlamaIndex、Haystack、Camel、learn-claude-code、claw-code 共 19 个高星框架；累计 78 个 scoped harness/agent 框架源码快照；归档在 GitLab mch/aihub-vendor:sources/ commit a897d5a，SOURCES.sha256 全量校验通过；SOURCES.md/README/共享元数据/竞争分析与数据共享页已更新。
+
+交付效率扩展（2026-12-21.3）：新增 24 个高星工具/UI/应用/技能源码快照（agency-agents、gstack、open-webui、firecrawl、spec-kit、cc-switch、claude-mem、open-design、impeccable、taste-skill 等），OpenWorker 本地源码统一归档到 GitLab mch/aihub-vendor:sources/（commit 181f44a）；累计 103 个 scoped sources；SOURCES.sha256 全量校验通过；共享元数据/竞争分析与数据共享页已更新。n8n（下载过慢）与 openclaw（23.6GB）仍为例外。
