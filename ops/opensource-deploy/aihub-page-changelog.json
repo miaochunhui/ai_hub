@@ -196,6 +196,12 @@
         "date": "2026-12-21",
         "reason": "SOTA 对照表按 30m 排名升序排列（pi/antigravity/claude-code/opencode/OpenWorker/dsh/codex），明确排名为 3 次重复总时间名次均值",
         "commit": "cd809d96976993af447f198dd171d60ce99e8e83"
+      },
+      {
+        "version": "v12",
+        "date": "2026-12-21",
+        "reason": "改为质量门优先：仅 3/3 质量门通过臂比较耗时；10m SOTA 基线 pi、30m 仅 claude-code 可作基线，撤回 30m 跨臂排名与 mesh 1.77× 对比",
+        "commit": "83bd48706bc699d6e1c0d23f4dbc5b79cfd59295"
       }
     ],
     "aihub/roadmap/index.html": [
@@ -664,6 +670,12 @@
         "date": "2026-12-21",
         "reason": "更新完整复现步骤：共享只读数据复制到可写目录、模型密钥、七臂并行 k=3 10m/30m 命令、环境说明",
         "commit": "20ad7709ada92b715b36ec4acc17096c817247d9"
+      },
+      {
+        "version": "v7",
+        "date": "2026-12-21",
+        "reason": "SOTA 测试结果改为质量门优先：10m 6 臂通过、30m 仅 claude-code 3/3；30m 不排名",
+        "commit": "83bd48706bc699d6e1c0d23f4dbc5b79cfd59295"
       }
     ],
     "aihub/architecture/benchmarks/index.html": [
@@ -2048,6 +2060,12 @@
         "date": "2026-12-21",
         "reason": "更新 10m/30m 实测摘要与链接",
         "commit": "c9418f2a1094668c4aa8468d1eac3c8143802925"
+      },
+      {
+        "version": "v5",
+        "date": "2026-12-21",
+        "reason": "标准 10m/30m 段落改为质量门优先口径：10m 可比较，30m mesh 未过 3/3、耗时对比无效",
+        "commit": "83bd48706bc699d6e1c0d23f4dbc5b79cfd59295"
       }
     ],
     "aihub/standards/full-tests/index.html": [
@@ -2148,6 +2166,12 @@
         "date": "2026-12-21",
         "reason": "新增两层架构 pi child 标准 30m 实测页（SOTA pi 同协议 k=3、失败/开销分析与适用条件）",
         "commit": "c9418f2a1094668c4aa8468d1eac3c8143802925"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-21",
+        "reason": "30m 对比因 mesh 未过 3/3 质量门撤回；30m SOTA 基线为 claude-code，原始耗时仅记录",
+        "commit": "83bd48706bc699d6e1c0d23f4dbc5b79cfd59295"
       }
     ]
   }

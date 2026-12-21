@@ -240,3 +240,5 @@ GitHub skills 全量归档（2026-12-21.1）：补齐 ECC、Graphify、sickn33�
 SOTA 复现方法（2026-12-21.5）：测评结果页 SOTA 方案补充复现简述（共享只读数据复制到可写目录、MODELHUB_API_KEY、七臂并行/k=3/10m/30m 命令、summary/results 与质量门判据）；Benchmark 页更新完整复现步骤（含 OpenWorker/loopback、BIN 路径和新环境注意事项）。
 
 30m 排名排序（2026-12-21.6）：测评结果页单 Agent SOTA 对照表按 30m 排名升序（pi、antigravity、claude-code、opencode、OpenWorker、dsh、codex），明确排名为 3 次重复总时间名次均值。
+
+质量门优先口径（2026-12-21.7）：只有同档 3 次重复全部通过质量门的臂才比较耗时；10m SOTA 基线 pi（6 臂 3/3 通过），30m SOTA 基线 claude-code（唯一 3/3 64/64 Q5，181.5s）；30m 其余 6 臂不参与跨臂耗时排名；撤回 30m mesh 与 pi 的 1.77× 对比（mesh 190/192 未过 3/3）；10m mesh 双方 3/3 通过，3.17× 对比有效。

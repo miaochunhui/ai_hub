@@ -60,3 +60,5 @@ Explicit single-agent SOTA baselines (2026-12-21.4): results page defines speed/
 SOTA reproduction instructions (2026-12-21.5): results page adds concise reproduction method for SOTA baselines; benchmark page updates full commands for copy-to-writable shared data, model key, seven-arm parallel k=3 10m/30m runs, outputs and quality gate.
 
 30m-ranked SOTA table (2026-12-21.6): results page single-agent SOTA table sorted ascending by 30m rank (pi, antigravity, claude-code, opencode, OpenWorker, dsh, codex); rank defined as mean of 3 repeat ranks by total time.
+
+Quality-gate-first comparisons (2026-12-21.7): only arms passing 3/3 quality gate in a tier may compare latency; 10m SOTA baseline pi (6 arms pass), 30m SOTA baseline claude-code only (3/3 64/64 Q5, 181.5s); other 30m arms excluded from ranking; 30m mesh-vs-pi 1.77x claim withdrawn (mesh failed 3/3); 10m mesh 3.17x comparison valid (both 3/3).

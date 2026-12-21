@@ -88,7 +88,7 @@ pre,table,.table-wrap,blockquote{break-inside:avoid}
 </nav>
 <main class="wrap">
 <header class="page">
-<p class="kicker">开源项目 · AI 板块 · 数据/调研截至 2026-12-19</p>
+<p class="kicker">开源项目 · AI 板块 · 数据/调研截至 2026-12-21</p>
 <h1>AIHub 详细：技术方案</h1>
 <p class="sub">harness-of-harnesses 设计方案：主调度 LLM 拆分任务、LLM 监督下级 harness、独立 verifier 验收；附 MVP（含 LLM 拆解器/监督器）实测与差距。</p>
 <p class="ai-links">AI 板块：<span class="current">AIHub</span> · <a href="../../ai/harness/index.html">harness</a> · <a href="../../ai/model/index.html">model</a></p>
@@ -128,14 +128,14 @@ pre,table,.table-wrap,blockquote{break-inside:avoid}
 <div class="table-wrap"><table><thead><tr><th scope="col">模式</th><th scope="col">通过</th><th scope="col">Quality</th><th scope="col">总墙钟</th><th scope="col">planner</th><th scope="col">dispatch</th><th scope="col">supervisor 合计</th></tr></thead><tbody><tr><td>DSH 单 session 基线（1 session + 8 subagents）</td><td>8/8</td><td>5.0</td><td>247.92s</td><td>—</td><td>236.494s</td><td>—</td></tr><tr><td><strong>主控 LLM 拆解 + LLM 监督 + 8 个 DSH child</strong></td><td><strong>8/8</strong></td><td><strong>5.0</strong></td><td><strong>186.896s</strong></td><td>9.479s</td><td>168.682s</td><td>7.072s</td></tr><tr><td>确定性清单 ablation（<code>mesh-mvp-3m</code>）</td><td>8/8</td><td>5.0</td><td>88.146s</td><td>—</td><td>76.589s</td><td>—</td></tr></tbody></table></div>
 <p><strong>结果：</strong> LLM 版相对 DSH 单 session 基线总墙钟缩短 <strong>1.33×</strong>（247.92→186.896s），dispatch 1.40×；planner 9.479s、supervisor 7.072s；均 8/8、Q5.0。<code>gradebook</code> 首次 child 120s 超时，监督器 retry 后 45.518s 成功。</p>
 <p><strong>ablation 差距：</strong> 确定性版 88.146s（2.81×），差距主要来自 <code>gradebook</code> 首次超时重试与 planner+supervisor 开销；监督发生在子任务结束后，无法提前干预超时。</p>
-<p><strong>标准 10m/30m 实测。</strong> 同协议 k=3、prompt 原样保留：10m（24 题，DSH child）SOTA pi 55.32s vs mesh 175.19s，均 72/72 Q5；30m（64 题，pi child）SOTA pi 165.76s vs mesh 293.25s，pi 192/192 Q5、mesh 190/192 Q4.9965（log-summary 隐藏测试重试未修复）。详见 <a href="./mesh-10m/index.html">10m</a>、<a href="./mesh-30m/index.html">30m</a>。</p>
+<p><strong>标准 10m/30m 实测（质量门优先）。</strong> 同协议 k=3、prompt 原样保留：10m（24 题，DSH child）双方均 3/3 质量门（72/72 Q5），SOTA pi 55.32s vs mesh 175.19s，可比较（mesh 更慢 3.17×）；30m（64 题，pi child）mesh 190/192 Q4.9965（r1/r3 63/64，未过 3/3），30m 已发布 SOTA 基线仅 claude-code 通过 3/3（64/64 Q5）；双方未同时通过 3/3 质量门，30m 耗时对比无效（撤回此前 1.77× 对比；pi 独立复测 192/192 Q5 仅作记录）。详见 <a href="./mesh-10m/index.html">10m</a>、<a href="./mesh-30m/index.html">30m</a>。</p>
 <h2 id="sec-5">5. MVP 差距与下一步</h2>
 <ul>
 <li>拆解器输入仍是主控提供的任务清单与 TASK.md（无自主工具探索/会话式读文件），依赖关系仍简单（无真实 DAG/合并冲突）。
 </li>
 <li>监督器是<strong>完成后审查</strong>；无实时心跳/进行中审查/提前取消/动态缩小子任务。
 </li>
-<li>10m/30m、24/64 工作包与 k=3 已验证；10m 用 DSH child、30m 用 pi child；仅 SOTA 代表 pi 同协议复测；未测 100m、混合 harness（claude-code/OpenWorker/Codex）异构路由与质量方差。
+<li>10m/30m、24/64 工作包与 k=3 已验证；10m 用 DSH child、30m 用 pi child；10m 双方均过 3/3 质量门可比；30m mesh 未过 3/3 质量门，未与唯一 30m 基线 claude-code 对照，不能比较耗时；未测 100m、混合 harness（claude-code/OpenWorker/Codex）异构路由与质量方差。
 </li>
 <li>固定线程池并发；无动态调度/优先级/心跳重试/预算记账/token 成本/配额准入/证据重放；无生产安全隔离。
 </li>
@@ -144,12 +144,12 @@ pre,table,.table-wrap,blockquote{break-inside:avoid}
 </article>
 </main>
 <footer class="doc-updated">
-  <p>最后修改：2026-12-21 16:29:48 +08:00</p>
-  <p>本页版本：<strong>v4</strong>（2026-12-21，<a href="#page-changelog">变更记录</a>）</p>
+  <p>最后修改：2026-12-21 16:57:48 +08:00</p>
+  <p>本页版本：<strong>v5</strong>（2026-12-21，<a href="#page-changelog">变更记录</a>）</p>
 </footer>
 <section class="page-changelog" id="page-changelog">
 <h2>本页变更记录</h2>
-<table class="page-changelog-table"><thead><tr><th>版本</th><th>日期</th><th>变更原因</th></tr></thead><tbody><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/c9418f2a1094668c4aa8468d1eac3c8143802925" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v4</a></td><td>2026-12-21</td><td>更新 10m/30m 实测摘要与链接</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/c57dae98c0a8e3c0c79d6b6e653ebee6a5a043a2" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v3</a></td><td>2026-12-20</td><td>增加标准 10m 实测摘要与链接</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/a1fc5f81249ecf97751f5071874e6a1b4cb8724b" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v2</a></td><td>2026-12-19</td><td>更新技术方案：MVP 已实现 LLM 任务拆解器与 LLM 监督器；记录 LLM mesh 1.33× 对比与差距</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/fbf79887c7b3eb185c841a5827ce2ece583dcefe" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v1</a></td><td>2026-12-19</td><td>新增《技术方案》子页：harness-of-harnesses 架构、契约、调度/隔离/验收与 MVP 实测差距</td></tr></tbody></table>
+<table class="page-changelog-table"><thead><tr><th>版本</th><th>日期</th><th>变更原因</th></tr></thead><tbody><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/83bd48706bc699d6e1c0d23f4dbc5b79cfd59295" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v5</a></td><td>2026-12-21</td><td>标准 10m/30m 段落改为质量门优先口径：10m 可比较，30m mesh 未过 3/3、耗时对比无效</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/c9418f2a1094668c4aa8468d1eac3c8143802925" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v4</a></td><td>2026-12-21</td><td>更新 10m/30m 实测摘要与链接</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/c57dae98c0a8e3c0c79d6b6e653ebee6a5a043a2" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v3</a></td><td>2026-12-20</td><td>增加标准 10m 实测摘要与链接</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/a1fc5f81249ecf97751f5071874e6a1b4cb8724b" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v2</a></td><td>2026-12-19</td><td>更新技术方案：MVP 已实现 LLM 任务拆解器与 LLM 监督器；记录 LLM mesh 1.33× 对比与差距</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/fbf79887c7b3eb185c841a5827ce2ece583dcefe" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v1</a></td><td>2026-12-19</td><td>新增《技术方案》子页：harness-of-harnesses 架构、契约、调度/隔离/验收与 MVP 实测差距</td></tr></tbody></table>
 <p class="pv-note">版本号只增不减；每个版本号链接到对应 GitLab 提交；每次修改正文须同步更新本表与页脚版本。</p>
 </section>
 </body>
