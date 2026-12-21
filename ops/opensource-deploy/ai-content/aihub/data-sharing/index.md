@@ -20,6 +20,7 @@ asof: 2026-12-20
 - `aihub-mesh-10m-20261220/`：两层架构标准 10m 实测与 SOTA pi 同协议对比证据（`report.md`、`comparison.json`、`runs/`、运行日志）。
 - `aihub-mesh-30m-20261221/`：两层架构 pi child 标准 30m 实测与 SOTA pi 同协议对比证据（`report.md`、`comparison.json`、`runs/`、日志）。
 - `aihub-skills-full-20261221/`：18 个跟踪仓库全量 skills 清单/校验（归档 tar.gz 在 GitLab `mch/aihub-vendor:skills/`，commit `dd2c206`）。
+- `aihub-harness-highstar-20261221/`：高星 harness/agent 框架扩展元数据（新增 19 个，累计 78 个 scoped sources；归档 tar.gz 在 GitLab `mch/aihub-vendor:sources/` commit `a897d5a`）。
 - `manifests/`：`MANIFEST.json`、`benchmarks-assets-manifest.json`、`skills-manifest.json`、`SHA256SUMS`（**权威索引**）。
 
 ## 获取、复制与校验

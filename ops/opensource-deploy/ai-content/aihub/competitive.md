@@ -54,4 +54,6 @@ asof: 2026-12-19
 - **分类：** 方法/流程（superpowers、mattpocock、addyosmani）、官方格式与文档/MCP（anthropics）、工程技能库（wshobson）、行为约束（karpathy）、目录聚合（Composio、hesreallyhim、VoltAgent、travisvn、BehiSecc）、上下文/知识图谱（Graphify、ECC 已补齐）。
 :::
 
+- **GitHub 源码归档（2026-12-21）：** 78 个 scoped harness/agent 框架源码快照（在既有 59 个基础上补入 19 个高星框架：pi、Aider、Roo Code、Continue、Hermes Agent、AutoGPT、Langflow、Browser Use、Semantic Kernel、smolagents、PydanticAI、Agno、Open Interpreter、MetaGPT、LlamaIndex、Haystack、Camel、learn-claude-code、claw-code）；清单见 GitLab `mch/aihub-vendor:sources/` 与 `SOURCES.md`（commit `a897d5a`）；闭源/商业产品无公开源码不归档。
+
 **边界。** 产品事实快照截至 2026-12-20（竞品 2026-12-05）；四个控制面未安装实测；OpenWorker 为 CLI/ModelHub 验证，非安全审计/benchmark；Skill Top 10 为热度与相关性编辑判断，未逐一实测；跟踪范围 18 个仓库已全部镜像，长尾未收录。

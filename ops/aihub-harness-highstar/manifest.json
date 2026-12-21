@@ -1,0 +1,216 @@
+{
+ "date": "2026-12-21",
+ "scope": "GitHub high-star harness/agent frameworks extension",
+ "count": 19,
+ "items": {
+  "pi": {
+   "repo": "https://github.com/earendil-works/pi",
+   "commit": "1bef2bbfe6aac76f66774182d1251bb1f0bdedc1",
+   "stars": 127906,
+   "license": "MIT",
+   "description": "AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI",
+   "archive_slug": "pi",
+   "size": 29855526,
+   "sha256": "d8e82042f728aaa149845f191d4a9df37deb7602ed46e9e8bfaac8ca9784add0",
+   "archive": "sources/pi-1bef2bbfe6aa.tar.gz"
+  },
+  "hermes-agent": {
+   "repo": "https://github.com/NousResearch/hermes-agent",
+   "commit": "53a00ef79512f73824687adc3bbb570b10a9faaa",
+   "stars": 274921,
+   "license": "NOASSERTION",
+   "description": "The agent that grows with you",
+   "archive_slug": "hermes-agent",
+   "size": 119587749,
+   "sha256": "18fbee834842c09fd604ba43a3988feb5ebb405f17ff001794a8f4645bcb154a",
+   "archive": "sources/hermes-agent-53a00ef79512.tar.gz"
+  },
+  "autogpt": {
+   "repo": "https://github.com/Significant-Gravitas/AutoGPT",
+   "commit": "4fe1e32e4814e7f5f0984c1188d273627c16398c",
+   "stars": 188652,
+   "license": "NOASSERTION",
+   "description": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.",
+   "archive_slug": "autogpt",
+   "size": 251859487,
+   "sha256": "47d391ef51cefd881781bb9e708cb93fe06677811e1e110818732af00bbc1955",
+   "archive": "sources/autogpt-4fe1e32e4814.tar.gz"
+  },
+  "langflow": {
+   "repo": "https://github.com/langflow-ai/langflow",
+   "commit": "28adacade959d86f06041b86154a5cdefc86b3f1",
+   "stars": 157405,
+   "license": "MIT",
+   "description": "Langflow is a powerful tool for building and deploying AI-powered agents and workflows.",
+   "archive_slug": "langflow",
+   "size": 144451250,
+   "sha256": "ecd3fc297358a7c44ab986dbab51e709b5cb3d88d3bfcbe6a0cd0631e97aa50b",
+   "archive": "sources/langflow-28adacade959.tar.gz"
+  },
+  "claw-code": {
+   "repo": "https://github.com/ultraworkers/claw-code",
+   "commit": "7d88a242aa1d8a9739d88159faedcb291f179f23",
+   "stars": 194246,
+   "license": "MIT",
+   "description": "An agent-managed museum exhibit, built in Rust with Gajae-Code / LazyCodex — developed and maintained with no human intervention.",
+   "archive_slug": "claw-code",
+   "size": 6996544,
+   "sha256": "115c7dc47512db6f129abbeb45d01e2feccc64f97effd76e67b508cb8ccf38e9",
+   "archive": "sources/claw-code-7d88a242aa1d.tar.gz"
+  },
+  "learn-claude-code": {
+   "repo": "https://github.com/shareAI-lab/learn-claude-code",
+   "commit": "448c75bb596917ad196cc1fb7558f459c5c50fdd",
+   "stars": 81860,
+   "license": "MIT",
+   "description": "Bash is all you need -  A nano claude code–like 「agent harness」, built from 0 to 1",
+   "archive_slug": "learn-claude-code",
+   "size": 990673,
+   "sha256": "33d9ec2e0d85ff691ef22bcba1a32c31e96c933981b393f5d06977df61c6659a",
+   "archive": "sources/learn-claude-code-448c75bb5969.tar.gz"
+  },
+  "browser-use": {
+   "repo": "https://github.com/browser-use/browser-use",
+   "commit": "68dd14f0b5203a086dac0f50acee6b3322e4bd7f",
+   "stars": 124006,
+   "license": "MIT",
+   "description": "Stealth browser infrastructure for AI agents. 90.5% through bot walls on Stealth Bench V2, #1 of 7.",
+   "archive_slug": "browser-use",
+   "size": 1300960,
+   "sha256": "1d238f9462877fc4b9aa2d2635f10a123ab030f5a21a0b1ac89499c1500f49bb",
+   "archive": "sources/browser-use-68dd14f0b520.tar.gz"
+  },
+  "semantic-kernel": {
+   "repo": "https://github.com/microsoft/semantic-kernel",
+   "commit": "f63e0ed87184485933684c2178660f161731f73e",
+   "stars": 28897,
+   "license": "MIT",
+   "description": "Integrate cutting-edge LLM technology quickly and easily into your apps",
+   "archive_slug": "semantic-kernel",
+   "size": 21233288,
+   "sha256": "b099d48be2a06252596262524de978753af0139063583acc69b8ed73d2a0311c",
+   "archive": "sources/semantic-kernel-f63e0ed87184.tar.gz"
+  },
+  "smolagents": {
+   "repo": "https://github.com/huggingface/smolagents",
+   "commit": "50b4bec3b1aaf3bb01a2f524ee5a2d98b85e803b",
+   "stars": 30919,
+   "license": "Apache-2.0",
+   "description": "🤗 smolagents: a barebones library for agents that think in code.",
+   "archive_slug": "smolagents",
+   "size": 1076462,
+   "sha256": "6a1d61c1f144361dfc23c2c658a483c6e5354285db0a810d483aadd1f4fd1cd9",
+   "archive": "sources/smolagents-50b4bec3b1aa.tar.gz"
+  },
+  "pydantic-ai": {
+   "repo": "https://github.com/pydantic/pydantic-ai",
+   "commit": "5cf7eb370b77394a9201979cd79a328187a30e64",
+   "stars": 21830,
+   "license": "MIT",
+   "description": "How Python does AI. Agents, realtime voice, image generation, embeddings. Every model, every interface, typed end to end.",
+   "archive_slug": "pydantic-ai",
+   "size": 245981040,
+   "sha256": "136a37f3100c8f4c266df3b30cb0d5c9ea30c2b545fdcd00afd0a056f1620254",
+   "archive": "sources/pydantic-ai-5cf7eb370b77.tar.gz"
+  },
+  "agno": {
+   "repo": "https://github.com/agno-agi/agno",
+   "commit": "2b8fadef9a9b1c37118c56b9023fd11c9d02e882",
+   "stars": 43564,
+   "license": "Apache-2.0",
+   "description": "The proactive agent platform",
+   "archive_slug": "agno",
+   "size": 23712355,
+   "sha256": "7ad4409699edaea1250384652798d2ad3bd66e64169339aa90ee5ca4e918f107",
+   "archive": "sources/agno-2b8fadef9a9b.tar.gz"
+  },
+  "aider": {
+   "repo": "https://github.com/Aider-AI/aider",
+   "commit": "5dc9490bb35f9729ef2c95d00a19ccd30c26339c",
+   "stars": 50555,
+   "license": "Apache-2.0",
+   "description": "aider is AI pair programming in your terminal",
+   "archive_slug": "aider",
+   "size": 67566472,
+   "sha256": "0c8d8d0de7ce2abc9d0893af0140e66257f734bec0f8747aa83af516f5b657ac",
+   "archive": "sources/aider-5dc9490bb35f.tar.gz"
+  },
+  "roo-code": {
+   "repo": "https://github.com/RooCodeInc/Roo-Code",
+   "commit": "b867ec9145750d0ae1ff7f02d35406e9bf2a0b16",
+   "stars": 24219,
+   "license": "Apache-2.0",
+   "description": "Roo Code gives you a whole dev team of AI agents in your code editor.",
+   "archive_slug": "roo-code",
+   "size": 290597982,
+   "sha256": "9ad5f8a0863a574790121290aa05c434fa7ef00eec7d9c2c232b02f0514eac7c",
+   "archive": "sources/roo-code-b867ec914575.tar.gz"
+  },
+  "continue": {
+   "repo": "https://github.com/continuedev/continue",
+   "commit": "5522c6f44ca0ac3528b37244818fbfa39b5af470",
+   "stars": 36705,
+   "license": "Apache-2.0",
+   "description": "open-source coding agent",
+   "archive_slug": "continue",
+   "size": 251431382,
+   "sha256": "dd90d8d23498b5dd7820fa3635165b32ceafe7b3ef8e14a8254ca6cfc9758db7",
+   "archive": "sources/continue-5522c6f44ca0.tar.gz"
+  },
+  "open-interpreter": {
+   "repo": "https://github.com/OpenInterpreter/open-interpreter",
+   "commit": "60fe0c1209337e5b38000907ee2ea8139923c303",
+   "stars": 69106,
+   "license": "Apache-2.0",
+   "description": "A coding agent for open models like Kimi K3.1 and GLM 5.3",
+   "archive_slug": "open-interpreter",
+   "size": 25890995,
+   "sha256": "578b40703ebaedc493490975d24d8374dcf0d585a88224faa3f6bb4caf0d4618",
+   "archive": "sources/open-interpreter-60fe0c120933.tar.gz"
+  },
+  "metagpt": {
+   "repo": "https://github.com/geekan/MetaGPT",
+   "commit": "11cdf466d042aece04fc6cfd13b28e1a70341b1f",
+   "stars": 71825,
+   "license": "MIT",
+   "description": "Multi-agent framework for software company / LLM agents",
+   "archive_slug": "metagpt",
+   "size": 19593067,
+   "sha256": "b319603d0207205e623200e9923a2a34cc3ef75d95922b2ce6ff4afac7485f76",
+   "archive": "sources/metagpt-11cdf466d042.tar.gz"
+  },
+  "llama-index": {
+   "repo": "https://github.com/run-llama/llama_index",
+   "commit": "7735c135639c38700e7382420c993ac47a341cd2",
+   "stars": 53314,
+   "license": "MIT",
+   "description": "Data framework for LLM applications / agents",
+   "archive_slug": "llama-index",
+   "size": 281866279,
+   "sha256": "e02aa314c2c6050758255b1369bb6b37de607f9decaf4dfe1614094bac20e175",
+   "archive": "sources/llama-index-7735c135639c.tar.gz"
+  },
+  "haystack": {
+   "repo": "https://github.com/deepset-ai/haystack",
+   "commit": "fc840b52459c78ea3964767feb70983746b3843f",
+   "stars": 27290,
+   "license": "Apache-2.0",
+   "description": "Open-source AI orchestration framework for agents/RAG",
+   "archive_slug": "haystack",
+   "size": 32344323,
+   "sha256": "476c8a80328472b18925e9a6ecec7b28f09b759cb22bc3dec6284929a2effcde",
+   "archive": "sources/haystack-fc840b52459c.tar.gz"
+  },
+  "camel": {
+   "repo": "https://github.com/camel-ai/camel",
+   "commit": "09d0ffaf6d2091247a41d497e79fc21c6eb15ea6",
+   "stars": 18147,
+   "license": "Apache-2.0",
+   "description": "Communicative agents framework",
+   "archive_slug": "camel",
+   "size": 119771679,
+   "sha256": "cccfd3e9ea97596a9c1eede397c3455b20bed86333c1a382348f0d625b24e2bc",
+   "archive": "sources/camel-09d0ffaf6d20.tar.gz"
+  }
+ }
+}

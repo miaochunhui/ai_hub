@@ -90,6 +90,12 @@
         "date": "2026-12-21",
         "reason": "Skills 专栏补齐 7 个仓库归档（18 个跟踪仓库全量镜像，14,805 个 SKILL.md），更新归档 commit dd2c206",
         "commit": "9ad3c14f6443e46b92ca653855d01a66e47d5693"
+      },
+      {
+        "version": "v8",
+        "date": "2026-12-21",
+        "reason": "补齐 19 个高星 harness/agent 框架源码归档（累计 78 个 scoped sources，commit a897d5a）",
+        "commit": "4f7fdd533c9ec65241123ccadd6c08181671e3f0"
       }
     ],
     "aihub/standards/index.html": [
@@ -2076,6 +2082,12 @@
         "date": "2026-12-21",
         "reason": "新增 aihub-skills-full-20261221 元数据目录；18 个跟踪 skills 仓库全量归档说明",
         "commit": "9ad3c14f6443e46b92ca653855d01a66e47d5693"
+      },
+      {
+        "version": "v6",
+        "date": "2026-12-21",
+        "reason": "新增 aihub-harness-highstar-20261221 元数据目录（78 个 harness 源码归档）",
+        "commit": "4f7fdd533c9ec65241123ccadd6c08181671e3f0"
       }
     ],
     "aihub/competitive/skill-tests/index.html": [
