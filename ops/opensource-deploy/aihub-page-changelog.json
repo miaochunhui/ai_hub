@@ -89,7 +89,7 @@
         "version": "v7",
         "date": "2026-12-21",
         "reason": "Skills 专栏补齐 7 个仓库归档（18 个跟踪仓库全量镜像，14,805 个 SKILL.md），更新归档 commit dd2c206",
-        "commit": "127f3004fd8d685c3720c5a23dea04eda847954b"
+        "commit": "9ad3c14f6443e46b92ca653855d01a66e47d5693"
       }
     ],
     "aihub/standards/index.html": [
@@ -2075,7 +2075,7 @@
         "version": "v5",
         "date": "2026-12-21",
         "reason": "新增 aihub-skills-full-20261221 元数据目录；18 个跟踪 skills 仓库全量归档说明",
-        "commit": "127f3004fd8d685c3720c5a23dea04eda847954b"
+        "commit": "9ad3c14f6443e46b92ca653855d01a66e47d5693"
       }
     ],
     "aihub/competitive/skill-tests/index.html": [
