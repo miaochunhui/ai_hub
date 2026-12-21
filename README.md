@@ -234,3 +234,5 @@ GitHub skills 全量归档（2026-12-21.1）：补齐 ECC、Graphify、sickn33�
 高星 harness 源码归档（2026-12-21.2）：补入 pi、Aider、Roo Code、Continue、Hermes Agent、AutoGPT、Langflow、Browser Use、Semantic Kernel、smolagents、PydanticAI、Agno、Open Interpreter、MetaGPT、LlamaIndex、Haystack、Camel、learn-claude-code、claw-code 共 19 个高星框架；累计 78 个 scoped harness/agent 框架源码快照；归档在 GitLab mch/aihub-vendor:sources/ commit a897d5a，SOURCES.sha256 全量校验通过；SOURCES.md/README/共享元数据/竞争分析与数据共享页已更新。
 
 交付效率扩展（2026-12-21.3）：新增 24 个高星工具/UI/应用/技能源码快照（agency-agents、gstack、open-webui、firecrawl、spec-kit、cc-switch、claude-mem、open-design、impeccable、taste-skill 等），OpenWorker 本地源码统一归档到 GitLab mch/aihub-vendor:sources/（commit 181f44a）；累计 103 个 scoped sources；SOURCES.sha256 全量校验通过；共享元数据/竞争分析与数据共享页已更新。n8n（下载过慢）与 openclaw（23.6GB）仍为例外。
+
+明确单 Agent SOTA 基线（2026-12-21.4）：测评结果页定义速度/总时间主 SOTA 基线为 pi（10m 57.1s、30m 157.4s，均第 1），质量门 SOTA 基线为 claude-code（30m 唯一 3/3 64/64 Q5，均 181.5s）；opencode/dsh/codex/antigravity/OpenWorker 为参照臂；两层架构主基线对比沿用 pi。

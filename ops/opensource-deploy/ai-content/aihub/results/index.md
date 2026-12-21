@@ -1,8 +1,8 @@
 ---
 title: AIHub 详细：测评结果
-lead: 当前实测结果与分析，按《单 Agent》与《Agent Teams》两部分组织；单 Agent 的 SOTA 采用 10m/30m × k=3 重复结果，3m 仅冒烟不展示排名。
-description: 测评结果：单 Agent（10m/30m k=3 SOTA、排名稳定性、显著性）与 Agent Teams。
-asof: 2026-12-19
+lead: 当前实测结果与分析，按《单 Agent》与《Agent Teams》两部分组织；单 Agent 明确以 pi 为速度主 SOTA 基线、claude-code 为质量门 SOTA 基线（10m/30m × k=3），3m 仅冒烟不展示排名。
+description: 测评结果：单 Agent（明确 SOTA 基线 pi / 质量门基线 claude-code、10m/30m k=3、排名稳定性、显著性）与 Agent Teams。
+asof: 2026-12-21
 ---
 
 **所属总览。** [返回 AIHub 总览](../index.html) · [Benchmark 入口](../architecture/benchmark/index.html)
@@ -11,7 +11,9 @@ asof: 2026-12-19
 
 ## 1. 单 Agent
 
-**SOTA（10m / 30m × k=3，七臂并行，每臂 4 worker、28 并发）。** 3m（8 题）仅作冒烟；因 3m 排名不稳定（重复间 Spearman 低、首轮明显偏慢），**不作为排名依据，不在 SOTA 中展示**。总时间为该臂 makespan，取 3 次重复列示与均值；p50/p95 为 3 次中位数；排名按总时间均值；总墙钟 10m 195.2–303.9s、30m 653.6–833.4s。
+**SOTA 基线定义。** 仅取本页七臂同协议 10m/30m × k=3、按总时间均值排名并保留质量门约束的结果：**速度主 SOTA 基线 = `pi`**（10m 57.1s、30m 157.4s，均第 1；10m 3/3 24/24 Q5；30m 64/63/64，Q5，3/3 质量门未过）；**质量门 SOTA 基线 = `claude-code`**（30m 唯一 3/3 64/64 Q5，均 181.5s；10m 3/3 24/24 Q5，均 70.1s）。速度对比以 pi 为主基线、质量/可靠性同时看 claude-code；两层架构同协议复测 pi 10m 55.32s、30m 165.76s（见 [10m](../technical/mesh-10m/index.html)、[30m](../technical/mesh-30m/index.html)）；其余 opencode/dsh/codex/antigravity/OpenWorker 为参照臂，不单独称 SOTA；3m 仅冒烟。
+
+**SOTA 对照表（10m / 30m × k=3，七臂并行，每臂 4 worker、28 并发）。** 3m（8 题）仅作冒烟；因 3m 排名不稳定（重复间 Spearman 低、首轮明显偏慢），**不作为排名依据，不在 SOTA 中展示**。总时间为该臂 makespan，取 3 次重复列示与均值；p50/p95 为 3 次中位数；排名按总时间均值；总墙钟 10m 195.2–303.9s、30m 653.6–833.4s。
 
 | Harness | 10m 总时间 3 次（均/名） | 10m p50/p95 | 30m 总时间 3 次（均/名） | 30m p50/p95 | 30m 通过 3 次 | 3/3 质量门 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -25,9 +27,9 @@ asof: 2026-12-19
 
 **两层架构（LLM mesh）标准 10m/30m 同协议 k=3。** task prompt 原样保留、4 worker、120s/题：10m（24 题，DSH child）SOTA pi 55.32s vs mesh 175.19s，均 72/72 Q5；30m（64 题，pi child）SOTA pi 165.76s vs mesh 293.25s，pi 192/192 Q5、mesh 190/192 Q4.9965（log-summary 隐藏测试重试未修复）。详见 [10m](../technical/mesh-10m/index.html)、[30m](../technical/mesh-30m/index.html)。
 
-**排名稳定性（只有 10m/30m 参与 SOTA）。** 10m 重复间总时间 Spearman 0.893/0.929/0.750、30m 0.857/0.893/0.964；粗分组稳定：10m/30m 中 OpenWorker 三次均第 5、dsh 均第 6、codex 均第 7；30m 中 pi/claude-code/opencode/antigravity 占前 4，pi 三次均第 1。但精确排名不稳：10m 最好从 pi 变 opencode、10m/30m 第 2–4 名在 pi/opencode/claude-code/antigravity 间交换；3m 仅冒烟。质量门也不稳：30m 只有 claude-code 三次 64/64 Q5；10m 除 codex（两次 `algorithm-04` 超时，23/24）外均 24/24 Q5；30m 其余臂至少一次失败（pi/opencode/antigravity 191/192、codex 189/192、dsh 187/192、OpenWorker 187/192）。失败主要来自 `log-summary` 隐藏测试与 120s 超时；OpenWorker 超时还出现 `.openworker-coding.lock` 残留完整性失败（adapter 产物，已记录）。
+**排名稳定性。** 10m/30m 重复间总时间 Spearman 0.89/0.93/0.75 与 0.86/0.89/0.96；OpenWorker/dsh/codex 在 10m/30m 三次均第 5/6/7，30m pi 三次均第 1；但精确名次不稳（10m 最优 pi/opencode 互换）。质量门也不稳：30m 仅 claude-code 3/3 64/64 Q5；10m 除 codex 两次 `algorithm-04` 超时（23/24）外均 24/24 Q5；30m 其余臂至少一次失败（pi/opencode/antigravity 191/192、codex 189/192、dsh/OpenWorker 187/192），主要来自 `log-summary` 隐藏测试与 120s 超时。
 
-**OpenWorker vs DSH。** 10m：均 24/24 且三次全过质量门；总时间均值 OpenWorker 95.9s vs dsh 181.1s（排名 5 vs 6）。30m：通过率同为 187/192（OpenWorker 64/62/61 vs dsh 64/60/63），质量门均未 3/3 通过；总时间均值 307.7s vs 441.9s（低 30.4%），排名 5 vs 6。30m 按任务平均的配对差（dsh−OpenWorker）均值 +8.252s（bootstrap 95% CI 4.216–12.849），中位 +4.468s（CI 2.453–5.913），50/64 题 OpenWorker 更快、14 题 dsh 更快，符号检验 p=1e-5。**结论：OpenWorker 在 10m/30m 的速度维度显著更快，但通过/质量没有优势，且 30m 质量门不稳；只能表述为“更快、质量不劣”，不能表述为全面显著优于。** 3m 仅冒烟，不用于排名。
+**OpenWorker vs DSH。** 10m 均 24/24 Q5，均时 95.9s vs 181.1s（第 5 vs 6）；30m 通过均 187/192（64/62/61 vs 64/60/63），均时 307.7s vs 441.9s；配对差 dsh−OpenWorker 均值 +8.25s（bootstrap 95% CI 4.22–12.85），50/64 题 OpenWorker 更快、14 题 dsh 更快（p=1e-5）。结论：OpenWorker 更快、质量不劣，但非全面最优；30m 质量门不稳。
 
 ## 2. Agent Teams
 
