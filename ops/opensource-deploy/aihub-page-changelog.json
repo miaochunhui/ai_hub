@@ -133,7 +133,7 @@
         "version": "v5",
         "date": "2026-12-22",
         "reason": "重写测评标准：正确性优先、3/3 质量门硬门槛、300s 安全超时、配对耗时相对排名、公平性与 SLA 辅助指标",
-        "commit": "32d00e1b1e57a15d626f921a79f6a327363e6640"
+        "commit": "e9ff34e0b45942f8f221f005422af82b4712c966"
       }
     ],
     "aihub/results/index.html": [
@@ -213,7 +213,7 @@
         "version": "v13",
         "date": "2026-12-22",
         "reason": "基于 300s 公平重测重写单 Agent 结果：10m 7/7 通过 3/3（pi 最快），30m pi/dsh/codex 通过 3/3（pi 最快），未通过臂不参与排名",
-        "commit": "32d00e1b1e57a15d626f921a79f6a327363e6640"
+        "commit": "e9ff34e0b45942f8f221f005422af82b4712c966"
       }
     ],
     "aihub/roadmap/index.html": [
@@ -693,7 +693,7 @@
         "version": "v8",
         "date": "2026-12-22",
         "reason": "更新 300s 公平重测 SOTA 结果与复现命令、质量门优先口径",
-        "commit": "32d00e1b1e57a15d626f921a79f6a327363e6640"
+        "commit": "e9ff34e0b45942f8f221f005422af82b4712c966"
       }
     ],
     "aihub/architecture/benchmarks/index.html": [
@@ -2089,7 +2089,7 @@
         "version": "v6",
         "date": "2026-12-22",
         "reason": "标注历史 120s 实测、链接测评标准与 300s 重测结果",
-        "commit": "32d00e1b1e57a15d626f921a79f6a327363e6640"
+        "commit": "e9ff34e0b45942f8f221f005422af82b4712c966"
       }
     ],
     "aihub/standards/full-tests/index.html": [
@@ -2171,7 +2171,7 @@
         "version": "v8",
         "date": "2026-12-22",
         "reason": "新增 aihub-fair300-20261221 公平重测证据目录",
-        "commit": "32d00e1b1e57a15d626f921a79f6a327363e6640"
+        "commit": "e9ff34e0b45942f8f221f005422af82b4712c966"
       }
     ],
     "aihub/competitive/skill-tests/index.html": [
@@ -2193,7 +2193,7 @@
         "version": "v2",
         "date": "2026-12-22",
         "reason": "增加历史 120s 协议说明，不参与 300s 公平重测排名",
-        "commit": "32d00e1b1e57a15d626f921a79f6a327363e6640"
+        "commit": "e9ff34e0b45942f8f221f005422af82b4712c966"
       }
     ],
     "aihub/technical/mesh-30m/index.html": [
@@ -2213,7 +2213,7 @@
         "version": "v3",
         "date": "2026-12-22",
         "reason": "增加历史 120s 协议说明，不参与 300s 公平重测排名",
-        "commit": "32d00e1b1e57a15d626f921a79f6a327363e6640"
+        "commit": "e9ff34e0b45942f8f221f005422af82b4712c966"
       }
     ]
   }
