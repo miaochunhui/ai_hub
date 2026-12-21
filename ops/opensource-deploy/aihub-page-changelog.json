@@ -183,7 +183,7 @@
         "version": "v9",
         "date": "2026-12-21",
         "reason": "明确《1. 单 Agent》SOTA 基线：速度主基线 pi、质量门基线 claude-code；其余 seven arms 为参照臂",
-        "commit": "828324c2c3cfba811d41d04fa79898479f56127a"
+        "commit": "cf938652b400210425a05e7b97336136234e6d6d"
       }
     ],
     "aihub/roadmap/index.html": [
