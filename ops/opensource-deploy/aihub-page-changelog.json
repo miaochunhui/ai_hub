@@ -201,7 +201,7 @@
         "version": "v12",
         "date": "2026-12-21",
         "reason": "改为质量门优先：仅 3/3 质量门通过臂比较耗时；10m SOTA 基线 pi、30m 仅 claude-code 可作基线，撤回 30m 跨臂排名与 mesh 1.77× 对比",
-        "commit": "83bd48706bc699d6e1c0d23f4dbc5b79cfd59295"
+        "commit": "b50a1924f014d774724479dc6bc9857e915fa83a"
       }
     ],
     "aihub/roadmap/index.html": [
@@ -675,7 +675,7 @@
         "version": "v7",
         "date": "2026-12-21",
         "reason": "SOTA 测试结果改为质量门优先：10m 6 臂通过、30m 仅 claude-code 3/3；30m 不排名",
-        "commit": "83bd48706bc699d6e1c0d23f4dbc5b79cfd59295"
+        "commit": "b50a1924f014d774724479dc6bc9857e915fa83a"
       }
     ],
     "aihub/architecture/benchmarks/index.html": [
@@ -2065,7 +2065,7 @@
         "version": "v5",
         "date": "2026-12-21",
         "reason": "标准 10m/30m 段落改为质量门优先口径：10m 可比较，30m mesh 未过 3/3、耗时对比无效",
-        "commit": "83bd48706bc699d6e1c0d23f4dbc5b79cfd59295"
+        "commit": "b50a1924f014d774724479dc6bc9857e915fa83a"
       }
     ],
     "aihub/standards/full-tests/index.html": [
@@ -2171,7 +2171,7 @@
         "version": "v2",
         "date": "2026-12-21",
         "reason": "30m 对比因 mesh 未过 3/3 质量门撤回；30m SOTA 基线为 claude-code，原始耗时仅记录",
-        "commit": "83bd48706bc699d6e1c0d23f4dbc5b79cfd59295"
+        "commit": "b50a1924f014d774724479dc6bc9857e915fa83a"
       }
     ]
   }
