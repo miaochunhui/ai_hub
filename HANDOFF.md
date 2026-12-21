@@ -56,3 +56,5 @@ High-star harness archive (2026-12-21.2): added 19 high-star harness/agent frame
 Delivery-speed useful archive (2026-12-21.3): added 24 high-star tools/UI/apps/skills (agency-agents, gstack, open-webui, firecrawl, spec-kit, cc-switch, claude-mem, open-design, impeccable, taste-skill, etc.) and unified OpenWorker local source into GitLab mch/aihub-vendor:sources commit 181f44a; 103 scoped sources total; SOURCES.sha256 verified; docs/shared updated; n8n (slow download) and openclaw (23.6GB) remain exceptions.
 
 Explicit single-agent SOTA baselines (2026-12-21.4): results page defines speed/time primary SOTA baseline pi (10m 57.1s, 30m 157.4s, both rank 1) and quality-gate SOTA baseline claude-code (only 30m 3/3 64/64 Q5, mean 181.5s); other arms are reference arms; mesh comparisons use pi as primary baseline.
+
+SOTA reproduction instructions (2026-12-21.5): results page adds concise reproduction method for SOTA baselines; benchmark page updates full commands for copy-to-writable shared data, model key, seven-arm parallel k=3 10m/30m runs, outputs and quality gate.

@@ -11,9 +11,9 @@ asof: 2026-12-21
 
 ## 1. 单 Agent
 
-**SOTA 基线定义。** 仅取本页七臂同协议 10m/30m × k=3、按总时间均值排名并保留质量门约束的结果：**速度主 SOTA 基线 = `pi`**（10m 57.1s、30m 157.4s，均第 1；10m 3/3 24/24 Q5；30m 64/63/64，Q5，3/3 质量门未过）；**质量门 SOTA 基线 = `claude-code`**（30m 唯一 3/3 64/64 Q5，均 181.5s；10m 3/3 24/24 Q5，均 70.1s）。速度对比以 pi 为主基线、质量/可靠性同时看 claude-code；两层架构同协议复测 pi 10m 55.32s、30m 165.76s（见 [10m](../technical/mesh-10m/index.html)、[30m](../technical/mesh-30m/index.html)）；其余 opencode/dsh/codex/antigravity/OpenWorker 为参照臂，不单独称 SOTA；3m 仅冒烟。
+**SOTA 基线定义。** 仅取本页七臂同协议 10m/30m×k=3、按总时间均值排名并保留质量门约束的结果：**速度主基线 `pi`**（10m 57.1s、30m 157.4s，均第 1；10m 3/3 24/24 Q5；30m 64/63/64，Q5，3/3 质量门未过）；**质量门基线 `claude-code`**（30m 唯一 3/3 64/64 Q5，均 181.5s；10m 3/3 24/24 Q5，均 70.1s）。速度以 pi 为主基线、质量/可靠性看 claude-code；两层架构同协议复测 pi 10m 55.32s、30m 165.76s；其余臂为参照，不单独称 SOTA；3m 仅冒烟。
 
-**SOTA 对照表（10m / 30m × k=3，七臂并行，每臂 4 worker、28 并发）。** 3m（8 题）仅作冒烟；因 3m 排名不稳定（重复间 Spearman 低、首轮明显偏慢），**不作为排名依据，不在 SOTA 中展示**。总时间为该臂 makespan，取 3 次重复列示与均值；p50/p95 为 3 次中位数；排名按总时间均值；总墙钟 10m 195.2–303.9s、30m 653.6–833.4s。
+**SOTA 对照表（10m/30m×k=3，七臂并行，每臂 4 worker、28 并发）。** 3m 仅冒烟；总时间为该臂 makespan，3 次重复列示/均值；p50/p95 为 3 次中位数；排名按均值；总墙钟 10m 195.2–303.9s、30m 653.6–833.4s。
 
 | Harness | 10m 总时间 3 次（均/名） | 10m p50/p95 | 30m 总时间 3 次（均/名） | 30m p50/p95 | 30m 通过 3 次 | 3/3 质量门 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -25,11 +25,11 @@ asof: 2026-12-21
 | antigravity | 70.0/65.7/65.4（67.1，3.33） | 8.7/13.2 | 186.1/174.2/190.8（183.7，2.67） | 8.7/15.7 | 64,63,64 | 否 |
 | **OpenWorker** | 93.3/96.5/98.0（95.9，5.00） | 12.6/18.0 | 245.4/360.1/317.7（307.7，5.00） | 12.5/22.4 | 64,62,61 | 否 |
 
+**复现方法。** 代码 `mch/ai_hub/ops/aihub-benchmark/`；共享数据 `/hf3fs-jd/shared/aihub/aihub-benchmark-30min-v1/` 只读，先复制 `manifest.json`、`tasks/` 到可写 `$W` 并 `chmod -R u+w`；设 `MODELHUB_API_KEY`（或 `~/.config/modelhub.env`）。每臂 4 worker、七臂并行、120s/题、k=3：`for r in 1 2 3; do python3 -B ops/aihub-benchmark/run_sixarm.py --data-dir $W --tier 30m --arms pi,opencode,claude-code,dsh,codex,antigravity,openworker --workers-per-arm 4 --repeats 1 --run-id fair-30m-r$r; done`（10m 换 `--tier 10m`；只复现 pi 用 `--arms pi`）。结果看 `$W/runs/<id>/summary.json`、`results.jsonl`；质量门=每重复全题 pass/Q5 且无超时/异常；完整环境/OpenWorker/BIN 说明见 [Benchmark 入口](../architecture/benchmark/index.html)。
+
 **两层架构（LLM mesh）标准 10m/30m 同协议 k=3。** task prompt 原样保留、4 worker、120s/题：10m（24 题，DSH child）SOTA pi 55.32s vs mesh 175.19s，均 72/72 Q5；30m（64 题，pi child）SOTA pi 165.76s vs mesh 293.25s，pi 192/192 Q5、mesh 190/192 Q4.9965（log-summary 隐藏测试重试未修复）。详见 [10m](../technical/mesh-10m/index.html)、[30m](../technical/mesh-30m/index.html)。
 
-**排名稳定性。** 10m/30m 重复间总时间 Spearman 0.89/0.93/0.75 与 0.86/0.89/0.96；OpenWorker/dsh/codex 在 10m/30m 三次均第 5/6/7，30m pi 三次均第 1；但精确名次不稳（10m 最优 pi/opencode 互换）。质量门也不稳：30m 仅 claude-code 3/3 64/64 Q5；10m 除 codex 两次 `algorithm-04` 超时（23/24）外均 24/24 Q5；30m 其余臂至少一次失败（pi/opencode/antigravity 191/192、codex 189/192、dsh/OpenWorker 187/192），主要来自 `log-summary` 隐藏测试与 120s 超时。
-
-**OpenWorker vs DSH。** 10m 均 24/24 Q5，均时 95.9s vs 181.1s（第 5 vs 6）；30m 通过均 187/192（64/62/61 vs 64/60/63），均时 307.7s vs 441.9s；配对差 dsh−OpenWorker 均值 +8.25s（bootstrap 95% CI 4.22–12.85），50/64 题 OpenWorker 更快、14 题 dsh 更快（p=1e-5）。结论：OpenWorker 更快、质量不劣，但非全面最优；30m 质量门不稳。
+**排名稳定性。** 10m/30m 重复间总时间 Spearman 0.89/0.93/0.75 与 0.86/0.89/0.96；OpenWorker/dsh/codex 在 10m/30m 三次均第 5/6/7，30m pi 三次第 1；但精确名次与质量门不稳：30m 仅 claude-code 3/3 64/64 Q5；10m 除 codex 两次 `algorithm-04` 超时（23/24）外均 24/24 Q5。
 
 ## 2. Agent Teams
 
@@ -44,8 +44,8 @@ asof: 2026-12-21
 | log-summary | 通过，Q5.0 | 121.105s |
 | **合计/均值** | **4/4（100%），Q5.0** | **626.091s / 156.523s** |
 
-同一 4 题在公平单 Agent 30m 重测中：DSH 4/4、合计 62.48s；OpenWorker A 4/4、合计 47.88s。B 全部通过，但耗时约为 DSH 的 10.0 倍、OpenWorker A 的 13.1 倍。B 使用 600s/题（单 Agent 为 120s）、移除 prompt 中“Do not use subagents or workflows”约束、4 题中 3 题独立并发；B 未跑完整 3m/30m 档，不能与单 Agent 直接比较。
+同一 4 题公平单 Agent 30m：DSH 4/4 合计 62.48s、OpenWorker A 4/4 47.88s；B 全过但慢约 10–13×；B 用 600s/题且移除“Do not use subagents or workflows”，不可与单 Agent 直接比较。
 
-**外部参考：harness.html v032（Collab16 多 Agent 团队）。** 24 个 Terminal-Bench 单题 × k=2、1800s 惩罚，task-mean reward：pi 0.875、opencode 0.625、claude-code 0.8125、dsh 0.875、codex 0.8958、antigravity 1.0（effective full 分别为 42/48、30/48、39/48、42/48、43/48、48/48）；OpenWorker 未参加。该页与我们的单 Agent 自建题结果排序不同（如 codex 在该页居前、在这里总时间最慢；opencode 在该页最低、在这里 10m 第 1 次），原因是任务集、多 Agent 协议、超时/指标与版本不同，不能混算；v032 本身也声明不能据此排序（见 [六臂交叉验证](../architecture/benchmark/sixarm/crossvalidation/index.html)）。
+**外部参考：harness.html v032（Collab16，24 题×k=2，1800s 惩罚）。** task-mean reward：pi 0.875、opencode 0.625、claude-code 0.8125、dsh 0.875、codex 0.8958、antigravity 1.0；任务集/协议不同，不能与自建题混算。
 
-**结论。** 单 Agent 下 10m/30m 的粗分组较稳定，但精确名次与 30m 质量门不稳；OpenWorker 速度显著快于 DSH 但质量持平，非全面最优。Agent Teams 下 B 在 4 题子集全过但显著更慢；外部 Collab16 团队结果与自建题单 Agent 不可混算。要判断全面强弱，需要统一协议、完整档位与更多重复（建议 k≥5）及置信区间。
+**结论。** 单 Agent 10m/30m 粗分组稳定但精确名次与 30m 质量门不稳；OpenWorker 快于 DSH 但质量持平，非全面最优；Agent Teams B 全过但显著更慢；需统一协议、完整档位与 k≥5。
