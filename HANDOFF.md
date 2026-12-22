@@ -70,3 +70,5 @@ Fair 300s re-test (2026-12-22): standards page defines correctness-first, strict
 Quality-gate-failing inclusion (2026-12-22.2): all seven arms included; report pass rate with Wilson CI, quality-inclusive delivery head-to-head (both pass compare time; one pass wins; failures count as SOTA win, no fake time/penalty), conditional speed ratio among both-pass with 95% CI; SOTA requires 5/5 plus significant delivery/conditional advantage; 30m claude-code 4/5, antigravity/OpenWorker/opencode 3/5 included but slower when correct (1.29-1.96x), pi remains SOTA; standards/results/report/delivery_metrics updated.
 
 Wilson reliability threshold replaces 5/5 (2026-12-22.3): removed brittle all-pass 5/5 gate; reliability now correct delivery rate Wilson 95% CI lower bound >=95%; all seven arms qualified (30m min LB 96.83%) and included; failures still count in delivery head-to-head as SOTA wins without fake times/arbitrary penalty; conditional speed only both-pass; pi remains SOTA baseline both tiers.
+
+30m table sorted by conditional time ratio (2026-12-22.4): pi, claude-code, opencode, antigravity, OpenWorker, dsh, codex ascending by conditional time ratio (95% CI).

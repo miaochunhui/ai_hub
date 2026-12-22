@@ -250,3 +250,5 @@ SOTA 复现方法（2026-12-21.5）：测评结果页 SOTA 方案补充复现简
 质量门未过方案纳入评估（2026-12-22.2）：所有 7 臂均报告正确交付率（Wilson CI）、质量包容交付对比（双方通过比耗时、单方通过则通过者胜、失败计 SOTA 胜、不伪造耗时/不设任意罚分）、双方通过条件耗时比；SOTA 声明要求 5/5 且交付/条件耗时显著领先；30m claude-code 4/5、antigravity/OpenWorker/opencode 3/5 均纳入评估，做对时仍慢 1.29–1.96×，未改变 pi SOTA；标准/结果/report/delivery_metrics 已更新。
 
  Wilson 可靠性门槛替代 5/5（2026-12-22.3）：取消零容忍 5/5 全通过门，改为正确交付率 Wilson 95% CI 下界≥95%；所有 7 臂纳入（30m 最低下界 96.83%）；失败仍计入交付对比（失败算 SOTA 胜、不伪造耗时）；条件耗时比限双方通过样本；pi 保持 10m/30m SOTA；标准/结果/report/delivery_metrics 已更新。
+
+结果页 30m 表按条件耗时比排序（2026-12-22.4）：7 臂按《条件耗时比（95% CI）》升序：pi、claude-code、opencode、antigravity、OpenWorker、dsh、codex。
