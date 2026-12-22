@@ -72,3 +72,5 @@ Quality-gate-failing inclusion (2026-12-22.2): all seven arms included; report p
 Wilson reliability threshold replaces 5/5 (2026-12-22.3): removed brittle all-pass 5/5 gate; reliability now correct delivery rate Wilson 95% CI lower bound >=95%; all seven arms qualified (30m min LB 96.83%) and included; failures still count in delivery head-to-head as SOTA wins without fake times/arbitrary penalty; conditional speed only both-pass; pi remains SOTA baseline both tiers.
 
 30m table sorted by conditional time ratio (2026-12-22.4): pi, claude-code, opencode, antigravity, OpenWorker, dsh, codex ascending by conditional time ratio (95% CI).
+
+Harness versions added to results page (2026-12-22.5): all 10 runs consistent: pi 1.6.0, claude-code 2.1.330, opencode v2.5.1, antigravity 1.6.0, OpenWorker owteams-cli 0.1.0-beta.10, dsh 0.3.0-rc.4, codex codex-cli 0.179.0.

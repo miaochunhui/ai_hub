@@ -252,3 +252,5 @@ SOTA 复现方法（2026-12-21.5）：测评结果页 SOTA 方案补充复现简
  Wilson 可靠性门槛替代 5/5（2026-12-22.3）：取消零容忍 5/5 全通过门，改为正确交付率 Wilson 95% CI 下界≥95%；所有 7 臂纳入（30m 最低下界 96.83%）；失败仍计入交付对比（失败算 SOTA 胜、不伪造耗时）；条件耗时比限双方通过样本；pi 保持 10m/30m SOTA；标准/结果/report/delivery_metrics 已更新。
 
 结果页 30m 表按条件耗时比排序（2026-12-22.4）：7 臂按《条件耗时比（95% CI）》升序：pi、claude-code、opencode、antigravity、OpenWorker、dsh、codex。
+
+结果页新增 Harness 版本号（2026-12-22.5）：10m/30m 全部 10 个 run 一致记录 pi 1.6.0、claude-code 2.1.330 (Claude Code)、opencode v2.5.1、antigravity 1.6.0、OpenWorker owteams-cli 0.1.0-beta.10、dsh 0.3.0-rc.4、codex codex-cli 0.179.0。

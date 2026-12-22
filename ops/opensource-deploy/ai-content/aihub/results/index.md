@@ -11,6 +11,8 @@ asof: 2026-12-22
 
 ## 1. 单 Agent
 
+**Harness 版本号（10m/30m 全部 10 个 run 一致）：** pi `1.6.0`；claude-code `2.1.330 (Claude Code)`；opencode `opencode v2.5.1`；antigravity `1.6.0`；OpenWorker `owteams-cli 0.1.0-beta.10`；dsh `0.3.0-rc.4`；codex `codex-cli 0.179.0`。
+
 **可靠性门槛与 SOTA 基线。** 单次正确交付=全部测试 pass/Q5、无超时/异常；正确交付率 R=通过/计划，正式可靠性门槛为 **Wilson 95% CI 下界 ≥95%**（k=5），不再使用零容错 5/5 全通过门。所有 7 臂均纳入评估。
 
 - **10m**：7/7 臂均 120/120（Wilson 下界 96.9%≥95%）；SOTA=`pi`。
