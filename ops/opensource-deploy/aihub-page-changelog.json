@@ -151,7 +151,7 @@
         "version": "v8",
         "date": "2026-12-22",
         "reason": "取消 5/5 全通过门；改为正确交付率 Wilson 95% CI 下界≥95% 统计可靠性门槛，说明鲁棒性理由；所有 7 臂纳入评估",
-        "commit": "d6e8f770c09dc76418a618f1338dcdb6502ae7c4"
+        "commit": "4adbd4d1711f9f04567d654a7a98061e94118fe6"
       }
     ],
     "aihub/results/index.html": [
@@ -249,7 +249,7 @@
         "version": "v16",
         "date": "2026-12-22",
         "reason": "可靠性门槛替代 5/5：所有 7 臂均达 Wilson 下界≥95%，全部纳入正确交付率/质量包容交付对比/条件耗时表",
-        "commit": "d6e8f770c09dc76418a618f1338dcdb6502ae7c4"
+        "commit": "4adbd4d1711f9f04567d654a7a98061e94118fe6"
       }
     ],
     "aihub/roadmap/index.html": [
@@ -747,7 +747,7 @@
         "version": "v11",
         "date": "2026-12-22",
         "reason": "SOTA 结果改为 Wilson 可靠性门槛与全部 7 臂纳入评估",
-        "commit": "d6e8f770c09dc76418a618f1338dcdb6502ae7c4"
+        "commit": "4adbd4d1711f9f04567d654a7a98061e94118fe6"
       }
     ],
     "aihub/architecture/benchmarks/index.html": [
