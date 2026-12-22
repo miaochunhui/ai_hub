@@ -1,211 +1,275 @@
 {
  "10m": {
   "tier": "10m",
+  "n_runs": 5,
   "runs": {
    "1": {
     "total_wall_s": 210.673,
-    "timeout_s": 300.0,
     "arms": {
      "antigravity": {
       "passed": 24,
       "planned": 24,
       "gate": true,
       "timeouts": 0,
-      "makespan": 67.891,
-      "p50": 8.16,
-      "p95": 16.65
+      "makespan": 67.891
      },
      "claude-code": {
       "passed": 24,
       "planned": 24,
       "gate": true,
       "timeouts": 0,
-      "makespan": 65.196,
-      "p50": 7.882,
-      "p95": 12.741
+      "makespan": 65.196
      },
      "codex": {
       "passed": 24,
       "planned": 24,
       "gate": true,
       "timeouts": 0,
-      "makespan": 209.127,
-      "p50": 20.415,
-      "p95": 68.127
+      "makespan": 209.127
      },
      "dsh": {
       "passed": 24,
       "planned": 24,
       "gate": true,
       "timeouts": 0,
-      "makespan": 147.918,
-      "p50": 15.061,
-      "p95": 46.918
+      "makespan": 147.918
      },
      "opencode": {
       "passed": 24,
       "planned": 24,
       "gate": true,
       "timeouts": 0,
-      "makespan": 56.65,
-      "p50": 7.445,
-      "p95": 11.662
+      "makespan": 56.65
      },
      "openworker": {
       "passed": 24,
       "planned": 24,
       "gate": true,
       "timeouts": 0,
-      "makespan": 87.43,
-      "p50": 11.721,
-      "p95": 17.633
+      "makespan": 87.43
      },
      "pi": {
       "passed": 24,
       "planned": 24,
       "gate": true,
       "timeouts": 0,
-      "makespan": 52.166,
-      "p50": 5.981,
-      "p95": 16.439
+      "makespan": 52.166
      }
     }
    },
    "2": {
     "total_wall_s": 271.305,
-    "timeout_s": 300.0,
     "arms": {
      "antigravity": {
       "passed": 24,
       "planned": 24,
       "gate": true,
       "timeouts": 0,
-      "makespan": 72.81,
-      "p50": 9.503,
-      "p95": 14.61
+      "makespan": 72.81
      },
      "claude-code": {
       "passed": 24,
       "planned": 24,
       "gate": true,
       "timeouts": 0,
-      "makespan": 62.236,
-      "p50": 7.628,
-      "p95": 12.462
+      "makespan": 62.236
      },
      "codex": {
       "passed": 24,
       "planned": 24,
       "gate": true,
       "timeouts": 0,
-      "makespan": 269.173,
-      "p50": 34.892,
-      "p95": 69.095
+      "makespan": 269.173
      },
      "dsh": {
       "passed": 24,
       "planned": 24,
       "gate": true,
       "timeouts": 0,
-      "makespan": 187.768,
-      "p50": 14.262,
-      "p95": 72.39
+      "makespan": 187.768
      },
      "opencode": {
       "passed": 24,
       "planned": 24,
       "gate": true,
       "timeouts": 0,
-      "makespan": 61.198,
-      "p50": 7.768,
-      "p95": 12.417
+      "makespan": 61.198
      },
      "openworker": {
       "passed": 24,
       "planned": 24,
       "gate": true,
       "timeouts": 0,
-      "makespan": 108.304,
-      "p50": 11.87,
-      "p95": 18.099
+      "makespan": 108.304
      },
      "pi": {
       "passed": 24,
       "planned": 24,
       "gate": true,
       "timeouts": 0,
-      "makespan": 58.257,
-      "p50": 5.439,
-      "p95": 14.257
+      "makespan": 58.257
      }
     }
    },
    "3": {
     "total_wall_s": 291.662,
-    "timeout_s": 300.0,
     "arms": {
      "antigravity": {
       "passed": 24,
       "planned": 24,
       "gate": true,
       "timeouts": 0,
-      "makespan": 75.375,
-      "p50": 8.65,
-      "p95": 18.375
+      "makespan": 75.375
      },
      "claude-code": {
       "passed": 24,
       "planned": 24,
       "gate": true,
       "timeouts": 0,
-      "makespan": 55.348,
-      "p50": 7.036,
-      "p95": 13.607
+      "makespan": 55.348
      },
      "codex": {
       "passed": 24,
       "planned": 24,
       "gate": true,
       "timeouts": 0,
-      "makespan": 289.609,
-      "p50": 33.383,
-      "p95": 85.182
+      "makespan": 289.609
      },
      "dsh": {
       "passed": 24,
       "planned": 24,
       "gate": true,
       "timeouts": 0,
-      "makespan": 116.61,
-      "p50": 13.363,
-      "p95": 39.61
+      "makespan": 116.61
      },
      "opencode": {
       "passed": 24,
       "planned": 24,
       "gate": true,
       "timeouts": 0,
-      "makespan": 59.461,
-      "p50": 7.09,
-      "p95": 9.248
+      "makespan": 59.461
      },
      "openworker": {
       "passed": 24,
       "planned": 24,
       "gate": true,
       "timeouts": 0,
-      "makespan": 89.886,
-      "p50": 11.24,
-      "p95": 15.861
+      "makespan": 89.886
      },
      "pi": {
       "passed": 24,
       "planned": 24,
       "gate": true,
       "timeouts": 0,
-      "makespan": 55.417,
-      "p50": 5.571,
-      "p95": 10.677
+      "makespan": 55.417
+     }
+    }
+   },
+   "4": {
+    "total_wall_s": 297.583,
+    "arms": {
+     "antigravity": {
+      "passed": 24,
+      "planned": 24,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 95.565
+     },
+     "claude-code": {
+      "passed": 24,
+      "planned": 24,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 74.773
+     },
+     "codex": {
+      "passed": 24,
+      "planned": 24,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 295.165
+     },
+     "dsh": {
+      "passed": 24,
+      "planned": 24,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 149.688
+     },
+     "opencode": {
+      "passed": 24,
+      "planned": 24,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 63.633
+     },
+     "openworker": {
+      "passed": 24,
+      "planned": 24,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 90.693
+     },
+     "pi": {
+      "passed": 24,
+      "planned": 24,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 52.815
+     }
+    }
+   },
+   "5": {
+    "total_wall_s": 304.234,
+    "arms": {
+     "antigravity": {
+      "passed": 24,
+      "planned": 24,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 84.753
+     },
+     "claude-code": {
+      "passed": 24,
+      "planned": 24,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 67.172
+     },
+     "codex": {
+      "passed": 24,
+      "planned": 24,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 302.169
+     },
+     "dsh": {
+      "passed": 24,
+      "planned": 24,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 247.871
+     },
+     "opencode": {
+      "passed": 24,
+      "planned": 24,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 66.148
+     },
+     "openworker": {
+      "passed": 24,
+      "planned": 24,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 95.459
+     },
+     "pi": {
+      "passed": 24,
+      "planned": 24,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 52.622
      }
     }
    }
@@ -233,21 +297,33 @@
       true,
       0,
       75.375
+     ],
+     [
+      24,
+      24,
+      true,
+      0,
+      95.565
+     ],
+     [
+      24,
+      24,
+      true,
+      0,
+      84.753
      ]
     ],
-    "gate3": true,
-    "total_passed": 72,
-    "total_planned": 72,
-    "makespan_mean": 72.025,
-    "mean_rank": 3.389,
-    "n_rank": 72,
-    "success_mean_s": 9.818,
-    "success_gmean_s": 8.945,
-    "success_p50_s": 8.504,
-    "success_p90_s": 14.579,
-    "success_p99_s": 32.386,
-    "n_success": 72,
-    "sla120_pass_rate": 0.0
+    "gate5": true,
+    "total_passed": 120,
+    "total_planned": 120,
+    "n_runs": 5,
+    "makespan_mean": 79.279,
+    "mean_rank": 3.425,
+    "n_rank": 120,
+    "success_gmean_s": 9.203,
+    "success_p50_s": 8.326,
+    "success_p90_s": 16.65,
+    "n_success": 120
    },
    "claude-code": {
     "runs": [
@@ -271,21 +347,33 @@
       true,
       0,
       55.348
+     ],
+     [
+      24,
+      24,
+      true,
+      0,
+      74.773
+     ],
+     [
+      24,
+      24,
+      true,
+      0,
+      67.172
      ]
     ],
-    "gate3": true,
-    "total_passed": 72,
-    "total_planned": 72,
-    "makespan_mean": 60.927,
-    "mean_rank": 2.722,
-    "n_rank": 72,
-    "success_mean_s": 8.425,
-    "success_gmean_s": 7.966,
-    "success_p50_s": 7.412,
-    "success_p90_s": 11.789,
-    "success_p99_s": 23.359,
-    "n_success": 72,
-    "sla120_pass_rate": 0.0
+    "gate5": true,
+    "total_passed": 120,
+    "total_planned": 120,
+    "n_runs": 5,
+    "makespan_mean": 64.945,
+    "mean_rank": 2.717,
+    "n_rank": 120,
+    "success_gmean_s": 8.008,
+    "success_p50_s": 7.296,
+    "success_p90_s": 11.73,
+    "n_success": 120
    },
    "codex": {
     "runs": [
@@ -309,21 +397,33 @@
       true,
       0,
       289.609
+     ],
+     [
+      24,
+      24,
+      true,
+      0,
+      295.165
+     ],
+     [
+      24,
+      24,
+      true,
+      0,
+      302.169
      ]
     ],
-    "gate3": true,
-    "total_passed": 72,
-    "total_planned": 72,
-    "makespan_mean": 255.97,
-    "mean_rank": 6.819,
-    "n_rank": 72,
-    "success_mean_s": 34.066,
-    "success_gmean_s": 29.614,
-    "success_p50_s": 30.665,
-    "success_p90_s": 57.812,
-    "success_p99_s": 85.182,
-    "n_success": 72,
-    "sla120_pass_rate": 0.0
+    "gate5": true,
+    "total_passed": 120,
+    "total_planned": 120,
+    "n_runs": 5,
+    "makespan_mean": 273.049,
+    "mean_rank": 6.883,
+    "n_rank": 120,
+    "success_gmean_s": 32.882,
+    "success_p50_s": 34.187,
+    "success_p90_s": 59.234,
+    "n_success": 120
    },
    "dsh": {
     "runs": [
@@ -347,21 +447,33 @@
       true,
       0,
       116.61
+     ],
+     [
+      24,
+      24,
+      true,
+      0,
+      149.688
+     ],
+     [
+      24,
+      24,
+      true,
+      0,
+      247.871
      ]
     ],
-    "gate3": true,
-    "total_passed": 72,
-    "total_planned": 72,
-    "makespan_mean": 150.765,
-    "mean_rank": 5.722,
-    "n_rank": 72,
-    "success_mean_s": 18.928,
-    "success_gmean_s": 15.05,
-    "success_p50_s": 13.521,
-    "success_p90_s": 29.635,
-    "success_p99_s": 93.768,
-    "n_success": 72,
-    "sla120_pass_rate": 0.0
+    "gate5": true,
+    "total_passed": 120,
+    "total_planned": 120,
+    "n_runs": 5,
+    "makespan_mean": 169.971,
+    "mean_rank": 5.683,
+    "n_rank": 120,
+    "success_gmean_s": 15.747,
+    "success_p50_s": 13.725,
+    "success_p90_s": 29.985,
+    "n_success": 120
    },
    "opencode": {
     "runs": [
@@ -385,21 +497,33 @@
       true,
       0,
       59.461
+     ],
+     [
+      24,
+      24,
+      true,
+      0,
+      63.633
+     ],
+     [
+      24,
+      24,
+      true,
+      0,
+      66.148
      ]
     ],
-    "gate3": true,
-    "total_passed": 72,
-    "total_planned": 72,
-    "makespan_mean": 59.103,
-    "mean_rank": 2.806,
-    "n_rank": 72,
-    "success_mean_s": 8.144,
-    "success_gmean_s": 7.831,
-    "success_p50_s": 7.433,
-    "success_p90_s": 10.956,
-    "success_p99_s": 19.058,
-    "n_success": 72,
-    "sla120_pass_rate": 0.0
+    "gate5": true,
+    "total_passed": 120,
+    "total_planned": 120,
+    "n_runs": 5,
+    "makespan_mean": 61.418,
+    "mean_rank": 2.858,
+    "n_rank": 120,
+    "success_gmean_s": 8.023,
+    "success_p50_s": 7.497,
+    "success_p90_s": 11.227,
+    "n_success": 120
    },
    "openworker": {
     "runs": [
@@ -423,21 +547,33 @@
       true,
       0,
       89.886
+     ],
+     [
+      24,
+      24,
+      true,
+      0,
+      90.693
+     ],
+     [
+      24,
+      24,
+      true,
+      0,
+      95.459
      ]
     ],
-    "gate3": true,
-    "total_passed": 72,
-    "total_planned": 72,
-    "makespan_mean": 95.207,
-    "mean_rank": 5.139,
-    "n_rank": 72,
-    "success_mean_s": 13.025,
-    "success_gmean_s": 12.353,
-    "success_p50_s": 11.671,
-    "success_p90_s": 15.861,
-    "success_p99_s": 38.304,
-    "n_success": 72,
-    "sla120_pass_rate": 0.0
+    "gate5": true,
+    "total_passed": 120,
+    "total_planned": 120,
+    "n_runs": 5,
+    "makespan_mean": 94.354,
+    "mean_rank": 5.083,
+    "n_rank": 120,
+    "success_gmean_s": 12.414,
+    "success_p50_s": 11.745,
+    "success_p90_s": 16.36,
+    "n_success": 120
    },
    "pi": {
     "runs": [
@@ -461,21 +597,33 @@
       true,
       0,
       55.417
+     ],
+     [
+      24,
+      24,
+      true,
+      0,
+      52.815
+     ],
+     [
+      24,
+      24,
+      true,
+      0,
+      52.622
      ]
     ],
-    "gate3": true,
-    "total_passed": 72,
-    "total_planned": 72,
-    "makespan_mean": 55.28,
-    "mean_rank": 1.403,
-    "n_rank": 72,
-    "success_mean_s": 7.02,
-    "success_gmean_s": 6.054,
-    "success_p50_s": 5.505,
-    "success_p90_s": 9.174,
-    "success_p99_s": 28.687,
-    "n_success": 72,
-    "sla120_pass_rate": 0.0
+    "gate5": true,
+    "total_passed": 120,
+    "total_planned": 120,
+    "n_runs": 5,
+    "makespan_mean": 54.255,
+    "mean_rank": 1.35,
+    "n_rank": 120,
+    "success_gmean_s": 6.088,
+    "success_p50_s": 5.521,
+    "success_p90_s": 9.339,
+    "n_success": 120
    }
   },
   "failures": [],
@@ -488,277 +636,359 @@
    "dsh",
    "codex"
   ],
-  "pairwise_vs": "pi",
+  "baseline": "pi",
   "pairwise": {
    "antigravity": {
     "n_tasks": 24,
-    "base_faster_wins": 24,
-    "base_to_b_geomean": 0.658,
-    "b_to_base_geomean": 1.519,
+    "n_obs": 120,
+    "SOTA_faster": 111,
+    "tie": 0,
+    "challenger_faster": 9,
+    "challenger_over_SOTA_gmean": 1.512,
     "ci95": [
-     0.619,
-     0.695
-    ]
+     1.431,
+     1.589
+    ],
+    "sign_p": 1.7092920119428793e-23
    },
    "claude-code": {
     "n_tasks": 24,
-    "base_faster_wins": 21,
-    "base_to_b_geomean": 0.768,
-    "b_to_base_geomean": 1.302,
+    "n_obs": 120,
+    "SOTA_faster": 103,
+    "tie": 0,
+    "challenger_faster": 17,
+    "challenger_over_SOTA_gmean": 1.315,
     "ci95": [
-     0.722,
-     0.814
-    ]
+     1.234,
+     1.398
+    ],
+    "sign_p": 3.407391432963753e-16
    },
    "codex": {
     "n_tasks": 24,
-    "base_faster_wins": 24,
-    "base_to_b_geomean": 0.181,
-    "b_to_base_geomean": 5.513,
+    "n_obs": 120,
+    "SOTA_faster": 120,
+    "tie": 0,
+    "challenger_faster": 0,
+    "challenger_over_SOTA_gmean": 5.402,
     "ci95": [
-     0.164,
-     0.202
-    ]
+     4.954,
+     5.861
+    ],
+    "sign_p": 1.504632769052528e-36
    },
    "dsh": {
     "n_tasks": 24,
-    "base_faster_wins": 24,
-    "base_to_b_geomean": 0.404,
-    "b_to_base_geomean": 2.475,
+    "n_obs": 120,
+    "SOTA_faster": 120,
+    "tie": 0,
+    "challenger_faster": 0,
+    "challenger_over_SOTA_gmean": 2.587,
     "ci95": [
-     0.371,
-     0.438
-    ]
+     2.36,
+     2.914
+    ],
+    "sign_p": 1.504632769052528e-36
    },
    "opencode": {
     "n_tasks": 24,
-    "base_faster_wins": 23,
-    "base_to_b_geomean": 0.751,
-    "b_to_base_geomean": 1.332,
+    "n_obs": 120,
+    "SOTA_faster": 107,
+    "tie": 0,
+    "challenger_faster": 13,
+    "challenger_over_SOTA_gmean": 1.318,
     "ci95": [
-     0.7,
-     0.802
-    ]
+     1.221,
+     1.41
+    ],
+    "sign_p": 1.4958728419663173e-19
    },
    "openworker": {
     "n_tasks": 24,
-    "base_faster_wins": 23,
-    "base_to_b_geomean": 0.486,
-    "b_to_base_geomean": 2.056,
+    "n_obs": 120,
+    "SOTA_faster": 117,
+    "tie": 0,
+    "challenger_faster": 3,
+    "challenger_over_SOTA_gmean": 2.039,
     "ci95": [
-     0.443,
-     0.544
-    ]
+     1.841,
+     2.211
+    ],
+    "sign_p": 4.334862053968024e-31
    }
   }
  },
  "30m": {
   "tier": "30m",
+  "n_runs": 5,
   "runs": {
    "1": {
     "total_wall_s": 679.732,
-    "timeout_s": 300.0,
     "arms": {
      "antigravity": {
       "passed": 63,
       "planned": 64,
       "gate": false,
       "timeouts": 0,
-      "makespan": 191.927,
-      "p50": 9.184,
-      "p95": 16.393
+      "makespan": 191.927
      },
      "claude-code": {
       "passed": 63,
       "planned": 64,
       "gate": false,
       "timeouts": 0,
-      "makespan": 164.99,
-      "p50": 7.659,
-      "p95": 14.335
+      "makespan": 164.99
      },
      "codex": {
       "passed": 64,
       "planned": 64,
       "gate": true,
       "timeouts": 0,
-      "makespan": 678.153,
-      "p50": 34.439,
-      "p95": 73.998
+      "makespan": 678.153
      },
      "dsh": {
       "passed": 64,
       "planned": 64,
       "gate": true,
       "timeouts": 0,
-      "makespan": 391.922,
-      "p50": 15.429,
-      "p95": 69.659
+      "makespan": 391.922
      },
      "opencode": {
       "passed": 64,
       "planned": 64,
       "gate": true,
       "timeouts": 0,
-      "makespan": 159.538,
-      "p50": 7.619,
-      "p95": 13.334
+      "makespan": 159.538
      },
      "openworker": {
       "passed": 63,
       "planned": 64,
       "gate": false,
       "timeouts": 0,
-      "makespan": 226.498,
-      "p50": 11.673,
-      "p95": 16.822
+      "makespan": 226.498
      },
      "pi": {
       "passed": 64,
       "planned": 64,
       "gate": true,
       "timeouts": 0,
-      "makespan": 144.001,
-      "p50": 6.014,
-      "p95": 14.717
+      "makespan": 144.001
      }
     }
    },
    "2": {
     "total_wall_s": 686.218,
-    "timeout_s": 300.0,
     "arms": {
      "antigravity": {
       "passed": 63,
       "planned": 64,
       "gate": false,
       "timeouts": 0,
-      "makespan": 190.723,
-      "p50": 8.784,
-      "p95": 18.723
+      "makespan": 190.723
      },
      "claude-code": {
       "passed": 64,
       "planned": 64,
       "gate": true,
       "timeouts": 0,
-      "makespan": 167.268,
-      "p50": 7.722,
-      "p95": 15.589
+      "makespan": 167.268
      },
      "codex": {
       "passed": 64,
       "planned": 64,
       "gate": true,
       "timeouts": 0,
-      "makespan": 684.216,
-      "p50": 37.279,
-      "p95": 70.162
+      "makespan": 684.216
      },
      "dsh": {
       "passed": 64,
       "planned": 64,
       "gate": true,
       "timeouts": 0,
-      "makespan": 380.944,
-      "p50": 15.659,
-      "p95": 56.96
+      "makespan": 380.944
      },
      "opencode": {
       "passed": 62,
       "planned": 64,
       "gate": false,
       "timeouts": 0,
-      "makespan": 161.761,
-      "p50": 7.906,
-      "p95": 12.761
+      "makespan": 161.761
      },
      "openworker": {
       "passed": 64,
       "planned": 64,
       "gate": true,
       "timeouts": 0,
-      "makespan": 232.718,
-      "p50": 12.776,
-      "p95": 18.428
+      "makespan": 232.718
      },
      "pi": {
       "passed": 64,
       "planned": 64,
       "gate": true,
       "timeouts": 0,
-      "makespan": 132.105,
-      "p50": 5.885,
-      "p95": 11.347
+      "makespan": 132.105
      }
     }
    },
    "3": {
     "total_wall_s": 714.841,
-    "timeout_s": 300.0,
     "arms": {
      "antigravity": {
       "passed": 64,
       "planned": 64,
       "gate": true,
       "timeouts": 0,
-      "makespan": 210.188,
-      "p50": 9.438,
-      "p95": 26.28
+      "makespan": 210.188
      },
      "claude-code": {
       "passed": 64,
       "planned": 64,
       "gate": true,
       "timeouts": 0,
-      "makespan": 165.494,
-      "p50": 8.161,
-      "p95": 12.738
+      "makespan": 165.494
      },
      "codex": {
       "passed": 64,
       "planned": 64,
       "gate": true,
       "timeouts": 0,
-      "makespan": 713.09,
-      "p50": 38.081,
-      "p95": 70.151
+      "makespan": 713.09
      },
      "dsh": {
       "passed": 64,
       "planned": 64,
       "gate": true,
       "timeouts": 0,
-      "makespan": 453.239,
-      "p50": 15.795,
-      "p95": 62.285
+      "makespan": 453.239
      },
      "opencode": {
       "passed": 62,
       "planned": 64,
       "gate": false,
       "timeouts": 0,
-      "makespan": 166.402,
-      "p50": 8.29,
-      "p95": 13.336
+      "makespan": 166.402
      },
      "openworker": {
       "passed": 64,
       "planned": 64,
       "gate": true,
       "timeouts": 0,
-      "makespan": 230.146,
-      "p50": 12.632,
-      "p95": 17.162
+      "makespan": 230.146
      },
      "pi": {
       "passed": 64,
       "planned": 64,
       "gate": true,
       "timeouts": 0,
-      "makespan": 140.159,
-      "p50": 6.388,
-      "p95": 13.555
+      "makespan": 140.159
+     }
+    }
+   },
+   "4": {
+    "total_wall_s": 777.736,
+    "arms": {
+     "antigravity": {
+      "passed": 64,
+      "planned": 64,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 211.031
+     },
+     "claude-code": {
+      "passed": 64,
+      "planned": 64,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 192.049
+     },
+     "codex": {
+      "passed": 64,
+      "planned": 64,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 776.419
+     },
+     "dsh": {
+      "passed": 64,
+      "planned": 64,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 616.875
+     },
+     "opencode": {
+      "passed": 64,
+      "planned": 64,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 177.365
+     },
+     "openworker": {
+      "passed": 63,
+      "planned": 64,
+      "gate": false,
+      "timeouts": 0,
+      "makespan": 243.704
+     },
+     "pi": {
+      "passed": 64,
+      "planned": 64,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 147.867
+     }
+    }
+   },
+   "5": {
+    "total_wall_s": 781.954,
+    "arms": {
+     "antigravity": {
+      "passed": 64,
+      "planned": 64,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 206.867
+     },
+     "claude-code": {
+      "passed": 64,
+      "planned": 64,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 167.489
+     },
+     "codex": {
+      "passed": 64,
+      "planned": 64,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 780.183
+     },
+     "dsh": {
+      "passed": 64,
+      "planned": 64,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 483.07
+     },
+     "opencode": {
+      "passed": 64,
+      "planned": 64,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 175.905
+     },
+     "openworker": {
+      "passed": 64,
+      "planned": 64,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 240.501
+     },
+     "pi": {
+      "passed": 64,
+      "planned": 64,
+      "gate": true,
+      "timeouts": 0,
+      "makespan": 136.571
      }
     }
    }
@@ -786,21 +1016,33 @@
       true,
       0,
       210.188
+     ],
+     [
+      64,
+      64,
+      true,
+      0,
+      211.031
+     ],
+     [
+      64,
+      64,
+      true,
+      0,
+      206.867
      ]
     ],
-    "gate3": false,
-    "total_passed": 190,
-    "total_planned": 192,
-    "makespan_mean": 197.613,
-    "mean_rank": 3.421,
-    "n_rank": 190,
-    "success_mean_s": 10.475,
-    "success_gmean_s": 9.637,
-    "success_p50_s": 8.983,
-    "success_p90_s": 15.611,
-    "success_p99_s": 33.131,
-    "n_success": 190,
-    "sla120_pass_rate": 0.0
+    "gate5": false,
+    "total_passed": 318,
+    "total_planned": 320,
+    "n_runs": 5,
+    "makespan_mean": 202.147,
+    "mean_rank": 3.472,
+    "n_rank": 318,
+    "success_gmean_s": 9.851,
+    "success_p50_s": 9.167,
+    "success_p90_s": 16.306,
+    "n_success": 318
    },
    "claude-code": {
     "runs": [
@@ -824,21 +1066,33 @@
       true,
       0,
       165.494
+     ],
+     [
+      64,
+      64,
+      true,
+      0,
+      192.049
+     ],
+     [
+      64,
+      64,
+      true,
+      0,
+      167.489
      ]
     ],
-    "gate3": false,
-    "total_passed": 191,
-    "total_planned": 192,
-    "makespan_mean": 165.917,
-    "mean_rank": 2.712,
-    "n_rank": 191,
-    "success_mean_s": 8.713,
-    "success_gmean_s": 8.275,
-    "success_p50_s": 7.827,
-    "success_p90_s": 12.088,
-    "success_p99_s": 20.735,
-    "n_success": 191,
-    "sla120_pass_rate": 0.0
+    "gate5": false,
+    "total_passed": 319,
+    "total_planned": 320,
+    "n_runs": 5,
+    "makespan_mean": 171.458,
+    "mean_rank": 2.721,
+    "n_rank": 319,
+    "success_gmean_s": 8.396,
+    "success_p50_s": 7.913,
+    "success_p90_s": 12.422,
+    "n_success": 319
    },
    "codex": {
     "runs": [
@@ -862,21 +1116,33 @@
       true,
       0,
       713.09
+     ],
+     [
+      64,
+      64,
+      true,
+      0,
+      776.419
+     ],
+     [
+      64,
+      64,
+      true,
+      0,
+      780.183
      ]
     ],
-    "gate3": true,
-    "total_passed": 192,
-    "total_planned": 192,
-    "makespan_mean": 691.82,
-    "mean_rank": 6.896,
-    "n_rank": 192,
-    "success_mean_s": 41.019,
-    "success_gmean_s": 38.233,
-    "success_p50_s": 36.029,
-    "success_p90_s": 62.632,
-    "success_p99_s": 106.805,
-    "n_success": 192,
-    "sla120_pass_rate": 0.0
+    "gate5": true,
+    "total_passed": 320,
+    "total_planned": 320,
+    "n_runs": 5,
+    "makespan_mean": 726.412,
+    "mean_rank": 6.891,
+    "n_rank": 320,
+    "success_gmean_s": 39.746,
+    "success_p50_s": 37.125,
+    "success_p90_s": 65.612,
+    "n_success": 320
    },
    "dsh": {
     "runs": [
@@ -900,21 +1166,33 @@
       true,
       0,
       453.239
+     ],
+     [
+      64,
+      64,
+      true,
+      0,
+      616.875
+     ],
+     [
+      64,
+      64,
+      true,
+      0,
+      483.07
      ]
     ],
-    "gate3": true,
-    "total_passed": 192,
-    "total_planned": 192,
-    "makespan_mean": 408.702,
-    "mean_rank": 5.63,
-    "n_rank": 192,
-    "success_mean_s": 21.934,
-    "success_gmean_s": 17.592,
-    "success_p50_s": 15.634,
-    "success_p90_s": 37.765,
-    "success_p99_s": 98.922,
-    "n_success": 192,
-    "sla120_pass_rate": 0.0104
+    "gate5": true,
+    "total_passed": 320,
+    "total_planned": 320,
+    "n_runs": 5,
+    "makespan_mean": 465.21,
+    "mean_rank": 5.666,
+    "n_rank": 320,
+    "success_gmean_s": 18.437,
+    "success_p50_s": 15.716,
+    "success_p90_s": 46.663,
+    "n_success": 320
    },
    "opencode": {
     "runs": [
@@ -938,21 +1216,33 @@
       false,
       0,
       166.402
+     ],
+     [
+      64,
+      64,
+      true,
+      0,
+      177.365
+     ],
+     [
+      64,
+      64,
+      true,
+      0,
+      175.905
      ]
     ],
-    "gate3": false,
-    "total_passed": 188,
-    "total_planned": 192,
-    "makespan_mean": 162.567,
-    "mean_rank": 2.734,
-    "n_rank": 188,
-    "success_mean_s": 8.554,
-    "success_gmean_s": 8.278,
-    "success_p50_s": 7.932,
-    "success_p90_s": 11.52,
-    "success_p99_s": 18.052,
-    "n_success": 188,
-    "sla120_pass_rate": 0.0
+    "gate5": false,
+    "total_passed": 316,
+    "total_planned": 320,
+    "n_runs": 5,
+    "makespan_mean": 168.194,
+    "mean_rank": 2.769,
+    "n_rank": 316,
+    "success_gmean_s": 8.473,
+    "success_p50_s": 8.078,
+    "success_p90_s": 11.831,
+    "n_success": 316
    },
    "openworker": {
     "runs": [
@@ -976,21 +1266,33 @@
       true,
       0,
       230.146
+     ],
+     [
+      63,
+      64,
+      false,
+      0,
+      243.704
+     ],
+     [
+      64,
+      64,
+      true,
+      0,
+      240.501
      ]
     ],
-    "gate3": false,
-    "total_passed": 191,
-    "total_planned": 192,
-    "makespan_mean": 229.787,
-    "mean_rank": 4.953,
-    "n_rank": 191,
-    "success_mean_s": 12.796,
-    "success_gmean_s": 12.544,
-    "success_p50_s": 12.152,
-    "success_p90_s": 16.161,
-    "success_p99_s": 21.223,
-    "n_success": 191,
-    "sla120_pass_rate": 0.0
+    "gate5": false,
+    "total_passed": 318,
+    "total_planned": 320,
+    "n_runs": 5,
+    "makespan_mean": 234.713,
+    "mean_rank": 4.95,
+    "n_rank": 318,
+    "success_gmean_s": 12.727,
+    "success_p50_s": 12.178,
+    "success_p90_s": 16.3,
+    "n_success": 318
    },
    "pi": {
     "runs": [
@@ -1014,21 +1316,33 @@
       true,
       0,
       140.159
+     ],
+     [
+      64,
+      64,
+      true,
+      0,
+      147.867
+     ],
+     [
+      64,
+      64,
+      true,
+      0,
+      136.571
      ]
     ],
-    "gate3": true,
-    "total_passed": 192,
-    "total_planned": 192,
-    "makespan_mean": 138.755,
-    "mean_rank": 1.5,
-    "n_rank": 192,
-    "success_mean_s": 7.082,
-    "success_gmean_s": 6.418,
-    "success_p50_s": 6.134,
-    "success_p90_s": 9.817,
-    "success_p99_s": 29.633,
-    "n_success": 192,
-    "sla120_pass_rate": 0.0
+    "gate5": true,
+    "total_passed": 320,
+    "total_planned": 320,
+    "n_runs": 5,
+    "makespan_mean": 140.141,
+    "mean_rank": 1.434,
+    "n_rank": 320,
+    "success_gmean_s": 6.509,
+    "success_p50_s": 6.164,
+    "success_p90_s": 10.062,
+    "n_success": 320
    }
   },
   "failures": [
@@ -1136,6 +1450,19 @@
     "run_error": null,
     "verify_error": null,
     "harness_wall_s": 7.727
+   },
+   {
+    "arm": "openworker",
+    "task_id": "cli-tool-08",
+    "repeat": 1,
+    "quality_score": 4.8,
+    "reasons": [
+     "hidden tests failed"
+    ],
+    "timed_out": false,
+    "run_error": null,
+    "verify_error": null,
+    "harness_wall_s": 13.704
    }
   ],
   "eligible": [
@@ -1143,67 +1470,85 @@
    "dsh",
    "codex"
   ],
-  "pairwise_vs": "pi",
+  "baseline": "pi",
   "pairwise": {
    "antigravity": {
     "n_tasks": 64,
-    "base_faster_wins": 62,
-    "base_to_b_geomean": 0.662,
-    "b_to_base_geomean": 1.511,
+    "n_obs": 318,
+    "SOTA_faster": 285,
+    "tie": 0,
+    "challenger_faster": 33,
+    "challenger_over_SOTA_gmean": 1.511,
     "ci95": [
-     0.635,
-     0.696
-    ]
+     1.448,
+     1.568
+    ],
+    "sign_p": 3.318212128963759e-51
    },
    "claude-code": {
     "n_tasks": 64,
-    "base_faster_wins": 55,
-    "base_to_b_geomean": 0.776,
-    "b_to_base_geomean": 1.289,
+    "n_obs": 319,
+    "SOTA_faster": 276,
+    "tie": 0,
+    "challenger_faster": 43,
+    "challenger_over_SOTA_gmean": 1.292,
     "ci95": [
-     0.741,
-     0.811
-    ]
+     1.234,
+     1.347
+    ],
+    "sign_p": 8.695064875116802e-43
    },
    "codex": {
     "n_tasks": 64,
-    "base_faster_wins": 64,
-    "base_to_b_geomean": 0.164,
-    "b_to_base_geomean": 6.094,
+    "n_obs": 320,
+    "SOTA_faster": 320,
+    "tie": 0,
+    "challenger_faster": 0,
+    "challenger_over_SOTA_gmean": 6.106,
     "ci95": [
-     0.156,
-     0.172
-    ]
+     5.809,
+     6.403
+    ],
+    "sign_p": 9.363352709384397e-97
    },
    "dsh": {
     "n_tasks": 64,
-    "base_faster_wins": 64,
-    "base_to_b_geomean": 0.368,
-    "b_to_base_geomean": 2.715,
+    "n_obs": 320,
+    "SOTA_faster": 319,
+    "tie": 0,
+    "challenger_faster": 1,
+    "challenger_over_SOTA_gmean": 2.833,
     "ci95": [
-     0.342,
-     0.396
-    ]
+     2.624,
+     3.072
+    ],
+    "sign_p": 3.0056362197123913e-94
    },
    "opencode": {
     "n_tasks": 64,
-    "base_faster_wins": 56,
-    "base_to_b_geomean": 0.775,
-    "b_to_base_geomean": 1.291,
+    "n_obs": 316,
+    "SOTA_faster": 263,
+    "tie": 0,
+    "challenger_faster": 53,
+    "challenger_over_SOTA_gmean": 1.3,
     "ci95": [
-     0.739,
-     0.81
-    ]
+     1.237,
+     1.364
+    ],
+    "sign_p": 1.3071682418488138e-34
    },
    "openworker": {
     "n_tasks": 64,
-    "base_faster_wins": 63,
-    "base_to_b_geomean": 0.506,
-    "b_to_base_geomean": 1.975,
+    "n_obs": 318,
+    "SOTA_faster": 309,
+    "tie": 0,
+    "challenger_faster": 9,
+    "challenger_over_SOTA_gmean": 1.958,
     "ci95": [
-     0.484,
-     0.536
-    ]
+     1.849,
+     2.065
+    ],
+    "sign_p": 3.152929694204359e-79
    }
   }
  }

@@ -1,7 +1,7 @@
 ---
 title: AIHub 详细：参考架构与产品 · Benchmark
-lead: 四档按 DSH 运行时间分级：3m / 10m / 30m / 100m。SOTA 采用 300s 安全上限的 10m/30m × k=3 公平重测：正确性/3/3 质量门优先，只在通过臂间按配对耗时排名；3m 仅冒烟。
-description: AIHub Benchmark：四档简介、300s 公平重测 SOTA 结果、质量门优先与复现命令。
+lead: 四档按 DSH 运行时间分级：3m / 10m / 30m / 100m。正式 SOTA 采用 300s 安全上限的 10m/30m × k=5 公平重测：5/5 质量门硬门槛，只做 challenger 与 SOTA 基线的一对一配对显著性比较；100m 为已接受的超长例外。
+description: AIHub Benchmark：四档简介、k=5 公平重测 SOTA 结果、一对一显著性、超时与复现命令。
 asof: 2026-12-21
 ---
 
@@ -14,18 +14,18 @@ asof: 2026-12-21
 | `30m` | L2 | 64 个 fast 任务×1；标准回归 | 旧单次实测 1685.517s |
 | `100m` | L3 | 88 题 = fast 64 + hard 24，×1；长时综合 | 按分量估算 95–99 分钟，未端到端 |
 
-## SOTA 测试结果（公平重测，2026-12-22）
+## SOTA 测试结果（k=5 正式公平重测，2026-12-22）
 
-**口径：** 详见 [测评标准](../../standards/index.html)。模型 `modelhub/deepseek-flash` max；七款 harness（pi/opencode/claude-code/dsh/codex/antigravity/OpenWorker）；10m 24 题、30m 64 题，k=3 独立重复；每臂 4 worker、七臂并行（28 并发）；单题 **300s 安全上限**，10m/30m 每重复全局 cap 600s/1800s；同 verifier/日期。**3/3 质量门**为硬门槛：每次重复全部题 pass/Q5、无超时/异常；未通过者只报告质量、不参与速度排名；通过者在同任务上按配对耗时/mean rank 比较。**3m 仅冒烟，不展示排名。**
+**口径：** 详见 [测评标准](../../standards/index.html)。模型 `modelhub/deepseek-flash` max；七款 harness；10m 24 题、30m 64 题 × **k=5**；每臂 4 worker、七臂并行（28 并发）；单题 300s 安全上限；10m/30m 每重复 cap 600s/1800s；同 verifier/日期；**所有 run 超时数 = 0**。质量门要求 5/5 全通过（每次全部题 pass/Q5、无超时/异常）；未通过者只报告质量、不参与速度排名；通过者只做 challenger 与 SOTA 基线的一对一配对（W/T/L、几何平均耗时比 + 95% CI、sign test）。
 
-| 档位 | 3/3 质量门结果 | 有效相对排名（仅通过臂；mean rank / 配对耗时） |
+| 档位 | 5/5 质量门结果 | SOTA 基线与一对一结论 |
 | --- | --- | --- |
-| `10m` | 7/7 臂通过（均 3 次 24/24 Q5，0 超时） | pi（1.403）> claude-code（2.722）> opencode（2.806）> antigravity（3.389）> OpenWorker（5.139）> dsh（5.722）> codex（6.819）；**10m SOTA 基线 pi**；其余臂相对 pi 耗时 1.30–5.51× |
-| `30m` | pi、dsh、codex 通过 3/3（均 64/64×3 Q5，0 超时）；claude-code/opencode/antigravity/OpenWorker 非超时失败未过 | pi（1.500）> dsh（5.630）> codex（6.896）；**30m SOTA 基线 pi**；pi 对 dsh/codex 胜率 64/64，dsh/codex 相对 pi 耗时 2.715×/6.094× |
-| `100m`（hard 24 题部分） | DSH 24 题×k=2：44/48 通过（91.67%），Q4.76 | 历史 1182.022s（8 并发；不参与本次 300s 排名） |
+| `10m` | 7/7 臂通过 5/5（均 24/24 Q5×5） | **SOTA = pi**；对 6 个 challenger 均显著更快（challenger/pi 1.315×–5.402×，95% CI 均排除 1）；无 challenger 显著优于 pi |
+| `30m` | pi、dsh、codex 通过 5/5（均 64/64 Q5×5）；claude-code/opencode/antigravity/OpenWorker 非超时失败未过 | **SOTA = pi**；dsh/pi 2.833× [2.624,3.072]，codex/pi 6.106× [5.809,6.403]（均 p<1e-90）；无 challenger 显著优于 pi |
+| `100m`（hard 24 题部分） | DSH 24 题×k=2：44/48 通过（91.67%），Q4.76 | 历史 1182.022s；6000s cap 为已接受的超长测试例外，不参与 10m/30m 排名 |
 | `3m`（4 题子集） | OpenWorker B 原生 Agent Teams：4/4（100%），Q5.0 | 历史 626.091s（协议不同，不参与排名） |
 
-**结论。** 300s 安全上限下 6 个 run 超时数均为 0；10m 全部 7 臂通过 3/3，pi 最快；30m 仅 pi/dsh/codex 通过 3/3，pi 最快；未通过臂的失败均为非超时功能/可见/隐藏测试失败，不参与速度排名。历史 120s 结果（30m 有 12 超时、仅 claude-code 3/3）保留但不混算；两层架构/Agent Teams 见各自页面，不参与本次排名。
+**结论。** k=5 正式重测：10m 7/7、30m pi/dsh/codex 通过 5/5，300s 下所有超时为 0；pi 是 10m/30m SOTA 基线，未发现显著优于 pi 的 challenger；30m 其余 4 臂失败均为非超时功能/可见/隐藏测试。k=3、历史 120s 结果作为初步/历史保留，不混算；两层架构/Agent Teams 为独立历史实验。
 
 ## 如何复现
 
@@ -38,10 +38,10 @@ W=$HOME/aihub-work; mkdir -p "$W"
 cp -a /hf3fs-jd/shared/aihub/aihub-benchmark-30min-v1/{manifest.json,tasks} "$W"/
 chmod -R u+w "$W/tasks" "$W/manifest.json"
 # SOTA：每档 k=3 独立重复；每臂 4 worker、七臂并行（28 并发）、120s/题
-for r in 1 2 3; do
+for r in 1 2 3 4 5; do
   python3 -B ops/aihub-benchmark/run_sixarm.py --data-dir "$W" --tier 30m     --arms pi,opencode,claude-code,dsh,codex,antigravity,openworker     --workers-per-arm 4 --repeats 1 --episode-timeout 300 --max-wall-seconds 1800 --run-id fair300-30m-r$r
 done
-# 10m：--tier 10m --max-wall-seconds 600；k=3 同样跑 3 次；结果按 3/3 质量门与配对耗时分析
+# 10m：--tier 10m --max-wall-seconds 600；k=5 同样跑 5 次；按 5/5 质量门与一对一 SOTA 配对分析
 ```
 
 - 结果：`$W/runs/<run-id>/summary.json`（arm makespan、passed、quality_mean、quality_gate_passed）与 `results.jsonl`（逐题）；汇总 3 次的均值/通过数/3/3 质量门。
