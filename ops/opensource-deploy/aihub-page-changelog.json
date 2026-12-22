@@ -261,7 +261,7 @@
         "version": "v18",
         "date": "2026-12-22",
         "reason": "增加 Harness 版本号（10m/30m 全部 10 run 一致：pi 1.6.0、claude-code 2.1.330、opencode v2.5.1、antigravity 1.6.0、OpenWorker owteams-cli 0.1.0-beta.10、dsh 0.3.0-rc.4、codex codex-cli 0.179.0）",
-        "commit": "aab7d909da6fa1896e937af418c5fbe1c9a915f5"
+        "commit": "8f4e3ba2aa0cae3fe4bc9831f8ea24d2a4237ab5"
       }
     ],
     "aihub/roadmap/index.html": [
