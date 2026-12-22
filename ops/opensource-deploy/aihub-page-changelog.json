@@ -255,7 +255,7 @@
         "version": "v17",
         "date": "2026-12-22",
         "reason": "30m 全部 7 臂表按条件耗时比（95% CI）升序排列：pi、claude-code、opencode、antigravity、OpenWorker、dsh、codex",
-        "commit": "858e0dab7c8e58f2a8bef7a179e6d3c4009a9660"
+        "commit": "0e811257ef318fbd9fde6f4d73301672d383ff0e"
       }
     ],
     "aihub/roadmap/index.html": [
