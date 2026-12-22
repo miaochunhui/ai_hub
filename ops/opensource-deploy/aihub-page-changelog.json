@@ -157,7 +157,7 @@
         "version": "v9",
         "date": "2026-12-23",
         "reason": "新增 30m 五题库 A–E 与跨 bank/domain 稳定性协议：validator、固定 28 并发、aggregate/per-bank/per-domain Wilson、质量包容交付对比、条件耗时比、排名翻转/domain 反转与 SOTA 声明限制",
-        "commit": "02653e8888029de89ff03eb4ce9b4de88e18a431"
+        "commit": "24c0f19f52a10d2a8bb6e39ccc0fc2f2c488c4c0"
       }
     ],
     "aihub/results/index.html": [
@@ -273,7 +273,7 @@
         "version": "v19",
         "date": "2026-12-23",
         "reason": "结果页改为 30m 五题库 k=5：11,200 episodes、25 run；pi 聚合交付/可靠性基线，per-bank 排名翻转、domain 反转，无跨全部 bank/domain 稳定 SOTA；失败与 RPM 限流说明",
-        "commit": "02653e8888029de89ff03eb4ce9b4de88e18a431"
+        "commit": "24c0f19f52a10d2a8bb6e39ccc0fc2f2c488c4c0"
       }
     ],
     "aihub/roadmap/index.html": [
@@ -777,7 +777,7 @@
         "version": "v12",
         "date": "2026-12-23",
         "reason": "Benchmark 页更新为 30m 五题库 k=5、跨 bank/domain 稳定性、失败/超时与复现",
-        "commit": "02653e8888029de89ff03eb4ce9b4de88e18a431"
+        "commit": "24c0f19f52a10d2a8bb6e39ccc0fc2f2c488c4c0"
       }
     ],
     "aihub/architecture/benchmarks/index.html": [
@@ -2267,7 +2267,7 @@
         "version": "v10",
         "date": "2026-12-23",
         "reason": "新增 aihub-multibank-30m-20261222 与 aihub-30m-banks-20261222.tar.gz 证据",
-        "commit": "02653e8888029de89ff03eb4ce9b4de88e18a431"
+        "commit": "24c0f19f52a10d2a8bb6e39ccc0fc2f2c488c4c0"
       }
     ],
     "aihub/competitive/skill-tests/index.html": [
