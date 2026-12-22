@@ -1,6 +1,6 @@
 ---
 title: AIHub 详细：参考架构与产品 · Benchmark
-lead: 四档按 DSH 运行时间分级：3m / 10m / 30m / 100m。正式 SOTA 采用 300s 安全上限的 10m/30m × k=5 公平重测：5/5 质量门硬门槛，只做 challenger 与 SOTA 基线的一对一配对显著性比较；100m 为已接受的超长例外。
+lead: 四档按 DSH 运行时间分级：3m / 10m / 30m / 100m。正式 SOTA 采用 300s 安全上限的 10m/30m × k=5 公平重测：Wilson 95% CI 下界≥95% 可靠性门槛，所有 7 臂纳入，只做 challenger 与 SOTA 基线的一对一交付/耗时显著性比较；100m 为已接受的超长例外。
 description: AIHub Benchmark：四档简介、k=5 公平重测 SOTA 结果、一对一显著性、超时与复现命令。
 asof: 2026-12-21
 ---
@@ -16,18 +16,18 @@ asof: 2026-12-21
 
 ## SOTA 测试结果（k=5 正式公平重测，2026-12-22）
 
-**口径：** 详见 [测评标准](../../standards/index.html)。模型 `modelhub/deepseek-flash` max；七款 harness；10m 24 题、30m 64 题 × **k=5**；每臂 4 worker、七臂并行（28 并发）；单题 300s 安全上限；10m/30m 每重复 cap 600s/1800s；同 verifier/日期；**所有 run 超时数 = 0**。质量门要求 5/5 全通过（每次全部题 pass/Q5、无超时/异常）；未通过者只报告质量、不参与速度排名；通过者只做 challenger 与 SOTA 基线的一对一配对（W/T/L、几何平均耗时比 + 95% CI、sign test）。
+**口径：** 详见 [测评标准](../../standards/index.html)。模型 `modelhub/deepseek-flash` max；七款 harness；10m 24 题、30m 64 题 × **k=5**；每臂 4 worker、七臂并行（28 并发）；单题 300s 安全上限；10m/30m 每重复 cap 600s/1800s；同 verifier/日期；**所有 run 超时数 = 0**。**可靠性门槛为正确交付率 Wilson 95% CI 下界≥95%（替代鲁棒性差的 5/5 全通过门）**；所有 7 臂纳入评估，报告正确交付率、质量包容交付对比（失败计 SOTA 胜）与双方通过条件耗时比及显著性。
 
 | 档位 | 5/5 质量门结果 | SOTA 基线与一对一结论 |
 | --- | --- | --- |
-| `10m` | 7/7 臂通过 5/5（均 24/24 Q5×5） | **SOTA = pi**；对 6 个 challenger 均显著更快（challenger/pi 1.315×–5.402×，95% CI 均排除 1）；无 challenger 显著优于 pi |
-| `30m` | pi、dsh、codex 通过 5/5（均 64/64 Q5×5）；claude-code/opencode/antigravity/OpenWorker 非超时失败未过 | **SOTA = pi**；dsh/pi 2.833× [2.624,3.072]，codex/pi 6.106× [5.809,6.403]（均 p<1e-90）；无 challenger 显著优于 pi |
+| `10m` | 7/7 臂可靠性达标（120/120，Wilson 下界≥96.9%） | **SOTA = pi**；对 6 个 challenger 均显著更快（challenger/pi 1.315×–5.402×，95% CI 均排除 1）；无 challenger 显著优于 pi |
+| `30m` | 7/7 臂可靠性达标（320 或 316–319/320；Wilson 下界≥96.83%）；claude-code/opencode/antigravity/OpenWorker 有少量非超时失败 | **SOTA = pi**；dsh/pi 2.833× [2.624,3.072]，codex/pi 6.106× [5.809,6.403]（均 p<1e-90）；无 challenger 显著优于 pi |
 | `100m`（hard 24 题部分） | DSH 24 题×k=2：44/48 通过（91.67%），Q4.76 | 历史 1182.022s；6000s cap 为已接受的超长测试例外，不参与 10m/30m 排名 |
 | `3m`（4 题子集） | OpenWorker B 原生 Agent Teams：4/4（100%），Q5.0 | 历史 626.091s（协议不同，不参与排名） |
 
 - **质量门未过方案也纳入评估**：所有 7 臂均报告正确交付率（Wilson CI）、质量包容交付对比（失败计 SOTA 胜、不伪造耗时）和双方通过条件耗时比；未过 5/5 者不作 SOTA 声明，但不排除。
 
-**结论。** k=5 正式重测：10m 7/7、30m pi/dsh/codex 通过 5/5，300s 下所有超时为 0；pi 是 10m/30m SOTA 基线，未发现显著优于 pi 的 challenger；30m 其余 4 臂失败均为非超时功能/可见/隐藏测试。k=3、历史 120s 结果作为初步/历史保留，不混算；两层架构/Agent Teams 为独立历史实验。
+**结论。** k=5 正式重测：10m/30m 全部 7 臂均达 Wilson 下界≥95% 可靠性门槛；300s 下所有超时为 0；pi 是 10m/30m SOTA 基线，未发现显著优于 pi 的 challenger；30m 少量失败均为非超时功能/可见/隐藏测试，已纳入正确交付率与质量包容交付对比，不排除。旧 5/5 全通过门已由该统计门槛替代；k=3、历史 120s 结果不混算；两层架构/Agent Teams 为独立历史实验。
 
 ## 如何复现
 

@@ -146,6 +146,12 @@
         "date": "2026-12-22",
         "reason": "明确质量门未过方案必须纳入评估及评价依据：正确交付率+Wilson CI、质量包容交付对比（失败计 SOTA 胜、不设任意罚分）、条件耗时比、SOTA 声明条件",
         "commit": "530bab4e64bd87683f542a050a2a05820889541e"
+      },
+      {
+        "version": "v8",
+        "date": "2026-12-22",
+        "reason": "取消 5/5 全通过门；改为正确交付率 Wilson 95% CI 下界≥95% 统计可靠性门槛，说明鲁棒性理由；所有 7 臂纳入评估",
+        "commit": "d6e8f770c09dc76418a618f1338dcdb6502ae7c4"
       }
     ],
     "aihub/results/index.html": [
@@ -238,6 +244,12 @@
         "date": "2026-12-22",
         "reason": "30m 全部 7 臂纳入：新增正确交付率/交付对比/条件耗时表与评价依据；claude-code/antigravity/OpenWorker/opencode 均纳入评估但不改变 pi SOTA",
         "commit": "530bab4e64bd87683f542a050a2a05820889541e"
+      },
+      {
+        "version": "v16",
+        "date": "2026-12-22",
+        "reason": "可靠性门槛替代 5/5：所有 7 臂均达 Wilson 下界≥95%，全部纳入正确交付率/质量包容交付对比/条件耗时表",
+        "commit": "d6e8f770c09dc76418a618f1338dcdb6502ae7c4"
       }
     ],
     "aihub/roadmap/index.html": [
@@ -730,6 +742,12 @@
         "date": "2026-12-22",
         "reason": "补充质量门未过方案纳入评估说明（交付对比/正确交付率/条件耗时）",
         "commit": "530bab4e64bd87683f542a050a2a05820889541e"
+      },
+      {
+        "version": "v11",
+        "date": "2026-12-22",
+        "reason": "SOTA 结果改为 Wilson 可靠性门槛与全部 7 臂纳入评估",
+        "commit": "d6e8f770c09dc76418a618f1338dcdb6502ae7c4"
       }
     ],
     "aihub/architecture/benchmarks/index.html": [

@@ -30,7 +30,8 @@
      1.589
     ],
     "conditional_sign_p": 1.7092920119428793e-23,
-    "failures": []
+    "failures": [],
+    "reliability_qualified": true
    },
    "claude-code": {
     "gate5": true,
@@ -58,7 +59,8 @@
      1.398
     ],
     "conditional_sign_p": 3.407391432963753e-16,
-    "failures": []
+    "failures": [],
+    "reliability_qualified": true
    },
    "codex": {
     "gate5": true,
@@ -86,7 +88,8 @@
      5.861
     ],
     "conditional_sign_p": 1.504632769052528e-36,
-    "failures": []
+    "failures": [],
+    "reliability_qualified": true
    },
    "dsh": {
     "gate5": true,
@@ -114,7 +117,8 @@
      2.914
     ],
     "conditional_sign_p": 1.504632769052528e-36,
-    "failures": []
+    "failures": [],
+    "reliability_qualified": true
    },
    "opencode": {
     "gate5": true,
@@ -142,7 +146,8 @@
      1.41
     ],
     "conditional_sign_p": 1.4958728419663173e-19,
-    "failures": []
+    "failures": [],
+    "reliability_qualified": true
    },
    "openworker": {
     "gate5": true,
@@ -170,7 +175,8 @@
      2.211
     ],
     "conditional_sign_p": 4.334862053968024e-31,
-    "failures": []
+    "failures": [],
+    "reliability_qualified": true
    },
    "pi": {
     "gate5": true,
@@ -195,7 +201,8 @@
     "conditional_gm": null,
     "conditional_ci95": null,
     "conditional_sign_p": null,
-    "failures": []
+    "failures": [],
+    "reliability_qualified": true
    }
   },
   "30m": {
@@ -252,7 +259,8 @@
       "verify_error": null,
       "harness_wall_s": 7.852
      }
-    ]
+    ],
+    "reliability_qualified": true
    },
    "claude-code": {
     "gate5": false,
@@ -294,7 +302,8 @@
       "verify_error": null,
       "harness_wall_s": 9.28
      }
-    ]
+    ],
+    "reliability_qualified": true
    },
    "codex": {
     "gate5": true,
@@ -322,7 +331,8 @@
      6.403
     ],
     "conditional_sign_p": 9.363352709384397e-97,
-    "failures": []
+    "failures": [],
+    "reliability_qualified": true
    },
    "dsh": {
     "gate5": true,
@@ -350,7 +360,8 @@
      3.072
     ],
     "conditional_sign_p": 3.0056362197123913e-94,
-    "failures": []
+    "failures": [],
+    "reliability_qualified": true
    },
    "opencode": {
     "gate5": false,
@@ -431,7 +442,8 @@
       "verify_error": null,
       "harness_wall_s": 7.727
      }
-    ]
+    ],
+    "reliability_qualified": true
    },
    "openworker": {
     "gate5": false,
@@ -487,7 +499,8 @@
       "verify_error": null,
       "harness_wall_s": 13.704
      }
-    ]
+    ],
+    "reliability_qualified": true
    },
    "pi": {
     "gate5": true,
@@ -512,8 +525,14 @@
     "conditional_gm": null,
     "conditional_ci95": null,
     "conditional_sign_p": null,
-    "failures": []
+    "failures": [],
+    "reliability_qualified": true
    }
   }
+ },
+ "reliability_threshold": {
+  "metric": "correct_delivery_rate_wilson95_lower_bound",
+  "threshold": 0.95,
+  "rationale": "replace brittle 5/5 all-pass gate; failures still count in delivery head-to-head; k=5 formal"
  }
 }
