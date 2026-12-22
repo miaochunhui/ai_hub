@@ -139,7 +139,7 @@
         "version": "v6",
         "date": "2026-12-22",
         "reason": "标准改为 k=5 正式（5/5 质量门）、一对一 challenger vs SOTA 配对显著性；100m 6000s 保留为已接受超长例外",
-        "commit": "0ce57f1cf81ed2328cb5a8cb9b16de04cd2d3534"
+        "commit": "3c99f9964b298e3dae5a564d16e15d1f4389d442"
       }
     ],
     "aihub/results/index.html": [
@@ -225,7 +225,7 @@
         "version": "v14",
         "date": "2026-12-22",
         "reason": "结果页更新为 k=5 正式重测：10m 7/7、30m pi/dsh/codex 过 5/5；改为 challenger vs SOTA pi 一对一配对 W/T/L、几何平均耗时比+95%CI",
-        "commit": "0ce57f1cf81ed2328cb5a8cb9b16de04cd2d3534"
+        "commit": "3c99f9964b298e3dae5a564d16e15d1f4389d442"
       }
     ],
     "aihub/roadmap/index.html": [
@@ -711,7 +711,7 @@
         "version": "v9",
         "date": "2026-12-22",
         "reason": "更新 k=5 正式重测结果、一对一显著性展示与 100m 例外说明",
-        "commit": "0ce57f1cf81ed2328cb5a8cb9b16de04cd2d3534"
+        "commit": "3c99f9964b298e3dae5a564d16e15d1f4389d442"
       }
     ],
     "aihub/architecture/benchmarks/index.html": [
@@ -2195,7 +2195,7 @@
         "version": "v9",
         "date": "2026-12-22",
         "reason": "公平重测证据目录更新为 k=5 正式（10 run、3,080 episode）",
-        "commit": "0ce57f1cf81ed2328cb5a8cb9b16de04cd2d3534"
+        "commit": "3c99f9964b298e3dae5a564d16e15d1f4389d442"
       }
     ],
     "aihub/competitive/skill-tests/index.html": [
