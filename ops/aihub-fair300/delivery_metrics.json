@@ -1,0 +1,519 @@
+{
+ "schema": "aihub.fair300.delivery.v1",
+ "date": "2026-12-22",
+ "definition": "Quality-inclusive head-to-head vs SOTA baseline pi: both pass compare time; one pass = passing side wins; both fail = tie/fail. Conditional speed ratio uses both-pass task-repeat observations only; failures are not given fake times.",
+ "tiers": {
+  "10m": {
+   "antigravity": {
+    "gate5": true,
+    "passed": 120,
+    "planned": 120,
+    "pass_rate": 1.0,
+    "wilson95": [
+     0.969,
+     1
+    ],
+    "delivery_vs_pi": {
+     "sota_win": 111,
+     "challenger_win": 9,
+     "tie": 0,
+     "n": 120,
+     "challenger_win_rate": 0.075,
+     "sota_only_pass": 0,
+     "challenger_only_pass": 0,
+     "both_pass": 120,
+     "both_fail": 0
+    },
+    "conditional_gm": 1.512,
+    "conditional_ci95": [
+     1.431,
+     1.589
+    ],
+    "conditional_sign_p": 1.7092920119428793e-23,
+    "failures": []
+   },
+   "claude-code": {
+    "gate5": true,
+    "passed": 120,
+    "planned": 120,
+    "pass_rate": 1.0,
+    "wilson95": [
+     0.969,
+     1
+    ],
+    "delivery_vs_pi": {
+     "sota_win": 103,
+     "challenger_win": 17,
+     "tie": 0,
+     "n": 120,
+     "challenger_win_rate": 0.1417,
+     "sota_only_pass": 0,
+     "challenger_only_pass": 0,
+     "both_pass": 120,
+     "both_fail": 0
+    },
+    "conditional_gm": 1.315,
+    "conditional_ci95": [
+     1.234,
+     1.398
+    ],
+    "conditional_sign_p": 3.407391432963753e-16,
+    "failures": []
+   },
+   "codex": {
+    "gate5": true,
+    "passed": 120,
+    "planned": 120,
+    "pass_rate": 1.0,
+    "wilson95": [
+     0.969,
+     1
+    ],
+    "delivery_vs_pi": {
+     "sota_win": 120,
+     "challenger_win": 0,
+     "tie": 0,
+     "n": 120,
+     "challenger_win_rate": 0.0,
+     "sota_only_pass": 0,
+     "challenger_only_pass": 0,
+     "both_pass": 120,
+     "both_fail": 0
+    },
+    "conditional_gm": 5.402,
+    "conditional_ci95": [
+     4.954,
+     5.861
+    ],
+    "conditional_sign_p": 1.504632769052528e-36,
+    "failures": []
+   },
+   "dsh": {
+    "gate5": true,
+    "passed": 120,
+    "planned": 120,
+    "pass_rate": 1.0,
+    "wilson95": [
+     0.969,
+     1
+    ],
+    "delivery_vs_pi": {
+     "sota_win": 120,
+     "challenger_win": 0,
+     "tie": 0,
+     "n": 120,
+     "challenger_win_rate": 0.0,
+     "sota_only_pass": 0,
+     "challenger_only_pass": 0,
+     "both_pass": 120,
+     "both_fail": 0
+    },
+    "conditional_gm": 2.587,
+    "conditional_ci95": [
+     2.36,
+     2.914
+    ],
+    "conditional_sign_p": 1.504632769052528e-36,
+    "failures": []
+   },
+   "opencode": {
+    "gate5": true,
+    "passed": 120,
+    "planned": 120,
+    "pass_rate": 1.0,
+    "wilson95": [
+     0.969,
+     1
+    ],
+    "delivery_vs_pi": {
+     "sota_win": 107,
+     "challenger_win": 13,
+     "tie": 0,
+     "n": 120,
+     "challenger_win_rate": 0.1083,
+     "sota_only_pass": 0,
+     "challenger_only_pass": 0,
+     "both_pass": 120,
+     "both_fail": 0
+    },
+    "conditional_gm": 1.318,
+    "conditional_ci95": [
+     1.221,
+     1.41
+    ],
+    "conditional_sign_p": 1.4958728419663173e-19,
+    "failures": []
+   },
+   "openworker": {
+    "gate5": true,
+    "passed": 120,
+    "planned": 120,
+    "pass_rate": 1.0,
+    "wilson95": [
+     0.969,
+     1
+    ],
+    "delivery_vs_pi": {
+     "sota_win": 117,
+     "challenger_win": 3,
+     "tie": 0,
+     "n": 120,
+     "challenger_win_rate": 0.025,
+     "sota_only_pass": 0,
+     "challenger_only_pass": 0,
+     "both_pass": 120,
+     "both_fail": 0
+    },
+    "conditional_gm": 2.039,
+    "conditional_ci95": [
+     1.841,
+     2.211
+    ],
+    "conditional_sign_p": 4.334862053968024e-31,
+    "failures": []
+   },
+   "pi": {
+    "gate5": true,
+    "passed": 120,
+    "planned": 120,
+    "pass_rate": 1.0,
+    "wilson95": [
+     0.969,
+     1
+    ],
+    "delivery_vs_pi": {
+     "sota_win": 0,
+     "challenger_win": 0,
+     "tie": 120,
+     "n": 120,
+     "challenger_win_rate": 0.0,
+     "sota_only_pass": 0,
+     "challenger_only_pass": 0,
+     "both_pass": 120,
+     "both_fail": 0
+    },
+    "conditional_gm": null,
+    "conditional_ci95": null,
+    "conditional_sign_p": null,
+    "failures": []
+   }
+  },
+  "30m": {
+   "antigravity": {
+    "gate5": false,
+    "passed": 318,
+    "planned": 320,
+    "pass_rate": 0.9938,
+    "wilson95": [
+     0.9775,
+     0.9983
+    ],
+    "delivery_vs_pi": {
+     "sota_win": 287,
+     "challenger_win": 33,
+     "tie": 0,
+     "n": 320,
+     "challenger_win_rate": 0.1031,
+     "sota_only_pass": 2,
+     "challenger_only_pass": 0,
+     "both_pass": 318,
+     "both_fail": 0
+    },
+    "conditional_gm": 1.511,
+    "conditional_ci95": [
+     1.448,
+     1.568
+    ],
+    "conditional_sign_p": 3.318212128963759e-51,
+    "failures": [
+     {
+      "arm": "antigravity",
+      "task_id": "log-summary",
+      "repeat": 1,
+      "quality_score": 4.67,
+      "reasons": [
+       "hidden tests failed"
+      ],
+      "timed_out": false,
+      "run_error": null,
+      "verify_error": null,
+      "harness_wall_s": 10.049
+     },
+     {
+      "arm": "antigravity",
+      "task_id": "log-summary",
+      "repeat": 1,
+      "quality_score": 4.67,
+      "reasons": [
+       "hidden tests failed"
+      ],
+      "timed_out": false,
+      "run_error": null,
+      "verify_error": null,
+      "harness_wall_s": 7.852
+     }
+    ]
+   },
+   "claude-code": {
+    "gate5": false,
+    "passed": 319,
+    "planned": 320,
+    "pass_rate": 0.9969,
+    "wilson95": [
+     0.9825,
+     0.9994
+    ],
+    "delivery_vs_pi": {
+     "sota_win": 277,
+     "challenger_win": 43,
+     "tie": 0,
+     "n": 320,
+     "challenger_win_rate": 0.1344,
+     "sota_only_pass": 1,
+     "challenger_only_pass": 0,
+     "both_pass": 319,
+     "both_fail": 0
+    },
+    "conditional_gm": 1.292,
+    "conditional_ci95": [
+     1.234,
+     1.347
+    ],
+    "conditional_sign_p": 8.695064875116802e-43,
+    "failures": [
+     {
+      "arm": "claude-code",
+      "task_id": "cli-tool-08",
+      "repeat": 1,
+      "quality_score": 4.8,
+      "reasons": [
+       "hidden tests failed"
+      ],
+      "timed_out": false,
+      "run_error": null,
+      "verify_error": null,
+      "harness_wall_s": 9.28
+     }
+    ]
+   },
+   "codex": {
+    "gate5": true,
+    "passed": 320,
+    "planned": 320,
+    "pass_rate": 1.0,
+    "wilson95": [
+     0.9881,
+     1.0
+    ],
+    "delivery_vs_pi": {
+     "sota_win": 320,
+     "challenger_win": 0,
+     "tie": 0,
+     "n": 320,
+     "challenger_win_rate": 0.0,
+     "sota_only_pass": 0,
+     "challenger_only_pass": 0,
+     "both_pass": 320,
+     "both_fail": 0
+    },
+    "conditional_gm": 6.106,
+    "conditional_ci95": [
+     5.809,
+     6.403
+    ],
+    "conditional_sign_p": 9.363352709384397e-97,
+    "failures": []
+   },
+   "dsh": {
+    "gate5": true,
+    "passed": 320,
+    "planned": 320,
+    "pass_rate": 1.0,
+    "wilson95": [
+     0.9881,
+     1.0
+    ],
+    "delivery_vs_pi": {
+     "sota_win": 319,
+     "challenger_win": 1,
+     "tie": 0,
+     "n": 320,
+     "challenger_win_rate": 0.0031,
+     "sota_only_pass": 0,
+     "challenger_only_pass": 0,
+     "both_pass": 320,
+     "both_fail": 0
+    },
+    "conditional_gm": 2.833,
+    "conditional_ci95": [
+     2.624,
+     3.072
+    ],
+    "conditional_sign_p": 3.0056362197123913e-94,
+    "failures": []
+   },
+   "opencode": {
+    "gate5": false,
+    "passed": 316,
+    "planned": 320,
+    "pass_rate": 0.9875,
+    "wilson95": [
+     0.9683,
+     0.9951
+    ],
+    "delivery_vs_pi": {
+     "sota_win": 267,
+     "challenger_win": 53,
+     "tie": 0,
+     "n": 320,
+     "challenger_win_rate": 0.1656,
+     "sota_only_pass": 4,
+     "challenger_only_pass": 0,
+     "both_pass": 316,
+     "both_fail": 0
+    },
+    "conditional_gm": 1.3,
+    "conditional_ci95": [
+     1.237,
+     1.364
+    ],
+    "conditional_sign_p": 1.3071682418488138e-34,
+    "failures": [
+     {
+      "arm": "opencode",
+      "task_id": "data-structures-04",
+      "repeat": 1,
+      "quality_score": 4.25,
+      "reasons": [
+       "hidden tests failed"
+      ],
+      "timed_out": false,
+      "run_error": null,
+      "verify_error": null,
+      "harness_wall_s": 7.903
+     },
+     {
+      "arm": "opencode",
+      "task_id": "log-summary",
+      "repeat": 1,
+      "quality_score": 4.67,
+      "reasons": [
+       "hidden tests failed"
+      ],
+      "timed_out": false,
+      "run_error": null,
+      "verify_error": null,
+      "harness_wall_s": 9.849
+     },
+     {
+      "arm": "opencode",
+      "task_id": "log-summary",
+      "repeat": 1,
+      "quality_score": 4.67,
+      "reasons": [
+       "hidden tests failed"
+      ],
+      "timed_out": false,
+      "run_error": null,
+      "verify_error": null,
+      "harness_wall_s": 8.402
+     },
+     {
+      "arm": "opencode",
+      "task_id": "migration-03",
+      "repeat": 1,
+      "quality_score": 4.4,
+      "reasons": [
+       "hidden tests failed"
+      ],
+      "timed_out": false,
+      "run_error": null,
+      "verify_error": null,
+      "harness_wall_s": 7.727
+     }
+    ]
+   },
+   "openworker": {
+    "gate5": false,
+    "passed": 318,
+    "planned": 320,
+    "pass_rate": 0.9938,
+    "wilson95": [
+     0.9775,
+     0.9983
+    ],
+    "delivery_vs_pi": {
+     "sota_win": 311,
+     "challenger_win": 9,
+     "tie": 0,
+     "n": 320,
+     "challenger_win_rate": 0.0281,
+     "sota_only_pass": 2,
+     "challenger_only_pass": 0,
+     "both_pass": 318,
+     "both_fail": 0
+    },
+    "conditional_gm": 1.958,
+    "conditional_ci95": [
+     1.849,
+     2.065
+    ],
+    "conditional_sign_p": 3.152929694204359e-79,
+    "failures": [
+     {
+      "arm": "openworker",
+      "task_id": "bugfix-05",
+      "repeat": 1,
+      "quality_score": 2.69,
+      "reasons": [
+       "visible tests failed",
+       "hidden tests failed"
+      ],
+      "timed_out": false,
+      "run_error": null,
+      "verify_error": null,
+      "harness_wall_s": 5.888
+     },
+     {
+      "arm": "openworker",
+      "task_id": "cli-tool-08",
+      "repeat": 1,
+      "quality_score": 4.8,
+      "reasons": [
+       "hidden tests failed"
+      ],
+      "timed_out": false,
+      "run_error": null,
+      "verify_error": null,
+      "harness_wall_s": 13.704
+     }
+    ]
+   },
+   "pi": {
+    "gate5": true,
+    "passed": 320,
+    "planned": 320,
+    "pass_rate": 1.0,
+    "wilson95": [
+     0.9881,
+     1.0
+    ],
+    "delivery_vs_pi": {
+     "sota_win": 0,
+     "challenger_win": 0,
+     "tie": 320,
+     "n": 320,
+     "challenger_win_rate": 0.0,
+     "sota_only_pass": 0,
+     "challenger_only_pass": 0,
+     "both_pass": 320,
+     "both_fail": 0
+    },
+    "conditional_gm": null,
+    "conditional_ci95": null,
+    "conditional_sign_p": null,
+    "failures": []
+   }
+  }
+ }
+}
