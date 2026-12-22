@@ -145,7 +145,7 @@
         "version": "v7",
         "date": "2026-12-22",
         "reason": "明确质量门未过方案必须纳入评估及评价依据：正确交付率+Wilson CI、质量包容交付对比（失败计 SOTA 胜、不设任意罚分）、条件耗时比、SOTA 声明条件",
-        "commit": "c800be059419cfa6ffab52b8d3767b0912ad52af"
+        "commit": "530bab4e64bd87683f542a050a2a05820889541e"
       }
     ],
     "aihub/results/index.html": [
@@ -237,7 +237,7 @@
         "version": "v15",
         "date": "2026-12-22",
         "reason": "30m 全部 7 臂纳入：新增正确交付率/交付对比/条件耗时表与评价依据；claude-code/antigravity/OpenWorker/opencode 均纳入评估但不改变 pi SOTA",
-        "commit": "c800be059419cfa6ffab52b8d3767b0912ad52af"
+        "commit": "530bab4e64bd87683f542a050a2a05820889541e"
       }
     ],
     "aihub/roadmap/index.html": [
@@ -729,7 +729,7 @@
         "version": "v10",
         "date": "2026-12-22",
         "reason": "补充质量门未过方案纳入评估说明（交付对比/正确交付率/条件耗时）",
-        "commit": "c800be059419cfa6ffab52b8d3767b0912ad52af"
+        "commit": "530bab4e64bd87683f542a050a2a05820889541e"
       }
     ],
     "aihub/architecture/benchmarks/index.html": [
