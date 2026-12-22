@@ -1,0 +1,1487 @@
+{
+  "schema_version": "aihub.benchmark30.v1",
+  "benchmark_id": "aihub-30m-bank-E-v1",
+  "baseline": {
+    "harness": "dsh",
+    "profile": "headless",
+    "model": "deepseek-flash",
+    "provider": "modelhub",
+    "repeats": 1,
+    "per_episode_timeout_s": 300,
+    "global_wall_cap_s": 1800
+  },
+  "tasks": [
+    {
+      "task_id": "algorithm-02",
+      "title": "Warehouse robot grid BFS route [warehouse]",
+      "category": "algorithm",
+      "fixture_rel": "tasks/algorithm-02/repo",
+      "prompt_rel": "tasks/algorithm-02/prompt.txt",
+      "hidden_tests_dir": "tasks/algorithm-02/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "warehouse/grid_route.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "algorithm-03",
+      "title": "Laboratory longest increasing subsequence indices [laboratory]",
+      "category": "algorithm",
+      "fixture_rel": "tasks/algorithm-03/repo",
+      "prompt_rel": "tasks/algorithm-03/prompt.txt",
+      "hidden_tests_dir": "tasks/algorithm-03/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "laboratory/lis.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "algorithm-04",
+      "title": "Catalog code minimum-token segmentation [catalog]",
+      "category": "algorithm",
+      "fixture_rel": "tasks/algorithm-04/repo",
+      "prompt_rel": "tasks/algorithm-04/prompt.txt",
+      "hidden_tests_dir": "tasks/algorithm-04/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "catalog/segmentation.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "algorithm-05",
+      "title": "Courier minimum refueling stops [courier]",
+      "category": "algorithm",
+      "fixture_rel": "tasks/algorithm-05/repo",
+      "prompt_rel": "tasks/algorithm-05/prompt.txt",
+      "hidden_tests_dir": "tasks/algorithm-05/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "courier/refuel.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "algorithm-06",
+      "title": "Microgrid maximum circular subarray sum [microgrid]",
+      "category": "algorithm",
+      "fixture_rel": "tasks/algorithm-06/repo",
+      "prompt_rel": "tasks/algorithm-06/prompt.txt",
+      "hidden_tests_dir": "tasks/algorithm-06/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "microgrid/load.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "algorithm-07",
+      "title": "Production job sequencing with deadlines [production]",
+      "category": "algorithm",
+      "fixture_rel": "tasks/algorithm-07/repo",
+      "prompt_rel": "tasks/algorithm-07/prompt.txt",
+      "hidden_tests_dir": "tasks/algorithm-07/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "production/jobs.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "algorithm-08",
+      "title": "University expression evaluator [university]",
+      "category": "algorithm",
+      "fixture_rel": "tasks/algorithm-08/repo",
+      "prompt_rel": "tasks/algorithm-08/prompt.txt",
+      "hidden_tests_dir": "tasks/algorithm-08/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "university/expression.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "dedupe-events",
+      "title": "Credit event deduplication with idempotent and conflict handling [credit]",
+      "category": "algorithm",
+      "fixture_rel": "tasks/dedupe-events/repo",
+      "prompt_rel": "tasks/dedupe-events/prompt.txt",
+      "hidden_tests_dir": "tasks/dedupe-events/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "credit/event_dedupe.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "bugfix-02",
+      "title": "Warehouse bin location encoder and decoder",
+      "category": "bugfix",
+      "fixture_rel": "tasks/bugfix-02/repo",
+      "prompt_rel": "tasks/bugfix-02/prompt.txt",
+      "hidden_tests_dir": "tasks/bugfix-02/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "bin_codec.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "bugfix-03",
+      "title": "Laboratory quantile interpolation and trimmed mean",
+      "category": "bugfix",
+      "fixture_rel": "tasks/bugfix-03/repo",
+      "prompt_rel": "tasks/bugfix-03/prompt.txt",
+      "hidden_tests_dir": "tasks/bugfix-03/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "sample_stats.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "bugfix-04",
+      "title": "Catalog natural sorting of item codes",
+      "category": "bugfix",
+      "fixture_rel": "tasks/bugfix-04/repo",
+      "prompt_rel": "tasks/bugfix-04/prompt.txt",
+      "hidden_tests_dir": "tasks/bugfix-04/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "natural_sort.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "bugfix-05",
+      "title": "Courier service scheduling around break windows",
+      "category": "bugfix",
+      "fixture_rel": "tasks/bugfix-05/repo",
+      "prompt_rel": "tasks/bugfix-05/prompt.txt",
+      "hidden_tests_dir": "tasks/bugfix-05/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "delivery_windows.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "bugfix-06",
+      "title": "Microgrid load shedding by priority",
+      "category": "bugfix",
+      "fixture_rel": "tasks/bugfix-06/repo",
+      "prompt_rel": "tasks/bugfix-06/prompt.txt",
+      "hidden_tests_dir": "tasks/bugfix-06/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "load_shedding.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "bugfix-07",
+      "title": "Production OEE calculation with downtime merging",
+      "category": "bugfix",
+      "fixture_rel": "tasks/bugfix-07/repo",
+      "prompt_rel": "tasks/bugfix-07/prompt.txt",
+      "hidden_tests_dir": "tasks/bugfix-07/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "oee_calc.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "bugfix-08",
+      "title": "University degree requirement audit with equivalencies",
+      "category": "bugfix",
+      "fixture_rel": "tasks/bugfix-08/repo",
+      "prompt_rel": "tasks/bugfix-08/prompt.txt",
+      "hidden_tests_dir": "tasks/bugfix-08/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "degree_audit.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "task1-bugfix-intervals",
+      "title": "Credit delinquency interval merging and bucketing",
+      "category": "bugfix",
+      "fixture_rel": "tasks/task1-bugfix-intervals/repo",
+      "prompt_rel": "tasks/task1-bugfix-intervals/prompt.txt",
+      "hidden_tests_dir": "tasks/task1-bugfix-intervals/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "delinquency_buckets.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "cli-tool-02",
+      "title": "Warehouse bin putaway and pick event CLI (binstock)",
+      "category": "cli-tool",
+      "fixture_rel": "tasks/cli-tool-02/repo",
+      "prompt_rel": "tasks/cli-tool-02/prompt.txt",
+      "hidden_tests_dir": "tasks/cli-tool-02/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "tool.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "cli-tool-03",
+      "title": "Laboratory specimen turnaround time CLI (turnaround)",
+      "category": "cli-tool",
+      "fixture_rel": "tasks/cli-tool-03/repo",
+      "prompt_rel": "tasks/cli-tool-03/prompt.txt",
+      "hidden_tests_dir": "tasks/cli-tool-03/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "tool.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "cli-tool-04",
+      "title": "Catalog ISBN normalization CLI (isbnnorm)",
+      "category": "cli-tool",
+      "fixture_rel": "tasks/cli-tool-04/repo",
+      "prompt_rel": "tasks/cli-tool-04/prompt.txt",
+      "hidden_tests_dir": "tasks/cli-tool-04/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "tool.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "cli-tool-05",
+      "title": "Courier parcel assignment CLI (parcelassign)",
+      "category": "cli-tool",
+      "fixture_rel": "tasks/cli-tool-05/repo",
+      "prompt_rel": "tasks/cli-tool-05/prompt.txt",
+      "hidden_tests_dir": "tasks/cli-tool-05/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "tool.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "cli-tool-06",
+      "title": "Microgrid battery dispatch simulator CLI (batterydispatch)",
+      "category": "cli-tool",
+      "fixture_rel": "tasks/cli-tool-06/repo",
+      "prompt_rel": "tasks/cli-tool-06/prompt.txt",
+      "hidden_tests_dir": "tasks/cli-tool-06/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "tool.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "cli-tool-07",
+      "title": "Production work-order dependency scheduler CLI (worksched)",
+      "category": "cli-tool",
+      "fixture_rel": "tasks/cli-tool-07/repo",
+      "prompt_rel": "tasks/cli-tool-07/prompt.txt",
+      "hidden_tests_dir": "tasks/cli-tool-07/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "tool.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "cli-tool-08",
+      "title": "University prerequisite semester planner CLI (prereqplan)",
+      "category": "cli-tool",
+      "fixture_rel": "tasks/cli-tool-08/repo",
+      "prompt_rel": "tasks/cli-tool-08/prompt.txt",
+      "hidden_tests_dir": "tasks/cli-tool-08/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "tool.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "log-summary",
+      "title": "Credit decision log summary CLI (creditlog)",
+      "category": "cli-tool",
+      "fixture_rel": "tasks/log-summary/repo",
+      "prompt_rel": "tasks/log-summary/prompt.txt",
+      "hidden_tests_dir": "tasks/log-summary/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "tool.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "config-migration-02",
+      "title": "Warehouse settings: migrate TOML config to JSON-compatible dicts",
+      "category": "config-migration",
+      "fixture_rel": "tasks/config-migration-02/repo",
+      "prompt_rel": "tasks/config-migration-02/prompt.txt",
+      "hidden_tests_dir": "tasks/config-migration-02/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "warehouse_toml.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "config-migration-03",
+      "title": "Laboratory configs: validate against a schema and apply defaults",
+      "category": "config-migration",
+      "fixture_rel": "tasks/config-migration-03/repo",
+      "prompt_rel": "tasks/config-migration-03/prompt.txt",
+      "hidden_tests_dir": "tasks/config-migration-03/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "lab_schema.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "config-migration-04",
+      "title": "Catalog index: flatten nested config into escaped dotted keys",
+      "category": "config-migration",
+      "fixture_rel": "tasks/config-migration-04/repo",
+      "prompt_rel": "tasks/config-migration-04/prompt.txt",
+      "hidden_tests_dir": "tasks/config-migration-04/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "catalog_flatten.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "config-migration-05",
+      "title": "Courier dispatch: parse legacy delivery window schedules",
+      "category": "config-migration",
+      "fixture_rel": "tasks/config-migration-05/repo",
+      "prompt_rel": "tasks/config-migration-05/prompt.txt",
+      "hidden_tests_dir": "tasks/config-migration-05/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "courier_schedule.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "config-migration-06",
+      "title": "Microgrid diagnostics: redact sensitive config keys before export",
+      "category": "config-migration",
+      "fixture_rel": "tasks/config-migration-06/repo",
+      "prompt_rel": "tasks/config-migration-06/prompt.txt",
+      "hidden_tests_dir": "tasks/config-migration-06/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "microgrid_redact.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "config-migration-07",
+      "title": "Production pipeline: render deterministic canonical JSON configs",
+      "category": "config-migration",
+      "fixture_rel": "tasks/config-migration-07/repo",
+      "prompt_rel": "tasks/config-migration-07/prompt.txt",
+      "hidden_tests_dir": "tasks/config-migration-07/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "production_canon.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "config-migration-08",
+      "title": "University registry: apply JSON patch operations to config documents",
+      "category": "config-migration",
+      "fixture_rel": "tasks/config-migration-08/repo",
+      "prompt_rel": "tasks/config-migration-08/prompt.txt",
+      "hidden_tests_dir": "tasks/config-migration-08/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "university_patch.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "json-to-env",
+      "title": "Credit service: render JSON config as a systemd EnvironmentFile",
+      "category": "config-migration",
+      "fixture_rel": "tasks/json-to-env/repo",
+      "prompt_rel": "tasks/json-to-env/prompt.txt",
+      "hidden_tests_dir": "tasks/json-to-env/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "credit_envfile.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-processing-02",
+      "title": "Warehouse cycle count reconciliation",
+      "category": "data-processing",
+      "fixture_rel": "tasks/data-processing-02/repo",
+      "prompt_rel": "tasks/data-processing-02/prompt.txt",
+      "hidden_tests_dir": "tasks/data-processing-02/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "counts.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-processing-03",
+      "title": "Laboratory serial dilution plan",
+      "category": "data-processing",
+      "fixture_rel": "tasks/data-processing-03/repo",
+      "prompt_rel": "tasks/data-processing-03/prompt.txt",
+      "hidden_tests_dir": "tasks/data-processing-03/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "dilution.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-processing-04",
+      "title": "Catalog product search index",
+      "category": "data-processing",
+      "fixture_rel": "tasks/data-processing-04/repo",
+      "prompt_rel": "tasks/data-processing-04/prompt.txt",
+      "hidden_tests_dir": "tasks/data-processing-04/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "catalog_index.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-processing-05",
+      "title": "Courier route time-window planning",
+      "category": "data-processing",
+      "fixture_rel": "tasks/data-processing-05/repo",
+      "prompt_rel": "tasks/data-processing-05/prompt.txt",
+      "hidden_tests_dir": "tasks/data-processing-05/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "routes.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-processing-06",
+      "title": "Microgrid battery dispatch simulation",
+      "category": "data-processing",
+      "fixture_rel": "tasks/data-processing-06/repo",
+      "prompt_rel": "tasks/data-processing-06/prompt.txt",
+      "hidden_tests_dir": "tasks/data-processing-06/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "dispatch.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-processing-07",
+      "title": "Production machine OEE metrics",
+      "category": "data-processing",
+      "fixture_rel": "tasks/data-processing-07/repo",
+      "prompt_rel": "tasks/data-processing-07/prompt.txt",
+      "hidden_tests_dir": "tasks/data-processing-07/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "oee.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-processing-08",
+      "title": "University exam score curving",
+      "category": "data-processing",
+      "fixture_rel": "tasks/data-processing-08/repo",
+      "prompt_rel": "tasks/data-processing-08/prompt.txt",
+      "hidden_tests_dir": "tasks/data-processing-08/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "curving.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "gradebook",
+      "title": "Credit card payment allocation",
+      "category": "data-processing",
+      "fixture_rel": "tasks/gradebook/repo",
+      "prompt_rel": "tasks/gradebook/prompt.txt",
+      "hidden_tests_dir": "tasks/gradebook/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "credit.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-structures-02",
+      "title": "Warehouse Sorted Stream Merger",
+      "category": "data-structures",
+      "fixture_rel": "tasks/data-structures-02/repo",
+      "prompt_rel": "tasks/data-structures-02/prompt.txt",
+      "hidden_tests_dir": "tasks/data-structures-02/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "stream_merge.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-structures-03",
+      "title": "Laboratory Sample Bitset",
+      "category": "data-structures",
+      "fixture_rel": "tasks/data-structures-03/repo",
+      "prompt_rel": "tasks/data-structures-03/prompt.txt",
+      "hidden_tests_dir": "tasks/data-structures-03/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "sample_bitset.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-structures-04",
+      "title": "Catalog 2D Grid Fenwick Tree",
+      "category": "data-structures",
+      "fixture_rel": "tasks/data-structures-04/repo",
+      "prompt_rel": "tasks/data-structures-04/prompt.txt",
+      "hidden_tests_dir": "tasks/data-structures-04/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "grid_fenwick.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-structures-05",
+      "title": "Courier Doubly Linked Route List",
+      "category": "data-structures",
+      "fixture_rel": "tasks/data-structures-05/repo",
+      "prompt_rel": "tasks/data-structures-05/prompt.txt",
+      "hidden_tests_dir": "tasks/data-structures-05/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "route_list.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-structures-06",
+      "title": "Microgrid Rollback Disjoint Set",
+      "category": "data-structures",
+      "fixture_rel": "tasks/data-structures-06/repo",
+      "prompt_rel": "tasks/data-structures-06/prompt.txt",
+      "hidden_tests_dir": "tasks/data-structures-06/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "rollback_dsu.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-structures-07",
+      "title": "Production Run-Length Sequence",
+      "category": "data-structures",
+      "fixture_rel": "tasks/data-structures-07/repo",
+      "prompt_rel": "tasks/data-structures-07/prompt.txt",
+      "hidden_tests_dir": "tasks/data-structures-07/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "run_length.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-structures-08",
+      "title": "University Running Median Tracker",
+      "category": "data-structures",
+      "fixture_rel": "tasks/data-structures-08/repo",
+      "prompt_rel": "tasks/data-structures-08/prompt.txt",
+      "hidden_tests_dir": "tasks/data-structures-08/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "grade_median.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "lru-cache",
+      "title": "Credit Segmented LRU Cache",
+      "category": "data-structures",
+      "fixture_rel": "tasks/lru-cache/repo",
+      "prompt_rel": "tasks/lru-cache/prompt.txt",
+      "hidden_tests_dir": "tasks/lru-cache/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "slru_cache.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "feature-02",
+      "title": "Warehouse Order Wave Planning",
+      "category": "feature",
+      "fixture_rel": "tasks/feature-02/repo",
+      "prompt_rel": "tasks/feature-02/prompt.txt",
+      "hidden_tests_dir": "tasks/feature-02/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "app/waves.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "feature-03",
+      "title": "Laboratory Reagent Consumption Planner",
+      "category": "feature",
+      "fixture_rel": "tasks/feature-03/repo",
+      "prompt_rel": "tasks/feature-03/prompt.txt",
+      "hidden_tests_dir": "tasks/feature-03/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "app/reagent_plan.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "feature-04",
+      "title": "Catalog Facet Counts with Filters",
+      "category": "feature",
+      "fixture_rel": "tasks/feature-04/repo",
+      "prompt_rel": "tasks/feature-04/prompt.txt",
+      "hidden_tests_dir": "tasks/feature-04/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "app/facets.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "feature-05",
+      "title": "Courier Delivery Promise Date Calculation",
+      "category": "feature",
+      "fixture_rel": "tasks/feature-05/repo",
+      "prompt_rel": "tasks/feature-05/prompt.txt",
+      "hidden_tests_dir": "tasks/feature-05/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "app/promise.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "feature-06",
+      "title": "Microgrid Battery Dispatch Simulation",
+      "category": "feature",
+      "fixture_rel": "tasks/feature-06/repo",
+      "prompt_rel": "tasks/feature-06/prompt.txt",
+      "hidden_tests_dir": "tasks/feature-06/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "app/dispatch.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "feature-07",
+      "title": "Production Line OEE Calculation",
+      "category": "feature",
+      "fixture_rel": "tasks/feature-07/repo",
+      "prompt_rel": "tasks/feature-07/prompt.txt",
+      "hidden_tests_dir": "tasks/feature-07/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "app/oee.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "feature-08",
+      "title": "University Degree Requirement Audit",
+      "category": "feature",
+      "fixture_rel": "tasks/feature-08/repo",
+      "prompt_rel": "tasks/feature-08/prompt.txt",
+      "hidden_tests_dir": "tasks/feature-08/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "app/degree_audit.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "task2-feature-csvstats",
+      "title": "Credit Portfolio CSV Bucket Statistics",
+      "category": "feature",
+      "fixture_rel": "tasks/task2-feature-csvstats/repo",
+      "prompt_rel": "tasks/task2-feature-csvstats/prompt.txt",
+      "hidden_tests_dir": "tasks/task2-feature-csvstats/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "app/csvstats.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "migration-02",
+      "title": "Migrate legacy warehouse forklift task logs to UTC records",
+      "category": "migration",
+      "fixture_rel": "tasks/migration-02/repo",
+      "prompt_rel": "tasks/migration-02/prompt.txt",
+      "hidden_tests_dir": "tasks/migration-02/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "forklift_log.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "migration-03",
+      "title": "Migrate legacy laboratory specimen results with unit conversion",
+      "category": "migration",
+      "fixture_rel": "tasks/migration-03/repo",
+      "prompt_rel": "tasks/migration-03/prompt.txt",
+      "hidden_tests_dir": "tasks/migration-03/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "lab_specimens.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "migration-04",
+      "title": "Migrate locale-formatted product catalog CSV to canonical records",
+      "category": "migration",
+      "fixture_rel": "tasks/migration-04/repo",
+      "prompt_rel": "tasks/migration-04/prompt.txt",
+      "hidden_tests_dir": "tasks/migration-04/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "catalog_locale.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "migration-05",
+      "title": "Migrate compact legacy courier route codes with checksum validation",
+      "category": "migration",
+      "fixture_rel": "tasks/migration-05/repo",
+      "prompt_rel": "tasks/migration-05/prompt.txt",
+      "hidden_tests_dir": "tasks/migration-05/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "route_codes.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "migration-06",
+      "title": "Migrate legacy microgrid device configuration to schema v2",
+      "category": "migration",
+      "fixture_rel": "tasks/migration-06/repo",
+      "prompt_rel": "tasks/migration-06/prompt.txt",
+      "hidden_tests_dir": "tasks/migration-06/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "microgrid_config.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "migration-07",
+      "title": "Migrate legacy production process steps to a validated DAG",
+      "category": "migration",
+      "fixture_rel": "tasks/migration-07/repo",
+      "prompt_rel": "tasks/migration-07/prompt.txt",
+      "hidden_tests_dir": "tasks/migration-07/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "process_dag.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "migration-08",
+      "title": "Migrate legacy university academic calendars with week breakdowns",
+      "category": "migration",
+      "fixture_rel": "tasks/migration-08/repo",
+      "prompt_rel": "tasks/migration-08/prompt.txt",
+      "hidden_tests_dir": "tasks/migration-08/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "academic_calendar.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "task3-migration-config",
+      "title": "Migrate legacy credit scoring configuration to normalized schema v2",
+      "category": "migration",
+      "fixture_rel": "tasks/task3-migration-config/repo",
+      "prompt_rel": "tasks/task3-migration-config/prompt.txt",
+      "hidden_tests_dir": "tasks/task3-migration-config/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "credit_rules.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    }
+  ]
+}

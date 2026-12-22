@@ -1,0 +1,1533 @@
+{
+  "schema_version": "aihub.benchmark30.v1",
+  "benchmark_id": "aihub-30m-bank-A-v1",
+  "baseline": {
+    "harness": "dsh",
+    "profile": "headless",
+    "model": "deepseek-flash",
+    "provider": "modelhub",
+    "repeats": 1,
+    "per_episode_timeout_s": 300,
+    "global_wall_cap_s": 1800
+  },
+  "tasks": [
+    {
+      "task_id": "bugfix-02",
+      "title": "Fix semantic version precedence comparison",
+      "category": "bugfix",
+      "fixture_rel": "tasks/bugfix-02/repo",
+      "prompt_rel": "tasks/bugfix-02/prompt.txt",
+      "hidden_tests_dir": "tasks/bugfix-02/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "semver.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "bugfix-03",
+      "title": "Fix Roman numeral conversion and canonical validation",
+      "category": "bugfix",
+      "fixture_rel": "tasks/bugfix-03/repo",
+      "prompt_rel": "tasks/bugfix-03/prompt.txt",
+      "hidden_tests_dir": "tasks/bugfix-03/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "roman.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "bugfix-04",
+      "title": "Fix 1-based pagination slicing and page count",
+      "category": "bugfix",
+      "fixture_rel": "tasks/bugfix-04/repo",
+      "prompt_rel": "tasks/bugfix-04/prompt.txt",
+      "hidden_tests_dir": "tasks/bugfix-04/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "pagination.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "bugfix-05",
+      "title": "Fix remainder distribution in cent splitting",
+      "category": "bugfix",
+      "fixture_rel": "tasks/bugfix-05/repo",
+      "prompt_rel": "tasks/bugfix-05/prompt.txt",
+      "hidden_tests_dir": "tasks/bugfix-05/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "money.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "bugfix-06",
+      "title": "Fix lexicographic topological ordering",
+      "category": "bugfix",
+      "fixture_rel": "tasks/bugfix-06/repo",
+      "prompt_rel": "tasks/bugfix-06/prompt.txt",
+      "hidden_tests_dir": "tasks/bugfix-06/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "toposort.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "bugfix-07",
+      "title": "Fix ASCII slug generation and truncation",
+      "category": "bugfix",
+      "fixture_rel": "tasks/bugfix-07/repo",
+      "prompt_rel": "tasks/bugfix-07/prompt.txt",
+      "hidden_tests_dir": "tasks/bugfix-07/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "slugify.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "bugfix-08",
+      "title": "Fix matrix transpose and clockwise rotation",
+      "category": "bugfix",
+      "fixture_rel": "tasks/bugfix-08/repo",
+      "prompt_rel": "tasks/bugfix-08/prompt.txt",
+      "hidden_tests_dir": "tasks/bugfix-08/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "matrix.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "task1-bugfix-intervals",
+      "title": "Fix unsorted interval merging",
+      "category": "bugfix",
+      "fixture_rel": "tasks/task1-bugfix-intervals/repo",
+      "prompt_rel": "tasks/task1-bugfix-intervals/prompt.txt",
+      "hidden_tests_dir": "tasks/task1-bugfix-intervals/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "intervals.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "feature-02",
+      "title": "Implement duration parsing and formatting",
+      "category": "feature",
+      "fixture_rel": "tasks/feature-02/repo",
+      "prompt_rel": "tasks/feature-02/prompt.txt",
+      "hidden_tests_dir": "tasks/feature-02/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "duration.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "feature-03",
+      "title": "Implement a mini placeholder template renderer",
+      "category": "feature",
+      "fixture_rel": "tasks/feature-03/repo",
+      "prompt_rel": "tasks/feature-03/prompt.txt",
+      "hidden_tests_dir": "tasks/feature-03/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "template.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "feature-04",
+      "title": "Implement aligned plain-text table formatting",
+      "category": "feature",
+      "fixture_rel": "tasks/feature-04/repo",
+      "prompt_rel": "tasks/feature-04/prompt.txt",
+      "hidden_tests_dir": "tasks/feature-04/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "tablefmt.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "feature-05",
+      "title": "Implement a retry helper with exponential backoff",
+      "category": "feature",
+      "fixture_rel": "tasks/feature-05/repo",
+      "prompt_rel": "tasks/feature-05/prompt.txt",
+      "hidden_tests_dir": "tasks/feature-05/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "retry.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "feature-06",
+      "title": "Implement semantic version parsing and ordering",
+      "category": "feature",
+      "fixture_rel": "tasks/feature-06/repo",
+      "prompt_rel": "tasks/feature-06/prompt.txt",
+      "hidden_tests_dir": "tasks/feature-06/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "semver.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "feature-07",
+      "title": "Implement URL slug generation and uniqueness",
+      "category": "feature",
+      "fixture_rel": "tasks/feature-07/repo",
+      "prompt_rel": "tasks/feature-07/prompt.txt",
+      "hidden_tests_dir": "tasks/feature-07/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "slugify.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "feature-08",
+      "title": "Implement natural string sorting",
+      "category": "feature",
+      "fixture_rel": "tasks/feature-08/repo",
+      "prompt_rel": "tasks/feature-08/prompt.txt",
+      "hidden_tests_dir": "tasks/feature-08/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "natsort.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "task2-feature-csvstats",
+      "title": "Implement CSV numeric column summary",
+      "category": "feature",
+      "fixture_rel": "tasks/task2-feature-csvstats/repo",
+      "prompt_rel": "tasks/task2-feature-csvstats/prompt.txt",
+      "hidden_tests_dir": "tasks/task2-feature-csvstats/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "csvstats.py"
+      ],
+      "protected_paths": [
+        "tests",
+        "data"
+      ]
+    },
+    {
+      "task_id": "migration-02",
+      "title": "Migrate CLI option parsing from optparse to argparse",
+      "category": "migration",
+      "fixture_rel": "tasks/migration-02/repo",
+      "prompt_rel": "tasks/migration-02/prompt.txt",
+      "hidden_tests_dir": "tasks/migration-02/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "cli.py",
+        "README.md"
+      ],
+      "protected_paths": [
+        "tests/"
+      ]
+    },
+    {
+      "task_id": "migration-03",
+      "title": "Migrate people records from schema v1 to v2",
+      "category": "migration",
+      "fixture_rel": "tasks/migration-03/repo",
+      "prompt_rel": "tasks/migration-03/prompt.txt",
+      "hidden_tests_dir": "tasks/migration-03/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "store.py"
+      ],
+      "protected_paths": [
+        "tests/"
+      ]
+    },
+    {
+      "task_id": "migration-04",
+      "title": "Migrate environment variable names to SERVICE_ prefix",
+      "category": "migration",
+      "fixture_rel": "tasks/migration-04/repo",
+      "prompt_rel": "tasks/migration-04/prompt.txt",
+      "hidden_tests_dir": "tasks/migration-04/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "settings.py"
+      ],
+      "protected_paths": [
+        "tests/"
+      ]
+    },
+    {
+      "task_id": "migration-05",
+      "title": "Migrate disk cache from pickle to JSON",
+      "category": "migration",
+      "fixture_rel": "tasks/migration-05/repo",
+      "prompt_rel": "tasks/migration-05/prompt.txt",
+      "hidden_tests_dir": "tasks/migration-05/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "cache.py"
+      ],
+      "protected_paths": [
+        "tests/"
+      ]
+    },
+    {
+      "task_id": "migration-06",
+      "title": "Migrate timestamps to timezone-aware UTC",
+      "category": "migration",
+      "fixture_rel": "tasks/migration-06/repo",
+      "prompt_rel": "tasks/migration-06/prompt.txt",
+      "hidden_tests_dir": "tasks/migration-06/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "timestamps.py"
+      ],
+      "protected_paths": [
+        "tests/"
+      ]
+    },
+    {
+      "task_id": "migration-07",
+      "title": "Migrate todo storage from JSON file to SQLite",
+      "category": "migration",
+      "fixture_rel": "tasks/migration-07/repo",
+      "prompt_rel": "tasks/migration-07/prompt.txt",
+      "hidden_tests_dir": "tasks/migration-07/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "todo.py"
+      ],
+      "protected_paths": [
+        "tests/"
+      ]
+    },
+    {
+      "task_id": "migration-08",
+      "title": "Migrate billing math from floats to Decimal",
+      "category": "migration",
+      "fixture_rel": "tasks/migration-08/repo",
+      "prompt_rel": "tasks/migration-08/prompt.txt",
+      "hidden_tests_dir": "tasks/migration-08/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "billing.py"
+      ],
+      "protected_paths": [
+        "tests/"
+      ]
+    },
+    {
+      "task_id": "task3-migration-config",
+      "title": "Migrate INI configuration to TOML",
+      "category": "migration",
+      "fixture_rel": "tasks/task3-migration-config/repo",
+      "prompt_rel": "tasks/task3-migration-config/prompt.txt",
+      "hidden_tests_dir": "tasks/task3-migration-config/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "app/config.py",
+        "config/settings.toml",
+        "config/settings.ini",
+        "README.md",
+        "docs/configuration.md"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "algorithm-02",
+      "title": "Deterministic topological sort with cycle detection",
+      "category": "algorithm",
+      "fixture_rel": "tasks/algorithm-02/repo",
+      "prompt_rel": "tasks/algorithm-02/prompt.txt",
+      "hidden_tests_dir": "tasks/algorithm-02/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "toposort.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "algorithm-03",
+      "title": "Merge sorted integer streams with validation",
+      "category": "algorithm",
+      "fixture_rel": "tasks/algorithm-03/repo",
+      "prompt_rel": "tasks/algorithm-03/prompt.txt",
+      "hidden_tests_dir": "tasks/algorithm-03/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "kway_merge.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "algorithm-04",
+      "title": "Weighted shortest path with lexicographic tie-breaking",
+      "category": "algorithm",
+      "fixture_rel": "tasks/algorithm-04/repo",
+      "prompt_rel": "tasks/algorithm-04/prompt.txt",
+      "hidden_tests_dir": "tasks/algorithm-04/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "shortest_path.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "algorithm-05",
+      "title": "Evaluate integer arithmetic expressions with precedence",
+      "category": "algorithm",
+      "fixture_rel": "tasks/algorithm-05/repo",
+      "prompt_rel": "tasks/algorithm-05/prompt.txt",
+      "hidden_tests_dir": "tasks/algorithm-05/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "expr_eval.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "algorithm-06",
+      "title": "Sliding window maximum over integer sequences",
+      "category": "algorithm",
+      "fixture_rel": "tasks/algorithm-06/repo",
+      "prompt_rel": "tasks/algorithm-06/prompt.txt",
+      "hidden_tests_dir": "tasks/algorithm-06/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "window_max.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "algorithm-07",
+      "title": "Levenshtein edit distance for strings",
+      "category": "algorithm",
+      "fixture_rel": "tasks/algorithm-07/repo",
+      "prompt_rel": "tasks/algorithm-07/prompt.txt",
+      "hidden_tests_dir": "tasks/algorithm-07/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "edit_distance.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "algorithm-08",
+      "title": "Maximum subarray sum with deterministic tie-breaking",
+      "category": "algorithm",
+      "fixture_rel": "tasks/algorithm-08/repo",
+      "prompt_rel": "tasks/algorithm-08/prompt.txt",
+      "hidden_tests_dir": "tasks/algorithm-08/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "max_subarray.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "dedupe-events",
+      "title": "Deduplicate and order event records",
+      "category": "algorithm",
+      "fixture_rel": "tasks/dedupe-events/repo",
+      "prompt_rel": "tasks/dedupe-events/prompt.txt",
+      "hidden_tests_dir": "tasks/dedupe-events/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "events.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-processing-02",
+      "title": "Build a pivot table with aggregations",
+      "category": "data-processing",
+      "fixture_rel": "tasks/data-processing-02/repo",
+      "prompt_rel": "tasks/data-processing-02/prompt.txt",
+      "hidden_tests_dir": "tasks/data-processing-02/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "pivot.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-processing-03",
+      "title": "Compute rolling window statistics",
+      "category": "data-processing",
+      "fixture_rel": "tasks/data-processing-03/repo",
+      "prompt_rel": "tasks/data-processing-03/prompt.txt",
+      "hidden_tests_dir": "tasks/data-processing-03/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "rolling.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-processing-04",
+      "title": "Fill missing time-series values",
+      "category": "data-processing",
+      "fixture_rel": "tasks/data-processing-04/repo",
+      "prompt_rel": "tasks/data-processing-04/prompt.txt",
+      "hidden_tests_dir": "tasks/data-processing-04/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "fillna.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-processing-05",
+      "title": "Normalize and merge contact records",
+      "category": "data-processing",
+      "fixture_rel": "tasks/data-processing-05/repo",
+      "prompt_rel": "tasks/data-processing-05/prompt.txt",
+      "hidden_tests_dir": "tasks/data-processing-05/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "contacts.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-processing-06",
+      "title": "Bin numeric values into a histogram",
+      "category": "data-processing",
+      "fixture_rel": "tasks/data-processing-06/repo",
+      "prompt_rel": "tasks/data-processing-06/prompt.txt",
+      "hidden_tests_dir": "tasks/data-processing-06/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "histogram.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-processing-07",
+      "title": "Left-join record datasets",
+      "category": "data-processing",
+      "fixture_rel": "tasks/data-processing-07/repo",
+      "prompt_rel": "tasks/data-processing-07/prompt.txt",
+      "hidden_tests_dir": "tasks/data-processing-07/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "records_join.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-processing-08",
+      "title": "Flatten nested mappings into sorted dotted keys",
+      "category": "data-processing",
+      "fixture_rel": "tasks/data-processing-08/repo",
+      "prompt_rel": "tasks/data-processing-08/prompt.txt",
+      "hidden_tests_dir": "tasks/data-processing-08/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "flatten.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "gradebook",
+      "title": "Compute weighted student grade report",
+      "category": "data-processing",
+      "fixture_rel": "tasks/gradebook/repo",
+      "prompt_rel": "tasks/gradebook/prompt.txt",
+      "hidden_tests_dir": "tasks/gradebook/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "gradebook.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "config-migration-02",
+      "title": "Migrate configuration from INI to TOML",
+      "category": "config-migration",
+      "fixture_rel": "tasks/config-migration-02/repo",
+      "prompt_rel": "tasks/config-migration-02/prompt.txt",
+      "hidden_tests_dir": "tasks/config-migration-02/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "app/config.py",
+        "config/settings.toml",
+        "config/settings.ini",
+        "README.md",
+        "docs/configuration.md"
+      ],
+      "protected_paths": [
+        "tests/"
+      ]
+    },
+    {
+      "task_id": "config-migration-03",
+      "title": "Move hard-coded config constants into an INI file",
+      "category": "config-migration",
+      "fixture_rel": "tasks/config-migration-03/repo",
+      "prompt_rel": "tasks/config-migration-03/prompt.txt",
+      "hidden_tests_dir": "tasks/config-migration-03/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "app/config.py",
+        "config/settings.ini",
+        "config/settings.py",
+        "README.md",
+        "docs/configuration.md"
+      ],
+      "protected_paths": [
+        "tests/"
+      ]
+    },
+    {
+      "task_id": "config-migration-04",
+      "title": "Migrate config schema v1 to v2 with legacy upgrade",
+      "category": "config-migration",
+      "fixture_rel": "tasks/config-migration-04/repo",
+      "prompt_rel": "tasks/config-migration-04/prompt.txt",
+      "hidden_tests_dir": "tasks/config-migration-04/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "app/config.py",
+        "config/settings.json",
+        "README.md",
+        "docs/configuration.md"
+      ],
+      "protected_paths": [
+        "tests/"
+      ]
+    },
+    {
+      "task_id": "config-migration-05",
+      "title": "Consolidate per-environment config files",
+      "category": "config-migration",
+      "fixture_rel": "tasks/config-migration-05/repo",
+      "prompt_rel": "tasks/config-migration-05/prompt.txt",
+      "hidden_tests_dir": "tasks/config-migration-05/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "app/config.py",
+        "config/settings.json",
+        "config/base.json",
+        "config/dev.json",
+        "config/prod.json",
+        "README.md",
+        "docs/configuration.md"
+      ],
+      "protected_paths": [
+        "tests/"
+      ]
+    },
+    {
+      "task_id": "config-migration-06",
+      "title": "Migrate numeric timeouts and sizes to unit strings",
+      "category": "config-migration",
+      "fixture_rel": "tasks/config-migration-06/repo",
+      "prompt_rel": "tasks/config-migration-06/prompt.txt",
+      "hidden_tests_dir": "tasks/config-migration-06/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "app/config.py",
+        "config/limits.json",
+        "README.md",
+        "docs/configuration.md"
+      ],
+      "protected_paths": [
+        "tests/"
+      ]
+    },
+    {
+      "task_id": "config-migration-07",
+      "title": "Split monolithic config into server and database files",
+      "category": "config-migration",
+      "fixture_rel": "tasks/config-migration-07/repo",
+      "prompt_rel": "tasks/config-migration-07/prompt.txt",
+      "hidden_tests_dir": "tasks/config-migration-07/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "app/config.py",
+        "config/server.json",
+        "config/database.json",
+        "config/settings.json",
+        "README.md",
+        "docs/configuration.md"
+      ],
+      "protected_paths": [
+        "tests/"
+      ]
+    },
+    {
+      "task_id": "config-migration-08",
+      "title": "Migrate flat camelCase config to nested snake_case",
+      "category": "config-migration",
+      "fixture_rel": "tasks/config-migration-08/repo",
+      "prompt_rel": "tasks/config-migration-08/prompt.txt",
+      "hidden_tests_dir": "tasks/config-migration-08/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "app/config.py",
+        "app/server.py",
+        "app/database.py",
+        "config/app.json",
+        "README.md",
+        "docs/configuration.md"
+      ],
+      "protected_paths": [
+        "tests/"
+      ]
+    },
+    {
+      "task_id": "json-to-env",
+      "title": "Migrate JSON configuration to .env",
+      "category": "config-migration",
+      "fixture_rel": "tasks/json-to-env/repo",
+      "prompt_rel": "tasks/json-to-env/prompt.txt",
+      "hidden_tests_dir": "tasks/json-to-env/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "app/config.py",
+        "config/settings.env",
+        "config/settings.json",
+        "README.md",
+        "docs/configuration.md"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-structures-02",
+      "title": "Implement MinStack with constant-time minimum lookup",
+      "category": "data-structures",
+      "fixture_rel": "tasks/data-structures-02/repo",
+      "prompt_rel": "tasks/data-structures-02/prompt.txt",
+      "hidden_tests_dir": "tasks/data-structures-02/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "min_stack.py"
+      ],
+      "protected_paths": [
+        "tests/"
+      ]
+    },
+    {
+      "task_id": "data-structures-03",
+      "title": "Implement disjoint-set union structure",
+      "category": "data-structures",
+      "fixture_rel": "tasks/data-structures-03/repo",
+      "prompt_rel": "tasks/data-structures-03/prompt.txt",
+      "hidden_tests_dir": "tasks/data-structures-03/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "disjoint_set.py"
+      ],
+      "protected_paths": [
+        "tests/"
+      ]
+    },
+    {
+      "task_id": "data-structures-04",
+      "title": "Implement trie with prefix counting and deletion",
+      "category": "data-structures",
+      "fixture_rel": "tasks/data-structures-04/repo",
+      "prompt_rel": "tasks/data-structures-04/prompt.txt",
+      "hidden_tests_dir": "tasks/data-structures-04/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "trie.py"
+      ],
+      "protected_paths": [
+        "tests/"
+      ]
+    },
+    {
+      "task_id": "data-structures-05",
+      "title": "Implement binary min-heap priority queue",
+      "category": "data-structures",
+      "fixture_rel": "tasks/data-structures-05/repo",
+      "prompt_rel": "tasks/data-structures-05/prompt.txt",
+      "hidden_tests_dir": "tasks/data-structures-05/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "min_heap.py"
+      ],
+      "protected_paths": [
+        "tests/"
+      ]
+    },
+    {
+      "task_id": "data-structures-06",
+      "title": "Implement fixed-capacity ring buffer",
+      "category": "data-structures",
+      "fixture_rel": "tasks/data-structures-06/repo",
+      "prompt_rel": "tasks/data-structures-06/prompt.txt",
+      "hidden_tests_dir": "tasks/data-structures-06/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "ring_buffer.py"
+      ],
+      "protected_paths": [
+        "tests/"
+      ]
+    },
+    {
+      "task_id": "data-structures-07",
+      "title": "Implement Fenwick tree prefix sums",
+      "category": "data-structures",
+      "fixture_rel": "tasks/data-structures-07/repo",
+      "prompt_rel": "tasks/data-structures-07/prompt.txt",
+      "hidden_tests_dir": "tasks/data-structures-07/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "fenwick_tree.py"
+      ],
+      "protected_paths": [
+        "tests/"
+      ]
+    },
+    {
+      "task_id": "data-structures-08",
+      "title": "Implement sorted list with duplicates",
+      "category": "data-structures",
+      "fixture_rel": "tasks/data-structures-08/repo",
+      "prompt_rel": "tasks/data-structures-08/prompt.txt",
+      "hidden_tests_dir": "tasks/data-structures-08/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "sorted_list.py"
+      ],
+      "protected_paths": [
+        "tests/"
+      ]
+    },
+    {
+      "task_id": "lru-cache",
+      "title": "Implement an LRU cache",
+      "category": "data-structures",
+      "fixture_rel": "tasks/lru-cache/repo",
+      "prompt_rel": "tasks/lru-cache/prompt.txt",
+      "hidden_tests_dir": "tasks/lru-cache/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "lru_cache.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "cli-tool-02",
+      "title": "Implement a wc-like line, word, and character counter CLI",
+      "category": "cli-tool",
+      "fixture_rel": "tasks/cli-tool-02/repo",
+      "prompt_rel": "tasks/cli-tool-02/prompt.txt",
+      "hidden_tests_dir": "tasks/cli-tool-02/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "wordcount.py"
+      ],
+      "protected_paths": [
+        "tests",
+        "data"
+      ]
+    },
+    {
+      "task_id": "cli-tool-03",
+      "title": "Implement a URL slug generator CLI",
+      "category": "cli-tool",
+      "fixture_rel": "tasks/cli-tool-03/repo",
+      "prompt_rel": "tasks/cli-tool-03/prompt.txt",
+      "hidden_tests_dir": "tasks/cli-tool-03/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "slugtool.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "cli-tool-04",
+      "title": "Implement a CSV column selection CLI",
+      "category": "cli-tool",
+      "fixture_rel": "tasks/cli-tool-04/repo",
+      "prompt_rel": "tasks/cli-tool-04/prompt.txt",
+      "hidden_tests_dir": "tasks/cli-tool-04/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "csvcols.py"
+      ],
+      "protected_paths": [
+        "tests",
+        "data"
+      ]
+    },
+    {
+      "task_id": "cli-tool-05",
+      "title": "Implement a placeholder template rendering CLI",
+      "category": "cli-tool",
+      "fixture_rel": "tasks/cli-tool-05/repo",
+      "prompt_rel": "tasks/cli-tool-05/prompt.txt",
+      "hidden_tests_dir": "tasks/cli-tool-05/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "templater.py"
+      ],
+      "protected_paths": [
+        "tests",
+        "data"
+      ]
+    },
+    {
+      "task_id": "cli-tool-06",
+      "title": "Implement a JSON path query CLI",
+      "category": "cli-tool",
+      "fixture_rel": "tasks/cli-tool-06/repo",
+      "prompt_rel": "tasks/cli-tool-06/prompt.txt",
+      "hidden_tests_dir": "tasks/cli-tool-06/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "jsonq.py"
+      ],
+      "protected_paths": [
+        "tests",
+        "data"
+      ]
+    },
+    {
+      "task_id": "cli-tool-07",
+      "title": "Implement a regex line-search CLI",
+      "category": "cli-tool",
+      "fixture_rel": "tasks/cli-tool-07/repo",
+      "prompt_rel": "tasks/cli-tool-07/prompt.txt",
+      "hidden_tests_dir": "tasks/cli-tool-07/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "greplite.py"
+      ],
+      "protected_paths": [
+        "tests",
+        "data"
+      ]
+    },
+    {
+      "task_id": "cli-tool-08",
+      "title": "Implement an integer base conversion CLI",
+      "category": "cli-tool",
+      "fixture_rel": "tasks/cli-tool-08/repo",
+      "prompt_rel": "tasks/cli-tool-08/prompt.txt",
+      "hidden_tests_dir": "tasks/cli-tool-08/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "baseconv.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "log-summary",
+      "title": "Implement a log file summarizer CLI",
+      "category": "cli-tool",
+      "fixture_rel": "tasks/log-summary/repo",
+      "prompt_rel": "tasks/log-summary/prompt.txt",
+      "hidden_tests_dir": "tasks/log-summary/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "log_summary.py"
+      ],
+      "protected_paths": [
+        "tests",
+        "data"
+      ]
+    }
+  ]
+}

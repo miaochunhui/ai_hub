@@ -1,0 +1,1487 @@
+{
+  "schema_version": "aihub.benchmark30.v1",
+  "benchmark_id": "aihub-30m-bank-C-v1",
+  "baseline": {
+    "harness": "dsh",
+    "profile": "headless",
+    "model": "deepseek-flash",
+    "provider": "modelhub",
+    "repeats": 1,
+    "per_episode_timeout_s": 300,
+    "global_wall_cap_s": 1800
+  },
+  "tasks": [
+    {
+      "task_id": "algorithm-02",
+      "title": "Logistics first-fit decreasing pallet packing [logistics]",
+      "category": "algorithm",
+      "fixture_rel": "tasks/algorithm-02/repo",
+      "prompt_rel": "tasks/algorithm-02/prompt.txt",
+      "hidden_tests_dir": "tasks/algorithm-02/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "logistics/packing.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "algorithm-03",
+      "title": "Hospital operating room concurrency and assignment [hospital]",
+      "category": "algorithm",
+      "fixture_rel": "tasks/algorithm-03/repo",
+      "prompt_rel": "tasks/algorithm-03/prompt.txt",
+      "hidden_tests_dir": "tasks/algorithm-03/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "hospital/rooms.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "algorithm-04",
+      "title": "Museum artifact run-length encoding [museum]",
+      "category": "algorithm",
+      "fixture_rel": "tasks/algorithm-04/repo",
+      "prompt_rel": "tasks/algorithm-04/prompt.txt",
+      "hidden_tests_dir": "tasks/algorithm-04/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "museum/runlength.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "algorithm-05",
+      "title": "Railway serial pattern overlapping search [railway]",
+      "category": "algorithm",
+      "fixture_rel": "tasks/algorithm-05/repo",
+      "prompt_rel": "tasks/algorithm-05/prompt.txt",
+      "hidden_tests_dir": "tasks/algorithm-05/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "railway/pattern.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "algorithm-06",
+      "title": "Solar generation best window with minimum length [solar]",
+      "category": "algorithm",
+      "fixture_rel": "tasks/algorithm-06/repo",
+      "prompt_rel": "tasks/algorithm-06/prompt.txt",
+      "hidden_tests_dir": "tasks/algorithm-06/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "solar/generation.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "algorithm-07",
+      "title": "Warehouse SKU trie completion [warehouse]",
+      "category": "algorithm",
+      "fixture_rel": "tasks/algorithm-07/repo",
+      "prompt_rel": "tasks/algorithm-07/prompt.txt",
+      "hidden_tests_dir": "tasks/algorithm-07/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "warehouse/trie.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "algorithm-08",
+      "title": "Campus catalog edit distance and closest codes [campus]",
+      "category": "algorithm",
+      "fixture_rel": "tasks/algorithm-08/repo",
+      "prompt_rel": "tasks/algorithm-08/prompt.txt",
+      "hidden_tests_dir": "tasks/algorithm-08/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "campus/codes.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "dedupe-events",
+      "title": "Insurance claim event window deduplication [insurance]",
+      "category": "algorithm",
+      "fixture_rel": "tasks/dedupe-events/repo",
+      "prompt_rel": "tasks/dedupe-events/prompt.txt",
+      "hidden_tests_dir": "tasks/dedupe-events/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "insurance/claim_dedupe.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "bugfix-02",
+      "title": "Logistics parcel manifest consolidation",
+      "category": "bugfix",
+      "fixture_rel": "tasks/bugfix-02/repo",
+      "prompt_rel": "tasks/bugfix-02/prompt.txt",
+      "hidden_tests_dir": "tasks/bugfix-02/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "parcel_manifest.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "bugfix-03",
+      "title": "Hospital vital-sign sustained alert runs",
+      "category": "bugfix",
+      "fixture_rel": "tasks/bugfix-03/repo",
+      "prompt_rel": "tasks/bugfix-03/prompt.txt",
+      "hidden_tests_dir": "tasks/bugfix-03/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "vital_alerts.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "bugfix-04",
+      "title": "Museum catalog token search and ranking",
+      "category": "bugfix",
+      "fixture_rel": "tasks/bugfix-04/repo",
+      "prompt_rel": "tasks/bugfix-04/prompt.txt",
+      "hidden_tests_dir": "tasks/bugfix-04/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "artifact_search.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "bugfix-05",
+      "title": "Railway tiered fare and class surcharge",
+      "category": "bugfix",
+      "fixture_rel": "tasks/bugfix-05/repo",
+      "prompt_rel": "tasks/bugfix-05/prompt.txt",
+      "hidden_tests_dir": "tasks/bugfix-05/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "fare_tiers.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "bugfix-06",
+      "title": "Solar telemetry rolling mean with missing values",
+      "category": "bugfix",
+      "fixture_rel": "tasks/bugfix-06/repo",
+      "prompt_rel": "tasks/bugfix-06/prompt.txt",
+      "hidden_tests_dir": "tasks/bugfix-06/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "solar_rollup.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "bugfix-07",
+      "title": "Warehouse FEFO batch picking with expiry cutoff",
+      "category": "bugfix",
+      "fixture_rel": "tasks/bugfix-07/repo",
+      "prompt_rel": "tasks/bugfix-07/prompt.txt",
+      "hidden_tests_dir": "tasks/bugfix-07/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "batch_picking.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "bugfix-08",
+      "title": "Campus course prerequisite planner",
+      "category": "bugfix",
+      "fixture_rel": "tasks/bugfix-08/repo",
+      "prompt_rel": "tasks/bugfix-08/prompt.txt",
+      "hidden_tests_dir": "tasks/bugfix-08/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "prereq_order.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "task1-bugfix-intervals",
+      "title": "Insurance inclusive coverage periods and gaps",
+      "category": "bugfix",
+      "fixture_rel": "tasks/task1-bugfix-intervals/repo",
+      "prompt_rel": "tasks/task1-bugfix-intervals/prompt.txt",
+      "hidden_tests_dir": "tasks/task1-bugfix-intervals/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "policy_intervals.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "cli-tool-02",
+      "title": "Logistics route load and capacity CLI (shipmentfee)",
+      "category": "cli-tool",
+      "fixture_rel": "tasks/cli-tool-02/repo",
+      "prompt_rel": "tasks/cli-tool-02/prompt.txt",
+      "hidden_tests_dir": "tasks/cli-tool-02/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "tool.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "cli-tool-03",
+      "title": "Hospital triage priority queue simulator CLI (triagequeue)",
+      "category": "cli-tool",
+      "fixture_rel": "tasks/cli-tool-03/repo",
+      "prompt_rel": "tasks/cli-tool-03/prompt.txt",
+      "hidden_tests_dir": "tasks/cli-tool-03/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "tool.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "cli-tool-04",
+      "title": "Museum catalog query CLI (catalogq)",
+      "category": "cli-tool",
+      "fixture_rel": "tasks/cli-tool-04/repo",
+      "prompt_rel": "tasks/cli-tool-04/prompt.txt",
+      "hidden_tests_dir": "tasks/cli-tool-04/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "tool.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "cli-tool-05",
+      "title": "Railway stop delay report CLI (delaycalc)",
+      "category": "cli-tool",
+      "fixture_rel": "tasks/cli-tool-05/repo",
+      "prompt_rel": "tasks/cli-tool-05/prompt.txt",
+      "hidden_tests_dir": "tasks/cli-tool-05/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "tool.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "cli-tool-06",
+      "title": "Solar generation and inverter clipping CLI (solarcalc)",
+      "category": "cli-tool",
+      "fixture_rel": "tasks/cli-tool-06/repo",
+      "prompt_rel": "tasks/cli-tool-06/prompt.txt",
+      "hidden_tests_dir": "tasks/cli-tool-06/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "tool.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "cli-tool-07",
+      "title": "Warehouse cycle-count variance CLI (cyclecount)",
+      "category": "cli-tool",
+      "fixture_rel": "tasks/cli-tool-07/repo",
+      "prompt_rel": "tasks/cli-tool-07/prompt.txt",
+      "hidden_tests_dir": "tasks/cli-tool-07/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "tool.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "cli-tool-08",
+      "title": "Campus course enrollment processor CLI (enrollctl)",
+      "category": "cli-tool",
+      "fixture_rel": "tasks/cli-tool-08/repo",
+      "prompt_rel": "tasks/cli-tool-08/prompt.txt",
+      "hidden_tests_dir": "tasks/cli-tool-08/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "tool.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "log-summary",
+      "title": "Insurance claim event log summary CLI (claimlog)",
+      "category": "cli-tool",
+      "fixture_rel": "tasks/log-summary/repo",
+      "prompt_rel": "tasks/log-summary/prompt.txt",
+      "hidden_tests_dir": "tasks/log-summary/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "tool.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "config-migration-02",
+      "title": "Logistics limits: normalize duration and byte-size settings",
+      "category": "config-migration",
+      "fixture_rel": "tasks/config-migration-02/repo",
+      "prompt_rel": "tasks/config-migration-02/prompt.txt",
+      "hidden_tests_dir": "tasks/config-migration-02/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "logistics_limits.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "config-migration-03",
+      "title": "Hospital records: migrate deprecated dotted config aliases",
+      "category": "config-migration",
+      "fixture_rel": "tasks/config-migration-03/repo",
+      "prompt_rel": "tasks/config-migration-03/prompt.txt",
+      "hidden_tests_dir": "tasks/config-migration-03/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "hospital_aliases.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "config-migration-04",
+      "title": "Museum catalog: convert XML configuration to JSON-compatible dicts",
+      "category": "config-migration",
+      "fixture_rel": "tasks/config-migration-04/repo",
+      "prompt_rel": "tasks/config-migration-04/prompt.txt",
+      "hidden_tests_dir": "tasks/config-migration-04/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "museum_xml.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "config-migration-05",
+      "title": "Railway routes: parse legacy route blocks into JSON config",
+      "category": "config-migration",
+      "fixture_rel": "tasks/config-migration-05/repo",
+      "prompt_rel": "tasks/config-migration-05/prompt.txt",
+      "hidden_tests_dir": "tasks/config-migration-05/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "railway_routes.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "config-migration-06",
+      "title": "Solar monitoring: parse legacy endpoint specs into structured config",
+      "category": "config-migration",
+      "fixture_rel": "tasks/config-migration-06/repo",
+      "prompt_rel": "tasks/config-migration-06/prompt.txt",
+      "hidden_tests_dir": "tasks/config-migration-06/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "solar_endpoints.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "config-migration-07",
+      "title": "Warehouse tables: convert typed CSV config rows into nested JSON",
+      "category": "config-migration",
+      "fixture_rel": "tasks/config-migration-07/repo",
+      "prompt_rel": "tasks/config-migration-07/prompt.txt",
+      "hidden_tests_dir": "tasks/config-migration-07/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "warehouse_tableconfig.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "config-migration-08",
+      "title": "Campus systems: deep-merge config layers and track value provenance",
+      "category": "config-migration",
+      "fixture_rel": "tasks/config-migration-08/repo",
+      "prompt_rel": "tasks/config-migration-08/prompt.txt",
+      "hidden_tests_dir": "tasks/config-migration-08/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "campus_layers.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "json-to-env",
+      "title": "Insurance policies: emit JSON config as shell-quoted env lines",
+      "category": "config-migration",
+      "fixture_rel": "tasks/json-to-env/repo",
+      "prompt_rel": "tasks/json-to-env/prompt.txt",
+      "hidden_tests_dir": "tasks/json-to-env/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "insurance_jsonenv.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-processing-02",
+      "title": "Logistics shipment first-fit packing",
+      "category": "data-processing",
+      "fixture_rel": "tasks/data-processing-02/repo",
+      "prompt_rel": "tasks/data-processing-02/prompt.txt",
+      "hidden_tests_dir": "tasks/data-processing-02/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "packing.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-processing-03",
+      "title": "Hospital abnormal vitals episodes",
+      "category": "data-processing",
+      "fixture_rel": "tasks/data-processing-03/repo",
+      "prompt_rel": "tasks/data-processing-03/prompt.txt",
+      "hidden_tests_dir": "tasks/data-processing-03/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "vitals.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-processing-04",
+      "title": "Museum artifact provenance chain audit",
+      "category": "data-processing",
+      "fixture_rel": "tasks/data-processing-04/repo",
+      "prompt_rel": "tasks/data-processing-04/prompt.txt",
+      "hidden_tests_dir": "tasks/data-processing-04/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "provenance.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-processing-05",
+      "title": "Railway platform assignment with turnarounds",
+      "category": "data-processing",
+      "fixture_rel": "tasks/data-processing-05/repo",
+      "prompt_rel": "tasks/data-processing-05/prompt.txt",
+      "hidden_tests_dir": "tasks/data-processing-05/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "platforms.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-processing-06",
+      "title": "Solar array daily yield aggregation",
+      "category": "data-processing",
+      "fixture_rel": "tasks/data-processing-06/repo",
+      "prompt_rel": "tasks/data-processing-06/prompt.txt",
+      "hidden_tests_dir": "tasks/data-processing-06/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "solar_yield.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-processing-07",
+      "title": "Warehouse pick route planning",
+      "category": "data-processing",
+      "fixture_rel": "tasks/data-processing-07/repo",
+      "prompt_rel": "tasks/data-processing-07/prompt.txt",
+      "hidden_tests_dir": "tasks/data-processing-07/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "picking.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-processing-08",
+      "title": "Campus prerequisite course planning",
+      "category": "data-processing",
+      "fixture_rel": "tasks/data-processing-08/repo",
+      "prompt_rel": "tasks/data-processing-08/prompt.txt",
+      "hidden_tests_dir": "tasks/data-processing-08/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "prereqs.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "gradebook",
+      "title": "Insurance claims deductible and coinsurance",
+      "category": "data-processing",
+      "fixture_rel": "tasks/gradebook/repo",
+      "prompt_rel": "tasks/gradebook/prompt.txt",
+      "hidden_tests_dir": "tasks/gradebook/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "claims.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-structures-02",
+      "title": "Logistics Sliding Window Extremes",
+      "category": "data-structures",
+      "fixture_rel": "tasks/data-structures-02/repo",
+      "prompt_rel": "tasks/data-structures-02/prompt.txt",
+      "hidden_tests_dir": "tasks/data-structures-02/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "load_window.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-structures-03",
+      "title": "Hospital Bed Priority Queue",
+      "category": "data-structures",
+      "fixture_rel": "tasks/data-structures-03/repo",
+      "prompt_rel": "tasks/data-structures-03/prompt.txt",
+      "hidden_tests_dir": "tasks/data-structures-03/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "bed_heap.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-structures-04",
+      "title": "Museum Versioned Array",
+      "category": "data-structures",
+      "fixture_rel": "tasks/data-structures-04/repo",
+      "prompt_rel": "tasks/data-structures-04/prompt.txt",
+      "hidden_tests_dir": "tasks/data-structures-04/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "versioned_array.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-structures-05",
+      "title": "Railway Shortest Route Planner",
+      "category": "data-structures",
+      "fixture_rel": "tasks/data-structures-05/repo",
+      "prompt_rel": "tasks/data-structures-05/prompt.txt",
+      "hidden_tests_dir": "tasks/data-structures-05/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "rail_dijkstra.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-structures-06",
+      "title": "Solar Output Sparse Table",
+      "category": "data-structures",
+      "fixture_rel": "tasks/data-structures-06/repo",
+      "prompt_rel": "tasks/data-structures-06/prompt.txt",
+      "hidden_tests_dir": "tasks/data-structures-06/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "solar_rmq.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-structures-07",
+      "title": "Warehouse Open-Addressing Slot Map",
+      "category": "data-structures",
+      "fixture_rel": "tasks/data-structures-07/repo",
+      "prompt_rel": "tasks/data-structures-07/prompt.txt",
+      "hidden_tests_dir": "tasks/data-structures-07/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "slot_map.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-structures-08",
+      "title": "Campus Course Prerequisite DAG",
+      "category": "data-structures",
+      "fixture_rel": "tasks/data-structures-08/repo",
+      "prompt_rel": "tasks/data-structures-08/prompt.txt",
+      "hidden_tests_dir": "tasks/data-structures-08/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "course_dag.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "lru-cache",
+      "title": "Insurance TTL LRU Cache",
+      "category": "data-structures",
+      "fixture_rel": "tasks/lru-cache/repo",
+      "prompt_rel": "tasks/lru-cache/prompt.txt",
+      "hidden_tests_dir": "tasks/lru-cache/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "ttl_lru.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "feature-02",
+      "title": "Logistics Truck Consolidation Packing",
+      "category": "feature",
+      "fixture_rel": "tasks/feature-02/repo",
+      "prompt_rel": "tasks/feature-02/prompt.txt",
+      "hidden_tests_dir": "tasks/feature-02/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "app/truck_pack.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "feature-03",
+      "title": "Hospital Bed Board and Waitlist",
+      "category": "feature",
+      "fixture_rel": "tasks/feature-03/repo",
+      "prompt_rel": "tasks/feature-03/prompt.txt",
+      "hidden_tests_dir": "tasks/feature-03/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "app/bed_board.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "feature-04",
+      "title": "Museum Catalog Search and Ranking",
+      "category": "feature",
+      "fixture_rel": "tasks/feature-04/repo",
+      "prompt_rel": "tasks/feature-04/prompt.txt",
+      "hidden_tests_dir": "tasks/feature-04/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "app/catalog_search.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "feature-05",
+      "title": "Railway Connection Delay Propagation",
+      "category": "feature",
+      "fixture_rel": "tasks/feature-05/repo",
+      "prompt_rel": "tasks/feature-05/prompt.txt",
+      "hidden_tests_dir": "tasks/feature-05/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "app/delay_prop.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "feature-06",
+      "title": "Solar Net Metering Credit Rollover",
+      "category": "feature",
+      "fixture_rel": "tasks/feature-06/repo",
+      "prompt_rel": "tasks/feature-06/prompt.txt",
+      "hidden_tests_dir": "tasks/feature-06/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "app/net_metering.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "feature-07",
+      "title": "Warehouse Replenishment Plan with Case Packs",
+      "category": "feature",
+      "fixture_rel": "tasks/feature-07/repo",
+      "prompt_rel": "tasks/feature-07/prompt.txt",
+      "hidden_tests_dir": "tasks/feature-07/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "app/replenishment.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "feature-08",
+      "title": "Campus Room Booking Allocation",
+      "category": "feature",
+      "fixture_rel": "tasks/feature-08/repo",
+      "prompt_rel": "tasks/feature-08/prompt.txt",
+      "hidden_tests_dir": "tasks/feature-08/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "app/room_booking.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "task2-feature-csvstats",
+      "title": "Insurance Claims CSV Grouped Aggregates",
+      "category": "feature",
+      "fixture_rel": "tasks/task2-feature-csvstats/repo",
+      "prompt_rel": "tasks/task2-feature-csvstats/prompt.txt",
+      "hidden_tests_dir": "tasks/task2-feature-csvstats/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "app/csvstats.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "migration-02",
+      "title": "Migrate legacy logistics shipment manifests to canonical records",
+      "category": "migration",
+      "fixture_rel": "tasks/migration-02/repo",
+      "prompt_rel": "tasks/migration-02/prompt.txt",
+      "hidden_tests_dir": "tasks/migration-02/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "shipment_manifest.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "migration-03",
+      "title": "Migrate legacy hospital patient segment messages to structured JSON",
+      "category": "migration",
+      "fixture_rel": "tasks/migration-03/repo",
+      "prompt_rel": "tasks/migration-03/prompt.txt",
+      "hidden_tests_dir": "tasks/migration-03/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "hl7_segments.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "migration-04",
+      "title": "Migrate legacy museum fuzzy accession dates to structured spans",
+      "category": "migration",
+      "fixture_rel": "tasks/migration-04/repo",
+      "prompt_rel": "tasks/migration-04/prompt.txt",
+      "hidden_tests_dir": "tasks/migration-04/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "accession_dates.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "migration-05",
+      "title": "Migrate legacy railway timetables including past-midnight services",
+      "category": "migration",
+      "fixture_rel": "tasks/migration-05/repo",
+      "prompt_rel": "tasks/migration-05/prompt.txt",
+      "hidden_tests_dir": "tasks/migration-05/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "timetable_migrate.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "migration-06",
+      "title": "Migrate legacy solar inverter telemetry CSV to canonical records",
+      "category": "migration",
+      "fixture_rel": "tasks/migration-06/repo",
+      "prompt_rel": "tasks/migration-06/prompt.txt",
+      "hidden_tests_dir": "tasks/migration-06/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "inverter_telemetry.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "migration-07",
+      "title": "Migrate legacy warehouse bin codes to canonical zone/aisle codes",
+      "category": "migration",
+      "fixture_rel": "tasks/migration-07/repo",
+      "prompt_rel": "tasks/migration-07/prompt.txt",
+      "hidden_tests_dir": "tasks/migration-07/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "bin_codes.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "migration-08",
+      "title": "Migrate legacy campus course codes and prerequisite expressions",
+      "category": "migration",
+      "fixture_rel": "tasks/migration-08/repo",
+      "prompt_rel": "tasks/migration-08/prompt.txt",
+      "hidden_tests_dir": "tasks/migration-08/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "course_codes.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "task3-migration-config",
+      "title": "Migrate versioned insurance rating configuration to schema v3",
+      "category": "migration",
+      "fixture_rel": "tasks/task3-migration-config/repo",
+      "prompt_rel": "tasks/task3-migration-config/prompt.txt",
+      "hidden_tests_dir": "tasks/task3-migration-config/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "policy_config.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    }
+  ]
+}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AIHub 详细：参考架构与产品 · Benchmark · 开源项目</title>
-<meta name="description" content="AIHub Benchmark：四档简介、k=5 公平重测 SOTA 结果、一对一显著性、超时与复现命令。">
+<meta name="description" content="AIHub Benchmark：四档简介、30m 五题库 k=5 结果、跨 bank/domain 排名稳定性、失败与复现。">
 <style>
 :root{--bg:#f6f7f9;--card:#fff;--ink:#1f2430;--ink2:#5b6472;--line:#dfe3e9;--accent:#1d4ed8;--code:#f2f4f7;--soft:#eef3ff}
 *{box-sizing:border-box}
@@ -88,50 +88,48 @@ pre,table,.table-wrap,blockquote{break-inside:avoid}
 </nav>
 <main class="wrap">
 <header class="page">
-<p class="kicker">开源项目 · AI 板块 · 数据/调研截至 2026-12-21</p>
+<p class="kicker">开源项目 · AI 板块 · 数据/调研截至 2026-12-23</p>
 <h1>AIHub 详细：参考架构与产品 · Benchmark</h1>
-<p class="sub">四档按 DSH 运行时间分级：3m / 10m / 30m / 100m。正式 SOTA 采用 300s 安全上限的 10m/30m × k=5 公平重测：Wilson 95% CI 下界≥95% 可靠性门槛，所有 7 臂纳入，只做 challenger 与 SOTA 基线的一对一交付/耗时显著性比较；100m 为已接受的超长例外。</p>
+<p class="sub">四档按 DSH 运行时间分级：3m / 10m / 30m / 100m。正式 30m SOTA 采用 5 个独立题库（A–E，各 64 题）× k=5、300s 安全上限、固定 28 并发；所有 7 臂纳入，以 Wilson 可靠性门槛、质量包容交付对比、条件耗时比与跨 bank/domain 稳定性判定；100m 为已接受的超长例外。</p>
 <p class="ai-links">AI 板块：<span class="current">AIHub</span> · <a href="../../../ai/harness/index.html">harness</a> · <a href="../../../ai/model/index.html">model</a></p>
-<details class="toc" open><summary>本页目录</summary><ol><li><a href="#sec-1">分级</a></li><li><a href="#sec-2">SOTA 测试结果（k=5 正式公平重测，2026-12-22）</a></li><li><a href="#sec-3">如何复现</a></li></ol></details>
+<details class="toc" open><summary>本页目录</summary><ol><li><a href="#sec-1">分级</a></li><li><a href="#sec-2">SOTA 测试结果（30m 五题库 k=5，2026-12-23）</a></li><li><a href="#sec-3">如何复现</a></li></ol></details>
 </header>
 <article class="card">
 <h2 id="sec-1">分级</h2>
-<div class="table-wrap"><table><thead><tr><th scope="col">档位</th><th scope="col">级别</th><th scope="col">大致内容</th><th scope="col">DSH 时间</th></tr></thead><tbody><tr><td><code>3m</code></td><td>L0</td><td>8 个基础任务×1；仅冒烟测试，不参与排名</td><td>仅冒烟</td></tr><tr><td><code>10m</code></td><td>L1</td><td>24 个 fast 子集任务×1；快速检查</td><td>旧单次校准约 9.6 分钟</td></tr><tr><td><code>30m</code></td><td>L2</td><td>64 个 fast 任务×1；标准回归</td><td>旧单次实测 1685.517s</td></tr><tr><td><code>100m</code></td><td>L3</td><td>88 题 = fast 64 + hard 24，×1；长时综合</td><td>按分量估算 95–99 分钟，未端到端</td></tr></tbody></table></div>
-<h2 id="sec-2">SOTA 测试结果（k=5 正式公平重测，2026-12-22）</h2>
-<p><strong>口径：</strong> 详见 <a href="../../standards/index.html">测评标准</a>。模型 <code>modelhub/deepseek-flash</code> max；七款 harness；10m 24 题、30m 64 题 × <strong>k=5</strong>；每臂 4 worker、七臂并行（28 并发）；单题 300s 安全上限；10m/30m 每重复 cap 600s/1800s；同 verifier/日期；<strong>所有 run 超时数 = 0</strong>。<strong>可靠性门槛为正确交付率 Wilson 95% CI 下界≥95%（替代鲁棒性差的 5/5 全通过门）</strong>；所有 7 臂纳入评估，报告正确交付率、质量包容交付对比（失败计 SOTA 胜）与双方通过条件耗时比及显著性。</p>
-<div class="table-wrap"><table><thead><tr><th scope="col">档位</th><th scope="col">5/5 质量门结果</th><th scope="col">SOTA 基线与一对一结论</th></tr></thead><tbody><tr><td><code>10m</code></td><td>7/7 臂可靠性达标（120/120，Wilson 下界≥96.9%）</td><td><strong>SOTA = pi</strong>；对 6 个 challenger 均显著更快（challenger/pi 1.315×–5.402×，95% CI 均排除 1）；无 challenger 显著优于 pi</td></tr><tr><td><code>30m</code></td><td>7/7 臂可靠性达标（320 或 316–319/320；Wilson 下界≥96.83%）；claude-code/opencode/antigravity/OpenWorker 有少量非超时失败</td><td><strong>SOTA = pi</strong>；dsh/pi 2.833× [2.624,3.072]，codex/pi 6.106× [5.809,6.403]（均 p&lt;1e-90）；无 challenger 显著优于 pi</td></tr><tr><td><code>100m</code>（hard 24 题部分）</td><td>DSH 24 题×k=2：44/48 通过（91.67%），Q4.76</td><td>历史 1182.022s；6000s cap 为已接受的超长测试例外，不参与 10m/30m 排名</td></tr><tr><td><code>3m</code>（4 题子集）</td><td>OpenWorker B 原生 Agent Teams：4/4（100%），Q5.0</td><td>历史 626.091s（协议不同，不参与排名）</td></tr></tbody></table></div>
-<ul>
-<li><strong>质量门未过方案也纳入评估</strong>：所有 7 臂均报告正确交付率（Wilson CI）、质量包容交付对比（失败计 SOTA 胜、不伪造耗时）和双方通过条件耗时比；未过 5/5 者不作 SOTA 声明，但不排除。
-</li></ul>
-<p><strong>结论。</strong> k=5 正式重测：10m/30m 全部 7 臂均达 Wilson 下界≥95% 可靠性门槛；300s 下所有超时为 0；pi 是 10m/30m SOTA 基线，未发现显著优于 pi 的 challenger；30m 少量失败均为非超时功能/可见/隐藏测试，已纳入正确交付率与质量包容交付对比，不排除。旧 5/5 全通过门已由该统计门槛替代；k=3、历史 120s 结果不混算；两层架构/Agent Teams 为独立历史实验。</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">档位</th><th scope="col">级别</th><th scope="col">大致内容</th><th scope="col">DSH 时间</th></tr></thead><tbody><tr><td><code>3m</code></td><td>L0</td><td>8 个基础任务×1；仅冒烟测试，不参与排名</td><td>仅冒烟</td></tr><tr><td><code>10m</code></td><td>L1</td><td>24 个 fast 子集任务×1；快速检查</td><td>旧单次校准约 9.6 分钟</td></tr><tr><td><code>30m</code></td><td>L2</td><td><strong>5 banks × 64 题 × k=5</strong>；多题库标准</td><td>5 banks，固定 28 并发顺序执行</td></tr><tr><td><code>100m</code></td><td>L3</td><td>88 题 = fast 64 + hard 24，×1；长时综合</td><td>按分量估算 95–99 分钟，未端到端</td></tr></tbody></table></div>
+<h2 id="sec-2">SOTA 测试结果（30m 五题库 k=5，2026-12-23）</h2>
+<p><strong>口径：</strong> 详见 <a href="../../standards/index.html">测评标准</a>。30m 使用 5 个独立题库 A–E（各 64 题 = 8 categories×8；A 既有题，B–E 独立新题，全部 validator 64/64 通过）；k=5；7 臂、每臂 4 worker、固定 28 并发（单 bank 顺序运行，70 并发 pilot 触发 RPM 429 已作废）；300s/题、1800s 全局 cap；共 25 run、11,200 episodes、0 run/verify error；267 失败、13 超时（dsh 11、codex 2）。所有 7 臂纳入评估；可靠性门槛为正确交付率 Wilson 95% CI 下界≥95%，并同时报告 per-bank/per-domain（Bank C/D 的 per-bank 下界低于 95%）。</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">档位</th><th scope="col">结果</th><th scope="col">结论</th></tr></thead><tbody><tr><td><code>30m</code> 五题库</td><td>聚合正确交付率 97.31%–97.88%，7 臂 Wilson 下界均&gt;96%；pi 质量包容交付对比显著占优（挑战者胜率 0.69%–38.37%）</td><td><strong>pi 为聚合交付/可靠性基线</strong>；条件速度 opencode 1.052× CI [0.964,1.169]、claude-code 1.064× [0.984,1.164] 不显著慢于 pi，无 challenger 显著快于 pi；per-bank 条件 mean-rank：pi 第一在 A/D/E，opencode 第一在 B/C；domain 层面 claude/opencode 在 config-migration/data-processing/migration 等更快且交付胜率&gt;50% → <strong>无跨全部 bank/domain 的稳定 SOTA</strong></td></tr><tr><td><code>10m</code> 单题库（历史参考）</td><td>7/7 臂 120/120；k=5</td><td>pi 基线；不参与 30m 多题库排名</td></tr><tr><td><code>100m</code>（hard 24 题部分）</td><td>DSH 24 题×k=2：44/48（91.67%），Q4.76</td><td>历史 1182.022s；6000s 为已接受超长例外，不参与 30m 排名</td></tr><tr><td><code>3m</code>（4 题子集）</td><td>OpenWorker B 原生 Agent Teams：4/4（100%），Q5.0</td><td>历史 626.091s（协议不同，不参与排名）</td></tr></tbody></table></div>
+<p><strong>失败与限制。</strong> 失败按 bank：A 6、B 9、C 70、D 177、E 5；按 category：config-migration 80、migration 49、algorithm 42、feature 42、cli-tool 24、data-structures 19、data-processing 9、bugfix 2；新题库显著更难，单一题库会高估可靠性。失败均非基础设施错误，计入正确交付率与质量包容交付对比；Bank D 全部 7 臂 per-bank Wilson 下界&lt;95%，Bank C 除 opencode 外&lt;95%。</p>
 <h2 id="sec-3">如何复现</h2>
-<p>代码在 GitLab <code>mch/ai_hub/ops/aihub-benchmark/</code>；数据只读共享 <code>/hf3fs-jd/shared/aihub/aihub-benchmark-30min-v1/</code>（10m/30m/3m 共用，旧 <code>/hf3fs-jd/data/tmp/aihub-benchmark-30min-v1/</code> 为兼容符号链接）；<code>100m</code> 用 <code>/hf3fs-jd/shared/aihub/aihub-benchmark-100m-v1/</code>。<strong>共享区只读，必须先复制到可写目录</strong>：</p>
+<p>代码在 GitLab <code>mch/ai_hub/ops/aihub-benchmark/</code>；30m 五题库共享包 <code>/hf3fs-jd/shared/aihub/aihub-30m-banks-20261222.tar.gz</code>；10m 使用 <code>/hf3fs-jd/shared/aihub/aihub-benchmark-30min-v1/</code>；100m 用 <code>/hf3fs-jd/shared/aihub/aihub-benchmark-100m-v1/</code>。<strong>共享区只读，必须先复制到可写目录</strong>：</p>
 <pre><code class="language-bash">cd /home/mch/ai_hub
 export MODELHUB_API_KEY=...   # 或写入 ~/.config/modelhub.env
-W=$HOME/aihub-work; mkdir -p &quot;$W&quot;
-cp -a /hf3fs-jd/shared/aihub/aihub-benchmark-30min-v1/{manifest.json,tasks} &quot;$W&quot;/
-chmod -R u+w &quot;$W/tasks&quot; &quot;$W/manifest.json&quot;
-# SOTA：每档 k=3 独立重复；每臂 4 worker、七臂并行（28 并发）、120s/题
-for r in 1 2 3 4 5; do
-  python3 -B ops/aihub-benchmark/run_sixarm.py --data-dir &quot;$W&quot; --tier 30m     --arms pi,opencode,claude-code,dsh,codex,antigravity,openworker     --workers-per-arm 4 --repeats 1 --episode-timeout 300 --max-wall-seconds 1800 --run-id fair300-30m-r$r
-done
-# 10m：--tier 10m --max-wall-seconds 600；k=5 同样跑 5 次；按 5/5 质量门与一对一 SOTA 配对分析</code></pre>
+W=$HOME/aihub-multibank; mkdir -p &quot;$W&quot;
+tar -xzf /hf3fs-jd/shared/aihub/aihub-30m-banks-20261222.tar.gz -C &quot;$W&quot;
+chmod -R u+w &quot;$W&quot;
+for b in A B C D E; do
+  for r in 1 2 3 4 5; do
+    python3 -B ops/aihub-benchmark/run_sixarm.py --data-dir &quot;$W/bank-$b&quot; --tier 30m \
+      --arms pi,opencode,claude-code,dsh,codex,antigravity,openworker \
+      --workers-per-arm 4 --repeats 1 --episode-timeout 300 --max-wall-seconds 1800 \
+      --run-id mb5-$b-r$r
+  done
+done</code></pre>
 <ul>
-<li>结果：<code>$W/runs/&lt;run-id&gt;/summary.json</code>（arm makespan、passed、quality_mean、quality_gate_passed）与 <code>results.jsonl</code>（逐题）；汇总 3 次的均值/通过数/3/3 质量门。
-</li>
-<li>质量门：每重复全部计划题 pass、quality_score=5.0，且无 timeout/run_error/verify_error；<code>3/3 质量门</code> = 三个重复均过。
+<li>结果：<code>$W/bank-&lt;A-E&gt;/runs/mb5-&lt;bank&gt;-r&lt;rep&gt;/summary.json</code> 与 <code>results.jsonl</code>；分析脚本 <code>ops/aihub-multibank/analyze_multibank.py</code>；5 banks × k=5 全部纳入，聚合与 per-bank/per-domain Wilson CI、质量包容交付对比、条件耗时比和排名稳定性。
 </li>
 <li>环境：<code>run_sixarm.py</code> 的 <code>BIN</code> 为当前机器安装路径，新环境按实际安装位置调整；七臂中的 OpenWorker 还需本机 <code>owteams</code> 与 <code>modelhub-max-proxy</code> loopback max 代理（脚本/data 不放在共享只读区）；模型统一 <code>modelhub/deepseek-flash</code>、effort=max。DSH 使用 <code>--profile headless</code>。
 </li></ul>
 </article>
 </main>
 <footer class="doc-updated">
-  <p>最后修改：2026-12-22 14:55:08 +08:00</p>
-  <p>本页版本：<strong>v11</strong>（2026-12-22，<a href="#page-changelog">变更记录</a>）</p>
+  <p>最后修改：2026-12-23 01:10:55 +08:00</p>
+  <p>本页版本：<strong>v12</strong>（2026-12-23，<a href="#page-changelog">变更记录</a>）</p>
 </footer>
 <section class="page-changelog" id="page-changelog">
 <h2>本页变更记录</h2>
-<table class="page-changelog-table"><thead><tr><th>版本</th><th>日期</th><th>变更原因</th></tr></thead><tbody><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/4adbd4d1711f9f04567d654a7a98061e94118fe6" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v11</a></td><td>2026-12-22</td><td>SOTA 结果改为 Wilson 可靠性门槛与全部 7 臂纳入评估</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/530bab4e64bd87683f542a050a2a05820889541e" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v10</a></td><td>2026-12-22</td><td>补充质量门未过方案纳入评估说明（交付对比/正确交付率/条件耗时）</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/3c99f9964b298e3dae5a564d16e15d1f4389d442" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v9</a></td><td>2026-12-22</td><td>更新 k=5 正式重测结果、一对一显著性展示与 100m 例外说明</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/e9ff34e0b45942f8f221f005422af82b4712c966" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v8</a></td><td>2026-12-22</td><td>更新 300s 公平重测 SOTA 结果与复现命令、质量门优先口径</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/b50a1924f014d774724479dc6bc9857e915fa83a" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v7</a></td><td>2026-12-21</td><td>SOTA 测试结果改为质量门优先：10m 6 臂通过、30m 仅 claude-code 3/3；30m 不排名</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/20ad7709ada92b715b36ec4acc17096c817247d9" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v6</a></td><td>2026-12-21</td><td>更新完整复现步骤：共享只读数据复制到可写目录、模型密钥、七臂并行 k=3 10m/30m 命令、环境说明</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/e256ec86349b3521b41d2ac9b91215ea1764ab32" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v5</a></td><td>2026-12-19</td><td>SOTA 更新为 10m/30m × k=3；移除 3m 结果展示，3m 仅冒烟</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/af0816f915fa17616f803957bdf18044d52dc8b8" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v4</a></td><td>2026-12-19</td><td>SOTA 测试结果更新为 2026-12-19 公平七臂重测（3m/30m）；增加总时间与公平协议说明</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/6c6a4e8d452293014803af04210b7e8a89239d7b" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v3</a></td><td>2026-12-19</td><td>增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/be249b060c959a7ccd623f8dc6293fbc1ded01f3" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v2</a></td><td>2026-12-19</td><td>feat(aihub): compare DSH with OpenWorker on 3m/30m tiers and Agent Teams subset</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/b74a99361b5dc15a50341a29d1ad0c96f743c194" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v1</a></td><td>2026-12-19</td><td>docs(aihub): simplify benchmark hub to levels SOTA results and reproduction</td></tr></tbody></table>
+<table class="page-changelog-table"><thead><tr><th>版本</th><th>日期</th><th>变更原因</th></tr></thead><tbody><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/02653e8888029de89ff03eb4ce9b4de88e18a431" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v12</a></td><td>2026-12-23</td><td>Benchmark 页更新为 30m 五题库 k=5、跨 bank/domain 稳定性、失败/超时与复现</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/4adbd4d1711f9f04567d654a7a98061e94118fe6" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v11</a></td><td>2026-12-22</td><td>SOTA 结果改为 Wilson 可靠性门槛与全部 7 臂纳入评估</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/530bab4e64bd87683f542a050a2a05820889541e" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v10</a></td><td>2026-12-22</td><td>补充质量门未过方案纳入评估说明（交付对比/正确交付率/条件耗时）</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/3c99f9964b298e3dae5a564d16e15d1f4389d442" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v9</a></td><td>2026-12-22</td><td>更新 k=5 正式重测结果、一对一显著性展示与 100m 例外说明</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/e9ff34e0b45942f8f221f005422af82b4712c966" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v8</a></td><td>2026-12-22</td><td>更新 300s 公平重测 SOTA 结果与复现命令、质量门优先口径</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/b50a1924f014d774724479dc6bc9857e915fa83a" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v7</a></td><td>2026-12-21</td><td>SOTA 测试结果改为质量门优先：10m 6 臂通过、30m 仅 claude-code 3/3；30m 不排名</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/20ad7709ada92b715b36ec4acc17096c817247d9" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v6</a></td><td>2026-12-21</td><td>更新完整复现步骤：共享只读数据复制到可写目录、模型密钥、七臂并行 k=3 10m/30m 命令、环境说明</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/e256ec86349b3521b41d2ac9b91215ea1764ab32" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v5</a></td><td>2026-12-19</td><td>SOTA 更新为 10m/30m × k=3；移除 3m 结果展示，3m 仅冒烟</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/af0816f915fa17616f803957bdf18044d52dc8b8" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v4</a></td><td>2026-12-19</td><td>SOTA 测试结果更新为 2026-12-19 公平七臂重测（3m/30m）；增加总时间与公平协议说明</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/6c6a4e8d452293014803af04210b7e8a89239d7b" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v3</a></td><td>2026-12-19</td><td>增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/be249b060c959a7ccd623f8dc6293fbc1ded01f3" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v2</a></td><td>2026-12-19</td><td>feat(aihub): compare DSH with OpenWorker on 3m/30m tiers and Agent Teams subset</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/b74a99361b5dc15a50341a29d1ad0c96f743c194" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v1</a></td><td>2026-12-19</td><td>docs(aihub): simplify benchmark hub to levels SOTA results and reproduction</td></tr></tbody></table>
 <p class="pv-note">版本号只增不减；每个版本号链接到对应 GitLab 提交；每次修改正文须同步更新本表与页脚版本。</p>
 </section>
 </body>

@@ -22,6 +22,7 @@ asof: 2026-12-20
 - `aihub-skills-full-20261221/`：18 个跟踪仓库全量 skills 清单/校验（归档 tar.gz 在 GitLab `mch/aihub-vendor:skills/`，commit `dd2c206`）。
 - `aihub-harness-highstar-20261221/`：高星 harness/agent 框架扩展元数据（新增 19 个，累计 78 个 scoped sources；归档 tar.gz 在 GitLab `mch/aihub-vendor:sources/` commit `a897d5a`）。
 - `aihub-harness-useful-20261221/`：交付效率工具/UI/应用/技能 + OpenWorker 统一归档元数据（新增 24 GitHub + OpenWorker；累计 103 个 sources；归档在 GitLab `mch/aihub-vendor:sources/` commit `181f44a`）。
+- `aihub-multibank-30m-20261222/` 与 `aihub-30m-banks-20261222.tar.gz`：30m 五题库（A–E 各 64 题，validator 64/64）与 k=5 结果证据（25 run、11,200 episodes、报告/comparison/validation/logs；只读）。
 - `aihub-fair300-20261221/`：2026-12-22 k=5 正式公平重测证据（七臂 10m/30m×k=5，300s 安全超时，Wilson 95% CI 下界≥95% 可靠性门槛，所有 7 臂纳入；`report.md`、`comparison.json`、10 个 run 的 `summary.json`/`results.jsonl` 与日志；只读；工作根 `/hf3fs-jd/data/tmp/aihub-fair300-20261221/` 保留完整 episode 目录）。
 - `manifests/`：`MANIFEST.json`、`benchmarks-assets-manifest.json`、`skills-manifest.json`、`SHA256SUMS`（**权威索引**）。
 

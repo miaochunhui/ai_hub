@@ -152,6 +152,12 @@
         "date": "2026-12-22",
         "reason": "取消 5/5 全通过门；改为正确交付率 Wilson 95% CI 下界≥95% 统计可靠性门槛，说明鲁棒性理由；所有 7 臂纳入评估",
         "commit": "4adbd4d1711f9f04567d654a7a98061e94118fe6"
+      },
+      {
+        "version": "v9",
+        "date": "2026-12-23",
+        "reason": "新增 30m 五题库 A–E 与跨 bank/domain 稳定性协议：validator、固定 28 并发、aggregate/per-bank/per-domain Wilson、质量包容交付对比、条件耗时比、排名翻转/domain 反转与 SOTA 声明限制",
+        "commit": "02653e8888029de89ff03eb4ce9b4de88e18a431"
       }
     ],
     "aihub/results/index.html": [
@@ -262,6 +268,12 @@
         "date": "2026-12-22",
         "reason": "增加 Harness 版本号（10m/30m 全部 10 run 一致：pi 1.6.0、claude-code 2.1.330、opencode v2.5.1、antigravity 1.6.0、OpenWorker owteams-cli 0.1.0-beta.10、dsh 0.3.0-rc.4、codex codex-cli 0.179.0）",
         "commit": "8f4e3ba2aa0cae3fe4bc9831f8ea24d2a4237ab5"
+      },
+      {
+        "version": "v19",
+        "date": "2026-12-23",
+        "reason": "结果页改为 30m 五题库 k=5：11,200 episodes、25 run；pi 聚合交付/可靠性基线，per-bank 排名翻转、domain 反转，无跨全部 bank/domain 稳定 SOTA；失败与 RPM 限流说明",
+        "commit": "02653e8888029de89ff03eb4ce9b4de88e18a431"
       }
     ],
     "aihub/roadmap/index.html": [
@@ -760,6 +772,12 @@
         "date": "2026-12-22",
         "reason": "SOTA 结果改为 Wilson 可靠性门槛与全部 7 臂纳入评估",
         "commit": "4adbd4d1711f9f04567d654a7a98061e94118fe6"
+      },
+      {
+        "version": "v12",
+        "date": "2026-12-23",
+        "reason": "Benchmark 页更新为 30m 五题库 k=5、跨 bank/domain 稳定性、失败/超时与复现",
+        "commit": "02653e8888029de89ff03eb4ce9b4de88e18a431"
       }
     ],
     "aihub/architecture/benchmarks/index.html": [
@@ -2244,6 +2262,12 @@
         "date": "2026-12-22",
         "reason": "公平重测证据目录更新为 k=5 正式（10 run、3,080 episode）",
         "commit": "3c99f9964b298e3dae5a564d16e15d1f4389d442"
+      },
+      {
+        "version": "v10",
+        "date": "2026-12-23",
+        "reason": "新增 aihub-multibank-30m-20261222 与 aihub-30m-banks-20261222.tar.gz 证据",
+        "commit": "02653e8888029de89ff03eb4ce9b4de88e18a431"
       }
     ],
     "aihub/competitive/skill-tests/index.html": [

@@ -1,0 +1,1487 @@
+{
+  "schema_version": "aihub.benchmark30.v1",
+  "benchmark_id": "aihub-30m-bank-B-v1",
+  "baseline": {
+    "harness": "dsh",
+    "profile": "headless",
+    "model": "deepseek-flash",
+    "provider": "modelhub",
+    "repeats": 1,
+    "per_episode_timeout_s": 300,
+    "global_wall_cap_s": 1800
+  },
+  "tasks": [
+    {
+      "task_id": "algorithm-02",
+      "title": "Rolling stock window extremes [inventory]",
+      "category": "algorithm",
+      "fixture_rel": "tasks/algorithm-02/repo",
+      "prompt_rel": "tasks/algorithm-02/prompt.txt",
+      "hidden_tests_dir": "tasks/algorithm-02/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "inventory/stock_window.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "algorithm-03",
+      "title": "Clinic appointment slot finder [clinic]",
+      "category": "algorithm",
+      "fixture_rel": "tasks/algorithm-03/repo",
+      "prompt_rel": "tasks/algorithm-03/prompt.txt",
+      "hidden_tests_dir": "tasks/algorithm-03/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "clinic/slots.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "algorithm-04",
+      "title": "Library room booking optimizer [library]",
+      "category": "algorithm",
+      "fixture_rel": "tasks/algorithm-04/repo",
+      "prompt_rel": "tasks/algorithm-04/prompt.txt",
+      "hidden_tests_dir": "tasks/algorithm-04/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "library/bookings.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "algorithm-05",
+      "title": "Transit shortest path with lexicographic tie-break [transit]",
+      "category": "algorithm",
+      "fixture_rel": "tasks/algorithm-05/repo",
+      "prompt_rel": "tasks/algorithm-05/prompt.txt",
+      "hidden_tests_dir": "tasks/algorithm-05/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "transit/routing.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "algorithm-06",
+      "title": "Energy grid minimum spanning forest [energy]",
+      "category": "algorithm",
+      "fixture_rel": "tasks/algorithm-06/repo",
+      "prompt_rel": "tasks/algorithm-06/prompt.txt",
+      "hidden_tests_dir": "tasks/algorithm-06/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "energy/grid.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "algorithm-07",
+      "title": "Factory task dependency planner [factory]",
+      "category": "algorithm",
+      "fixture_rel": "tasks/algorithm-07/repo",
+      "prompt_rel": "tasks/algorithm-07/prompt.txt",
+      "hidden_tests_dir": "tasks/algorithm-07/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "factory/planner.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "algorithm-08",
+      "title": "School course selection knapsack [school]",
+      "category": "algorithm",
+      "fixture_rel": "tasks/algorithm-08/repo",
+      "prompt_rel": "tasks/algorithm-08/prompt.txt",
+      "hidden_tests_dir": "tasks/algorithm-08/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "school/enrollment.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "dedupe-events",
+      "title": "Banking versioned event deduplication with tombstones [banking]",
+      "category": "algorithm",
+      "fixture_rel": "tasks/dedupe-events/repo",
+      "prompt_rel": "tasks/dedupe-events/prompt.txt",
+      "hidden_tests_dir": "tasks/dedupe-events/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "banking/event_dedupe.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "bugfix-02",
+      "title": "Inventory reservation-aware stock allocation",
+      "category": "bugfix",
+      "fixture_rel": "tasks/bugfix-02/repo",
+      "prompt_rel": "tasks/bugfix-02/prompt.txt",
+      "hidden_tests_dir": "tasks/bugfix-02/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "stock_allocator.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "bugfix-03",
+      "title": "Clinic appointment slot generation",
+      "category": "bugfix",
+      "fixture_rel": "tasks/bugfix-03/repo",
+      "prompt_rel": "tasks/bugfix-03/prompt.txt",
+      "hidden_tests_dir": "tasks/bugfix-03/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "clinic_schedule.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "bugfix-04",
+      "title": "Library overdue fine with closed days and grace",
+      "category": "bugfix",
+      "fixture_rel": "tasks/bugfix-04/repo",
+      "prompt_rel": "tasks/bugfix-04/prompt.txt",
+      "hidden_tests_dir": "tasks/bugfix-04/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "loan_fines.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "bugfix-05",
+      "title": "Transit earliest arrival with unsorted trips",
+      "category": "bugfix",
+      "fixture_rel": "tasks/bugfix-05/repo",
+      "prompt_rel": "tasks/bugfix-05/prompt.txt",
+      "hidden_tests_dir": "tasks/bugfix-05/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "transit_router.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "bugfix-06",
+      "title": "Battery state-of-charge simulation",
+      "category": "bugfix",
+      "fixture_rel": "tasks/bugfix-06/repo",
+      "prompt_rel": "tasks/bugfix-06/prompt.txt",
+      "hidden_tests_dir": "tasks/bugfix-06/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "battery_dispatch.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "bugfix-07",
+      "title": "Factory priority job scheduling",
+      "category": "bugfix",
+      "fixture_rel": "tasks/bugfix-07/repo",
+      "prompt_rel": "tasks/bugfix-07/prompt.txt",
+      "hidden_tests_dir": "tasks/bugfix-07/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "priority_scheduler.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "bugfix-08",
+      "title": "School weighted grade with dropped lowest",
+      "category": "bugfix",
+      "fixture_rel": "tasks/bugfix-08/repo",
+      "prompt_rel": "tasks/bugfix-08/prompt.txt",
+      "hidden_tests_dir": "tasks/bugfix-08/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "grade_weighting.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "task1-bugfix-intervals",
+      "title": "Banking accrual interval merging and coverage",
+      "category": "bugfix",
+      "fixture_rel": "tasks/task1-bugfix-intervals/repo",
+      "prompt_rel": "tasks/task1-bugfix-intervals/prompt.txt",
+      "hidden_tests_dir": "tasks/task1-bugfix-intervals/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "accrual_windows.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "cli-tool-02",
+      "title": "Inventory stock ledger CLI (stockctl)",
+      "category": "cli-tool",
+      "fixture_rel": "tasks/cli-tool-02/repo",
+      "prompt_rel": "tasks/cli-tool-02/prompt.txt",
+      "hidden_tests_dir": "tasks/cli-tool-02/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "tool.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "cli-tool-03",
+      "title": "Clinic appointment overlap cluster CLI (apptmerge)",
+      "category": "cli-tool",
+      "fixture_rel": "tasks/cli-tool-03/repo",
+      "prompt_rel": "tasks/cli-tool-03/prompt.txt",
+      "hidden_tests_dir": "tasks/cli-tool-03/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "tool.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "cli-tool-04",
+      "title": "Library call-number sorter CLI (callnums)",
+      "category": "cli-tool",
+      "fixture_rel": "tasks/cli-tool-04/repo",
+      "prompt_rel": "tasks/cli-tool-04/prompt.txt",
+      "hidden_tests_dir": "tasks/cli-tool-04/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "tool.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "cli-tool-05",
+      "title": "Transit fare cap and transfer calculator CLI (farecalc)",
+      "category": "cli-tool",
+      "fixture_rel": "tasks/cli-tool-05/repo",
+      "prompt_rel": "tasks/cli-tool-05/prompt.txt",
+      "hidden_tests_dir": "tasks/cli-tool-05/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "tool.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "cli-tool-06",
+      "title": "Tiered energy bill calculator CLI (tierbill)",
+      "category": "cli-tool",
+      "fixture_rel": "tasks/cli-tool-06/repo",
+      "prompt_rel": "tasks/cli-tool-06/prompt.txt",
+      "hidden_tests_dir": "tasks/cli-tool-06/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "tool.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "cli-tool-07",
+      "title": "Factory quality-control measurement stats CLI (qcstats)",
+      "category": "cli-tool",
+      "fixture_rel": "tasks/cli-tool-07/repo",
+      "prompt_rel": "tasks/cli-tool-07/prompt.txt",
+      "hidden_tests_dir": "tasks/cli-tool-07/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "tool.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "cli-tool-08",
+      "title": "Weighted school grade calculator CLI (gradecalc)",
+      "category": "cli-tool",
+      "fixture_rel": "tasks/cli-tool-08/repo",
+      "prompt_rel": "tasks/cli-tool-08/prompt.txt",
+      "hidden_tests_dir": "tasks/cli-tool-08/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "tool.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "log-summary",
+      "title": "Banking authentication log summary CLI (authlog)",
+      "category": "cli-tool",
+      "fixture_rel": "tasks/log-summary/repo",
+      "prompt_rel": "tasks/log-summary/prompt.txt",
+      "hidden_tests_dir": "tasks/log-summary/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "tool.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "config-migration-02",
+      "title": "Inventory settings: migrate legacy INI to typed JSON",
+      "category": "config-migration",
+      "fixture_rel": "tasks/config-migration-02/repo",
+      "prompt_rel": "tasks/config-migration-02/prompt.txt",
+      "hidden_tests_dir": "tasks/config-migration-02/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "inventory_ini.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "config-migration-03",
+      "title": "Clinic settings: export nested JSON config to sorted INI",
+      "category": "config-migration",
+      "fixture_rel": "tasks/config-migration-03/repo",
+      "prompt_rel": "tasks/config-migration-03/prompt.txt",
+      "hidden_tests_dir": "tasks/config-migration-03/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "clinic_ini.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "config-migration-04",
+      "title": "Library catalog: expand dotted and indexed keys into nested JSON",
+      "category": "config-migration",
+      "fixture_rel": "tasks/config-migration-04/repo",
+      "prompt_rel": "tasks/config-migration-04/prompt.txt",
+      "hidden_tests_dir": "tasks/config-migration-04/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "library_expand.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "config-migration-05",
+      "title": "Transit profiles: resolve inherited configuration profiles",
+      "category": "config-migration",
+      "fixture_rel": "tasks/config-migration-05/repo",
+      "prompt_rel": "tasks/config-migration-05/prompt.txt",
+      "hidden_tests_dir": "tasks/config-migration-05/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "transit_profiles.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "config-migration-06",
+      "title": "Energy templates: recursive placeholder rendering with defaults and cycle checks",
+      "category": "config-migration",
+      "fixture_rel": "tasks/config-migration-06/repo",
+      "prompt_rel": "tasks/config-migration-06/prompt.txt",
+      "hidden_tests_dir": "tasks/config-migration-06/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "energy_templates.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "config-migration-07",
+      "title": "Factory controller: upgrade v1/v2 configs to validated v3 schema",
+      "category": "config-migration",
+      "fixture_rel": "tasks/config-migration-07/repo",
+      "prompt_rel": "tasks/config-migration-07/prompt.txt",
+      "hidden_tests_dir": "tasks/config-migration-07/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "factory_schema.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "config-migration-08",
+      "title": "School portal: apply prefixed environment overrides with typed values",
+      "category": "config-migration",
+      "fixture_rel": "tasks/config-migration-08/repo",
+      "prompt_rel": "tasks/config-migration-08/prompt.txt",
+      "hidden_tests_dir": "tasks/config-migration-08/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "school_overrides.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "json-to-env",
+      "title": "Banking ledger: render JSON config as a Docker-style env file",
+      "category": "config-migration",
+      "fixture_rel": "tasks/json-to-env/repo",
+      "prompt_rel": "tasks/json-to-env/prompt.txt",
+      "hidden_tests_dir": "tasks/json-to-env/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "banking_envfile.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-processing-02",
+      "title": "Inventory FEFO lot allocation",
+      "category": "data-processing",
+      "fixture_rel": "tasks/data-processing-02/repo",
+      "prompt_rel": "tasks/data-processing-02/prompt.txt",
+      "hidden_tests_dir": "tasks/data-processing-02/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "lots.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-processing-03",
+      "title": "Clinic triage priority scoring",
+      "category": "data-processing",
+      "fixture_rel": "tasks/data-processing-03/repo",
+      "prompt_rel": "tasks/data-processing-03/prompt.txt",
+      "hidden_tests_dir": "tasks/data-processing-03/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "triage.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-processing-04",
+      "title": "Library loan due dates and fines",
+      "category": "data-processing",
+      "fixture_rel": "tasks/data-processing-04/repo",
+      "prompt_rel": "tasks/data-processing-04/prompt.txt",
+      "hidden_tests_dir": "tasks/data-processing-04/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "loans.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-processing-05",
+      "title": "Transit transfer connection options",
+      "category": "data-processing",
+      "fixture_rel": "tasks/data-processing-05/repo",
+      "prompt_rel": "tasks/data-processing-05/prompt.txt",
+      "hidden_tests_dir": "tasks/data-processing-05/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "transfers.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-processing-06",
+      "title": "Energy meter interval load summary",
+      "category": "data-processing",
+      "fixture_rel": "tasks/data-processing-06/repo",
+      "prompt_rel": "tasks/data-processing-06/prompt.txt",
+      "hidden_tests_dir": "tasks/data-processing-06/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "meter.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-processing-07",
+      "title": "Factory bill-of-materials explosion",
+      "category": "data-processing",
+      "fixture_rel": "tasks/data-processing-07/repo",
+      "prompt_rel": "tasks/data-processing-07/prompt.txt",
+      "hidden_tests_dir": "tasks/data-processing-07/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "bom.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-processing-08",
+      "title": "School attendance rate report",
+      "category": "data-processing",
+      "fixture_rel": "tasks/data-processing-08/repo",
+      "prompt_rel": "tasks/data-processing-08/prompt.txt",
+      "hidden_tests_dir": "tasks/data-processing-08/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "attendance.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "gradebook",
+      "title": "Banking transaction ledger with overdraft fees",
+      "category": "data-processing",
+      "fixture_rel": "tasks/gradebook/repo",
+      "prompt_rel": "tasks/gradebook/prompt.txt",
+      "hidden_tests_dir": "tasks/gradebook/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "ledger.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-structures-02",
+      "title": "Inventory Restock Priority Queue",
+      "category": "data-structures",
+      "fixture_rel": "tasks/data-structures-02/repo",
+      "prompt_rel": "tasks/data-structures-02/prompt.txt",
+      "hidden_tests_dir": "tasks/data-structures-02/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "restock_heap.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-structures-03",
+      "title": "Clinic Diagnosis Code Trie",
+      "category": "data-structures",
+      "fixture_rel": "tasks/data-structures-03/repo",
+      "prompt_rel": "tasks/data-structures-03/prompt.txt",
+      "hidden_tests_dir": "tasks/data-structures-03/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "icd_trie.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-structures-04",
+      "title": "Library Shelf Fenwick Tree",
+      "category": "data-structures",
+      "fixture_rel": "tasks/data-structures-04/repo",
+      "prompt_rel": "tasks/data-structures-04/prompt.txt",
+      "hidden_tests_dir": "tasks/data-structures-04/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "shelf_fenwick.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-structures-05",
+      "title": "Transit Service Gap Finder",
+      "category": "data-structures",
+      "fixture_rel": "tasks/data-structures-05/repo",
+      "prompt_rel": "tasks/data-structures-05/prompt.txt",
+      "hidden_tests_dir": "tasks/data-structures-05/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "service_gaps.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-structures-06",
+      "title": "Energy Grid Union-Find",
+      "category": "data-structures",
+      "fixture_rel": "tasks/data-structures-06/repo",
+      "prompt_rel": "tasks/data-structures-06/prompt.txt",
+      "hidden_tests_dir": "tasks/data-structures-06/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "grid_union.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-structures-07",
+      "title": "Factory Quality Segment Tree",
+      "category": "data-structures",
+      "fixture_rel": "tasks/data-structures-07/repo",
+      "prompt_rel": "tasks/data-structures-07/prompt.txt",
+      "hidden_tests_dir": "tasks/data-structures-07/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "quality_segtree.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "data-structures-08",
+      "title": "School Score Ring Buffer",
+      "category": "data-structures",
+      "fixture_rel": "tasks/data-structures-08/repo",
+      "prompt_rel": "tasks/data-structures-08/prompt.txt",
+      "hidden_tests_dir": "tasks/data-structures-08/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "score_ring.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "lru-cache",
+      "title": "Banking LRU Cache",
+      "category": "data-structures",
+      "fixture_rel": "tasks/lru-cache/repo",
+      "prompt_rel": "tasks/lru-cache/prompt.txt",
+      "hidden_tests_dir": "tasks/lru-cache/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "lru_cache.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "feature-02",
+      "title": "FEFO Stock Lot Allocation",
+      "category": "feature",
+      "fixture_rel": "tasks/feature-02/repo",
+      "prompt_rel": "tasks/feature-02/prompt.txt",
+      "hidden_tests_dir": "tasks/feature-02/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "app/stock_alloc.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "feature-03",
+      "title": "Clinic Triage Priority Queue",
+      "category": "feature",
+      "fixture_rel": "tasks/feature-03/repo",
+      "prompt_rel": "tasks/feature-03/prompt.txt",
+      "hidden_tests_dir": "tasks/feature-03/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "app/triage_queue.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "feature-04",
+      "title": "Library Loan Renewal Rules",
+      "category": "feature",
+      "fixture_rel": "tasks/feature-04/repo",
+      "prompt_rel": "tasks/feature-04/prompt.txt",
+      "hidden_tests_dir": "tasks/feature-04/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "app/circulation.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "feature-05",
+      "title": "Transit Departure Board Lookup",
+      "category": "feature",
+      "fixture_rel": "tasks/feature-05/repo",
+      "prompt_rel": "tasks/feature-05/prompt.txt",
+      "hidden_tests_dir": "tasks/feature-05/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "app/departures.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "feature-06",
+      "title": "Time-of-Use Energy Bill Calculator",
+      "category": "feature",
+      "fixture_rel": "tasks/feature-06/repo",
+      "prompt_rel": "tasks/feature-06/prompt.txt",
+      "hidden_tests_dir": "tasks/feature-06/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "app/tou_bill.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "feature-07",
+      "title": "Factory Bill of Materials Explosion",
+      "category": "feature",
+      "fixture_rel": "tasks/feature-07/repo",
+      "prompt_rel": "tasks/feature-07/prompt.txt",
+      "hidden_tests_dir": "tasks/feature-07/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "app/bom.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "feature-08",
+      "title": "School Weighted Gradebook with Drop-Lowest",
+      "category": "feature",
+      "fixture_rel": "tasks/feature-08/repo",
+      "prompt_rel": "tasks/feature-08/prompt.txt",
+      "hidden_tests_dir": "tasks/feature-08/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "app/grading.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "task2-feature-csvstats",
+      "title": "Banking CSV Column Profiler",
+      "category": "feature",
+      "fixture_rel": "tasks/task2-feature-csvstats/repo",
+      "prompt_rel": "tasks/task2-feature-csvstats/prompt.txt",
+      "hidden_tests_dir": "tasks/task2-feature-csvstats/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "app/csvstats.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "migration-02",
+      "title": "Migrate legacy inventory catalog rows to normalized records",
+      "category": "migration",
+      "fixture_rel": "tasks/migration-02/repo",
+      "prompt_rel": "tasks/migration-02/prompt.txt",
+      "hidden_tests_dir": "tasks/migration-02/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "legacy_inventory.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "migration-03",
+      "title": "Migrate legacy clinic appointment rows to ISO date-time records",
+      "category": "migration",
+      "fixture_rel": "tasks/migration-03/repo",
+      "prompt_rel": "tasks/migration-03/prompt.txt",
+      "hidden_tests_dir": "tasks/migration-03/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "appointments.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "migration-04",
+      "title": "Migrate fixed-width library catalog records with ISBN-10 validation",
+      "category": "migration",
+      "fixture_rel": "tasks/migration-04/repo",
+      "prompt_rel": "tasks/migration-04/prompt.txt",
+      "hidden_tests_dir": "tasks/migration-04/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "marc_migrate.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "migration-05",
+      "title": "Migrate legacy transit timetable text into grouped trip records",
+      "category": "migration",
+      "fixture_rel": "tasks/migration-05/repo",
+      "prompt_rel": "tasks/migration-05/prompt.txt",
+      "hidden_tests_dir": "tasks/migration-05/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "transit_routes.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "migration-06",
+      "title": "Migrate legacy energy meter configuration to v2 with Wh units",
+      "category": "migration",
+      "fixture_rel": "tasks/migration-06/repo",
+      "prompt_rel": "tasks/migration-06/prompt.txt",
+      "hidden_tests_dir": "tasks/migration-06/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "meter_config.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "migration-07",
+      "title": "Migrate legacy factory machine state logs into per-machine summaries",
+      "category": "migration",
+      "fixture_rel": "tasks/migration-07/repo",
+      "prompt_rel": "tasks/migration-07/prompt.txt",
+      "hidden_tests_dir": "tasks/migration-07/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "machine_states.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "migration-08",
+      "title": "Migrate legacy school grade records to percent, letter, and GPA",
+      "category": "migration",
+      "fixture_rel": "tasks/migration-08/repo",
+      "prompt_rel": "tasks/migration-08/prompt.txt",
+      "hidden_tests_dir": "tasks/migration-08/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "grade_migrate.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    },
+    {
+      "task_id": "task3-migration-config",
+      "title": "Migrate legacy banking configuration sections to v2 JSON config",
+      "category": "migration",
+      "fixture_rel": "tasks/task3-migration-config/repo",
+      "prompt_rel": "tasks/task3-migration-config/prompt.txt",
+      "hidden_tests_dir": "tasks/task3-migration-config/hidden_tests",
+      "visible_cmd": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "allowed_paths": [
+        "bank_config.py"
+      ],
+      "protected_paths": [
+        "tests"
+      ]
+    }
+  ]
+}
