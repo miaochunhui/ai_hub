@@ -37,7 +37,7 @@
         "version": "v6",
         "date": "2026-12-23",
         "reason": "首页更新为五档+30m 正交 model×harness 口径：新增 Harness 轴/Model 轴/Domain 聚类入口；摘要记录 30m Harness 轴结果（opencode 518.02s/3/5、pi 850.58s/4/5 等）、openworker proxy 基础设施失败、Model 轴待重跑与 full 101,318",
-        "commit": "09d9dd5eac3fc65abc5fbd738845b103bba08859"
+        "commit": "64abe7e9240576c22c94fec87cd719fa143ca080"
       }
     ],
     "aihub/positioning/index.html": [
@@ -193,7 +193,7 @@
         "version": "v14",
         "date": "2026-12-23",
         "reason": "标准改为五档（3m/10m/30m/100m/full）与 30m 正交主档（bank-A 64 题、k=5、cap 1800s、整体交付耗时+完整性、独立 verifier）；Harness 轴固定 deepseek-flash、Model 轴固定 dsh 待统一重跑；披露 openworker proxy 失败口径；3m/10m 小档诊断、旧协议历史、100m 例外与 full 101,318 分桶",
-        "commit": "09d9dd5eac3fc65abc5fbd738845b103bba08859"
+        "commit": "64abe7e9240576c22c94fec87cd719fa143ca080"
       }
     ],
     "aihub/results/index.html": [
@@ -333,7 +333,7 @@
         "version": "v23",
         "date": "2026-12-23",
         "reason": "结果页改为 model×harness 正交矩阵：新增 30m Harness 轴七臂整体交付耗时均值/5 次范围/完整/5/completeness/超时/失败明细（opencode 518.02s 3/5、pi 850.58s 4/5、antigravity 916.43s 4/5、claude-code 940.63s 4/5、codex 1021.65s 4/5、dsh 1446.75s* 3/5、openworker proxy model_not_found 基础设施失败单列不排名）；Model 轴待重跑；3m/10m 与旧协议降为历史诊断",
-        "commit": "09d9dd5eac3fc65abc5fbd738845b103bba08859"
+        "commit": "64abe7e9240576c22c94fec87cd719fa143ca080"
       }
     ],
     "aihub/roadmap/index.html": [
@@ -867,7 +867,7 @@
         "version": "v17",
         "date": "2026-12-23",
         "reason": "Benchmark 页更新为五档+30m 正交主档：新增 30m Harness 轴 7 臂 k=5 结果与失败/超时说明、openworker proxy 基础设施失败单列、Model 轴待统一重跑、旧协议历史不含混算、100m 例外与 full 101,318/domain 聚类入口",
-        "commit": "09d9dd5eac3fc65abc5fbd738845b103bba08859"
+        "commit": "64abe7e9240576c22c94fec87cd719fa143ca080"
       }
     ],
     "aihub/architecture/benchmarks/index.html": [
@@ -2307,7 +2307,7 @@
         "version": "v7",
         "date": "2026-12-23",
         "reason": "新增 Domain 聚类子页入口；Top 30 合计 101,318（31 条，Top10 29,589+Top11–30 71,729）口径不变，7 domain 分布与边界见 domains 页",
-        "commit": "09d9dd5eac3fc65abc5fbd738845b103bba08859"
+        "commit": "64abe7e9240576c22c94fec87cd719fa143ca080"
       }
     ],
     "aihub/data-sharing/index.html": [
@@ -2393,7 +2393,7 @@
         "version": "v14",
         "date": "2026-12-23",
         "reason": "新增 30m Harness 轴证据目录 aihub-harness-30m-20261223 说明（bank-A 64 题、cap 1800s、7 臂×k=5=35 run、5 summary/35 result、openworker proxy 失败不重试、dsh r4 deadline-full-timeout 与 antigravity 重跑披露）",
-        "commit": "09d9dd5eac3fc65abc5fbd738845b103bba08859"
+        "commit": "64abe7e9240576c22c94fec87cd719fa143ca080"
       }
     ],
     "aihub/competitive/skill-tests/index.html": [
@@ -2443,13 +2443,13 @@
         "version": "v1",
         "date": "2026-12-23",
         "reason": "整合 harness.html v035 六臂横评参考；新增固定 deepseek-flash 的统一 30m Harness 轴（64 题项目级、k=5、整体交付耗时+完整性）",
-        "commit": "09d9dd5eac3fc65abc5fbd738845b103bba08859"
+        "commit": "64abe7e9240576c22c94fec87cd719fa143ca080"
       },
       {
         "version": "v2",
         "date": "2026-12-23",
         "reason": "30m Harness 轴 5 份 summary 齐全后发布正式结果：固定 deepseek-flash、bank-A 64 题项目级 k=5；opencode 518.02s/3/5、pi 850.58s/4/5 等，openworker 为 proxy 基础设施失败；历史 v035 仅参考",
-        "commit": "09d9dd5eac3fc65abc5fbd738845b103bba08859"
+        "commit": "64abe7e9240576c22c94fec87cd719fa143ca080"
       }
     ],
     "aihub/evaluation/model-compare/index.html": [
@@ -2457,13 +2457,13 @@
         "version": "v1",
         "date": "2026-12-23",
         "reason": "整合 model-compare.html v006（90 模型/固定 dsh/24 题×k=1）参考；建立正交 Model 轴定义与统一 30m 重跑说明",
-        "commit": "09d9dd5eac3fc65abc5fbd738845b103bba08859"
+        "commit": "64abe7e9240576c22c94fec87cd719fa143ca080"
       },
       {
         "version": "v2",
         "date": "2026-12-23",
         "reason": "Model 轴口径复核：固定 dsh 0.3.0-rc.4、统一 30m bank-A 64 题/k=5/cap 1800s/整体交付耗时+完整性待统一重跑；v006（90 模型/24 题×k=1）仅历史参考、不混算",
-        "commit": "09d9dd5eac3fc65abc5fbd738845b103bba08859"
+        "commit": "64abe7e9240576c22c94fec87cd719fa143ca080"
       }
     ],
     "aihub/standards/full-tests/domains/index.html": [
@@ -2471,13 +2471,13 @@
         "version": "v1",
         "date": "2026-12-23",
         "reason": "新增 full-tests Top30 domain 聚类页：7 domain 题量加权/等权、子域、跨切面能力、Top5 集中度、方法边界",
-        "commit": "09d9dd5eac3fc65abc5fbd738845b103bba08859"
+        "commit": "64abe7e9240576c22c94fec87cd719fa143ca080"
       },
       {
         "version": "v2",
         "date": "2026-12-23",
         "reason": "新增 full-tests Top 30 Domain 聚类页：7 domain 题量加权/等权（软件工程 42,762/10 项、知识 STEM 28,151/6 项、Agentic 22,348/7 项）、Top5 集中度 82,875=81.80%、Top3 加权 92.05%/等权 74.19%、跨切面能力与方法边界",
-        "commit": "09d9dd5eac3fc65abc5fbd738845b103bba08859"
+        "commit": "64abe7e9240576c22c94fec87cd719fa143ca080"
       }
     ]
   }
