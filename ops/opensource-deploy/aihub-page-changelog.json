@@ -55,7 +55,7 @@
         "version": "v9",
         "date": "2026-12-23",
         "reason": "测评结果模型轴更新为固定 opencode、4 模型 30m k=5 结果（GPT-6.2-Sol 329.50s/1.0000 等）",
-        "commit": "6774739410c397f0bced42e07a1253fd92c79df9"
+        "commit": "d7867f104d9765c5c6ba187f266ddb5b82cb4ff4"
       }
     ],
     "aihub/positioning/index.html": [
@@ -235,7 +235,7 @@
         "version": "v18",
         "date": "2026-12-23",
         "reason": "Model 轴固定 harness 改为 opencode 2.5.1，4 模型 30m k=5 完成；历史 v006 仅参考",
-        "commit": "6774739410c397f0bced42e07a1253fd92c79df9"
+        "commit": "d7867f104d9765c5c6ba187f266ddb5b82cb4ff4"
       }
     ],
     "aihub/results/index.html": [
@@ -399,7 +399,7 @@
         "version": "v27",
         "date": "2026-12-23",
         "reason": "《1. 模型》重测：固定 harness opencode，4 模型 30m bank-A k=5，与 Harness 同表格式（均值/5次范围/pooled completeness/超时/失败）；重跑披露",
-        "commit": "6774739410c397f0bced42e07a1253fd92c79df9"
+        "commit": "d7867f104d9765c5c6ba187f266ddb5b82cb4ff4"
       }
     ],
     "aihub/roadmap/index.html": [
@@ -443,7 +443,7 @@
         "version": "v7",
         "date": "2026-12-23",
         "reason": "更新 Model 轴固定 opencode 完成 4 模型 30m 结果",
-        "commit": "6774739410c397f0bced42e07a1253fd92c79df9"
+        "commit": "d7867f104d9765c5c6ba187f266ddb5b82cb4ff4"
       }
     ],
     "aihub/strategy/index.html": [
@@ -975,7 +975,7 @@
         "version": "v21",
         "date": "2026-12-23",
         "reason": "Model 轴固定 harness 改为 opencode，4 模型 30m 结果已完成",
-        "commit": "6774739410c397f0bced42e07a1253fd92c79df9"
+        "commit": "d7867f104d9765c5c6ba187f266ddb5b82cb4ff4"
       }
     ],
     "aihub/architecture/benchmarks/index.html": [
@@ -2519,7 +2519,7 @@
         "version": "v17",
         "date": "2026-12-23",
         "reason": "新增 aihub-model-opencode-20261223 共享证据目录",
-        "commit": "6774739410c397f0bced42e07a1253fd92c79df9"
+        "commit": "d7867f104d9765c5c6ba187f266ddb5b82cb4ff4"
       }
     ],
     "aihub/competitive/skill-tests/index.html": [
