@@ -5,7 +5,7 @@ description: 30m Harness 轴七臂整体交付耗时均值(s)+范围、完整/5�
 asof: 2026-12-23
 ---
 
-**所属总览。** [返回 AIHub 总览](../index.html) · [Benchmark 入口](../architecture/benchmark/index.html) · [测评标准](../standards/index.html) · [Harness 轴](../evaluation/harness/index.html) · [Model 轴](../evaluation/model-compare/index.html) · [Soft Skills 实验](../evaluation/soft-skills/index.html)
+**所属总览。** [返回 AIHub 总览](../index.html) · [Benchmark 入口](../architecture/benchmark/index.html) · [测评标准](../standards/index.html) · [Harness 轴](../evaluation/harness/index.html) · [Model 轴](../evaluation/model-compare/index.html) · [Soft Skills 实验](../evaluation/harness/index.html)
 
 ## 1. 正交 model×harness 矩阵与轴说明
 
@@ -50,5 +50,5 @@ asof: 2026-12-23
 
 - 原始结果：`/hf3fs-jd/data/tmp/aihub-harness-30m-20261223/30m/r{1..5}/<arm>/result.json`（原 6 臂）与 `/hf3fs-jd/data/tmp/aihub-openworker-30m-20261223/30m/r{1..5}/openworker/result.json`（修复后补跑）；日志同名 `_full.log`。
 - 运行/汇总：`ops/aihub-benchmark/run_project.py`；`ops/aihub-project/analyze_project.py --root <data> --tiers 30m --out /tmp/30m_analysis.json`（`status=complete`，5/5 repeats）。复现 `run_project.py --data-dir <bank-A> --out-root <dir> --tier 30m --repeats 5`。
-- Soft Skills 10m pi A/B：A k=5 均值 -3.8%（噪声同量级）；B held-out 内容变体 k=1（base 600s 右删失）；30m skill 尚无结果，见 [Soft Skills 实验](../evaluation/soft-skills/index.html)。
+- Soft Skills 10m pi A/B：A k=5 均值 -3.8%（噪声同量级）；B held-out 内容变体 k=1（base 600s 右删失）；30m skill 尚无结果，见 [Soft Skills 实验](../evaluation/harness/index.html)。
 - 限制：同机独立工作区/HOME/进程组（非容器/cgroup、无硬配额），隐藏测试同机可读，依赖独立 verifier+事后扫描，详见 [测评标准](../standards/index.html)。

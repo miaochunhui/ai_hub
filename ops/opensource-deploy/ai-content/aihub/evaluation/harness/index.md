@@ -5,7 +5,7 @@ description: AIHub Harness 轴测评：固定 deepseek-flash、统一 30m 64 题
 asof: 2026-12-23
 ---
 
-**所属总览。** [Soft Skills 实验](../soft-skills/index.html) · [返回 AIHub 总览](../../index.html) · [测评标准](../../standards/index.html) · [测评结果](../../results/index.html) · [Model 轴](../model-compare/index.html) · [历史完整页](https://docs.miaochunhui.cn/projects/opensource/harness.html)
+**所属总览。** [Soft Skills 实验](../harness/index.html) · [返回 AIHub 总览](../../index.html) · [测评标准](../../standards/index.html) · [测评结果](../../results/index.html) · [Model 轴](../model-compare/index.html) · [历史完整页](https://docs.miaochunhui.cn/projects/opensource/harness.html)
 
 ## 1. 统一 Harness 轴测评（正式）
 

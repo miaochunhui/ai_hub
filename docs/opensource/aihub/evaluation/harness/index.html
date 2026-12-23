@@ -95,7 +95,7 @@ pre,table,.table-wrap,blockquote{break-inside:avoid}
 <details class="toc" open><summary>本页目录</summary><ol><li><a href="#sec-1">1. 统一 Harness 轴测评（正式）</a></li><li><a href="#sec-2">2. 历史参考：多 Agent Harness 横向评测 v035</a></li></ol></details>
 </header>
 <article class="card">
-<p><strong>所属总览。</strong> <a href="../soft-skills/index.html">Soft Skills 实验</a> · <a href="../../index.html">返回 AIHub 总览</a> · <a href="../../standards/index.html">测评标准</a> · <a href="../../results/index.html">测评结果</a> · <a href="../model-compare/index.html">Model 轴</a> · <a href="https://docs.miaochunhui.cn/projects/opensource/harness.html" target="_blank" rel="noopener noreferrer">历史完整页</a></p>
+<p><strong>所属总览。</strong> <a href="../harness/index.html">Soft Skills 实验</a> · <a href="../../index.html">返回 AIHub 总览</a> · <a href="../../standards/index.html">测评标准</a> · <a href="../../results/index.html">测评结果</a> · <a href="../model-compare/index.html">Model 轴</a> · <a href="https://docs.miaochunhui.cn/projects/opensource/harness.html" target="_blank" rel="noopener noreferrer">历史完整页</a></p>
 <h2 id="sec-1">1. 统一 Harness 轴测评（正式）</h2>
 <ul>
 <li><strong>固定模型</strong>：ModelHub <code>deepseek-flash</code>（max）；只改变 harness，避免模型差异污染 harness 排名。
@@ -120,12 +120,12 @@ pre,table,.table-wrap,blockquote{break-inside:avoid}
 </article>
 </main>
 <footer class="doc-updated">
-  <p>最后修改：2026-12-23 21:45:49 +08:00</p>
-  <p>本页版本：<strong>v3</strong>（2026-12-23，<a href="#page-changelog">变更记录</a>）</p>
+  <p>最后修改：2026-12-23 21:48:01 +08:00</p>
+  <p>本页版本：<strong>v4</strong>（2026-12-23，<a href="#page-changelog">变更记录</a>）</p>
 </footer>
 <section class="page-changelog" id="page-changelog">
 <h2>本页变更记录</h2>
-<table class="page-changelog-table"><thead><tr><th>版本</th><th>日期</th><th>变更原因</th></tr></thead><tbody><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/9646fd95e82d0213569746d377b40c1e6b72ec05" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v3</a></td><td>2026-12-23</td><td>更新 30m 七臂结果含 openworker 415.16s/2/5；添加 Soft Skills 实验入口</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/64abe7e9240576c22c94fec87cd719fa143ca080" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v2</a></td><td>2026-12-23</td><td>30m Harness 轴 5 份 summary 齐全后发布正式结果：固定 deepseek-flash、bank-A 64 题项目级 k=5；opencode 518.02s/3/5、pi 850.58s/4/5 等，openworker 为 proxy 基础设施失败；历史 v035 仅参考</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/64abe7e9240576c22c94fec87cd719fa143ca080" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v1</a></td><td>2026-12-23</td><td>整合 harness.html v035 六臂横评参考；新增固定 deepseek-flash 的统一 30m Harness 轴（64 题项目级、k=5、整体交付耗时+完整性）</td></tr></tbody></table>
+<table class="page-changelog-table"><thead><tr><th>版本</th><th>日期</th><th>变更原因</th></tr></thead><tbody><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/7b8072a4ed0028bd322698b736ffd24fc6f8f3d8" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v4</a></td><td>2026-12-23</td><td>新增 Soft Skills 10m 诊断摘要（A k=5 -3.8% 噪声、B k=1 右删失）与限制；更新 openworker 修复后 415.16s/2/5/0.975</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/9646fd95e82d0213569746d377b40c1e6b72ec05" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v3</a></td><td>2026-12-23</td><td>更新 30m 七臂结果含 openworker 415.16s/2/5；添加 Soft Skills 实验入口</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/64abe7e9240576c22c94fec87cd719fa143ca080" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v2</a></td><td>2026-12-23</td><td>30m Harness 轴 5 份 summary 齐全后发布正式结果：固定 deepseek-flash、bank-A 64 题项目级 k=5；opencode 518.02s/3/5、pi 850.58s/4/5 等，openworker 为 proxy 基础设施失败；历史 v035 仅参考</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/64abe7e9240576c22c94fec87cd719fa143ca080" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v1</a></td><td>2026-12-23</td><td>整合 harness.html v035 六臂横评参考；新增固定 deepseek-flash 的统一 30m Harness 轴（64 题项目级、k=5、整体交付耗时+完整性）</td></tr></tbody></table>
 <p class="pv-note">版本号只增不减；每个版本号链接到对应 GitLab 提交；每次修改正文须同步更新本表与页脚版本。</p>
 </section>
 </body>

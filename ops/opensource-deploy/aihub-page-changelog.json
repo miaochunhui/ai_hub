@@ -2492,6 +2492,12 @@
         "date": "2026-12-23",
         "reason": "更新 30m 七臂结果含 openworker 415.16s/2/5；添加 Soft Skills 实验入口",
         "commit": "9646fd95e82d0213569746d377b40c1e6b72ec05"
+      },
+      {
+        "version": "v4",
+        "date": "2026-12-23",
+        "reason": "新增 Soft Skills 10m 诊断摘要（A k=5 -3.8% 噪声、B k=1 右删失）与限制；更新 openworker 修复后 415.16s/2/5/0.975",
+        "commit": "7b8072a4ed0028bd322698b736ffd24fc6f8f3d8"
       }
     ],
     "aihub/evaluation/model-compare/index.html": [
@@ -2520,20 +2526,6 @@
         "date": "2026-12-23",
         "reason": "新增 full-tests Top 30 Domain 聚类页：7 domain 题量加权/等权（软件工程 42,762/10 项、知识 STEM 28,151/6 项、Agentic 22,348/7 项）、Top5 集中度 82,875=81.80%、Top3 加权 92.05%/等权 74.19%、跨切面能力与方法边界",
         "commit": "64abe7e9240576c22c94fec87cd719fa143ca080"
-      }
-    ],
-    "aihub/evaluation/soft-skills/index.html": [
-      {
-        "version": "v1",
-        "date": "2026-12-23",
-        "reason": "新增 Soft Skills 实验页：日志提炼通用原则/反死记硬背审计/10m A/B（A k=5 -3.8% 噪声大、B held-out k=1 方向性）与限制",
-        "commit": "09d9dd5eac3fc65abc5fbd738845b103bba08859"
-      },
-      {
-        "version": "v2",
-        "date": "2026-12-23",
-        "reason": "新增 Soft Skills 实验页：日志提炼通用原则、反死记硬背审计、10m A/B 结果与限制",
-        "commit": "9646fd95e82d0213569746d377b40c1e6b72ec05"
       }
     ]
   }

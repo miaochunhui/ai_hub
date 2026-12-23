@@ -5,7 +5,7 @@ description: 五档、30m 正交 Harness 轴结果、3m/10m 小档诊断、旧�
 asof: 2026-12-23
 ---
 
-**所属总览。** [返回总览](../../index.html) · [测评标准](../../standards/index.html) · [Soft Skills 实验](../../evaluation/soft-skills/index.html) · [测评结果](../../results/index.html) · [Harness 轴](../../evaluation/harness/index.html) · [Model 轴](../../evaluation/model-compare/index.html)
+**所属总览。** [返回总览](../../index.html) · [测评标准](../../standards/index.html) · [Soft Skills 实验](../../evaluation/harness/index.html) · [测评结果](../../results/index.html) · [Harness 轴](../../evaluation/harness/index.html) · [Model 轴](../../evaluation/model-compare/index.html)
 
 ## 分级（含 full）
 
@@ -57,5 +57,5 @@ asof: 2026-12-23
 
 ## 复现与限制
 
-- **复现/补跑**：openworker 为修复后单独单臂 k=5 补跑（`PROJECT_TASKS.md` 回退，非原 7 臂同轮）；其余 6 臂同轮；`run_project.py` + 独立 verifier；分析 `analyze_project.py`；口径见 [测评标准](../../standards/index.html) · [Soft Skills 实验](../../evaluation/soft-skills/index.html)。
+- **复现/补跑**：openworker 为修复后单独单臂 k=5 补跑（`PROJECT_TASKS.md` 回退，非原 7 臂同轮）；其余 6 臂同轮；`run_project.py` + 独立 verifier；分析 `analyze_project.py`；口径见 [测评标准](../../standards/index.html) · [Soft Skills 实验](../../evaluation/harness/index.html)。
 - **限制**：k=5、单题库（bank-A），不作跨题库/domain/显著性结论；同机工作区/HOME/进程组（非容器/cgroup、无硬配额）；隐藏测试同机可读，依赖 verifier+扫描；Model 轴（固定 dsh）统一重跑待做。

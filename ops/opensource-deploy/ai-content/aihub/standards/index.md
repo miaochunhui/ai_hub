@@ -5,7 +5,7 @@ description: AIHub 测评标准：五档、30m 正交 model×harness、统一题
 asof: 2026-12-23
 ---
 
-**所属总览。** [返回 AIHub 总览](../index.html) · [Benchmark 入口](../architecture/benchmark/index.html) · [全量测试](./full-tests/index.html) · [数据共享](../data-sharing/index.html) · [Harness 轴](../evaluation/harness/index.html) · [Model 轴](../evaluation/model-compare/index.html) · [Soft Skills 实验](../evaluation/soft-skills/index.html)
+**所属总览。** [返回 AIHub 总览](../index.html) · [Benchmark 入口](../architecture/benchmark/index.html) · [全量测试](./full-tests/index.html) · [数据共享](../data-sharing/index.html) · [Harness 轴](../evaluation/harness/index.html) · [Model 轴](../evaluation/model-compare/index.html) · [Soft Skills 实验](../evaluation/harness/index.html)
 
 ## 五档与协议
 
@@ -27,7 +27,7 @@ asof: 2026-12-23
 - **openworker 30m 修复**：原 5/5 rc=1 为 80KB prompt 被 OpenWorker harness 拒绝（非 ModelHub API 故障）；shim 写 `PROJECT_TASKS.md` + 短指针后重跑 k=5 得 415.16s/2/5/0.975（0 超时）；真实基础设施失败仍须如实标注/单列，不能伪造。
 - **当前状态**：Harness 轴 30m 项目级 k=5 数据在 `/hf3fs-jd/data/tmp/aihub-harness-30m-20261223/30m/r1..r5` 产出，须 5 份 `summary.json` 齐全后才汇总为正式结论，见 [测评结果](../results/index.html)；Model 轴 30m 统一重跑待做；30m 5-bank 逐题结果仅历史/domain 诊断。
 
-- **Soft-skill 软约束（可选层）**：可从 agent 解题日志提炼通用工作原则（禁止题目/答案/hidden 断言泄漏），经 anti-memorization 审计后作为可开关 prompt 注入；不改变模型/harness/题库/verifier；需用同协议 A/B 对照并披露样本/噪声限制（当前 10m pi 实验 -3.8% 均值、噪声同量级，尚未证明稳定收益，见 [Soft Skills 实验](../evaluation/soft-skills/index.html)）。
+- **Soft-skill 软约束（可选层）**：可从 agent 解题日志提炼通用工作原则（禁止题目/答案/hidden 断言泄漏），经 anti-memorization 审计后作为可开关 prompt 注入；不改变模型/harness/题库/verifier；需用同协议 A/B 对照并披露样本/噪声限制（当前 10m pi 实验 -3.8% 均值、噪声同量级，尚未证明稳定收益，见 [Soft Skills 实验](../evaluation/harness/index.html)）。
 
 ## 2. 项目级交付与主指标
 
