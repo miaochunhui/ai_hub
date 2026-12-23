@@ -32,7 +32,7 @@ The previous OpenWorker 30m failure was **not a ModelHub API fault**. The OpenWo
 ### Aggregates
 
 - **Mean overall delivery wall:** `415.162s` (range 385.586-438.596s; max is 24.4% of the 1800s cap).
-- **Complete / 5:** **2/5** (repeats 1 and 4). Completeness mean `0.97502`.
+- **Complete / 5:** **2/5** (repeats 1 and 4). Pooled completeness **0.9750 = 312/320** (mean of rounded run completeness = 0.97502).
 - **Passed tasks:** `312/320` (`97.5%`), mean quality `4.93122`.
 - **Timeouts:** 0/5; `timed_out=false` and `rc=0` in all repeats.
 - **Failed task instances:** 8 across 7 unique task IDs: `cli-tool-06`, `cli-tool-07`, `cli-tool-08`, `data-processing-03`, `data-structures-04`, `json-to-env`, `log-summary`.

@@ -268,3 +268,7 @@ SOTA 复现方法（2026-12-21.5）：测评结果页 SOTA 方案补充复现简
 2026-12-23.5 正交 model×harness 与 30m 正式主档：五档 3m/10m/30m/100m/full 中正式主档为 30m（bank-A 64 题=单项目，约 30 分钟题量，k=5，cap 1800s，项目级整体交付耗时+完整性，独立 verifier），按正交 model×harness 测评。Harness 轴固定 `modelhub/deepseek-flash` 已完成 5 次重复（35 run、2,240 task_results）：整体交付耗时均值最低 opencode 518.02s 但完整 3/5（completeness 0.991），pi 850.58s、antigravity 916.43s、claude-code 940.63s、codex 1021.65s 均完整 4/5（0.997），dsh 1446.75s* 3/5（r4 触顶 1800s cap 右删失、快照 64/64 属 deadline-full-timeout，全内容 4/5），openworker 5/5 在 6–7s 以 rc=1 退出为 proxy `model_not_found` 基础设施失败（单列 0/5、不进入能力排名、不当作能力失败、未静默重试）。Model 轴固定 dsh 0.3.0-rc.4，待按同 30m 标准统一重跑；3m/10m 为小档诊断；旧 30m 五题库逐题与 harness.html v035/model-compare v006 仅历史参考、不混算；100m 6000s 为已接受超长例外；full=full-tests Top 30 合计 101,318（31 条），新增 Domain 聚类页（7 domain：软件工程 42.20% 加权/10 项、知识与 STEM 27.78%/6 项、Agentic 22.06%/7 项；Top5 集中度 82,875=81.80%，Top3 加权 92.04%/等权 74.19%）。
 
  2026-12-23.6：openworker 30m 根因修正为 80KB prompt 被 harness 拒绝（非 API 故障），PROJECT_TASKS.md 回退修复后 k=5 均值 415.16s/2/5/0.975/0 超时；新增 Soft Skills 实验页与 10m A/B（A -3.8% 噪声大、B held-out k=1）；共享 aihub-openworker-30m-20261223、aihub-skills-20261223；页面/证据同步。
+
+ 2026-12-23.7：结果页移除 Harness 轴《完整/5》列；completeness 均值明确为全部 k=5 次 run 的题级 pooled 通过率 Σpassed/Σplanned（不过滤失败/超时、每题等权、超时快照计入并单列、infra 单列、同题库同分母才可比）；standards/benchmark/evaluation/harness/analyzer 同步。
+
+ 2026-12-23.8：测评结果整合为唯一入口，分《模型》《Harness》《Skills》三个正交部分；移除独立 evaluation 页面并更新全站链接；结果表移除完整/5 列，completeness 均值=pooled Σpassed/Σplanned；metadata/index/standards/benchmark/data-sharing/changelog 同步。

@@ -255,7 +255,12 @@ def collect_tier(root: Path, tier: str, repeats_expected: int):
             'complete_rate': rnd(len(complete_runs) / repeats_expected),
             'complete_repeats': [r['repeat'] for r in complete_runs],
             # completeness (independent verifier on delivered workspace)
-            'completeness_mean': safe_mean(comps),
+            # Fair pooled task-level completeness: sum(passed)/sum(planned) over all k runs.
+            # Every scheduled run is included; no filtering by complete/timeout; each task has equal weight.
+            'completeness_passed_total': sum((r.get('tasks_passed') or 0) for r in aruns),
+            'completeness_planned_total': sum((r.get('tasks_planned') or 0) for r in aruns),
+            'completeness_mean': rnd(sum((r.get('tasks_passed') or 0) for r in aruns) / sum((r.get('tasks_planned') or 0) for r in aruns), 4) if sum((r.get('tasks_planned') or 0) for r in aruns) else None,
+            'completeness_mean_of_run_values': safe_mean(comps),
             'completeness_min': rnd(min(comps)) if comps else None,
             'completeness_max': rnd(max(comps)) if comps else None,
             'completeness_values': [{'repeat': r['repeat'], 'completeness': r['completeness']} for r in aruns],
@@ -490,7 +495,8 @@ def main(argv=None):
         'metric_definitions': {
             'complete': 'tasks_passed==tasks_planned AND completeness integrity ok AND not timed_out AND not run_error AND returncode==0 (runner result)',
             'complete_count': 'count of strict complete runs out of 5 repeats',
-            'completeness': 'independent verifier tasks_passed/tasks_planned on delivered snapshot',
+            'completeness': 'per-run independent verifier tasks_passed/tasks_planned on delivered snapshot (binary pass per task; no partial credit)',
+            'completeness_mean': 'fair pooled task-level completeness = sum(tasks_passed over all k runs) / sum(tasks_planned over all k runs); all scheduled runs included, no complete/timeout filtering, equal weight per task; timeout run uses delivered snapshot completeness; same bank/denominator required for cross-arm comparison',
             'overall_delivery_time': 'wall_s of EVERY project run (all k=5 runs): overall_delivery_mean_s and per-run overall_delivery_values; timed-out/not-exited runs are observed at the global cap (right-censored) and are NOT actual completion times',
             'makespan_complete': 'auxiliary: wall_s of strict complete deliveries only: median/min/max; not the primary overall delivery time metric',
             'makespan_full_delivery': 'wall_s of all completeness==1.0 deliveries (incl. deadline-cutoff ones): median/min/max',

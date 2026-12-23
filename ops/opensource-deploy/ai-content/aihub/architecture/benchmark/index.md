@@ -5,7 +5,7 @@ description: 五档、30m 正交 Harness 轴结果、3m/10m 小档诊断、旧�
 asof: 2026-12-23
 ---
 
-**所属总览。** [返回总览](../../index.html) · [测评标准](../../standards/index.html) · [Soft Skills 实验](../../evaluation/harness/index.html) · [测评结果](../../results/index.html) · [Harness 轴](../../evaluation/harness/index.html) · [Model 轴](../../evaluation/model-compare/index.html)
+**所属总览。** [返回总览](../../index.html) · [测评标准](../../standards/index.html) · [Soft Skills 实验](../../results/index.html) · [测评结果](../../results/index.html) · [Harness 轴](../../results/index.html) · [Model 轴](../../results/index.html)
 
 ## 分级（含 full）
 
@@ -17,24 +17,24 @@ asof: 2026-12-23
 
 ## 正式口径：项目级整档交付 + 正交 model×harness
 
-交付单元是**整个档位项目**：每（harness×档位×repeat）一个完整项目环境，全题一次性交付，不拆单题容器/沙箱/逐题 timeout，仅档位级 cap（超时杀进程组），每 repeat 7 臂同机并发。`completeness=通过/计划`（独立 verifier 事后校验）；`complete`=全 pass+完整性通过+rc=0+未超时/错误。主指标：**整体交付耗时**（每 run wall-clock，k=5 全纳入，超时按 cap 右删失标 `*`）与完整性**并列**。**正交**：Harness 轴固定 ModelHub `deepseek-flash`（max）只变 harness；Model 轴固定 `dsh 0.3.0-rc.4` 只变模型、同 30m 标准**待统一重跑**；禁止混算。
+交付单元是**整个档位项目**：每（harness×档位×repeat）一个完整项目环境，全题一次性交付，不拆单题容器/沙箱/逐题 timeout，仅档位级 cap（超时杀进程组），每 repeat 7 臂同机并发。`completeness` = 独立 verifier 逐题二值通过/计划；主 completeness 指标为全部 k 次 run 的 pooled 率 `Σpassed/Σplanned`（不过滤失败/超时、每题等权；`complete` 仅辅助，不再作为结果表列）。主指标：**整体交付耗时**（每 run wall-clock，k=5 全纳入，超时按 cap 右删失标 `*`）与完整性**并列**。**正交**：Harness 轴固定 ModelHub `deepseek-flash`（max）只变 harness；Model 轴固定 `dsh 0.3.0-rc.4` 只变模型、同 30m 标准**待统一重跑**；禁止混算。
 
 ## 30m 统一 bank-A 正交 Harness 轴结果（k=5×7 臂，cap 1800s）
 
 数据：原 6 臂 `/hf3fs-jd/data/tmp/aihub-harness-30m-20261223`（30 run）；openworker 修复后单独补跑 `/hf3fs-jd/data/tmp/aihub-openworker-30m-20261223`（5 run，非同一轮；`PROJECT_TASKS.md` 短指针）；整体耗时=5 次均值(s)。
 
-| Harness | 均值(s) | 完整/5 | completeness | 超时 |
-| --- | ---: | ---: | ---: | ---: |
-| openworker（修复后） | **415.16** | 2/5 | 0.975 | 0 |
-| opencode | **518.02** | 3/5 | 0.991 | 0 |
-| pi | 850.58 | 4/5 | 0.997 | 0 |
-| antigravity | 916.43 | 4/5 | 0.997 | 0 |
-| claude-code | 940.63 | 4/5 | 0.997 | 0 |
-| codex | 1021.65 | 4/5 | 0.997 | 0 |
-| dsh | 1446.75* | 3/5 | 0.997 | 1 |
+| Harness | 均值(s) | completeness 均值（通过/计划） | 超时 |
+| --- | ---: | ---: | ---: |
+| openworker（修复后） | **415.16** | 0.9750（312/320） | 0 |
+| opencode | 518.02 | 0.9906（317/320） | 0 |
+| pi | 850.58 | 0.9969（319/320） | 0 |
+| antigravity | 916.43 | 0.9969（319/320） | 0 |
+| claude-code | 940.63 | 0.9969（319/320） | 0 |
+| codex | 1021.65 | 0.9969（319/320） | 0 |
+| dsh | 1446.75* | 0.9969（319/320） | 1 |
 
-- **openworker 修复后重跑**：30m 原 5/5 rc=1 是 80KB prompt 被 OpenWorker harness 拒绝（非 ModelHub API 故障）；shim 以 `PROJECT_TASKS.md`+短指针修复后 k=5 均值 **415.16s**、complete **2/5**、completeness **0.975**、0 超时；旧失败保留历史。
-- **耗时与完整性并列**：`openworker` 均值最低（415.16s）但完整仅 2/5（0.975，8 题次失败）；4/5 完整臂中 `pi` 850.58s 最低；`opencode` 518.02s/3/5（0.991）；`antigravity` 916.43s、`claude-code` 940.63s、`codex` 1021.65s 均 4/5；`dsh` 1446.75* 3/5 含 1 次 cap 右删失。无臂在耗时与完整性同时领先，**不宣称 SOTA**。
+- **openworker 修复后重跑**：30m 原 5/5 rc=1 是 80KB prompt 被 OpenWorker harness 拒绝（非 ModelHub API 故障）；shim 以 `PROJECT_TASKS.md`+短指针修复后 k=5 均值 **415.16s**、completeness **0.9750（312/320）**、0 超时；旧失败保留历史。
+- **耗时与完整性并列**：`openworker` 均值最低（415.16s）但 completeness 0.9750（312/320，8 题次失败）；`opencode` 518.02s / 0.9906（317/320）；其余 5 臂 0.9969（319/320），其中 `pi` 850.58s 最低；`dsh` 1446.75* 含 1 次 cap 右删失。**不宣称 SOTA**。
 - **失败/超时**：openworker 8 题次失败（data-structures-04×2、cli-tool-06/07/08、log-summary、data-processing-03、json-to-env）；其余 6 臂共 8 题次（log-summary×5 为 hidden 空白歧义；opencode cli-tool-08/feature-04、antigravity bugfix-03 各 1）；`dsh` r4 在 cap 被 SIGKILL 但快照 64/64（deadline-full，3/5 strict）。
 
 ## 3m / 10m 项目级小档诊断（非正式 30m 结论）
@@ -49,7 +49,7 @@ asof: 2026-12-23
 ## 历史参考（不混算）
 
 - **旧 30m 五题库逐题协议**：A–E×64×k=5×7 臂、300s/题、4 worker/臂、28 并发（25 run、11,200 episodes、267 失败、13 超时；正确交付率 97.31%–97.88%；翻转见 `ops/aihub-multibank/`）**仅历史**，不作项目级结论。
-- **旧六臂**：`harness.html` v035（24 题 Terminal-Bench 类、k=3、effort=high、32 并发）与 `model-compare.html` v006（固定 dsh、24 题×k=1、90 模型面）归档于 [Harness 轴](../../evaluation/harness/index.html)/[Model 轴](../../evaluation/model-compare/index.html)，不进入 30m 正交矩阵；旧 `benchmark-30min`/`benchmark/sixarm` 页、旧 30m 逐题质量门（120s/题）同属旧协议。
+- **旧六臂**：`harness.html` v035（24 题 Terminal-Bench 类、k=3、effort=high、32 并发）与 `model-compare.html` v006（固定 dsh、24 题×k=1、90 模型面）归档于 [Harness 轴](../../results/index.html)/[Model 轴](../../results/index.html)，不进入 30m 正交矩阵；旧 `benchmark-30min`/`benchmark/sixarm` 页、旧 30m 逐题质量门（120s/题）同属旧协议。
 
 ## 100m 例外与 full 分桶
 
@@ -57,5 +57,5 @@ asof: 2026-12-23
 
 ## 复现与限制
 
-- **复现/补跑**：openworker 为修复后单独单臂 k=5 补跑（`PROJECT_TASKS.md` 回退，非原 7 臂同轮）；其余 6 臂同轮；`run_project.py` + 独立 verifier；分析 `analyze_project.py`；口径见 [测评标准](../../standards/index.html) · [Soft Skills 实验](../../evaluation/harness/index.html)。
+- **复现/补跑**：openworker 为修复后单独单臂 k=5 补跑（`PROJECT_TASKS.md` 回退，非原 7 臂同轮）；其余 6 臂同轮；`run_project.py` + 独立 verifier；分析 `analyze_project.py`；口径见 [测评标准](../../standards/index.html) · [Soft Skills 实验](../../results/index.html)。
 - **限制**：k=5、单题库（bank-A），不作跨题库/domain/显著性结论；同机工作区/HOME/进程组（非容器/cgroup、无硬配额）；隐藏测试同机可读，依赖 verifier+扫描；Model 轴（固定 dsh）统一重跑待做。

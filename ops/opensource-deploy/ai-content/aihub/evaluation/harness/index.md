@@ -13,7 +13,7 @@ asof: 2026-12-23
 - **统一题库与口径**：30m 档 = 64 题（8 categories ×8）作为一个完整项目，由 harness 一次交付；每个（harness×repeat）一个独立项目工作区/HOME/进程组，不按单题拆沙箱/逐题 timeout；项目全局 cap **1800s**。
 - **重复**：k=5；7 臂：`pi`、`opencode`、`claude-code`、`dsh`、`codex`、`antigravity`、`openworker`；同项目包/工具链/模型/版本/cap。
 - **主指标**：整体交付耗时（每次项目交付 wall-clock，5 次全部纳入，超时 cap 右删失标 `*`，5 次均值+明细）与完整性（完整/5、`completeness`、独立 verifier 交付后校验）并列；complete-only makespan 仅辅助。
-- **当前 30m 结果（k=5，整体交付耗时均值/完整/5）**：openworker 415.16s/2/5（修复后单独同协议补跑，`PROJECT_TASKS.md` 短指针+8 题次失败，非原 7 臂同轮；不宣称 SOTA）；opencode 518.02s/3/5；pi 850.58s/4/5；antigravity 916.43s/4/5；claude-code 940.63s/4/5；codex 1021.65s/4/5；dsh 1446.75s*/3/5（1 次 cap 右删失）。当前统一 30m 题库为 bank-A 64 题；旧 5-bank 逐题研究仅历史/domain 诊断；模型轴固定 dsh 的正交测评待统一 30m 重跑。
+- **当前 30m 结果（k=5，整体交付耗时均值 / completeness 均值（passed/planned））**：openworker 415.16s / 0.9750（312/320，修复后单独同协议补跑，`PROJECT_TASKS.md` 短指针，非原 7 臂同轮，不宣称 SOTA）；opencode 518.02s / 0.9906（317/320）；pi 850.58s / 0.9969（319/320）；antigravity 916.43s / 0.9969；claude-code 940.63s / 0.9969；codex 1021.65s / 0.9969；dsh 1446.75s* / 0.9969（1 次 cap 右删失）。completeness 均值 = 全部 5 次 run 的 Σpassed/Σplanned，不过滤失败/超时、每题等权；定义见 [测评标准](../../standards/index.html)。当前统一 30m 题库为 bank-A 64 题；旧 5-bank 逐题研究仅历史/domain 诊断；模型轴固定 dsh 的正交测评待统一 30m 重跑。
 
 ## 2. 历史参考：多 Agent Harness 横向评测 v035
 

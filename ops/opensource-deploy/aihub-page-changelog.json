@@ -44,6 +44,12 @@
         "date": "2026-12-23",
         "reason": "更新 openworker 30m 修复后结果与 Soft Skills 实验入口；五档/30m 正交口径保持一致",
         "commit": "9646fd95e82d0213569746d377b40c1e6b72ec05"
+      },
+      {
+        "version": "v8",
+        "date": "2026-12-23",
+        "reason": "测评结果改为唯一三正交入口（模型/Harness/Skills），移除独立 evaluation 链接；更新 Harness completeness 数值（312/320 等）",
+        "commit": "d8d330bc0917c0bcfb4af2975ccf75dd1497c49e"
       }
     ],
     "aihub/positioning/index.html": [
@@ -206,6 +212,18 @@
         "date": "2026-12-23",
         "reason": "更新 openworker 长 prompt 修复事实；新增 Soft Skills 软约束层说明（10m A/B 无稳定收益、禁止题目/隐藏断言泄漏）",
         "commit": "9646fd95e82d0213569746d377b40c1e6b72ec05"
+      },
+      {
+        "version": "v16",
+        "date": "2026-12-23",
+        "reason": "明确 completeness 均值公平定义：题级 pooled 率 Σpassed/Σplanned，全部 k 次纳入、不按 complete/timeout 过滤、每题等权；complete/完整/5 降为辅助",
+        "commit": "d8d330bc0917c0bcfb4af2975ccf75dd1497c49e"
+      },
+      {
+        "version": "v17",
+        "date": "2026-12-23",
+        "reason": "历史参考与 Soft Skills 链接统一指向测评结果页；移除独立 evaluation 链接",
+        "commit": "d8d330bc0917c0bcfb4af2975ccf75dd1497c49e"
       }
     ],
     "aihub/results/index.html": [
@@ -352,6 +370,18 @@
         "date": "2026-12-23",
         "reason": "openworker 30m 修复后重跑结果（415.16s/2/5/0.975）替换旧 infra 失败行；添加 Soft Skills 实验链接与数据根",
         "commit": "9646fd95e82d0213569746d377b40c1e6b72ec05"
+      },
+      {
+        "version": "v25",
+        "date": "2026-12-23",
+        "reason": "移除 Harness 轴 30m 结果表《完整/5》列；completeness 均值明确定义为 Σpassed/Σplanned（5 次全纳入、不过滤失败/超时、每题等权、超时快照单列、infra 单列）并更新数值（312/320、317/320、319/320）",
+        "commit": "d8d330bc0917c0bcfb4af2975ccf75dd1497c49e"
+      },
+      {
+        "version": "v26",
+        "date": "2026-12-23",
+        "reason": "整合为唯一《测评结果》页，分模型/Harness/Skills 三个正交部分；合并原 evaluation/harness 与 model-compare 入口和历史摘要；移除完整/5 列与旧页面链接",
+        "commit": "d8d330bc0917c0bcfb4af2975ccf75dd1497c49e"
       }
     ],
     "aihub/roadmap/index.html": [
@@ -384,6 +414,12 @@
         "date": "2026-12-23",
         "reason": "更新 openworker 修复完成状态与 30m Harness 轴结果",
         "commit": "9646fd95e82d0213569746d377b40c1e6b72ec05"
+      },
+      {
+        "version": "v6",
+        "date": "2026-12-23",
+        "reason": "链接统一指向测评结果页",
+        "commit": "d8d330bc0917c0bcfb4af2975ccf75dd1497c49e"
       }
     ],
     "aihub/strategy/index.html": [
@@ -898,6 +934,18 @@
         "date": "2026-12-23",
         "reason": "更新 openworker 修复后 30m 结果（415.16s/2/5/0.975）、移除旧 proxy 失败结论；添加 Soft Skills 实验链接",
         "commit": "9646fd95e82d0213569746d377b40c1e6b72ec05"
+      },
+      {
+        "version": "v19",
+        "date": "2026-12-23",
+        "reason": "移除完整/5 列并更新 completeness 均值/通过题次定义（pooled Σpassed/Σplanned）",
+        "commit": "d8d330bc0917c0bcfb4af2975ccf75dd1497c49e"
+      },
+      {
+        "version": "v20",
+        "date": "2026-12-23",
+        "reason": "链接统一指向测评结果页；保持 completeness pooled 定义",
+        "commit": "d8d330bc0917c0bcfb4af2975ccf75dd1497c49e"
       }
     ],
     "aihub/architecture/benchmarks/index.html": [
@@ -2430,6 +2478,12 @@
         "date": "2026-12-23",
         "reason": "新增 aihub-openworker-30m-20261223 与 aihub-skills-20261223 共享证据目录；压缩历史目录",
         "commit": "9646fd95e82d0213569746d377b40c1e6b72ec05"
+      },
+      {
+        "version": "v16",
+        "date": "2026-12-23",
+        "reason": "链接统一指向测评结果页（无独立 evaluation 页）",
+        "commit": "d8d330bc0917c0bcfb4af2975ccf75dd1497c49e"
       }
     ],
     "aihub/competitive/skill-tests/index.html": [
@@ -2472,46 +2526,6 @@
         "date": "2026-12-22",
         "reason": "增加历史 120s 协议说明，不参与 300s 公平重测排名",
         "commit": "e9ff34e0b45942f8f221f005422af82b4712c966"
-      }
-    ],
-    "aihub/evaluation/harness/index.html": [
-      {
-        "version": "v1",
-        "date": "2026-12-23",
-        "reason": "整合 harness.html v035 六臂横评参考；新增固定 deepseek-flash 的统一 30m Harness 轴（64 题项目级、k=5、整体交付耗时+完整性）",
-        "commit": "64abe7e9240576c22c94fec87cd719fa143ca080"
-      },
-      {
-        "version": "v2",
-        "date": "2026-12-23",
-        "reason": "30m Harness 轴 5 份 summary 齐全后发布正式结果：固定 deepseek-flash、bank-A 64 题项目级 k=5；opencode 518.02s/3/5、pi 850.58s/4/5 等，openworker 为 proxy 基础设施失败；历史 v035 仅参考",
-        "commit": "64abe7e9240576c22c94fec87cd719fa143ca080"
-      },
-      {
-        "version": "v3",
-        "date": "2026-12-23",
-        "reason": "更新 30m 七臂结果含 openworker 415.16s/2/5；添加 Soft Skills 实验入口",
-        "commit": "9646fd95e82d0213569746d377b40c1e6b72ec05"
-      },
-      {
-        "version": "v4",
-        "date": "2026-12-23",
-        "reason": "新增 Soft Skills 10m 诊断摘要（A k=5 -3.8% 噪声、B k=1 右删失）与限制；更新 openworker 修复后 415.16s/2/5/0.975",
-        "commit": "7b8072a4ed0028bd322698b736ffd24fc6f8f3d8"
-      }
-    ],
-    "aihub/evaluation/model-compare/index.html": [
-      {
-        "version": "v1",
-        "date": "2026-12-23",
-        "reason": "整合 model-compare.html v006（90 模型/固定 dsh/24 题×k=1）参考；建立正交 Model 轴定义与统一 30m 重跑说明",
-        "commit": "64abe7e9240576c22c94fec87cd719fa143ca080"
-      },
-      {
-        "version": "v2",
-        "date": "2026-12-23",
-        "reason": "Model 轴口径复核：固定 dsh 0.3.0-rc.4、统一 30m bank-A 64 题/k=5/cap 1800s/整体交付耗时+完整性待统一重跑；v006（90 模型/24 题×k=1）仅历史参考、不混算",
-        "commit": "64abe7e9240576c22c94fec87cd719fa143ca080"
       }
     ],
     "aihub/standards/full-tests/domains/index.html": [
