@@ -175,7 +175,7 @@
         "version": "v12",
         "date": "2026-12-23",
         "reason": "修正审计项：明确同机进程级隔离与无硬配额限制；30m 标为项目级重跑待做；完善项目级完整性与部署限制披露",
-        "commit": "af827a9c068fc5fa28505f270f46985caf068e45"
+        "commit": "78abf6a49716603464da2f568d97c7646c542a0d"
       }
     ],
     "aihub/results/index.html": [
@@ -303,7 +303,7 @@
         "version": "v21",
         "date": "2026-12-23",
         "reason": "修正审计项：antigravity 10m r2 重跑替换后更新范围(213.433–407.664s)；披露隔离限制、3m/10m 重叠与 log-summary 规范歧义；修正证据路径/措辞",
-        "commit": "af827a9c068fc5fa28505f270f46985caf068e45"
+        "commit": "78abf6a49716603464da2f568d97c7646c542a0d"
       }
     ],
     "aihub/roadmap/index.html": [
@@ -825,7 +825,7 @@
         "version": "v15",
         "date": "2026-12-23",
         "reason": "修正审计项：更新 antigravity 10m r2 重跑结果；披露执行环境限制与 3m log-summary 规范歧义；30m 历史定位一致",
-        "commit": "af827a9c068fc5fa28505f270f46985caf068e45"
+        "commit": "78abf6a49716603464da2f568d97c7646c542a0d"
       }
     ],
     "aihub/architecture/benchmarks/index.html": [
@@ -2333,7 +2333,7 @@
         "version": "v12",
         "date": "2026-12-23",
         "reason": "更新项目级证据目录说明为最终版本（含审计/修复/重跑说明）",
-        "commit": "af827a9c068fc5fa28505f270f46985caf068e45"
+        "commit": "78abf6a49716603464da2f568d97c7646c542a0d"
       }
     ],
     "aihub/competitive/skill-tests/index.html": [
