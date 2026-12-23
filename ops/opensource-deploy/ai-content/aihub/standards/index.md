@@ -1,13 +1,13 @@
 ---
 title: AIHub 详细：测评标准
-lead: 正式 30m SOTA 采用 5 个独立题库（A–E，各 64 题）× k=5、正确交付率 Wilson 95% CI 下界 ≥95% 统计可靠性门槛、300s 安全上限；以 challenger 对 SOTA 基线的质量包容交付对比 + 正确条件耗时比 + 跨 bank/domain 排名稳定性作为相对排名判定；100m 为已接受超长例外。
-description: AIHub 测评标准：四档协议、5-bank 30m 题库、k=5 统计可靠性、超时语义、一对一 SOTA、质量包容交付对比、跨 bank/domain 排名稳定性与复现。
+lead: 五档：3m/10m/30m/100m 自建 + full 覆盖 full-tests Top 30 外部题库（101,318 题/任务/实例）。30m 正式 SOTA 用 5 个独立题库×k=5、Wilson 95% CI 下界≥95% 可靠性门槛、300s 安全上限，以质量包容交付对比+条件耗时比+跨 bank/domain 稳定性判定；100m 为已接受超长例外。
+description: AIHub 测评标准：五档协议（含 full 外部全量档）、5-bank 30m 题库、k=5 统计可靠性、超时语义、一对一 SOTA、质量包容交付对比、跨 bank/domain 排名稳定性与复现。
 asof: 2026-12-23
 ---
 
 **所属总览。** [返回 AIHub 总览](../index.html) · [Benchmark 入口](../architecture/benchmark/index.html) · [全量测试](./full-tests/index.html) · [数据共享](../data-sharing/index.html)
 
-## 四档与协议
+## 五档与协议
 
 | 档位 | 任务集 | 协议与上限 | 状态 |
 | --- | --- | --- | --- |
@@ -15,6 +15,9 @@ asof: 2026-12-23
 | `10m` | 24 题×k=5 | 300s/题安全超时；600s 全局 cap；4 worker/臂、7 臂并行 | 单题库参考 |
 | `30m` | **5 banks × 64 题×k=5** | 300s/题安全超时；1800s 全局 cap；固定 28 并发（4 worker/臂） | 正式 SOTA 多题库档 |
 | `100m` | 88 题×1 | 1800s/题、6000s cap；**已接受超长测试例外**；未端到端；不参与 SOTA | 参考档位 |
+| `full` | full-tests Top 30（101,318） | 按 benchmark 分桶、固定官方版本/verifier；不套用统一 300s/1800s 自建排名 | 全量外部档 |
+
+**full 档：** full-tests Top 30 合计 101,318（含题/任务/实例，非同质样本）；固定版本/官方 verifier，按 benchmark 分桶独立运行；不与自建 3m–100m 或单一 SOTA 排名混算；100m 6000s 例外不变；外部题库尚未全量跑分。
 
 **多题库 30m：** A–E 五个独立 64 题题库（8 categories ×8）；Bank A 既有 64 题，B–E 为独立新题（不同 fixture/prompt/隐藏测试/参考解，非复制/参数变体）；全部预注册冻结并通过 validator 64/64。跨 bank/domain 结论只用 5 题库协议；不同协议/版本/超时/并发不混算。**除 100m 已接受例外外，任何独立最小测试步骤/run 的全局 cap ≤1800s（30 分钟）。**
 
@@ -27,8 +30,8 @@ asof: 2026-12-23
 
 ## 2. 超时语义与公平性
 
-- 300s 是防卡死安全上限，不是排名主阈值；超时按失败并右删失处理，不把 300s 当真实完成时间，不因超时给最终交付 Q5；部分产物仅 `partial_quality` 诊断。
-- 所有对比方案统一任务/数据、verifier、模型（`modelhub/deepseek-flash` max）、日期/版本、300s 超时、每 run 1800s cap、4 worker/臂、7 臂、重试与提示策略；不得单独放宽或改测试；基础设施异常标记并重跑。
+- 300s 是安全上限，不是主排名阈值；超时按失败/右删失，不当完成时间，不因超时给最终 Q5；部分产物仅 `partial_quality` 诊断。
+- 对比方案统一任务/verifier/模型（`modelhub/deepseek-flash` max）/日期版本/300s/1800s cap/4 worker/臂/7 臂/重试与提示；不得单独放宽；基础设施异常标记重跑。
 - **并发控制**：固定 28 并发（4 workers/arm，单 bank 顺序运行）；70 并发 pilot 触发 ModelHub RPM 429，已作废不得混入；未来并行须先容量校准并保证各臂负载一致。
 - 旧 120s、单题库 k=3/k=5 结果保留历史/参考，不与 5-bank 正式结果混算。
 
@@ -45,21 +48,16 @@ asof: 2026-12-23
 
 ## 5. 跨 bank / domain 泛化（避免排名过拟合）
 
-- 5 个独立题库不是 5 次重复；排名结论必须做跨 bank/domain 稳健性检验：per-bank mean-rank 排序、Kendall/Spearman 相关性、每臂 rank range、leave-one-bank-out 排序、per-domain 条件耗时比与交付胜率。
-- **领域反转**：某 challenger 在某 bank/domain 快于或交付优于 SOTA 时须明确报告局部优势，不得只报聚合平均值。
-- **SOTA 声明**：仅在 aggregate 可靠性、交付对比、条件耗时比与 **bank/domain 稳定性** 同时支持时才称“跨域 SOTA”；若 bank/domain 排名翻转或存在交付/速度反转，只能称“聚合交付/可靠性基线”，并附 domain/bank 局部结果；若没有任何稳定赢家，明确报告“无跨域 SOTA”。
-- 统计以 bank 为聚类单位（bank×task 分层 bootstrap），不把 5×64×5 个 episode 当独立样本；domain-balanced 指标等权报告每个 domain，避免某 domain 占比主导。
+- 5 题库不是 5 次重复；必须做跨 bank/domain 稳健性：per-bank mean-rank、Kendall/Spearman、rank range、leave-one-bank-out、per-domain 交付/条件耗时。
+- **领域反转**：某 challenger 在某 bank/domain 更快或交付更优必须明确报告，不得只报聚合平均值。
+- **SOTA 声明**：aggregate 可靠性 + 交付 + 条件耗时 + bank/domain 稳定性同时支持才称“跨域 SOTA”；若排名翻转或反转，只能称“聚合交付/可靠性基线”并附局部结果；无稳定赢家则明确“无跨域 SOTA”。
+- 统计以 bank 为聚类（bank×task 分层 bootstrap），不把 episode 当独立样本；domain-balanced 等权报告，避免某 domain 占比主导。
 
 ## 6. SLA 辅助、历史与复现
 
 - `R5(120s)`、`R5(300s)` 仅作 SLA 辅助；报告超时率、失败分类（可见/隐藏测试、完整性/路径、超时、runner/verify/基础设施）；不把“慢”等同“不会做”，不把“错”归因于超时。
 - 历史 120s/单题库 k=3/k=5 结果保留参考；正式多题库协议：5 banks × k=5 次独立 run，固定 `--episode-timeout 300 --workers-per-arm 4 --repeats 1`，每 run 单 bank（28 并发）顺序执行。
 
-```bash
-# 每个 bank 独立执行；5 banks ×5 repeats；固定 28 并发
-python3 -B ops/aihub-benchmark/run_sixarm.py --data-dir "$BANK_DIR" --tier 30m \
-  --arms pi,opencode,claude-code,dsh,codex,antigravity,openworker \
-  --workers-per-arm 4 --repeats 1 --episode-timeout 300 --max-wall-seconds 1800 --run-id mb5-$B-$r
-```
+`run_sixarm.py --data-dir <bank> --tier 30m --arms pi,opencode,claude-code,dsh,codex,antigravity,openworker --workers-per-arm 4 --repeats 1 --episode-timeout 300 --max-wall-seconds 1800 --run-id mb5-<bank>-r<rep>`（每 bank 独立；固定 28 并发）
 
-代码在 GitLab `mch/ai_hub/ops/aihub-benchmark/` 与 `ops/aihub-multibank/`；证据在 3FS 共享目录；100m 6000s 超长例外与历史结果不参与 30m 多题库排名。
+代码：GitLab `mch/ai_hub/ops/aihub-benchmark/`、`ops/aihub-multibank/`；证据：3FS 共享目录。

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AIHub 详细：测评标准 · 开源项目</title>
-<meta name="description" content="AIHub 测评标准：四档协议、5-bank 30m 题库、k=5 统计可靠性、超时语义、一对一 SOTA、质量包容交付对比、跨 bank/domain 排名稳定性与复现。">
+<meta name="description" content="AIHub 测评标准：五档协议（含 full 外部全量档）、5-bank 30m 题库、k=5 统计可靠性、超时语义、一对一 SOTA、质量包容交付对比、跨 bank/domain 排名稳定性与复现。">
 <style>
 :root{--bg:#f6f7f9;--card:#fff;--ink:#1f2430;--ink2:#5b6472;--line:#dfe3e9;--accent:#1d4ed8;--code:#f2f4f7;--soft:#eef3ff}
 *{box-sizing:border-box}
@@ -90,14 +90,15 @@ pre,table,.table-wrap,blockquote{break-inside:avoid}
 <header class="page">
 <p class="kicker">开源项目 · AI 板块 · 数据/调研截至 2026-12-23</p>
 <h1>AIHub 详细：测评标准</h1>
-<p class="sub">正式 30m SOTA 采用 5 个独立题库（A–E，各 64 题）× k=5、正确交付率 Wilson 95% CI 下界 ≥95% 统计可靠性门槛、300s 安全上限；以 challenger 对 SOTA 基线的质量包容交付对比 + 正确条件耗时比 + 跨 bank/domain 排名稳定性作为相对排名判定；100m 为已接受超长例外。</p>
+<p class="sub">五档：3m/10m/30m/100m 自建 + full 覆盖 full-tests Top 30 外部题库（101,318 题/任务/实例）。30m 正式 SOTA 用 5 个独立题库×k=5、Wilson 95% CI 下界≥95% 可靠性门槛、300s 安全上限，以质量包容交付对比+条件耗时比+跨 bank/domain 稳定性判定；100m 为已接受超长例外。</p>
 <p class="ai-links">AI 板块：<span class="current">AIHub</span> · <a href="../../ai/harness/index.html">harness</a> · <a href="../../ai/model/index.html">model</a></p>
-<details class="toc" open><summary>本页目录</summary><ol><li><a href="#sec-1">四档与协议</a></li><li><a href="#sec-2">1. 置信度与统计可靠性门槛</a></li><li><a href="#sec-3">2. 超时语义与公平性</a></li><li><a href="#sec-4">3. SOTA 相对排名：challenger 对 SOTA 一对一</a></li><li><a href="#sec-5">4. 所有方案纳入评估与评价依据</a></li><li><a href="#sec-6">5. 跨 bank / domain 泛化（避免排名过拟合）</a></li><li><a href="#sec-7">6. SLA 辅助、历史与复现</a></li></ol></details>
+<details class="toc" open><summary>本页目录</summary><ol><li><a href="#sec-1">五档与协议</a></li><li><a href="#sec-2">1. 置信度与统计可靠性门槛</a></li><li><a href="#sec-3">2. 超时语义与公平性</a></li><li><a href="#sec-4">3. SOTA 相对排名：challenger 对 SOTA 一对一</a></li><li><a href="#sec-5">4. 所有方案纳入评估与评价依据</a></li><li><a href="#sec-6">5. 跨 bank / domain 泛化（避免排名过拟合）</a></li><li><a href="#sec-7">6. SLA 辅助、历史与复现</a></li></ol></details>
 </header>
 <article class="card">
 <p><strong>所属总览。</strong> <a href="../index.html">返回 AIHub 总览</a> · <a href="../architecture/benchmark/index.html">Benchmark 入口</a> · <a href="./full-tests/index.html">全量测试</a> · <a href="../data-sharing/index.html">数据共享</a></p>
-<h2 id="sec-1">四档与协议</h2>
-<div class="table-wrap"><table><thead><tr><th scope="col">档位</th><th scope="col">任务集</th><th scope="col">协议与上限</th><th scope="col">状态</th></tr></thead><tbody><tr><td><code>3m</code></td><td>8 题×1</td><td>仅冒烟；不参与 SOTA 排名</td><td>历史 149.469s</td></tr><tr><td><code>10m</code></td><td>24 题×k=5</td><td>300s/题安全超时；600s 全局 cap；4 worker/臂、7 臂并行</td><td>单题库参考</td></tr><tr><td><code>30m</code></td><td><strong>5 banks × 64 题×k=5</strong></td><td>300s/题安全超时；1800s 全局 cap；固定 28 并发（4 worker/臂）</td><td>正式 SOTA 多题库档</td></tr><tr><td><code>100m</code></td><td>88 题×1</td><td>1800s/题、6000s cap；<strong>已接受超长测试例外</strong>；未端到端；不参与 SOTA</td><td>参考档位</td></tr></tbody></table></div>
+<h2 id="sec-1">五档与协议</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">档位</th><th scope="col">任务集</th><th scope="col">协议与上限</th><th scope="col">状态</th></tr></thead><tbody><tr><td><code>3m</code></td><td>8 题×1</td><td>仅冒烟；不参与 SOTA 排名</td><td>历史 149.469s</td></tr><tr><td><code>10m</code></td><td>24 题×k=5</td><td>300s/题安全超时；600s 全局 cap；4 worker/臂、7 臂并行</td><td>单题库参考</td></tr><tr><td><code>30m</code></td><td><strong>5 banks × 64 题×k=5</strong></td><td>300s/题安全超时；1800s 全局 cap；固定 28 并发（4 worker/臂）</td><td>正式 SOTA 多题库档</td></tr><tr><td><code>100m</code></td><td>88 题×1</td><td>1800s/题、6000s cap；<strong>已接受超长测试例外</strong>；未端到端；不参与 SOTA</td><td>参考档位</td></tr><tr><td><code>full</code></td><td>full-tests Top 30（101,318）</td><td>按 benchmark 分桶、固定官方版本/verifier；不套用统一 300s/1800s 自建排名</td><td>全量外部档</td></tr></tbody></table></div>
+<p><strong>full 档：</strong> full-tests Top 30 合计 101,318（含题/任务/实例，非同质样本）；固定版本/官方 verifier，按 benchmark 分桶独立运行；不与自建 3m–100m 或单一 SOTA 排名混算；100m 6000s 例外不变；外部题库尚未全量跑分。</p>
 <p><strong>多题库 30m：</strong> A–E 五个独立 64 题题库（8 categories ×8）；Bank A 既有 64 题，B–E 为独立新题（不同 fixture/prompt/隐藏测试/参考解，非复制/参数变体）；全部预注册冻结并通过 validator 64/64。跨 bank/domain 结论只用 5 题库协议；不同协议/版本/超时/并发不混算。<strong>除 100m 已接受例外外，任何独立最小测试步骤/run 的全局 cap ≤1800s（30 分钟）。</strong></p>
 <h2 id="sec-2">1. 置信度与统计可靠性门槛</h2>
 <ul>
@@ -111,9 +112,9 @@ pre,table,.table-wrap,blockquote{break-inside:avoid}
 </li></ul>
 <h2 id="sec-3">2. 超时语义与公平性</h2>
 <ul>
-<li>300s 是防卡死安全上限，不是排名主阈值；超时按失败并右删失处理，不把 300s 当真实完成时间，不因超时给最终交付 Q5；部分产物仅 <code>partial_quality</code> 诊断。
+<li>300s 是安全上限，不是主排名阈值；超时按失败/右删失，不当完成时间，不因超时给最终 Q5；部分产物仅 <code>partial_quality</code> 诊断。
 </li>
-<li>所有对比方案统一任务/数据、verifier、模型（<code>modelhub/deepseek-flash</code> max）、日期/版本、300s 超时、每 run 1800s cap、4 worker/臂、7 臂、重试与提示策略；不得单独放宽或改测试；基础设施异常标记并重跑。
+<li>对比方案统一任务/verifier/模型（<code>modelhub/deepseek-flash</code> max）/日期版本/300s/1800s cap/4 worker/臂/7 臂/重试与提示；不得单独放宽；基础设施异常标记重跑。
 </li>
 <li><strong>并发控制</strong>：固定 28 并发（4 workers/arm，单 bank 顺序运行）；70 并发 pilot 触发 ModelHub RPM 429，已作废不得混入；未来并行须先容量校准并保证各臂负载一致。
 </li>
@@ -135,13 +136,13 @@ pre,table,.table-wrap,blockquote{break-inside:avoid}
 </li></ul>
 <h2 id="sec-6">5. 跨 bank / domain 泛化（避免排名过拟合）</h2>
 <ul>
-<li>5 个独立题库不是 5 次重复；排名结论必须做跨 bank/domain 稳健性检验：per-bank mean-rank 排序、Kendall/Spearman 相关性、每臂 rank range、leave-one-bank-out 排序、per-domain 条件耗时比与交付胜率。
+<li>5 题库不是 5 次重复；必须做跨 bank/domain 稳健性：per-bank mean-rank、Kendall/Spearman、rank range、leave-one-bank-out、per-domain 交付/条件耗时。
 </li>
-<li><strong>领域反转</strong>：某 challenger 在某 bank/domain 快于或交付优于 SOTA 时须明确报告局部优势，不得只报聚合平均值。
+<li><strong>领域反转</strong>：某 challenger 在某 bank/domain 更快或交付更优必须明确报告，不得只报聚合平均值。
 </li>
-<li><strong>SOTA 声明</strong>：仅在 aggregate 可靠性、交付对比、条件耗时比与 <strong>bank/domain 稳定性</strong> 同时支持时才称“跨域 SOTA”；若 bank/domain 排名翻转或存在交付/速度反转，只能称“聚合交付/可靠性基线”，并附 domain/bank 局部结果；若没有任何稳定赢家，明确报告“无跨域 SOTA”。
+<li><strong>SOTA 声明</strong>：aggregate 可靠性 + 交付 + 条件耗时 + bank/domain 稳定性同时支持才称“跨域 SOTA”；若排名翻转或反转，只能称“聚合交付/可靠性基线”并附局部结果；无稳定赢家则明确“无跨域 SOTA”。
 </li>
-<li>统计以 bank 为聚类单位（bank×task 分层 bootstrap），不把 5×64×5 个 episode 当独立样本；domain-balanced 指标等权报告每个 domain，避免某 domain 占比主导。
+<li>统计以 bank 为聚类（bank×task 分层 bootstrap），不把 episode 当独立样本；domain-balanced 等权报告，避免某 domain 占比主导。
 </li></ul>
 <h2 id="sec-7">6. SLA 辅助、历史与复现</h2>
 <ul>
@@ -149,20 +150,17 @@ pre,table,.table-wrap,blockquote{break-inside:avoid}
 </li>
 <li>历史 120s/单题库 k=3/k=5 结果保留参考；正式多题库协议：5 banks × k=5 次独立 run，固定 <code>--episode-timeout 300 --workers-per-arm 4 --repeats 1</code>，每 run 单 bank（28 并发）顺序执行。
 </li></ul>
-<pre><code class="language-bash"># 每个 bank 独立执行；5 banks ×5 repeats；固定 28 并发
-python3 -B ops/aihub-benchmark/run_sixarm.py --data-dir &quot;$BANK_DIR&quot; --tier 30m \
-  --arms pi,opencode,claude-code,dsh,codex,antigravity,openworker \
-  --workers-per-arm 4 --repeats 1 --episode-timeout 300 --max-wall-seconds 1800 --run-id mb5-$B-$r</code></pre>
-<p>代码在 GitLab <code>mch/ai_hub/ops/aihub-benchmark/</code> 与 <code>ops/aihub-multibank/</code>；证据在 3FS 共享目录；100m 6000s 超长例外与历史结果不参与 30m 多题库排名。</p>
+<p><code>run_sixarm.py --data-dir &lt;bank&gt; --tier 30m --arms pi,opencode,claude-code,dsh,codex,antigravity,openworker --workers-per-arm 4 --repeats 1 --episode-timeout 300 --max-wall-seconds 1800 --run-id mb5-&lt;bank&gt;-r&lt;rep&gt;</code>（每 bank 独立；固定 28 并发）</p>
+<p>代码：GitLab <code>mch/ai_hub/ops/aihub-benchmark/</code>、<code>ops/aihub-multibank/</code>；证据：3FS 共享目录。</p>
 </article>
 </main>
 <footer class="doc-updated">
-  <p>最后修改：2026-12-23 01:12:07 +08:00</p>
-  <p>本页版本：<strong>v9</strong>（2026-12-23，<a href="#page-changelog">变更记录</a>）</p>
+  <p>最后修改：2026-12-23 09:53:39 +08:00</p>
+  <p>本页版本：<strong>v10</strong>（2026-12-23，<a href="#page-changelog">变更记录</a>）</p>
 </footer>
 <section class="page-changelog" id="page-changelog">
 <h2>本页变更记录</h2>
-<table class="page-changelog-table"><thead><tr><th>版本</th><th>日期</th><th>变更原因</th></tr></thead><tbody><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/24c0f19f52a10d2a8bb6e39ccc0fc2f2c488c4c0" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v9</a></td><td>2026-12-23</td><td>新增 30m 五题库 A–E 与跨 bank/domain 稳定性协议：validator、固定 28 并发、aggregate/per-bank/per-domain Wilson、质量包容交付对比、条件耗时比、排名翻转/domain 反转与 SOTA 声明限制</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/4adbd4d1711f9f04567d654a7a98061e94118fe6" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v8</a></td><td>2026-12-22</td><td>取消 5/5 全通过门；改为正确交付率 Wilson 95% CI 下界≥95% 统计可靠性门槛，说明鲁棒性理由；所有 7 臂纳入评估</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/530bab4e64bd87683f542a050a2a05820889541e" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v7</a></td><td>2026-12-22</td><td>明确质量门未过方案必须纳入评估及评价依据：正确交付率+Wilson CI、质量包容交付对比（失败计 SOTA 胜、不设任意罚分）、条件耗时比、SOTA 声明条件</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/3c99f9964b298e3dae5a564d16e15d1f4389d442" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v6</a></td><td>2026-12-22</td><td>标准改为 k=5 正式（5/5 质量门）、一对一 challenger vs SOTA 配对显著性；100m 6000s 保留为已接受超长例外</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/e9ff34e0b45942f8f221f005422af82b4712c966" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v5</a></td><td>2026-12-22</td><td>重写测评标准：正确性优先、3/3 质量门硬门槛、300s 安全超时、配对耗时相对排名、公平性与 SLA 辅助指标</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/58ce57f86e8664dcf4f24716c124c55da7fc593c" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v4</a></td><td>2026-12-20</td><td>增加《数据共享》链接</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/741e2fcffc30a34f06ccd6ee5a382cfad77cfbe8" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v3</a></td><td>2026-12-19</td><td>增加子网页《全量测试》链接：Top 10 benchmark 题库、简要分析与聚类映射</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/6c6a4e8d452293014803af04210b7e8a89239d7b" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v2</a></td><td>2026-12-19</td><td>增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/d7ad19e32f6283b0dda3363b68121499a045a6b6" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v1</a></td><td>2026-12-19</td><td>docs(aihub): restructure overview into five sections and record harness comparison</td></tr></tbody></table>
+<table class="page-changelog-table"><thead><tr><th>版本</th><th>日期</th><th>变更原因</th></tr></thead><tbody><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/19c0b5a8598f45c6aa1ccfafd6289267beb20e62" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v10</a></td><td>2026-12-23</td><td>新增第五档 full：full-tests Top 30 外部题库（101,318），按 benchmark 分桶固定版本/官方协议，不参与自建 3m–100m SOTA 排名</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/24c0f19f52a10d2a8bb6e39ccc0fc2f2c488c4c0" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v9</a></td><td>2026-12-23</td><td>新增 30m 五题库 A–E 与跨 bank/domain 稳定性协议：validator、固定 28 并发、aggregate/per-bank/per-domain Wilson、质量包容交付对比、条件耗时比、排名翻转/domain 反转与 SOTA 声明限制</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/4adbd4d1711f9f04567d654a7a98061e94118fe6" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v8</a></td><td>2026-12-22</td><td>取消 5/5 全通过门；改为正确交付率 Wilson 95% CI 下界≥95% 统计可靠性门槛，说明鲁棒性理由；所有 7 臂纳入评估</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/530bab4e64bd87683f542a050a2a05820889541e" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v7</a></td><td>2026-12-22</td><td>明确质量门未过方案必须纳入评估及评价依据：正确交付率+Wilson CI、质量包容交付对比（失败计 SOTA 胜、不设任意罚分）、条件耗时比、SOTA 声明条件</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/3c99f9964b298e3dae5a564d16e15d1f4389d442" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v6</a></td><td>2026-12-22</td><td>标准改为 k=5 正式（5/5 质量门）、一对一 challenger vs SOTA 配对显著性；100m 6000s 保留为已接受超长例外</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/e9ff34e0b45942f8f221f005422af82b4712c966" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v5</a></td><td>2026-12-22</td><td>重写测评标准：正确性优先、3/3 质量门硬门槛、300s 安全超时、配对耗时相对排名、公平性与 SLA 辅助指标</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/58ce57f86e8664dcf4f24716c124c55da7fc593c" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v4</a></td><td>2026-12-20</td><td>增加《数据共享》链接</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/741e2fcffc30a34f06ccd6ee5a382cfad77cfbe8" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v3</a></td><td>2026-12-19</td><td>增加子网页《全量测试》链接：Top 10 benchmark 题库、简要分析与聚类映射</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/6c6a4e8d452293014803af04210b7e8a89239d7b" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v2</a></td><td>2026-12-19</td><td>增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/d7ad19e32f6283b0dda3363b68121499a045a6b6" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v1</a></td><td>2026-12-19</td><td>docs(aihub): restructure overview into five sections and record harness comparison</td></tr></tbody></table>
 <p class="pv-note">版本号只增不减；每个版本号链接到对应 GitLab 提交；每次修改正文须同步更新本表与页脚版本。</p>
 </section>
 </body>

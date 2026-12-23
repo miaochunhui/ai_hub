@@ -256,3 +256,5 @@ SOTA 复现方法（2026-12-21.5）：测评结果页 SOTA 方案补充复现简
 结果页新增 Harness 版本号（2026-12-22.5）：10m/30m 全部 10 个 run 一致记录 pi 1.6.0、claude-code 2.1.330 (Claude Code)、opencode v2.5.1、antigravity 1.6.0、OpenWorker owteams-cli 0.1.0-beta.10、dsh 0.3.0-rc.4、codex codex-cli 0.179.0。
 
  30m 五题库 k=5 正式评估（2026-12-23）：A–E 各 64 题（B–E 由 8 个 pi worker 按 category 独立生成，5/5 banks validator 64/64）；25 run、11,200 episodes；固定 28 并发（70 并发 RPM 429 pilot 作废）；7 臂聚合 Wilson 下界>96%；pi 为聚合交付/可靠性基线；per-bank 条件排名 pi 在 A/D/E、opencode 在 B/C 第一；domain 反转（config-migration/data-processing/migration 等）；Bank C/D 可靠性更低；无跨全部 bank/domain 稳定 SOTA；报告与证据在 ops/aihub-multibank/ 与共享 aihub-multibank-30m-20261222/、aihub-30m-banks-20261222.tar.gz。
+
+ full-tests Top 30 与第五档 full（2026-12-23.1）：full-tests 页扩展为 Top 30 外部 benchmark 并展示题量合计（Top10 29,589、Top11–30 71,729、Top30 101,318，单位含题/任务/实例，版本口径明确）；标准页新增第五档 full（按 benchmark 分桶、固定版本/官方协议，不参与自建 3m–100m SOTA 排名）；100m 6000s 例外保留。

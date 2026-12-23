@@ -158,6 +158,12 @@
         "date": "2026-12-23",
         "reason": "新增 30m 五题库 A–E 与跨 bank/domain 稳定性协议：validator、固定 28 并发、aggregate/per-bank/per-domain Wilson、质量包容交付对比、条件耗时比、排名翻转/domain 反转与 SOTA 声明限制",
         "commit": "24c0f19f52a10d2a8bb6e39ccc0fc2f2c488c4c0"
+      },
+      {
+        "version": "v10",
+        "date": "2026-12-23",
+        "reason": "新增第五档 full：full-tests Top 30 外部题库（101,318），按 benchmark 分桶固定版本/官方协议，不参与自建 3m–100m SOTA 排名",
+        "commit": "19c0b5a8598f45c6aa1ccfafd6289267beb20e62"
       }
     ],
     "aihub/results/index.html": [
@@ -778,6 +784,12 @@
         "date": "2026-12-23",
         "reason": "Benchmark 页更新为 30m 五题库 k=5、跨 bank/domain 稳定性、失败/超时与复现",
         "commit": "24c0f19f52a10d2a8bb6e39ccc0fc2f2c488c4c0"
+      },
+      {
+        "version": "v13",
+        "date": "2026-12-23",
+        "reason": "分级表增加 full 外部全量档并说明与自建四档不混算",
+        "commit": "19c0b5a8598f45c6aa1ccfafd6289267beb20e62"
       }
     ],
     "aihub/architecture/benchmarks/index.html": [
@@ -2206,6 +2218,12 @@
         "date": "2026-12-20",
         "reason": "更新共享数据路径到 /hf3fs-jd/shared/aihub/ 并链接数据共享页",
         "commit": "58ce57f86e8664dcf4f24716c124c55da7fc593c"
+      },
+      {
+        "version": "v6",
+        "date": "2026-12-23",
+        "reason": "展示 Top 10 合计 29,589、Top 11–30 71,729、Top 30 合计 101,318；题库从 Top 10 扩展为 Top 30，明确单位/版本/未镜像边界",
+        "commit": "19c0b5a8598f45c6aa1ccfafd6289267beb20e62"
       }
     ],
     "aihub/data-sharing/index.html": [
