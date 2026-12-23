@@ -164,6 +164,18 @@
         "date": "2026-12-23",
         "reason": "新增第五档 full：full-tests Top 30 外部题库（101,318），按 benchmark 分桶固定版本/官方协议，不参与自建 3m–100m SOTA 排名",
         "commit": "95972d3d803e8f75ed9a85833c79ec808ecb74e5"
+      },
+      {
+        "version": "v11",
+        "date": "2026-12-23",
+        "commit": "af827a9c068fc5fa28505f270f46985caf068e45",
+        "reason": "明确正式口径为项目级整档交付（每 harness×档位/题库×repeat 一个完整项目环境，3m cap 180s / 10m cap 600s，关注完整性+整体交付耗时，不按单题拆容器/沙箱/逐题 timeout，交付后独立 verifier 校验）；旧逐题 300s/4-worker/5-bank 结果仅历史/旧协议"
+      },
+      {
+        "version": "v12",
+        "date": "2026-12-23",
+        "reason": "修正审计项：明确同机进程级隔离与无硬配额限制；30m 标为项目级重跑待做；完善项目级完整性与部署限制披露",
+        "commit": "af827a9c068fc5fa28505f270f46985caf068e45"
       }
     ],
     "aihub/results/index.html": [
@@ -280,6 +292,18 @@
         "date": "2026-12-23",
         "reason": "结果页改为 30m 五题库 k=5：11,200 episodes、25 run；pi 聚合交付/可靠性基线，per-bank 排名翻转、domain 反转，无跨全部 bank/domain 稳定 SOTA；失败与 RPM 限流说明",
         "commit": "24c0f19f52a10d2a8bb6e39ccc0fc2f2c488c4c0"
+      },
+      {
+        "version": "v20",
+        "date": "2026-12-23",
+        "commit": "af827a9c068fc5fa28505f270f46985caf068e45",
+        "reason": "结果更新为项目级 3m/10m k=5 正式结果（3m opencode/claude-code/openworker 5/5，10m opencode 等 5 臂 5/5、opencode 中位 157.413s 最快；dsh/codex 超时与失败明细）；30m 五题库 k=5 标为历史/旧协议"
+      },
+      {
+        "version": "v21",
+        "date": "2026-12-23",
+        "reason": "修正审计项：antigravity 10m r2 重跑替换后更新范围(213.433–407.664s)；披露隔离限制、3m/10m 重叠与 log-summary 规范歧义；修正证据路径/措辞",
+        "commit": "af827a9c068fc5fa28505f270f46985caf068e45"
       }
     ],
     "aihub/roadmap/index.html": [
@@ -790,6 +814,18 @@
         "date": "2026-12-23",
         "reason": "分级表增加 full 外部全量档并说明与自建四档不混算",
         "commit": "95972d3d803e8f75ed9a85833c79ec808ecb74e5"
+      },
+      {
+        "version": "v14",
+        "date": "2026-12-23",
+        "commit": "af827a9c068fc5fa28505f270f46985caf068e45",
+        "reason": "Benchmark 页更新项目级整档交付协议与 3m/10m k=5 运行/证据路径；30m 旧逐题五题库仅历史；full 101,318 保留"
+      },
+      {
+        "version": "v15",
+        "date": "2026-12-23",
+        "reason": "修正审计项：更新 antigravity 10m r2 重跑结果；披露执行环境限制与 3m log-summary 规范歧义；30m 历史定位一致",
+        "commit": "af827a9c068fc5fa28505f270f46985caf068e45"
       }
     ],
     "aihub/architecture/benchmarks/index.html": [
@@ -2286,6 +2322,18 @@
         "date": "2026-12-23",
         "reason": "新增 aihub-multibank-30m-20261222 与 aihub-30m-banks-20261222.tar.gz 证据",
         "commit": "24c0f19f52a10d2a8bb6e39ccc0fc2f2c488c4c0"
+      },
+      {
+        "version": "v11",
+        "date": "2026-12-23",
+        "commit": "af827a9c068fc5fa28505f270f46985caf068e45",
+        "reason": "新增项目级交付基准证据目录 aihub-project-20261223（3m/10m k=5、每 harness×档位×repeat 独立项目环境、独立 verifier）"
+      },
+      {
+        "version": "v12",
+        "date": "2026-12-23",
+        "reason": "更新项目级证据目录说明为最终版本（含审计/修复/重跑说明）",
+        "commit": "af827a9c068fc5fa28505f270f46985caf068e45"
       }
     ],
     "aihub/competitive/skill-tests/index.html": [

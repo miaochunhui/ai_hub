@@ -2,7 +2,7 @@
 title: AIHub 详细：数据共享
 lead: 项目共享数据统一放在 3FS `/hf3fs-jd/shared/aihub/`，所有用户可读不可写；说明目录、获取/复制、校验、权限、边界与更新流程。
 description: AIHub 数据共享：3FS 只读共享目录、内容、获取与校验、权限边界、更新申请。
-asof: 2026-12-20
+asof: 2026-12-23
 ---
 
 **所属总览。** [返回 AIHub 总览](../index.html) · [测评标准](../standards/index.html) · [全量测试](../standards/full-tests/index.html)
@@ -16,14 +16,15 @@ asof: 2026-12-20
 - `aihub-benchmark-research-20261218/`：SOTA benchmark 调研报告/来源快照；`aihub-benchmarks-full-20261219/`：外部题库镜像 `data/{mmlu,mmlu-pro,swe-bench,aime,humaneval,gpqa,osworld,webarena,terminal-bench,tau2-bench,gaia,folded}/` 与 `assets-manifest.json`（代码在 GitLab `mch/aihub-vendor:benchmarks/`）。
 - `aihub-openworker-20261218/`：OpenWorker 证据/脚本/源码；凭证 token 与 browser 运行时已移出，`node_modules` 不共享；`aihub-skills-full-20261219/`：skills 元数据（代码在 GitLab `mch/aihub-vendor:skills/`）。
 - `aihub-skills-test-20261220/`：Skills 系统化测试证据（静态评估、pilot1/pilot2 原始结果、工程评估、测试计划与日志）；只读。
-- 历史/研究与工具目录：`aihub-competitive-research-20261204/`、`aihub-competitor-sync-20261217/`、`aihub-dsh-baseline-20261218/`、`aihub-p0-adapters-20261217/`、`aihub-p1-20261217/`、`aihub-page-integration-20261205/`、`aihub-repo-sync-20261204/`、`aihub-research-20261204/`（证据/日志/staging）与 `aihub-a4-browser/`（A4 Chromium 只读执行工具）。
+- 历史/研究与工具目录：2026-12-04 起各阶段调研、同步、基线、适配器、mesh、skills、harness 扩展与 A4 工具证据（保留原目录名与只读权限）。
 - `aihub-mesh-10m-20261220/`：两层架构标准 10m 实测与 SOTA pi 同协议对比证据（`report.md`、`comparison.json`、`runs/`、运行日志）。
 - `aihub-mesh-30m-20261221/`：两层架构 pi child 标准 30m 实测与 SOTA pi 同协议对比证据（`report.md`、`comparison.json`、`runs/`、日志）。
 - `aihub-skills-full-20261221/`：18 个跟踪仓库全量 skills 清单/校验（归档 tar.gz 在 GitLab `mch/aihub-vendor:skills/`，commit `dd2c206`）。
 - `aihub-harness-highstar-20261221/`：高星 harness/agent 框架扩展元数据（新增 19 个，累计 78 个 scoped sources；归档 tar.gz 在 GitLab `mch/aihub-vendor:sources/` commit `a897d5a`）。
 - `aihub-harness-useful-20261221/`：交付效率工具/UI/应用/技能 + OpenWorker 统一归档元数据（新增 24 GitHub + OpenWorker；累计 103 个 sources；归档在 GitLab `mch/aihub-vendor:sources/` commit `181f44a`）。
-- `aihub-multibank-30m-20261222/` 与 `aihub-30m-banks-20261222.tar.gz`：30m 五题库（A–E 各 64 题，validator 64/64）与 k=5 结果证据（25 run、11,200 episodes、报告/comparison/validation/logs；只读）。
-- `aihub-fair300-20261221/`：2026-12-22 k=5 正式公平重测证据（七臂 10m/30m×k=5，300s 安全超时，Wilson 95% CI 下界≥95% 可靠性门槛，所有 7 臂纳入；`report.md`、`comparison.json`、10 个 run 的 `summary.json`/`results.jsonl` 与日志；只读；工作根 `/hf3fs-jd/data/tmp/aihub-fair300-20261221/` 保留完整 episode 目录）。
+- `aihub-multibank-30m-20261222/` 与 `aihub-30m-banks-20261222.tar.gz`：30m 五题库 A–E（各 64 题、validator 64/64）与旧逐题 k=5 历史证据。
+- `aihub-fair300-20261221/`：2026-12-22 逐题 k=5 历史证据（七臂 10m/30m、300s/题、Wilson 95% 门槛）；工作根保留完整 episode。
+- `aihub-project-20261223/`：2026-12-23 项目级整档交付证据（3m cap 180s、10m cap 600s；7 臂×k=5）；只读；结果见 [测评结果](../results/index.html)。
 - `manifests/`：`MANIFEST.json`、`benchmarks-assets-manifest.json`、`skills-manifest.json`、`SHA256SUMS`（**权威索引**）。
 
 ## 获取、复制与校验

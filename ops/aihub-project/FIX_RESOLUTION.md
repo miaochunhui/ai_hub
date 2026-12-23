@@ -1,0 +1,17 @@
+# 审计问题修复与复核（2026-12-23.3）
+
+依据 `FINAL_AUDIT.md`（2026-12-23 11:52）逐项处理：
+
+1. **P0/P1 10m r2 antigravity SIGBUS**：该 run 首次 `returncode=-7`、24/24 通过；按标准不计异常样本，已整次重跑替换为 `returncode=0`、wall=213.433s、24/24、Q5.0；`run_project.py` 的 `complete` 现同时要求 `returncode==0`；results/benchmark/report/共享证据同步更新（antigravity 10m: 5/5，中位 343.083s，范围 213.433–407.664s）。
+2. **P1 隔离/配额过度声明**：standards/results/benchmark/report 已明确：本次为同机独立工作区/HOME/进程组（非容器/cgroup 隔离，无 CPU/内存/磁盘/网络硬配额）；隐藏测试不在工作区但同机数据根可读，依赖独立 verifier 与事后轨迹/完整性扫描（70 个 stdout/stderr 扫描未发现 hidden_tests/429/越界）。
+3. **P1 comparison 滞后/双 schema**：用最终 `ops/aihub-project/analyze_project.py` 重新生成 `comparison.json`（schema `aihub.project-delivery-analysis.v1`），同步覆盖共享 `comparison.json`；两份一致，10m 为完整 5 repeats（非 preliminary）。
+4. **P1 3m log-summary 规范歧义**：results/benchmark/report 已披露：hidden 要求 message 去尾部空白/保留内部空格未在 prompt/README 文档化，pi r1 / antigravity r4 因此 7/8；当前严格计入 completeness，已记录为题面修订项，未静默改题。
+5. **P2 证据路径**：results 页改为 `ops/aihub-project/analyze_project.py`。
+6. **P2 standards 30m 状态**：已改为“项目级重跑待做（当前仅旧逐题历史）”；results/benchmark 一致。
+7. **P2 题集重叠**：已披露 3m/10m 共享 `lru-cache`、`task3-migration-config`（10m 独立题 22/24）。
+8. **P2 codex 3m 归因**：report 已写明 r3 仅工具结果/清单，r4 才有 `final_answer`/`turn.completed`。
+9. **P2 results 措辞**：已改为“慢于全部 5/5 臂（排名低于）”。
+10. **P2 可观测性/字段命名**：报告限制已覆盖部分；`comparison.json` 的 `makespan_full_delivery_*` 在 `metric_definitions` 中注明为内容完整交付口径（含 cap 截断）不可当严格 complete 耗时；严格排名用 `makespan_complete_*`。
+11. **P2 README/HANDOFF 历史声明**：保留时间线，新增 2026-12-23.3 说明将旧 30m 逐题标为历史；旧条目不改写。
+
+复核命令：`gen_ai_pages.py --check` PASS（134 页 stale=0）；A4 132 页全部 ≤2 A4；独立数值复核（`EVIDENCE_VERIFY.md`）与最终 `comparison.json` 一致；audit 的旧行作为历史记录保留（`FINAL_AUDIT.md`），本文件说明修复后状态。
