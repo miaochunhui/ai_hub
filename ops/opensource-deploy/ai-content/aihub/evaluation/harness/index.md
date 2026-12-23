@@ -5,7 +5,7 @@ description: AIHub Harness 轴测评：固定 deepseek-flash、统一 30m 64 题
 asof: 2026-12-23
 ---
 
-**所属总览。** [返回 AIHub 总览](../../index.html) · [测评标准](../../standards/index.html) · [测评结果](../../results/index.html) · [Model 轴](../model-compare/index.html) · [历史完整页](legacy/harness.html) · [旧入口](https://docs.miaochunhui.cn/projects/opensource/harness.html)
+**所属总览。** [返回 AIHub 总览](../../index.html) · [测评标准](../../standards/index.html) · [测评结果](../../results/index.html) · [Model 轴](../model-compare/index.html) · [历史完整页](https://docs.miaochunhui.cn/projects/opensource/harness.html)
 
 ## 1. 统一 Harness 轴测评（正式）
 
@@ -17,7 +17,7 @@ asof: 2026-12-23
 
 ## 2. 历史参考：多 Agent Harness 横向评测 v035
 
-> 完整归档：[harness.html](legacy/harness.html) · [旧入口](https://docs.miaochunhui.cn/projects/opensource/harness.html)（v035 · 六臂 · k=3 · effort=high；24 题 Terminal-Bench 类任务，32 并发/16GB；与 AIHub 30m 项目级协议不同，**不能混算或直接排名**）。
+> 完整归档：[harness.html](https://docs.miaochunhui.cn/projects/opensource/harness.html)（v035 · 六臂 · k=3 · effort=high；24 题 Terminal-Bench 类任务，32 并发/16GB；与 AIHub 30m 项目级协议不同，**不能混算或直接排名**）。
 
 v035 公平对照（每臂 72 job，432 job；24 题×k=3）关键点：
 

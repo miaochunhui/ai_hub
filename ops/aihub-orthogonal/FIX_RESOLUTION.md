@@ -7,5 +7,5 @@
 3. **旧 3m/10m report/comparison**：`ops/aihub-project/report.md` 已更新 30m 状态（Harness 轴完成、指向 `ops/aihub-orthogonal/report.md`；Model 轴待重跑）；30m 分析另存 `ops/aihub-orthogonal/comparison.json` 与共享 `aihub-harness-30m-20261223/comparison.json`，不混入旧 3m/10m 文件。
 4. **模型命名与 openworker**：统一写 ModelHub `deepseek-flash`（实际 wire id `deepseek-flash`；openworker 失败原因保留 `modelhub/deepseek-flash`→`deepseek-flash` 404 的说明）；全站改为“5/5 repeats rc=1 基础设施/proxy 失败”，不排名、不计能力。
 5. **domain 舍入**：`full-tests/domains` 软件工程 42.20%→42.21%、Top3 加权 92.04%→92.05%，与独立复算一致；7 域合计仍 101,318（100%）。
-6. **最新页面 SOTA 一致性**：`SOTA_AUDIT.md` 9 页 + 根 `aihub.md`、`technical/index.md` 已修复四档/旧 SOTA 残留；新增 evaluation 页与 domains 页，旧 harness/model 完整归档已复制到 AIHub `legacy/` 并保留旧入口链接。
+6. **最新页面 SOTA 一致性**：`SOTA_AUDIT.md` 9 页 + 根 `aihub.md`、`technical/index.md` 已修复四档/旧 SOTA 残留；新增 evaluation 页与 domains 页，旧 harness/model 完整页保留旧入口链接，AIHub 新页提供摘要与链接（docs-publish-gateway 不发布未注册静态 legacy 副本，故不放入 docs 避免死链）。
 7. **保留限制**：openworker 仍为 5/5 基础设施失败（未重试/未伪造；`result.json` 仍 `run_error=null`，下游需按 stderr/INFRA 排除，runner/analyzer 尚未结构化打标）；antigravity r4/r5 重跑属于事后参数修复而非预注册，结果页已披露；30m 仅 bank-A 64 题、k=5、同机无 cgroup/无硬配额，Model 轴统一 30m 重跑待做；旧 30m 五题库、v035、v006 仅历史参考。
