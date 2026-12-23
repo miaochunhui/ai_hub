@@ -105,7 +105,8 @@ def arm_command(arm: str, prompt: str, home: Path, env: dict[str, str]) -> tuple
         return [BIN[arm], '--mode', 'json', '--no-session', '--thinking', 'max', '--model', MODEL, '-p', prompt], None, e
     if arm == 'opencode':
         e['OPENCODE_DISABLE_AUTOUPDATE'] = '1'; e['OPENCODE_DISABLE_MODELS_FETCH'] = '1'
-        return [BIN[arm], 'run', '--format', 'json', '--thinking', '--auto', '--model', f'modelhub/{MODEL}#max', '--', prompt], None, e
+        spec = e.get('AIHUB_OPENCODE_MODEL_SPEC') or f'modelhub/{MODEL}#max'
+        return [BIN[arm], 'run', '--format', 'json', '--thinking', '--auto', '--model', spec, '--', prompt], None, e
     if arm == 'claude-code':
         key = e.get('MODELHUB_API_KEY', '')
         e.update({'ANTHROPIC_BASE_URL': ANTHROPIC_URL, 'ANTHROPIC_AUTH_TOKEN': key, 'ANTHROPIC_MODEL': MODEL, 'ANTHROPIC_SMALL_FAST_MODEL': MODEL, 'CLAUDE_CODE_EFFORT_LEVEL': 'max', 'IS_SANDBOX': '1'})

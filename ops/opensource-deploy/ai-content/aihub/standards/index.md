@@ -22,7 +22,7 @@ asof: 2026-12-23
 ## 1. 正交 model×harness 测评
 
 - **Harness 轴（当前）**：固定模型 ModelHub `deepseek-flash`（max），仅改变 harness；7 臂 `pi`、`opencode`、`claude-code`、`dsh`、`codex`、`antigravity`、`openworker`；统一 30m bank-A 64 题、单项目交付、k=5、cap 1800s。
-- **Model 轴（同标准，待统一重跑）**：固定 harness `dsh 0.3.0-rc.4`，仅改变模型；同样使用 30m bank-A 64 题、k=5、cap 1800s/项目、整体交付耗时+完整性；与 Harness 轴正交，不同时改变模型和 harness。
+- **Model 轴（固定 harness `opencode 2.5.1`）**：只改变 ModelHub 模型，同用 30m bank-A 64 题、k=5、cap 1800s、整体交付耗时 + pooled completeness；已完成 4 个代表模型（GPT-6.2-Sol 329.50s/1.0000、Flash 354.86s/0.9969、V4-Flash 380.28s/0.9938、GPT-6.3-Astra 387.61s/1.0000）；历史 v006 固定 dsh 24 题×k=1 仅参考，不混算。
 - **禁止混算**：历史 `harness.html` v035（24 题 Terminal-Bench 类、六臂、k=3、effort=high、32 并发/16GB）与 `model-compare.html` v006（固定 dsh、24 题×k=1、90 模型面）已整合为 AIHub 参考页（见 [Harness 轴](../results/index.html)、[Model 轴](../results/index.html)），仅历史参考，不进入 30m 正交矩阵；不同任务集/协议/模型/harness/超时/并发不得混算。
 - **openworker 30m 修复**：原 5/5 rc=1 为 80KB prompt 被 OpenWorker harness 拒绝（非 ModelHub API 故障）；shim 写 `PROJECT_TASKS.md` + 短指针后重跑 k=5 得 415.16s/2/5/0.975（0 超时）；真实基础设施失败仍须如实标注/单列，不能伪造。
 - **当前状态**：Harness 轴 30m 项目级 k=5 数据在 `/hf3fs-jd/data/tmp/aihub-harness-30m-20261223/30m/r1..r5` 产出，须 5 份 `summary.json` 齐全后才汇总为正式结论，见 [测评结果](../results/index.html)；Model 轴 30m 统一重跑待做；30m 5-bank 逐题结果仅历史/domain 诊断。

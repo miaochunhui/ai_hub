@@ -272,3 +272,5 @@ SOTA 复现方法（2026-12-21.5）：测评结果页 SOTA 方案补充复现简
  2026-12-23.7：结果页移除 Harness 轴《完整/5》列；completeness 均值明确为全部 k=5 次 run 的题级 pooled 通过率 Σpassed/Σplanned（不过滤失败/超时、每题等权、超时快照计入并单列、infra 单列、同题库同分母才可比）；standards/benchmark/evaluation/harness/analyzer 同步。
 
  2026-12-23.8：测评结果整合为唯一入口，分《模型》《Harness》《Skills》三个正交部分；移除独立 evaluation 页面并更新全站链接；结果表移除完整/5 列，completeness 均值=pooled Σpassed/Σplanned；metadata/index/standards/benchmark/data-sharing/changelog 同步。
+
+ 2026-12-23.9：结果页《1. 模型》按用户要求改为固定 harness opencode 重测，30m bank-A 64题/k=5/1800s，4 模型（GPT-6.2-Sol 329.50s/1.0000、Flash 354.86s/0.9969、V4-Flash 380.28s/0.9938、GPT-6.3-Astra 387.61s/1.0000），与 Harness 同表格式；GPT 两次 provider 瞬态错误整次重跑已披露；共享 aihub-model-opencode-20261223；standards/benchmark/data-sharing/roadmap/index 同步。

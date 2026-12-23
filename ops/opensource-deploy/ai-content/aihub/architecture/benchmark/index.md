@@ -17,7 +17,7 @@ asof: 2026-12-23
 
 ## 正式口径：项目级整档交付 + 正交 model×harness
 
-交付单元是**整个档位项目**：每（harness×档位×repeat）一个完整项目环境，全题一次性交付，不拆单题容器/沙箱/逐题 timeout，仅档位级 cap（超时杀进程组），每 repeat 7 臂同机并发。`completeness` = 独立 verifier 逐题二值通过/计划；主 completeness 指标为全部 k 次 run 的 pooled 率 `Σpassed/Σplanned`（不过滤失败/超时、每题等权；`complete` 仅辅助，不再作为结果表列）。主指标：**整体交付耗时**（每 run wall-clock，k=5 全纳入，超时按 cap 右删失标 `*`）与完整性**并列**。**正交**：Harness 轴固定 ModelHub `deepseek-flash`（max）只变 harness；Model 轴固定 `dsh 0.3.0-rc.4` 只变模型、同 30m 标准**待统一重跑**；禁止混算。
+交付单元是**整个档位项目**：每（harness×档位×repeat）一个完整项目环境，全题一次性交付，不拆单题容器/沙箱/逐题 timeout，仅档位级 cap（超时杀进程组），每 repeat 7 臂同机并发。`completeness` = 独立 verifier 逐题二值通过/计划；主 completeness 指标为全部 k 次 run 的 pooled 率 `Σpassed/Σplanned`（不过滤失败/超时、每题等权；`complete` 仅辅助，不再作为结果表列）。主指标：**整体交付耗时**（每 run wall-clock，k=5 全纳入，超时按 cap 右删失标 `*`）与完整性**并列**。**正交**：Harness 轴固定 ModelHub `deepseek-flash`（max）只变 harness；Model 轴固定 `opencode 2.5.1` 只变模型、已完成 4 模型 30m k=5（见 results 页 §1）；禁止混算。
 
 ## 30m 统一 bank-A 正交 Harness 轴结果（k=5×7 臂，cap 1800s）
 

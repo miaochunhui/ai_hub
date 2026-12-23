@@ -19,6 +19,7 @@ DEFAULT_OUT = '/hf3fs-jd/data/tmp/aihub-project-20261223'
 SKILL_FILE = None
 SKILL_TEXT = ''
 SKILL_SHA = None
+MODEL_SPEC = None
 TIERS = {
     '3m': {'task_ids': ['task1-bugfix-intervals','task2-feature-csvstats','task3-migration-config','dedupe-events','gradebook','json-to-env','lru-cache','log-summary'], 'cap': 180.0},
     '10m': {'task_ids': ['algorithm-02','algorithm-03','algorithm-04','bugfix-02','bugfix-03','bugfix-04','cli-tool-02','cli-tool-03','cli-tool-04','config-migration-02','config-migration-03','config-migration-05','data-processing-02','data-processing-03','data-processing-04','data-structures-02','data-structures-05','lru-cache','feature-04','feature-05','feature-08','migration-02','migration-07','task3-migration-config'], 'cap': 600.0},
@@ -80,6 +81,7 @@ def run_one_arm(arm, tier, rep, tasks, data_dir, out_root, key):
     home = run_dir / 'home'; home.mkdir()
     six.prepare_home(arm, home, key)
     env = os.environ.copy(); env['MODELHUB_API_KEY'] = key
+    if MODEL_SPEC: env['AIHUB_OPENCODE_MODEL_SPEC'] = MODEL_SPEC
     env.setdefault('PATH', '/home/mch/harness6-npm/node_modules/.bin:/opt/dsh/node-v24.23.0-linux-x64/bin:/usr/local/bin:/usr/bin:/bin')
     cmd, stdin_data, e = six.arm_command(arm, prompt, home, env)
     started = time.monotonic(); started_at = utc_now()
@@ -137,7 +139,7 @@ def run_one_arm(arm, tier, rep, tasks, data_dir, out_root, key):
         'complete': bool(passed == planned and not timed_out and not run_error and returncode == 0),
         'quality_mean': round(sum((r.get('quality_score') or 0) for r in task_results)/planned, 4) if planned else 0.0,
         'task_results': task_results,
-        'skill_file': SKILL_FILE, 'skill_sha256': SKILL_SHA,
+        'skill_file': SKILL_FILE, 'skill_sha256': SKILL_SHA, 'model_spec': MODEL_SPEC,
     }
     (run_dir / 'result.json').write_text(json.dumps(result, ensure_ascii=False, indent=2)+'\n')
     return result
@@ -151,8 +153,12 @@ def main():
     ap.add_argument('--repeats', type=int, default=5)
     ap.add_argument('--run-id', default=None)
     ap.add_argument('--skill-file', default=None, help='optional generic skill guidance file injected into project prompt')
+    ap.add_argument('--model-spec', default=None, help='opencode-only full model spec, e.g. modelhub-responses/gpt-6.3-astra#max')
     a = ap.parse_args()
-    global SKILL_FILE, SKILL_TEXT, SKILL_SHA
+    global SKILL_FILE, SKILL_TEXT, SKILL_SHA, MODEL_SPEC
+    if a.model_spec:
+        MODEL_SPEC = a.model_spec
+        print(f'MODEL_SPEC {MODEL_SPEC}', flush=True)
     if a.skill_file:
         sp = Path(a.skill_file).resolve()
         SKILL_FILE = str(sp); SKILL_TEXT = sp.read_text(encoding='utf-8') if sp.exists() else ''
@@ -185,7 +191,7 @@ def main():
                     print(f'PROJECT_ARM_ERROR tier={tier} r{rep} {arm} {exc}', flush=True)
         # summary for this tier/repeat
         rep_dir = out_root / tier / f'r{rep}'
-        summary = {'tier': tier, 'repeat': rep, 'cap_s': TIERS[tier]['cap'], 'tasks_planned': len(tasks), 'skill_file': SKILL_FILE, 'skill_sha256': SKILL_SHA, 'arms': {}}
+        summary = {'tier': tier, 'repeat': rep, 'cap_s': TIERS[tier]['cap'], 'tasks_planned': len(tasks), 'skill_file': SKILL_FILE, 'skill_sha256': SKILL_SHA, 'model_spec': MODEL_SPEC, 'arms': {}}
         for arm in arms:
             rp = rep_dir / arm / 'result.json'
             if rp.exists():

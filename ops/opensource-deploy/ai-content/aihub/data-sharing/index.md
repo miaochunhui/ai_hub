@@ -19,6 +19,7 @@ asof: 2026-12-23
 - 历史/工具目录：2026-12-04 起各阶段调研、同步、基线、适配器、mesh、skills、harness 与 A4 证据（原目录名/只读）。
 - 历史目录：`aihub-mesh-10m/30m-20261220/21`、`aihub-skills-full-20261221`、`aihub-harness-highstar/useful-20261221`、`aihub-multibank-30m-20261222`、`aihub-fair300-20261221` 等为各阶段历史证据（只读）。
 - `aihub-project-20261223/`：2026-12-23 项目级整档交付证据（3m cap 180s、10m cap 600s；7 臂×k=5；整体交付耗时按全部 run，超时 cap 右删失；完整性并列）；只读；结果见 [测评结果](../results/index.html)。
+- `aihub-model-opencode-20261223/`：2026-12-23 固定 harness opencode 的 4 模型 30m 证据（k=5；GPT-6.2-Sol 329.50s/1.0000、Flash 354.86s/0.9969、V4-Flash 380.28s/0.9938、GPT-6.3-Astra 387.61s/1.0000）；含重跑披露；只读。
 - `aihub-openworker-30m-20261223/`：openworker 30m 修复后重跑证据（长 prompt → PROJECT_TASKS.md；k=5、415.16s/2/5/0.975；旧 rc=1 保留历史）。
 - `aihub-skills-20261223/`：Soft Skills 日志提炼/反死记硬背审计/10m A/B 证据（A k=5 -3.8% 噪声、B held-out k=1）。
 - `aihub-harness-30m-20261223/`：2026-12-23 30m 正交 Harness 轴（固定 deepseek-flash）项目级整档交付证据（bank-A 64 题、cap 1800s、7 臂×k=5=35 run，含 summary/result、comparison、report、runner、日志与 EVIDENCE_MANIFEST）；openworker 旧 5/5 rc=1 为长 prompt 被 harness 拒绝（非 ModelHub API 故障），已修复重跑并见 `aihub-openworker-30m-20261223/`；dsh r4 超时但 64/64 单列；antigravity r4/r5 重跑已披露。

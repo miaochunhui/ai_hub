@@ -1,0 +1,120 @@
+{
+  "flash": {
+    "n": 5,
+    "model_spec": "modelhub/deepseek-flash#max",
+    "mean_wall_s": 354.857,
+    "min_wall_s": 261.788,
+    "max_wall_s": 510.43,
+    "walls": [
+      261.788,
+      314.82,
+      364.941,
+      322.308,
+      510.43
+    ],
+    "completeness_mean": 0.9969,
+    "passed_total": 319,
+    "planned_total": 320,
+    "timeout_count": 0,
+    "complete_count": 4,
+    "by_repeat_failures": {
+      "1": [
+        "log-summary"
+      ]
+    },
+    "failures": [
+      {
+        "repeat": 1,
+        "task_id": "log-summary",
+        "reasons": [
+          "hidden tests failed"
+        ]
+      }
+    ]
+  },
+  "v4-flash": {
+    "n": 5,
+    "model_spec": "modelhub/deepseek-v4-flash#max",
+    "mean_wall_s": 380.28,
+    "min_wall_s": 282.376,
+    "max_wall_s": 449.622,
+    "walls": [
+      402.221,
+      426.257,
+      340.925,
+      282.376,
+      449.622
+    ],
+    "completeness_mean": 0.9938,
+    "passed_total": 318,
+    "planned_total": 320,
+    "timeout_count": 0,
+    "complete_count": 3,
+    "by_repeat_failures": {
+      "1": [
+        "cli-tool-08"
+      ],
+      "3": [
+        "log-summary"
+      ]
+    },
+    "failures": [
+      {
+        "repeat": 1,
+        "task_id": "cli-tool-08",
+        "reasons": [
+          "hidden tests failed"
+        ]
+      },
+      {
+        "repeat": 3,
+        "task_id": "log-summary",
+        "reasons": [
+          "hidden tests failed"
+        ]
+      }
+    ]
+  },
+  "gpt-6.3-astra": {
+    "n": 5,
+    "model_spec": "modelhub-responses/gpt-6.3-astra#max",
+    "mean_wall_s": 387.606,
+    "min_wall_s": 351.171,
+    "max_wall_s": 423.373,
+    "walls": [
+      388.454,
+      358.545,
+      351.171,
+      423.373,
+      416.486
+    ],
+    "completeness_mean": 1.0,
+    "passed_total": 320,
+    "planned_total": 320,
+    "timeout_count": 0,
+    "complete_count": 5,
+    "by_repeat_failures": {},
+    "failures": []
+  },
+  "gpt-6.2-sol": {
+    "n": 5,
+    "model_spec": "modelhub-responses/gpt-6.2-sol#max",
+    "mean_wall_s": 329.499,
+    "min_wall_s": 283.295,
+    "max_wall_s": 403.938,
+    "walls": [
+      328.676,
+      324.786,
+      306.8,
+      403.938,
+      283.295
+    ],
+    "completeness_mean": 1.0,
+    "passed_total": 320,
+    "planned_total": 320,
+    "timeout_count": 0,
+    "complete_count": 5,
+    "by_repeat_failures": {},
+    "failures": []
+  }
+}
