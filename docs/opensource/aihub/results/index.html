@@ -95,7 +95,7 @@ pre,table,.table-wrap,blockquote{break-inside:avoid}
 <details class="toc" open><summary>本页目录</summary><ol><li><a href="#sec-1">1. 正交 model×harness 矩阵与轴说明</a></li><li><a href="#sec-2">2. Harness 轴 30m 项目级结果（固定 deepseek-flash，64 题×k=5，cap 1800s）</a></li><li><a href="#sec-3">3. openworker 修复后重跑（原为长 prompt 被拒绝，非 ModelHub API 故障）</a></li><li><a href="#sec-4">4. 历史诊断：3m/10m 项目级（小档）</a></li><li><a href="#sec-5">5. 历史参考（不混算、不排名）</a></li><li><a href="#sec-6">6. 证据与复现</a></li></ol></details>
 </header>
 <article class="card">
-<p><strong>所属总览。</strong> <a href="../index.html">返回 AIHub 总览</a> · <a href="../architecture/benchmark/index.html">Benchmark 入口</a> · <a href="../standards/index.html">测评标准</a> · <a href="../evaluation/harness/index.html">Harness 轴</a> · <a href="../evaluation/model-compare/index.html">Model 轴</a> · <a href="../evaluation/skills/index.html">Soft Skills 实验</a></p>
+<p><strong>所属总览。</strong> <a href="../index.html">返回 AIHub 总览</a> · <a href="../architecture/benchmark/index.html">Benchmark 入口</a> · <a href="../standards/index.html">测评标准</a> · <a href="../evaluation/harness/index.html">Harness 轴</a> · <a href="../evaluation/model-compare/index.html">Model 轴</a> · <a href="../evaluation/soft-skills/index.html">Soft Skills 实验</a></p>
 <h2 id="sec-1">1. 正交 model×harness 矩阵与轴说明</h2>
 <div class="table-wrap"><table><thead><tr><th scope="col">轴</th><th scope="col">固定</th><th scope="col">变化</th><th scope="col">统一 30m 协议</th><th scope="col">状态</th></tr></thead><tbody><tr><td><strong>Harness 轴</strong></td><td>模型 ModelHub <code>deepseek-flash</code> (max)</td><td>7 臂 harness</td><td>64 题 = 单项目、k=5、cap 1800s</td><td><strong>已完成 5 次重复</strong>（§2）</td></tr><tr><td><strong>Model 轴</strong></td><td>harness <code>dsh</code> 0.3.0-rc.4</td><td>模型</td><td>同上（同一题库/标准）</td><td><strong>统一 30m 待重跑</strong>，暂无正式结论</td></tr></tbody></table></div>
 <ul>
@@ -130,14 +130,14 @@ pre,table,.table-wrap,blockquote{break-inside:avoid}
 </li>
 <li>运行/汇总：<code>ops/aihub-benchmark/run_project.py</code>；<code>ops/aihub-project/analyze_project.py --root &lt;data&gt; --tiers 30m --out /tmp/30m_analysis.json</code>（<code>status=complete</code>，5/5 repeats）。复现 <code>run_project.py --data-dir &lt;bank-A&gt; --out-root &lt;dir&gt; --tier 30m --repeats 5</code>。
 </li>
-<li>Soft Skills 10m pi A/B：A k=5 均值 -3.8%（噪声同量级）；B held-out 内容变体 k=1（base 600s 右删失）；30m skill 尚无结果，见 <a href="../evaluation/skills/index.html">Soft Skills 实验</a>。
+<li>Soft Skills 10m pi A/B：A k=5 均值 -3.8%（噪声同量级）；B held-out 内容变体 k=1（base 600s 右删失）；30m skill 尚无结果，见 <a href="../evaluation/soft-skills/index.html">Soft Skills 实验</a>。
 </li>
 <li>限制：同机独立工作区/HOME/进程组（非容器/cgroup、无硬配额），隐藏测试同机可读，依赖独立 verifier+事后扫描，详见 <a href="../standards/index.html">测评标准</a>。
 </li></ul>
 </article>
 </main>
 <footer class="doc-updated">
-  <p>最后修改：2026-12-23 21:42:32 +08:00</p>
+  <p>最后修改：2026-12-23 21:45:49 +08:00</p>
   <p>本页版本：<strong>v24</strong>（2026-12-23，<a href="#page-changelog">变更记录</a>）</p>
 </footer>
 <section class="page-changelog" id="page-changelog">

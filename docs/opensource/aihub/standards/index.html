@@ -95,7 +95,7 @@ pre,table,.table-wrap,blockquote{break-inside:avoid}
 <details class="toc" open><summary>本页目录</summary><ol><li><a href="#sec-1">五档与协议</a></li><li><a href="#sec-2">1. 正交 model×harness 测评</a></li><li><a href="#sec-3">2. 项目级交付与主指标</a></li><li><a href="#sec-4">3. 公平性、环境与复现</a></li></ol></details>
 </header>
 <article class="card">
-<p><strong>所属总览。</strong> <a href="../index.html">返回 AIHub 总览</a> · <a href="../architecture/benchmark/index.html">Benchmark 入口</a> · <a href="./full-tests/index.html">全量测试</a> · <a href="../data-sharing/index.html">数据共享</a> · <a href="../evaluation/harness/index.html">Harness 轴</a> · <a href="../evaluation/model-compare/index.html">Model 轴</a> · <a href="../evaluation/skills/index.html">Soft Skills 实验</a></p>
+<p><strong>所属总览。</strong> <a href="../index.html">返回 AIHub 总览</a> · <a href="../architecture/benchmark/index.html">Benchmark 入口</a> · <a href="./full-tests/index.html">全量测试</a> · <a href="../data-sharing/index.html">数据共享</a> · <a href="../evaluation/harness/index.html">Harness 轴</a> · <a href="../evaluation/model-compare/index.html">Model 轴</a> · <a href="../evaluation/soft-skills/index.html">Soft Skills 实验</a></p>
 <h2 id="sec-1">五档与协议</h2>
 <div class="table-wrap"><table><thead><tr><th scope="col">档位</th><th scope="col">项目交付内容</th><th scope="col">协议与上限</th><th scope="col">状态</th></tr></thead><tbody><tr><td><code>3m</code></td><td>8 题 = 1 项目</td><td>k=5；cap 180s；整项目一次交付</td><td>小档诊断</td></tr><tr><td><code>10m</code></td><td>24 题 = 1 项目</td><td>k=5；cap 600s；整项目一次交付</td><td>小档诊断</td></tr><tr><td><code>30m</code></td><td><strong>64 题（bank-A）= 1 个项目</strong></td><td>k=5；cap <strong>1800s</strong>；整项目一次交付；单项目约 30 分钟题量</td><td><strong>正交主档</strong></td></tr><tr><td><code>100m</code></td><td>88 题（fast 64 + hard 24）= 1 项目</td><td>cap 6000s；已接受超长例外；未端到端</td><td>参考档</td></tr><tr><td><code>full</code></td><td>full-tests Top 30 外部题库（101,318 题/任务/实例）</td><td>按 benchmark 分桶、固定官方版本/verifier；外部协议独立</td><td>全量外部档</td></tr></tbody></table></div>
 <p><strong>统一题库：</strong> 30m 主档使用 bank-A 64 题（8 categories ×8，validator 64/64）；旧 5-bank A–E（各 64 题）逐题/domain 研究、旧 30m 逐题质量门（120s/题、k=1）仅历史/诊断，不混入当前 30m 正交主档；3m/10m 为同源子集的小档诊断；100m 6000s 例外保留；full 外部 Top 30 尚未全量跑分。</p>
@@ -112,7 +112,7 @@ pre,table,.table-wrap,blockquote{break-inside:avoid}
 <li><strong>当前状态</strong>：Harness 轴 30m 项目级 k=5 数据在 <code>/hf3fs-jd/data/tmp/aihub-harness-30m-20261223/30m/r1..r5</code> 产出，须 5 份 <code>summary.json</code> 齐全后才汇总为正式结论，见 <a href="../results/index.html">测评结果</a>；Model 轴 30m 统一重跑待做；30m 5-bank 逐题结果仅历史/domain 诊断。
 </li></ul>
 <ul>
-<li><strong>Soft-skill 软约束（可选层）</strong>：可从 agent 解题日志提炼通用工作原则（禁止题目/答案/hidden 断言泄漏），经 anti-memorization 审计后作为可开关 prompt 注入；不改变模型/harness/题库/verifier；需用同协议 A/B 对照并披露样本/噪声限制（当前 10m pi 实验 -3.8% 均值、噪声同量级，尚未证明稳定收益，见 <a href="../evaluation/skills/index.html">Soft Skills 实验</a>）。
+<li><strong>Soft-skill 软约束（可选层）</strong>：可从 agent 解题日志提炼通用工作原则（禁止题目/答案/hidden 断言泄漏），经 anti-memorization 审计后作为可开关 prompt 注入；不改变模型/harness/题库/verifier；需用同协议 A/B 对照并披露样本/噪声限制（当前 10m pi 实验 -3.8% 均值、噪声同量级，尚未证明稳定收益，见 <a href="../evaluation/soft-skills/index.html">Soft Skills 实验</a>）。
 </li></ul>
 <h2 id="sec-3">2. 项目级交付与主指标</h2>
 <ul>
@@ -141,7 +141,7 @@ pre,table,.table-wrap,blockquote{break-inside:avoid}
 </article>
 </main>
 <footer class="doc-updated">
-  <p>最后修改：2026-12-23 21:42:32 +08:00</p>
+  <p>最后修改：2026-12-23 21:45:49 +08:00</p>
   <p>本页版本：<strong>v15</strong>（2026-12-23，<a href="#page-changelog">变更记录</a>）</p>
 </footer>
 <section class="page-changelog" id="page-changelog">

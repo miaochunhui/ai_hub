@@ -95,7 +95,7 @@ pre,table,.table-wrap,blockquote{break-inside:avoid}
 <details class="toc" open><summary>本页目录</summary><ol><li><a href="#sec-1">分级（含 full）</a></li><li><a href="#sec-2">正式口径：项目级整档交付 + 正交 model×harness</a></li><li><a href="#sec-3">30m 统一 bank-A 正交 Harness 轴结果（k=5×7 臂，cap 1800s）</a></li><li><a href="#sec-4">3m / 10m 项目级小档诊断（非正式 30m 结论）</a></li><li><a href="#sec-5">历史参考（不混算）</a></li><li><a href="#sec-6">100m 例外与 full 分桶</a></li><li><a href="#sec-7">复现与限制</a></li></ol></details>
 </header>
 <article class="card">
-<p><strong>所属总览。</strong> <a href="../../index.html">返回总览</a> · <a href="../../standards/index.html">测评标准</a> · <a href="../../evaluation/skills/index.html">Soft Skills 实验</a> · <a href="../../results/index.html">测评结果</a> · <a href="../../evaluation/harness/index.html">Harness 轴</a> · <a href="../../evaluation/model-compare/index.html">Model 轴</a></p>
+<p><strong>所属总览。</strong> <a href="../../index.html">返回总览</a> · <a href="../../standards/index.html">测评标准</a> · <a href="../../evaluation/soft-skills/index.html">Soft Skills 实验</a> · <a href="../../results/index.html">测评结果</a> · <a href="../../evaluation/harness/index.html">Harness 轴</a> · <a href="../../evaluation/model-compare/index.html">Model 轴</a></p>
 <h2 id="sec-1">分级（含 full）</h2>
 <ul>
 <li><code>3m</code> L0：8 题 = 1 项目（冒烟）；k=5，cap 180s；小档诊断。
@@ -138,14 +138,14 @@ pre,table,.table-wrap,blockquote{break-inside:avoid}
 <p><strong>100m</strong>：6000s <strong>已接受超长例外</strong>（88 题=fast 64+hard 24，未端到端；旧 hard k=2 为历史），不参与排名。<strong>full</strong>：Top 30 合计 <strong>101,318</strong> 题/任务/实例 = Top10 29,589 + Top11–30 71,729（单位非同质），按 benchmark 分桶、固定官方版本/verifier，不混算单一 SOTA，也不与自建 3m–100m 混算；未全量跑分（<a href="../../standards/full-tests/index.html">全量测试</a>）。</p>
 <h2 id="sec-7">复现与限制</h2>
 <ul>
-<li><strong>复现/补跑</strong>：openworker 为修复后单独单臂 k=5 补跑（<code>PROJECT_TASKS.md</code> 回退，非原 7 臂同轮）；其余 6 臂同轮；<code>run_project.py</code> + 独立 verifier；分析 <code>analyze_project.py</code>；口径见 <a href="../../standards/index.html">测评标准</a> · <a href="../../evaluation/skills/index.html">Soft Skills 实验</a>。
+<li><strong>复现/补跑</strong>：openworker 为修复后单独单臂 k=5 补跑（<code>PROJECT_TASKS.md</code> 回退，非原 7 臂同轮）；其余 6 臂同轮；<code>run_project.py</code> + 独立 verifier；分析 <code>analyze_project.py</code>；口径见 <a href="../../standards/index.html">测评标准</a> · <a href="../../evaluation/soft-skills/index.html">Soft Skills 实验</a>。
 </li>
 <li><strong>限制</strong>：k=5、单题库（bank-A），不作跨题库/domain/显著性结论；同机工作区/HOME/进程组（非容器/cgroup、无硬配额）；隐藏测试同机可读，依赖 verifier+扫描；Model 轴（固定 dsh）统一重跑待做。
 </li></ul>
 </article>
 </main>
 <footer class="doc-updated">
-  <p>最后修改：2026-12-23 21:42:32 +08:00</p>
+  <p>最后修改：2026-12-23 21:45:49 +08:00</p>
   <p>本页版本：<strong>v18</strong>（2026-12-23，<a href="#page-changelog">变更记录</a>）</p>
 </footer>
 <section class="page-changelog" id="page-changelog">

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIHub 详细：Soft Skills 实验 · 开源项目</title>
+<meta name="description" content="soft skills 日志提炼、反死记硬背审计、注入方式与 10m A/B 实验结果（bank-A k=5、bank-B k=1）及限制。">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2430;--ink2:#5b6472;--line:#dfe3e9;--accent:#1d4ed8;--code:#f2f4f7;--soft:#eef3ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,32px)}
+nav.topnav{max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,28px) clamp(16px,3vw,32px) 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.9rem}
+nav.topnav a{color:var(--accent);text-decoration:none;font-weight:700}
+nav.topnav .sep{color:var(--ink2)}
+nav.topnav span[aria-current]{color:var(--ink)}
+header.page,article.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.5vw,26px);margin:0 0 18px}
+header.page h1{margin:0 0 8px;font-size:clamp(1.5rem,3.2vw,2.05rem);line-height:1.25}
+.kicker{margin:0 0 8px;color:var(--ink2);font-size:.85rem;font-weight:700;letter-spacing:.02em}
+.sub{color:var(--ink2);margin:0;max-width:84ch}
+.ai-links{margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line);font-size:.9rem}
+.ai-links a{font-weight:700;text-decoration:none;margin-right:12px}
+.ai-links .current{font-weight:800;color:var(--ink)}
+h2{margin:1.5em 0 .5em;font-size:1.28rem;line-height:1.3;scroll-margin-top:12px}
+h3{margin:1.15em 0 .4em;font-size:1.08rem;scroll-margin-top:12px}
+h4{margin:1em 0 .35em;font-size:1rem}
+p,li{line-height:1.72;overflow-wrap:anywhere;word-break:normal}
+p{margin:.65em 0}
+ul,ol{margin:.45em 0;padding-left:1.4em}
+li{margin:.28em 0}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+code{background:var(--code);border-radius:4px;padding:1px 5px;word-break:break-word;font-size:.9em}
+pre{margin:.7em 0;padding:12px 14px;background:var(--code);border:1px solid var(--line);border-radius:8px;overflow-x:hidden;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.82rem;line-height:1.55}
+pre code{background:transparent;padding:0}
+blockquote{margin:.8em 0;padding:.6em 1em;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+blockquote p{margin:.3em 0}
+.table-wrap{overflow-x:auto;margin:.8em 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.86rem;min-width:680px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--code);font-weight:700;white-space:normal}
+tr:last-child td{border-bottom:0}
+td:last-child,th:last-child{border-right:0}
+td,th{overflow-wrap:anywhere}
+.toc{margin:14px 0 0;color:var(--ink2);font-size:.9rem}
+.toc summary{cursor:pointer;font-weight:700;color:var(--ink2)}
+.toc ol{margin:.5em 0 0;columns:2;column-gap:28px}
+@media(max-width:720px){.toc ol{columns:1}}
+details.fold{margin:1em 0;border:1px solid var(--line);border-radius:8px;padding:.45em .8em;background:var(--card)}
+details.fold summary{cursor:pointer;font-weight:700;color:var(--ink)}
+details.fold[open] summary{margin-bottom:.35em}
+details.fold .fold-body{font-size:.95em}
+footer.doc-updated{max-width:1080px;margin:0 auto;padding:14px clamp(16px,3vw,32px) 36px;border-top:1px solid var(--line);color:var(--ink2);font-size:.85rem}
+footer.doc-updated p{margin:0}
+.page-changelog{max-width:1080px;margin:0 auto;padding:10px clamp(16px,3vw,32px) 30px;border-top:1px solid var(--line);color:var(--ink2);font-size:.78rem}
+.page-changelog h2{font-size:.95rem;margin:.2em 0 .4em;color:var(--ink2)}
+.page-changelog-table{min-width:0;font-size:.74rem}
+.page-changelog-table td,.page-changelog-table th{padding:3px 6px}
+.page-changelog .pv-note{font-size:.7rem;margin:.35em 0 0}
+
+@media print{
+@page{size:A4;margin:14mm}
+body{background:#fff;font-size:10.5pt;line-height:1.5}
+.wrap{max-width:none;padding:0}
+nav.topnav,.toc,.ai-links,footer.doc-updated{display:none}
+header.page,article.card{border:0;border-radius:0;padding:0;margin:0 0 8mm}
+header.page h1{font-size:18pt}
+.kicker{font-size:8pt}
+h2{font-size:13pt;margin:1em 0 .35em;break-after:avoid}
+h3{font-size:11.5pt;margin:.85em 0 .3em;break-after:avoid}
+p,li{line-height:1.5}
+pre,table,.table-wrap,blockquote{break-inside:avoid}
+.page-changelog{display:block;padding:.4mm 0 0;margin:0;font-size:5.6pt;line-height:1.1;border-top:1px solid #ddd;break-inside:auto}
+.page-changelog h2{display:inline;font-size:6.2pt;margin:0 .5em 0 0;line-height:1.1}
+.page-changelog-table{display:inline-table;width:auto;font-size:5.6pt;min-width:0;line-height:1.1}
+.page-changelog-table thead{display:none}
+.page-changelog-table td,.page-changelog-table th{padding:0 2px;border:0}
+.page-changelog tbody tr:nth-child(n+2){display:none}
+.page-changelog .pv-note{display:none}
+.page-changelog.no-print{display:none}
+}
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="栏目路径">
+<a href="../../../index.html">开源项目</a><span class="sep">/</span><a href="../../../index.html#ai">AI</a><span class="sep">/</span><span aria-current="page">AIHub 详细：Soft Skills 实验</span>
+</nav>
+<main class="wrap">
+<header class="page">
+<p class="kicker">开源项目 · AI 板块 · 数据/调研截至 2026-12-23</p>
+<h1>AIHub 详细：Soft Skills 实验</h1>
+<p class="sub">从 agent 解题日志提炼通用工作原则（不死记硬背、不写题目/隐藏断言），作为可开关的 soft-skill 注入层；固定 pi + deepseek-flash 在 10m bank-A（k=5）与 held-out bank-B 做 A/B，结论谨慎：同源均值仅 -3.8% 且噪声大，held-out 仅 k=1 方向性参考。</p>
+<p class="ai-links">AI 板块：<span class="current">AIHub</span> · <a href="../../../ai/harness/index.html">harness</a> · <a href="../../../ai/model/index.html">model</a></p>
+<details class="toc" open><summary>本页目录</summary><ol><li><a href="#sec-1">1. 方法：从日志提炼共性工作原则</a></li><li><a href="#sec-2">2. 10m A/B 结果（固定 pi + deepseek-flash，24 题=1 项目，cap 600s）</a></li><li><a href="#sec-3">3. 解读、限制与下一步</a></li></ol></details>
+</header>
+<article class="card">
+<p><strong>所属总览。</strong> <a href="../../index.html">返回 AIHub 总览</a> · <a href="../../standards/index.html">测评标准</a> · <a href="../../results/index.html">测评结果</a> · <a href="../harness/index.html">Harness 轴</a> · <a href="../model-compare/index.html">Model 轴</a></p>
+<h2 id="sec-1">1. 方法：从日志提炼共性工作原则</h2>
+<ul>
+<li>样本：30m bank-A 六个有效 harness 的解题日志（1,920 次任务评估，8 次失败：<code>log-summary</code> 5 次题面歧义、<code>bugfix-03</code>/<code>cli-tool-08</code>/<code>feature-04</code> 各 1 次）与工作流动作统计；失败与验证/回溯模式用于提炼<strong>通用方法</strong>，不写题目 ID、答案、hidden 测试名/断言或逐题补丁。
+</li>
+<li>skill 包：4 条通用原则（契约先行最小改动、项目时间盒与批处理、边界/异常/格式自检、收尾验证）+ 8 个 domain 通用检查清单（algorithm/data-structures/bugfix/feature/migration/config-migration/data-processing/cli-tool）；合并包 <code>ops/aihub-skills/skills/pack.md</code>（4,266 bytes）。
+</li>
+<li>注入：<code>run_project.py --skill-file</code> 将通用指导前置到项目 prompt，写入 run 的 <code>SKILL.md</code>，result/summary 记录 <code>skill_file</code>/<code>skill_sha256</code>；任务/题库/verifier/模型/harness/cap 不变。
+</li>
+<li>反死记硬背审计：<code>SKILL_AUDIT.md</code> 全文扫描任务 ID、hidden 断言、具体数值/答案与逐题补丁，结果 PASS（0 必须删除/改写行）；hidden 规范歧义不进入 skill，应回到题面/README 修复。
+</li></ul>
+<h2 id="sec-2">2. 10m A/B 结果（固定 pi + deepseek-flash，24 题=1 项目，cap 600s）</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">条件</th><th scope="col">n</th><th scope="col">严格完整</th><th scope="col">整体交付耗时均值(s)</th><th scope="col">completeness 均值</th><th scope="col">结论</th></tr></thead><tbody><tr><td>A_base（bank-A，无 skill）</td><td>5</td><td>5/5</td><td>246.30</td><td>1.000</td><td>baseline</td></tr><tr><td>A_skill（bank-A，+skill）</td><td>5</td><td>5/5</td><td>236.91</td><td>1.000</td><td>均值 -9.39s / <strong>-3.8%</strong>；5 次配对 4 次快、1 次慢（+56s），噪声同量级，<strong>无可确认收益</strong></td></tr><tr><td>B_base（held-out bank-B，无 skill）</td><td>1</td><td>0/1（cap 超时）</td><td>600.08*</td><td>1.000</td><td>超时右删失；24/24 通过但 strict complete=false</td></tr><tr><td>B_skill（held-out bank-B，+skill）</td><td>1</td><td>1/1</td><td>488.66</td><td>1.000</td><td>表观 -111.42s / -18.6%，仅 k=1 方向性参考</td></tr></tbody></table></div>
+<p><code>*</code> B_base 为 600s cap 右删失；B 只完成 r1（原计划 k=5，因时间停止），未补造。A/B 均在 10m 诊断档完成；A 属同源 in-sample（skill 由 30m bank-A 日志提炼），B 才是 held-out 任务内容。</p>
+<h2 id="sec-3">3. 解读、限制与下一步</h2>
+<ul>
+<li><strong>结论：方向可行，但本轮效果小且不确定</strong>。10m bank-A 均值 -3.8% 与单次波动同量级，不能宣称统计显著；held-out B 的 k=1 正向信号（且 base 超时）只能作为继续验证动机，不能当作稳定收益。
+</li>
+<li><strong>本轮未证明收益</strong>：所有 10m 运行任务级均 24/24、quality 5.0，质量饱和；耗时差可能来自通用流程（少探索/早收尾/验证）与模型服务波动，无法分解。
+</li>
+<li><strong>下一步</strong>：在正式 30m bank-A（64 题、k=5、cap 1800s）做独立对照；增加 held-out bank-B 的 k；把 skill 拆成单条做 ablation；按 domain 触发而非全量拼接，测量 token/回合开销；避免题目/隐藏断言泄漏。
+</li>
+<li>证据：<code>ops/aihub-skills/README.md</code>、<code>RESULTS_10M.md</code>、<code>comparison-10m.json</code>、<code>analysis.json</code>、<code>SKILL_AUDIT.md</code>、<code>30M_EXPERIMENT.md</code>、<code>ops/aihub-openworker-30m/</code>；原始结果 <code>/hf3fs-jd/data/tmp/aihub-skills-10m-20261223/</code>。
+</li></ul>
+</article>
+</main>
+<footer class="doc-updated">
+  <p>最后修改：2026-12-23 21:45:49 +08:00</p>
+  <p>本页版本：<strong>v2</strong>（2026-12-23，<a href="#page-changelog">变更记录</a>）</p>
+</footer>
+<section class="page-changelog" id="page-changelog">
+<h2>本页变更记录</h2>
+<table class="page-changelog-table"><thead><tr><th>版本</th><th>日期</th><th>变更原因</th></tr></thead><tbody><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/9646fd95e82d0213569746d377b40c1e6b72ec05" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v2</a></td><td>2026-12-23</td><td>新增 Soft Skills 实验页：日志提炼通用原则、反死记硬背审计、10m A/B 结果与限制</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/09d9dd5eac3fc65abc5fbd738845b103bba08859" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v1</a></td><td>2026-12-23</td><td>新增 Soft Skills 实验页：日志提炼通用原则/反死记硬背审计/10m A/B（A k=5 -3.8% 噪声大、B held-out k=1 方向性）与限制</td></tr></tbody></table>
+<p class="pv-note">版本号只增不减；每个版本号链接到对应 GitLab 提交；每次修改正文须同步更新本表与页脚版本。</p>
+</section>
+</body>
+</html>
