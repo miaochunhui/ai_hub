@@ -43,7 +43,7 @@
         "version": "v7",
         "date": "2026-12-23",
         "reason": "更新 openworker 30m 修复后结果与 Soft Skills 实验入口；五档/30m 正交口径保持一致",
-        "commit": "0a5f9733dcdd2dd78b48c2e5e76cc946dbd45f47"
+        "commit": "9646fd95e82d0213569746d377b40c1e6b72ec05"
       }
     ],
     "aihub/positioning/index.html": [
@@ -205,7 +205,7 @@
         "version": "v15",
         "date": "2026-12-23",
         "reason": "更新 openworker 长 prompt 修复事实；新增 Soft Skills 软约束层说明（10m A/B 无稳定收益、禁止题目/隐藏断言泄漏）",
-        "commit": "0a5f9733dcdd2dd78b48c2e5e76cc946dbd45f47"
+        "commit": "9646fd95e82d0213569746d377b40c1e6b72ec05"
       }
     ],
     "aihub/results/index.html": [
@@ -351,7 +351,7 @@
         "version": "v24",
         "date": "2026-12-23",
         "reason": "openworker 30m 修复后重跑结果（415.16s/2/5/0.975）替换旧 infra 失败行；添加 Soft Skills 实验链接与数据根",
-        "commit": "0a5f9733dcdd2dd78b48c2e5e76cc946dbd45f47"
+        "commit": "9646fd95e82d0213569746d377b40c1e6b72ec05"
       }
     ],
     "aihub/roadmap/index.html": [
@@ -383,7 +383,7 @@
         "version": "v5",
         "date": "2026-12-23",
         "reason": "更新 openworker 修复完成状态与 30m Harness 轴结果",
-        "commit": "0a5f9733dcdd2dd78b48c2e5e76cc946dbd45f47"
+        "commit": "9646fd95e82d0213569746d377b40c1e6b72ec05"
       }
     ],
     "aihub/strategy/index.html": [
@@ -897,7 +897,7 @@
         "version": "v18",
         "date": "2026-12-23",
         "reason": "更新 openworker 修复后 30m 结果（415.16s/2/5/0.975）、移除旧 proxy 失败结论；添加 Soft Skills 实验链接",
-        "commit": "0a5f9733dcdd2dd78b48c2e5e76cc946dbd45f47"
+        "commit": "9646fd95e82d0213569746d377b40c1e6b72ec05"
       }
     ],
     "aihub/architecture/benchmarks/index.html": [
@@ -2429,7 +2429,7 @@
         "version": "v15",
         "date": "2026-12-23",
         "reason": "新增 aihub-openworker-30m-20261223 与 aihub-skills-20261223 共享证据目录；压缩历史目录",
-        "commit": "0a5f9733dcdd2dd78b48c2e5e76cc946dbd45f47"
+        "commit": "9646fd95e82d0213569746d377b40c1e6b72ec05"
       }
     ],
     "aihub/competitive/skill-tests/index.html": [
@@ -2491,7 +2491,7 @@
         "version": "v3",
         "date": "2026-12-23",
         "reason": "更新 30m 七臂结果含 openworker 415.16s/2/5；添加 Soft Skills 实验入口",
-        "commit": "0a5f9733dcdd2dd78b48c2e5e76cc946dbd45f47"
+        "commit": "9646fd95e82d0213569746d377b40c1e6b72ec05"
       }
     ],
     "aihub/evaluation/model-compare/index.html": [
@@ -2533,7 +2533,7 @@
         "version": "v2",
         "date": "2026-12-23",
         "reason": "新增 Soft Skills 实验页：日志提炼通用原则、反死记硬背审计、10m A/B 结果与限制",
-        "commit": "0a5f9733dcdd2dd78b48c2e5e76cc946dbd45f47"
+        "commit": "9646fd95e82d0213569746d377b40c1e6b72ec05"
       }
     ]
   }
