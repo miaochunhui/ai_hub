@@ -49,7 +49,7 @@
         "version": "v8",
         "date": "2026-12-23",
         "reason": "测评结果改为唯一三正交入口（模型/Harness/Skills），移除独立 evaluation 链接；更新 Harness completeness 数值（312/320 等）",
-        "commit": "d8d330bc0917c0bcfb4af2975ccf75dd1497c49e"
+        "commit": "c3bd60185ee8629ad88f31420350896f2060b93d"
       }
     ],
     "aihub/positioning/index.html": [
@@ -217,13 +217,13 @@
         "version": "v16",
         "date": "2026-12-23",
         "reason": "明确 completeness 均值公平定义：题级 pooled 率 Σpassed/Σplanned，全部 k 次纳入、不按 complete/timeout 过滤、每题等权；complete/完整/5 降为辅助",
-        "commit": "d8d330bc0917c0bcfb4af2975ccf75dd1497c49e"
+        "commit": "c3bd60185ee8629ad88f31420350896f2060b93d"
       },
       {
         "version": "v17",
         "date": "2026-12-23",
         "reason": "历史参考与 Soft Skills 链接统一指向测评结果页；移除独立 evaluation 链接",
-        "commit": "d8d330bc0917c0bcfb4af2975ccf75dd1497c49e"
+        "commit": "c3bd60185ee8629ad88f31420350896f2060b93d"
       }
     ],
     "aihub/results/index.html": [
@@ -375,13 +375,13 @@
         "version": "v25",
         "date": "2026-12-23",
         "reason": "移除 Harness 轴 30m 结果表《完整/5》列；completeness 均值明确定义为 Σpassed/Σplanned（5 次全纳入、不过滤失败/超时、每题等权、超时快照单列、infra 单列）并更新数值（312/320、317/320、319/320）",
-        "commit": "d8d330bc0917c0bcfb4af2975ccf75dd1497c49e"
+        "commit": "c3bd60185ee8629ad88f31420350896f2060b93d"
       },
       {
         "version": "v26",
         "date": "2026-12-23",
         "reason": "整合为唯一《测评结果》页，分模型/Harness/Skills 三个正交部分；合并原 evaluation/harness 与 model-compare 入口和历史摘要；移除完整/5 列与旧页面链接",
-        "commit": "d8d330bc0917c0bcfb4af2975ccf75dd1497c49e"
+        "commit": "c3bd60185ee8629ad88f31420350896f2060b93d"
       }
     ],
     "aihub/roadmap/index.html": [
@@ -419,7 +419,7 @@
         "version": "v6",
         "date": "2026-12-23",
         "reason": "链接统一指向测评结果页",
-        "commit": "d8d330bc0917c0bcfb4af2975ccf75dd1497c49e"
+        "commit": "c3bd60185ee8629ad88f31420350896f2060b93d"
       }
     ],
     "aihub/strategy/index.html": [
@@ -939,13 +939,13 @@
         "version": "v19",
         "date": "2026-12-23",
         "reason": "移除完整/5 列并更新 completeness 均值/通过题次定义（pooled Σpassed/Σplanned）",
-        "commit": "d8d330bc0917c0bcfb4af2975ccf75dd1497c49e"
+        "commit": "c3bd60185ee8629ad88f31420350896f2060b93d"
       },
       {
         "version": "v20",
         "date": "2026-12-23",
         "reason": "链接统一指向测评结果页；保持 completeness pooled 定义",
-        "commit": "d8d330bc0917c0bcfb4af2975ccf75dd1497c49e"
+        "commit": "c3bd60185ee8629ad88f31420350896f2060b93d"
       }
     ],
     "aihub/architecture/benchmarks/index.html": [
@@ -2483,7 +2483,7 @@
         "version": "v16",
         "date": "2026-12-23",
         "reason": "链接统一指向测评结果页（无独立 evaluation 页）",
-        "commit": "d8d330bc0917c0bcfb4af2975ccf75dd1497c49e"
+        "commit": "c3bd60185ee8629ad88f31420350896f2060b93d"
       }
     ],
     "aihub/competitive/skill-tests/index.html": [
