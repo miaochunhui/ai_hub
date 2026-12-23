@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>多 Agent Harness 横向评测（v030 · Flash · effort=max）</title><style>
+:root{--line:#d8dee7;--ink:#1f2430;--ink2:#5b6472;--acc:#1d4ed8;--code:#f2f4f7}
+*{box-sizing:border-box}
+body{margin:0;padding:12px;background:#f6f7f9;color:var(--ink);font:14px/1.6 -apple-system,'Segoe UI','Noto Sans CJK SC','Microsoft YaHei',sans-serif}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+nav,footer,.vbar,.card,.hdr{max-width:920px;margin:0 auto 7px}nav{padding:0 2px;font-size:12px}
+.vbar,.card,.hdr{border:1px solid var(--line);border-radius:6px;background:#fff;padding:7px 11px}
+.vbar{font-size:11px;color:var(--ink2);padding:4px 9px}
+h1{margin:0 0 3px;font-size:20px;line-height:1.3;letter-spacing:.01em}
+h2{margin:0 0 4px;font-size:14px;line-height:1.35}
+p{margin:.22em 0}
+.meta{margin:.1em 0;color:var(--ink2);font-size:11.5px}
+.sub,.note{color:var(--ink2);font-size:11px;margin:.15em 0}
+.sub b{color:var(--ink)}
+.key{margin:.45em 0 0;padding:5px 8px;border:1px solid #c7d5f5;border-left:4px solid var(--acc);border-radius:4px;background:#f5f8ff;font-size:11.5px;line-height:1.55}
+.card{margin-bottom:7px}
+table{border-collapse:collapse;width:100%;font-size:11px;margin:4px 0 2px}
+th,td{border-bottom:1px solid var(--line);padding:2px 5px;text-align:left;vertical-align:top}
+th{background:var(--code);font-weight:600;border-bottom:1px solid #b9c2cf}
+td.num,th.num{text-align:right;white-space:nowrap}
+tr{break-inside:avoid}
+ul.tight{margin:.15em 0 0;padding-left:1.35em}ul.tight li{margin:.22em 0}
+ol.tight{margin:.15em 0 0;padding-left:1.35em}ol.tight li{margin:.22em 0}
+b{font-weight:600}
+.links{font-size:11.5px;line-height:1.7}.links a{white-space:nowrap}
+footer{color:var(--ink2);font-size:10.5px;padding:0 3px;line-height:1.5}
+@media print{
+  body{padding:0;background:#fff;font-size:13px;line-height:1.6}
+  nav,footer,.vbar,.card,.hdr{max-width:none}
+  nav{font-size:10.2px;margin-bottom:4px}
+  .vbar{font-size:9.8px;padding:3px 7px;margin-bottom:5px}
+  .hdr{padding:6px 9px;margin-bottom:6px}
+  .card{padding:6px 10px;margin-bottom:6px;break-inside:avoid}
+  h1{font-size:18px}h2{font-size:13px;margin-bottom:3px}
+  .meta{font-size:10.3px}.sub,.note{font-size:10px}
+  .key{font-size:10.6px;padding:4px 7px;margin-top:.35em}
+  table{font-size:10.4px}th,td{padding:1.5px 4px}
+  #page-changelog table{font-size:9.5px;line-height:1.25}
+  #page-changelog th,#page-changelog td{padding:1px 4px}
+  ul.tight li,ol.tight li{margin:.18em 0}
+  .links{font-size:10.6px}
+  footer{font-size:9.2px;padding:0 2px}
+}
+</style>  <style id="page-version-css">.pagever{display:flex;flex-wrap:wrap;gap:.45rem;align-items:baseline;padding:.5rem .8rem;margin:0 0 .7rem;border:1px solid var(--line,#d6e2da);border-left:4px solid var(--brand,#0b6b4f);border-radius:8px;background:var(--card,#fff);font-size:.86rem;color:var(--mut,#5c6c62)}.pagever .pv-k{font-weight:600;color:var(--fg,#16241d)}.pagever .pv-v{color:var(--brand,#0b6b4f);font-size:1rem;font-weight:700}.pagever .pv-r{flex:1 1 320px}.pagechangelog{margin-top:1.6rem}.pagechangelog table{width:100%;border-collapse:collapse;font-size:.86rem}.pagechangelog th,.pagechangelog td{border:1px solid var(--line,#d6e2da);padding:.35rem .55rem;text-align:left;vertical-align:top}.pagechangelog th{background:var(--chip,#e3f2ea);font-weight:600}.pagechangelog .pv-note{color:var(--mut,#5c6c62);font-size:.82rem;margin:.5rem 0 0}</style>
+</head><body><!-- PAGE_VERSION_TOP:BEGIN -->
+<div class="pagever" data-page-version="v1" data-page-updated="2026-12-18"><span class="pv-k">本页版本</span><b class="pv-v">v1</b><span class="pv-d">2026-12-18</span><span class="pv-r">最近变更：发布 v030 精简版冻结页 harness-v030.html：从 v030 生成产物复制入 sites/opensource，注入版本四块并登记 v1（Flash effo…</span><a class="pv-link" href="#page-changelog">变更记录（1 条）</a></div>
+<!-- PAGE_VERSION_TOP:END -->
+<nav><a href="./index.html">← 返回开源项目</a></nav><div class="vbar">本页版本：<b>v030（冻结）</b> · 冻结于 2026-12-18T10:40:00+08:00 · 数据快照 2026-12-18T00:18:23+08:00 · 最新版：<a href="./harness.html">harness.html</a> · 历史：<a href="./harness-v029.html">v029</a> · <a href="./harness-v028.html">v028</a> · <a href="./harness-v027.html">v027</a> · <a href="./harness-v026.html">v026</a> · <a href="./harness-v025.html">v025</a> · <a href="./harness-v024.html">v024</a> · 更早版本（v023→v001）见<a href="./index.html">项目页</a></div><header class="hdr"><h1>多 Agent Harness 横向评测（v030 · Flash · effort=max）</h1><p class="meta">2 页摘要｜4 臂 × 6 组全新运行｜版本 v030</p><p class="meta">页面冻结 2026-12-18T10:40:00+08:00 · 数据快照 2026-12-18T00:18:23+08:00</p><p class="sub">完整版与历史版本链接见文末。本页为 v029 完整版的压缩摘要，数值与口径以完整版及本轮原始记录为准。</p><p class="key"><b>要点：</b>24/24 作业有官方判定、23 格官方 full；主口径 n=5 下 6 对检验无一显著（最小原始 p=0.1875，Holm 校正后全部 p=1.0000）；本轮无 repair；不能据此排序，也不能声称等价。</p></header><section class="card" id="scope"><h2>1. 本轮范围与完成</h2><p>本轮为 <b>Flash（effort=max）</b> 下的全新运行，不是对旧批数据的重分析，也不复用旧版数字：4 臂（pi、opencode、claude-code、dsh）× 6 组（group01、group04、group06、group07、group14、group15）× k=1，共 24 个矩阵作业；四臂同用 Flash（effort=max）、同一容器镜像/规格与同一评测协议注入。</p><p>24/24 作业有官方判定；官方 full（verifier 4/4）23 格，逐臂为 pi 6、opencode 6、claude-code 6、dsh 5（各 6 格）。唯一非 full 为 <b>group15-dsh</b>：verifier <b>3/4</b>、<b>reward=0.75</b>、job 墙钟 <b>1,485.6 s</b>，未达 full；本轮<b>无 repair</b>、不插补。在 23 格官方 full 有效矩阵格中，3 格存在 trace partial / agent 非零退出（均为 opencode），仍计 full；因此 full 只表示官方 verifier 4/4，不等于执行零异常。</p><p>主口径为四臂首轮均 full 的共同 5 组（group01、group04、group06、group07、group14；<b>n=5/臂</b>）；group15 整组退出主计时，不作替换。</p></section><section class="card" id="results"><h2>2. 主口径结果（n=5）</h2><p class="sub">job 墙钟为 job 级起止时间（含 setup、agent、verifier，秒）；均值与中位为点估计；tokens 为各 CLI 自报四类合计均值（百万）。</p><table><thead><tr><th>臂</th><th class="num">n</th><th class="num">矩阵 full（/6）</th><th class="num">job 墙钟均值 s</th><th>均值 95% CI s</th><th class="num">中位 s</th><th class="num">tokens 均值 M</th></tr></thead><tbody><tr><td><b>pi</b></td><td class="num">5</td><td class="num">6</td><td class="num">1,140.6</td><td>[688.6, 1,756.8]</td><td class="num">807.4</td><td class="num">28.3</td></tr><tr><td><b>opencode</b></td><td class="num">5</td><td class="num">6</td><td class="num">1,179.5</td><td>[604.7, 1,870.2]</td><td class="num">1,139.1</td><td class="num">34.8</td></tr><tr><td><b>claude-code</b></td><td class="num">5</td><td class="num">6</td><td class="num">1,306.4</td><td>[851.1, 1,816.8]</td><td class="num">1,271.5</td><td class="num">61.1</td></tr><tr><td><b>dsh</b></td><td class="num">5</td><td class="num">5</td><td class="num">1,332.3</td><td>[911.2, 1,849.4]</td><td class="num">964.7</td><td class="num">38.9</td></tr></tbody></table><p class="note">注：95% CI 为 bootstrap 10,000 次（seed=20261217），未做多重校正，仅描述性；矩阵 full 为首轮 6 组中官方 verifier 4/4 的格数；逐臂 n=5 来自四臂共同有效组。</p></section><section class="card" id="stats"><h2>3. 统计结论</h2><p>对主口径 6 对臂组合的 job 墙钟差值（d=a-b）做双侧精确符号检验与配对符号翻转全枚举置换检验，并以 Holm 校正 m=6：<b>6 对均不显著</b>；最小原始 <b>p=0.1875</b>（pi-dsh 置换检验），Holm 校正后全部 <b>p=1.0000</b>。n=5 下设计最小可达双侧 p=0.0625，Holm 首步阈值 0.0083。<b>不能据此排序，也不能声称等价</b>（本轮未做等价检验）。</p><p>其中 pi-dsh 配对均值差 <b>-191.7 s</b>，bootstrap 95% CI <b>[-380.2, -3.2]</b>（不跨 0），但 bootstrap 未做多重校正、<b>仅描述性</b>，MDD=310.2 s；不构成显著性结论。</p></section><section class="card" id="config"><h2>4. 运行配置与协议</h2><ul class="tight"><li><b>模型与版本：</b>四臂同用 Flash（effort=max）；被测版本 pi 1.6.0、opencode 2.3.2、claude-code 2.1.330、dsh 0.2.2-rc.5。</li><li><b>协议与并发：</b>collab16-elastic（16+16：初始 16 primary worker、helper 上限 16）；8 并发（n_concurrent=8，24 作业同值）；单次调用 900 s 超时、0.75 s stagger、run budget 5100 s。</li><li><b>设计与统计：</b>题集为 TB2.1 的 6/20 组（30%），均为本机预构建镜像，开跑前预选（非按成绩选组）；每格 k=1（单批次）；主口径 n=5；bootstrap 10,000 次、seed=20261217（仅描述性）。</li><li><b>核验：</b>24/24 jobconfig 规范化一致；prompt 496 文件 0 缺/0 错；预装 24/24、0 次 npm 回退；tokens 台账与逐调用 usage 完整（473/473 次）。</li></ul></section><section class="card" id="limits"><h2>5. 局限与披露</h2><ul class="tight"><li><b>样本与设计：</b>单批次 k=1；仅 6/20 组（30%）、单模型、单协议注入；n=5、统计功效极低，Holm 校正下无法判显著；未做等价检验。结论只限本轮 Flash（effort=max）数据与协议注入。</li><li><b>适配层非对称：</b>prompt 传入方式（argv / stdin）、单次输出上限（pi、opencode 64000；dsh 32000；claude-code 未显式设置）、上下文窗口、shell 命令上限（opencode 110 s）与 API 形态等存在差异；未见专门放宽 dsh 的参数。只能读作同一协议注入下各 CLI 的表现，不能读作 harness 原生能力对比。</li><li><b>调度非随机：</b>队列按 pi→opencode→claude-code→dsh 启动，4/6 组严格同序，组内最大起跑偏移 761 s；不能排除时间/争用影响。</li><li><b>计量：</b>tokens 为各 CLI 自报（逐 job、逐调用齐全，合计与 job 报告一致），无网关侧独立审计；不折算货币成本。</li><li><b>首轮非 full 与 repair：</b>唯一非 full 格 group15-dsh 退出主计时，不插补、不以 repair 替换；本轮无 repair，repair 敏感性为空。</li><li><b>版本边界：</b>v030 为 v029 数据的紧凑摘要版，仅汇总 v029 本轮数字；v029 完整页作为历史冻结页保留，v028→v001 冻结历史字节不变；不同批次不混用，不作跨版本推断。</li></ul></section><section class="card" id="links"><h2>6. 历史版本与入口</h2><p class="links"><b>完整版（v029）：</b><a href="./harness-v029.html">v029 完整页</a> · <b>本页冻结版：</b><a href="./harness-v030.html">v030 冻结页</a> · <b>历史版本：</b><a href="./harness-v028.html">v028</a> · <a href="./harness-v027.html">v027</a> · <a href="./harness-v026.html">v026</a> · <a href="./harness-v025.html">v025</a> · <a href="./harness-v024.html">v024</a> · <a href="./index.html">v023→v001（项目页）</a> · <b>项目页：</b><a href="./index.html">开源项目入口</a></p></section><footer><p>最后修改：2026-12-18 10:40:00 +08:00 · 页面版本 v030（Flash · effort=max） · 数据快照 2026-12-18T00:18:23+08:00</p><p>单文件自包含（内联 CSS）；无脚本、无外部资源、无外链；本页为 v029 数据的 2 页压缩摘要。</p><!-- PAGE_VERSION_FOOT:BEGIN -->（站点快照）· 本页版本 <b>v1</b>（2026-12-18，<a href="#page-changelog">变更记录</a>）<!-- PAGE_VERSION_FOOT:END --></footer><!-- PAGE_VERSION_LOG:BEGIN -->
+<section id="page-changelog" class="pagechangelog">
+  <h2>本页变更记录</h2>
+  <table><thead><tr><th>版本</th><th>日期</th><th>变更原因</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://gitlab.ai4everyone.top/mch/web/-/commit/e4f83fe7b87709ae1c459716b5dc2441b9576a1d" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v1</a></td><td>2026-12-18</td><td>发布 v030 精简版冻结页 harness-v030.html：从 v030 生成产物复制入 sites/opensource，注入版本四块并登记 v1（Flash effort=max）</td></tr>
+    </tbody></table>
+  <p class="pv-note">版本号只增不减；每次修改正文都必须同步本表（更新版本号 + 写清原因）。门：<code>ops/page-version/check_page_versions.py</code>。</p>
+  <p class="pv-note pv-hist"><strong>历史版本：</strong><a href="https://gitlab.ai4everyone.top/mch/web/-/commits/main/sites/opensource/harness-v030.html">在 GitLab 查看本页逐版提交</a>（数据源：页面版本真源 <code>page-versions-opensource.json</code> 记版本号/日期/原因；每个版本的正文快照在 git 提交历史里，一个提交=一个版本，可看该版正文与差异）。</p>
+</section>
+<!-- PAGE_VERSION_LOG:END -->
+<!-- LOCALPATH:BEGIN -->
+<aside class="local-path">本地路径：<code>/data/dev/web/sites/opensource/harness-v030.html</code></aside>
+<!-- LOCALPATH:END -->
+</body></html>

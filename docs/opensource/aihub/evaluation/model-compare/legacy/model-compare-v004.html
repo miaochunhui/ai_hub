@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ModelHub 模型对比（v004 · 固定 dsh 0.3.0-rc.4 · 24 题 × k=1）</title><style>
+:root{--line:#d8dee7;--ink:#1f2430;--ink2:#5b6472;--acc:#1d4ed8;--code:#f2f4f7}
+*{box-sizing:border-box}
+body{margin:0;padding:12px;background:#f6f7f9;color:var(--ink);font:14px/1.6 -apple-system,'Segoe UI','Noto Sans CJK SC','Microsoft YaHei',sans-serif}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+nav,footer,.vbar,.card,.hdr{max-width:920px;margin:0 auto 7px}nav{padding:0 2px;font-size:12px}
+.vbar,.card,.hdr{border:1px solid var(--line);border-radius:6px;background:#fff;padding:7px 11px}
+.vbar{font-size:11px;color:var(--ink2);padding:4px 9px}
+h1{margin:0 0 3px;font-size:20px;line-height:1.3;letter-spacing:.01em}
+h2{margin:0 0 4px;font-size:14px;line-height:1.35}
+p{margin:.22em 0}
+.meta{margin:.1em 0;color:var(--ink2);font-size:11.5px}
+.sub,.note{color:var(--ink2);font-size:11px;margin:.15em 0}
+.sub b{color:var(--ink)}
+.key{margin:.45em 0 0;padding:5px 8px;border:1px solid #c7d5f5;border-left:4px solid var(--acc);border-radius:4px;background:#f5f8ff;font-size:11.5px;line-height:1.55}
+.card{margin-bottom:7px}
+table{border-collapse:collapse;width:100%;font-size:11px;margin:4px 0 2px}
+th,td{border-bottom:1px solid var(--line);padding:2px 5px;text-align:left;vertical-align:top}
+th{background:var(--code);font-weight:600;border-bottom:1px solid #b9c2cf}
+td.num,th.num{text-align:right;white-space:nowrap}
+tr{break-inside:avoid}
+ul.tight{margin:.15em 0 0;padding-left:1.35em}ul.tight li{margin:.22em 0}
+b{font-weight:600}
+figure.chart{margin:3px 0 1px}
+figure.chart svg{display:block;width:100%;height:auto;font-family:inherit}
+figure.chart figcaption{color:var(--ink2);font-size:10px;line-height:1.45;margin-top:2px}
+.links{font-size:11.5px;line-height:1.7}.links a{white-space:nowrap}
+footer{color:var(--ink2);font-size:10.5px;padding:0 3px;line-height:1.5}
+@media print{
+  body{padding:0;background:#fff;font-size:12.8px;line-height:1.46}
+  p{margin:.14em 0}
+  nav,footer,.vbar,.card,.hdr{max-width:none}
+  nav{font-size:9.8px;margin-bottom:3px}
+  .vbar{font-size:9.4px;padding:2px 6px;margin-bottom:4px}
+  .hdr{padding:5px 8px;margin-bottom:5px}
+  .card{padding:5px 9px;margin-bottom:5px;break-inside:avoid}
+  h1{font-size:17.5px}h2{font-size:12.5px;margin-bottom:2px}
+  .meta{font-size:9.9px}.sub,.note{font-size:9.3px;line-height:1.38}
+  .key{font-size:10px;padding:3px 6px;margin-top:.28em;line-height:1.45}
+  table{font-size:9.6px;line-height:1.32;margin:2px 0 1px}th,td{padding:.8px 3px}
+  #page-changelog table{font-size:8.8px!important;line-height:1.22!important}
+  #page-changelog th,#page-changelog td{padding:.5px 3px!important}
+  #page-changelog th:nth-child(1),#page-changelog td:nth-child(1),
+  #page-changelog th:nth-child(2),#page-changelog td:nth-child(2){white-space:nowrap!important}
+  #page-changelog{margin-top:4px!important}
+  #page-changelog h2{font-size:11px!important;line-height:1.25!important;margin-bottom:2px!important}
+  #page-changelog .pv-note{font-size:8.5px!important;line-height:1.3!important;margin:1px 0!important}
+  #page-changelog .pv-hist{font-size:8px!important;line-height:1.3!important}
+  .pagever{font-size:9px!important;line-height:1.3!important;padding:2px 6px!important;margin:0 0 4px!important;gap:.2rem!important;border-radius:4px!important}
+  .pagever .pv-v{font-size:10px!important}
+  .pagever .pv-r{flex:1 1 100%!important;line-height:1.25!important}
+  .local-path{font-size:9px!important;line-height:1.3!important;margin:2px 0 0!important}
+  figure.chart{margin:2px 0 0}
+  figure.chart figcaption{font-size:9px;line-height:1.32;margin-top:1px}
+  ul.tight li{margin:.1em 0}
+  .links{font-size:10.2px;line-height:1.55}
+  footer{font-size:8.8px;line-height:1.4;padding:0 2px}
+}
+</style>  <style id="page-version-css">.pagever{display:flex;flex-wrap:wrap;gap:.45rem;align-items:baseline;padding:.5rem .8rem;margin:0 0 .7rem;border:1px solid var(--line,#d6e2da);border-left:4px solid var(--brand,#0b6b4f);border-radius:8px;background:var(--card,#fff);font-size:.86rem;color:var(--mut,#5c6c62)}.pagever .pv-k{font-weight:600;color:var(--fg,#16241d)}.pagever .pv-v{color:var(--brand,#0b6b4f);font-size:1rem;font-weight:700}.pagever .pv-r{flex:1 1 320px}.pagechangelog{margin-top:1.6rem}.pagechangelog table{width:100%;border-collapse:collapse;font-size:.86rem}.pagechangelog th,.pagechangelog td{border:1px solid var(--line,#d6e2da);padding:.35rem .55rem;text-align:left;vertical-align:top}.pagechangelog th{background:var(--chip,#e3f2ea);font-weight:600}.pagechangelog .pv-note{color:var(--mut,#5c6c62);font-size:.82rem;margin:.5rem 0 0}</style>
+</head><body><!-- PAGE_VERSION_TOP:BEGIN -->
+<div class="pagever" data-page-version="v1" data-page-updated="2026-12-19"><span class="pv-k">本页版本</span><b class="pv-v">v1</b><span class="pv-d">2026-12-19</span><span class="pv-r">最近变更：发布 model-compare v004：用固定 dsh 0.3.0-rc.4、24 单题 × k=1、effort=high 的 96-job 实验更新 ModelHub …</span><a class="pv-link" href="#page-changelog">变更记录（1 条）</a></div>
+<!-- PAGE_VERSION_TOP:END -->
+<nav><a href="./index.html">← 返回开源项目</a></nav><div class="vbar">本页版本：<b>v004（冻结）</b> · 冻结于 2026-12-19T20:52:44+08:00 · 数据快照 2026-12-19T20:50:00+08:00 · 最新版：<a href="./model-compare.html">model-compare.html</a> · 上一版：<a href="./model-compare-v002.html">v002</a> · <a href="./model-compare-v001.html">v001</a> · <a href="./index.html">项目页</a></div><header class="hdr"><h1>ModelHub 模型对比（v004 · 固定 dsh 0.3.0-rc.4 · 24 题 × k=1）</h1><p class="meta">2 页摘要｜最近 2 个月新上线模型｜4 个可测 + 2 个受限｜固定 dsh · 全 high｜24 题 × k=1｜96 job</p><p class="sub">阅读顺序：直接答案 → 测试范围/模型面 → 结果表 → 统计与差异 → 失败阶段 → 口径/限制/复算 → 历史。v002 为旧的 6 组×k=1、19 臂模型面与 S 可选集；v004 改用同题 24 题×k=1 和当前模型面，两版口径不同，不能直接混比。</p><div class="key"><b>直接答案（限定在本页协议）：</b>本次 4 个模型中有效完成数较多的是 <b>V4-Flash-Vision-Exp</b>：23/24（95.8%），timeout 1，成功任务平均耗时 649.5 s，惩罚墙钟 697.5 s；<b>Codex-Auto-Review</b> 为 22/24（91.7%），timeout 2，惩罚墙钟 721.9 s。两者有效完成数相差 1 题；K=1 是单次筛选，不能据此推断重复稳定性，也不能外推为通用模型能力排名。6 对模型配对检验经 Holm 校正后无一显著（reward 最小 Holm p=1；墙钟最小 Holm p=0.559）；这是 K=1 单次筛查的点估计，不能据此做模型能力排序或确证。</div><section class="card" id="surface"><h2>1. 测试范围与当前 ModelHub 模型面</h2><p class="note">窗口：最近 2 个月（以 2026-10-19 为界）；模型清单取自 ModelHub <code>/v1/models</code> 的 created 时间（查询时间 2026-12-19）。只测当前可调用且落在窗口内的模型；不把不可测模型插入结果、不按 0 分。</p><table><thead><tr><th>模型标签</th><th>上线时间（/v1/models created）</th><th>本次处理</th><th>说明</th></tr></thead><tbody><tr><td><b>Flash</b></td><td>2026-12-14</td><td>测试</td><td>近 2 个月新上线；本次测试</td></tr><tr><td><b>V4-Flash</b></td><td>2026-12-14</td><td>测试</td><td>近 2 个月新上线；本次测试</td></tr><tr><td><b>V4-Flash-Vision-Exp</b></td><td>2026-12-14</td><td>测试</td><td>视觉实验版本；本次测试</td></tr><tr><td><b>Codex-Auto-Review</b></td><td>2026-12-14</td><td>测试</td><td>自动评审专用模型；本次测试</td></tr><tr><td><b>Cyber / Security</b></td><td>2026-10-20</td><td>不可测</td><td>接口 500：security models restricted，仅安全团队可用；不插补、不按 0 分</td></tr><tr><td><b>V4-Pro</b></td><td>2026-08-13</td><td>未测</td><td>超出 2 个月窗口；旧 v002 有历史记录，本次不混入</td></tr><tr><td><b>Dev1 / Dev3 / Dev5</b></td><td>旧部署</td><td>不可测</td><td>当前接口 404 / 已下架；旧 v002 的 19 臂模型面不再代表现在</td></tr></tbody></table><p class="note">模型名在页面使用展示标签；原始模型标识与端点不公开。Cyber/Security 的受限原因是接口实际返回 500 且提示 security models restricted；旧 Dev* 返回 404。</p></section><section class="card" id="result"><h2>2. 结果（4 个可测新模型，每模型 24 job，K=1）</h2><p class="sub"><b>effective full</b>：reward=1 且墙钟≤1800s；timeout/失败/缺失计 0。<b>成功任务平均耗时</b>：只统计 reward=1 的 trial 平均墙钟（不罚时）。<b>惩罚墙钟</b>：超时按 1800s 计入；它同时受成功率和速度影响，是复合量，不能当纯速度。<b>3/3 题</b>在 K=1 下不适用，本页不展示重复稳定性。</p><table><thead><tr><th>模型</th><th class="num">effective full（/24）</th><th class="num">rate</th><th class="num">timeout</th><th class="num">成功任务耗时 s</th><th class="num">惩罚墙钟 s</th><th class="num">timeout 阶段 agent/verifier/other</th><th>选择（单次筛选）</th></tr></thead><tbody><tr><td><b>V4-Flash-Vision-Exp</b></td><td class="num">23/24</td><td class="num">95.8%</td><td class="num">1</td><td class="num">649.5</td><td class="num">697.5</td><td class="num">0/0/1</td><td>点估计首选（K=1）</td></tr><tr><td><b>Codex-Auto-Review</b></td><td class="num">22/24</td><td class="num">91.7%</td><td class="num">2</td><td class="num">623.9</td><td class="num">721.9</td><td class="num">2/0/0</td><td>次选</td></tr><tr><td><b>Flash</b></td><td class="num">22/24</td><td class="num">91.7%</td><td class="num">2</td><td class="num">657.4</td><td class="num">752.6</td><td class="num">1/1/0</td><td>备选</td></tr><tr><td><b>V4-Flash</b></td><td class="num">21/24</td><td class="num">87.5%</td><td class="num">3</td><td class="num">613.2</td><td class="num">761.6</td><td class="num">2/1/0</td><td>备选</td></tr></tbody></table><p><b>结论：</b>V4-Flash-Vision-Exp 在本次单次筛查中点估计靠前；Codex-Auto-Review 次之。K=1 只提供一次运行的点估计，不能据此估计重复稳定性、方差或 ICC；不能据此把固定 dsh 下的结果外推为模型通用能力排名。</p><p class="note">token/费用：job result 仅部分 job 有 token 统计（cache 口径），<code>cost_usd</code> 为空；页面不做 token/费用排名。当前 token 统计：Flash: token jobs 24；V4-Flash: token jobs 22；V4-Flash-Vision-Exp: token jobs 23；Codex-Auto-Review: token jobs 22。</p></section><section class="card" id="stats"><h2>3. 统计与差异（24 题配对，6 对，Holm 校正）</h2><p class="note">配对单位为 24 道单题；reward 差为模型 A−B 的题均值差；墙钟差为 A−B 的惩罚墙钟均值差（正=A 更慢）。双侧精确符号检验 + 20,000 次配对符号翻转置换（固定 seed），每族 6 对分别 Holm 校正；n=24 的设计分辨率有限，不能把“未显著”读成等价。</p><table><thead><tr><th>模型对</th><th class="num">reward 差</th><th class="num">reward sign Holm p</th><th class="num">reward perm Holm p</th><th class="num">墙钟差 s</th><th class="num">墙钟 sign Holm p</th><th class="num">墙钟 perm Holm p</th></tr></thead><tbody><tr><td>Flash vs V4-Flash</td><td class="num">+0.04</td><td class="num">1</td><td class="num">1</td><td class="num">-8.9</td><td class="num">1</td><td class="num">1</td></tr><tr><td>Flash vs V4-Flash-Vision-Exp</td><td class="num">-0.04</td><td class="num">1</td><td class="num">1</td><td class="num">+55.2</td><td class="num">1</td><td class="num">1</td></tr><tr><td>Flash vs Codex-Auto-Review</td><td class="num">+0.00</td><td class="num">1</td><td class="num">1</td><td class="num">+30.7</td><td class="num">1</td><td class="num">1</td></tr><tr><td>V4-Flash vs V4-Flash-Vision-Exp</td><td class="num">-0.08</td><td class="num">1</td><td class="num">1</td><td class="num">+64.1</td><td class="num">0.559</td><td class="num">0.716</td></tr><tr><td>V4-Flash vs Codex-Auto-Review</td><td class="num">-0.04</td><td class="num">1</td><td class="num">1</td><td class="num">+39.7</td><td class="num">1</td><td class="num">1</td></tr><tr><td>V4-Flash-Vision-Exp vs Codex-Auto-Review</td><td class="num">+0.04</td><td class="num">1</td><td class="num">1</td><td class="num">-24.4</td><td class="num">1</td><td class="num">1</td></tr></tbody></table></section><section class="card" id="timeout"><h2>4. 超时与失败阶段</h2><table><thead><tr><th>模型</th><th class="num">timeout 数</th><th>timeout 题目</th></tr></thead><tbody><tr><td><b>Flash</b></td><td class="num">2</td><td>caffe-cifar-10×1、mcmc-sampling-stan×1</td></tr><tr><td><b>V4-Flash</b></td><td class="num">3</td><td>caffe-cifar-10×1、make-doom-for-mips×1、torch-pipeline-parallelism×1</td></tr><tr><td><b>V4-Flash-Vision-Exp</b></td><td class="num">1</td><td>caffe-cifar-10×1</td></tr><tr><td><b>Codex-Auto-Review</b></td><td class="num">2</td><td>caffe-cifar-10×1、make-mips-interpreter×1</td></tr></tbody></table><p class="note">本题集的 timeout 是 1800s job 硬超时；阶段来自 trial exception traceback（agent/verifier/other）；无 traceback 的 launcher 超时记为 other。V4-Flash-Vision-Exp 的 caffe-cifar-10 即 launcher 1800s 硬超时：trial result 已写出 reward=1，但 job 被硬超时终止，按协议记 timeout/0，因此 effective full 为 23 而非 raw reward 24。它不能证明交互式或 IDE 场景的卡死体验；后者需要单独场景实验。</p></section><section class="card" id="limits"><h2>5. 口径、限制与复算材料</h2><ul class="tight"><li><b>方法：</b>固定 dsh 0.3.0-rc.4（当前 npm latest，旧版 0.2.2-rc.5 不再使用）；24 个 Terminal-Bench 单题 × k=1；全模型 effort=high；8CPU/16GB、4+4 worker、单次调用 900s、job 硬超时 1800s、32 总并发（每模型 8）；同一 order seed 20261218；新 token、直连 API；镜像已重建为 dsh 0.3.0-rc.4。</li><li><b>与旧 v002 的区别：</b>v002 是 6 组×k=1、19 臂模型面、S 可选集、dsh 0.2.2-rc.5；v004 是 24 题×k=1、4 个近 2 个月新模型、固定 dsh 0.3.0-rc.4；两版模型集和任务口径不同，不能直接比较数值。v001/v002 冻结页保留。</li><li><b>容器：</b>保留任务镜像做隔离与 verifier 校验；实测容器环境准备均值约 2–3s，远小于 agent 执行（上轮约 710.7s 均值），不是主要耗时。去掉容器会缺任务依赖并污染宿主，结果不再同口径。</li><li><b>限制：</b>K=1 单次筛选，无重复稳定性；仅 24 题/单固定 dsh/effort=high/单批次；模型端点可能受路由、负载与上游切换影响；Codex-Auto-Review 与 V4-Flash-Vision-Exp 是专用/实验模型，结论不外推到所有任务/模型；未做统计等价检验；不把“未显著”读成等价。</li><li><b>复算材料：</b>逐 job：<code>analysis/out/model-jobs.json</code>；统计：<code>analysis/out/model-compare-stats.json</code>；发布页生成器：<code>page/build_model_compare_v004.py</code>；聚合脚本：<code>scripts/aggregate-models.py</code>；页面为 2 页摘要，不内嵌 96 行明细。</li></ul></section><section class="card" id="links"><h2>6. 历史与入口</h2><p class="links"><b>上一版（v002，旧口径）：</b><a href="./model-compare-v002.html">v002</a> · <b>首版：</b><a href="./model-compare-v001.html">v001</a> · <b>最新页：</b><a href="./model-compare.html">model-compare.html</a> · <b>本页冻结版：</b><a href="./model-compare-v004.html">v004 冻结页</a> · <b>项目页：</b><a href="./index.html">开源项目入口</a></p></section><footer><p>最后修改：2026-12-19 20:52:44+08:00 · 页面版本 v004 · 数据快照 2026-12-19T20:50:00+08:00</p><p>单文件自包含（内联 CSS）；无脚本、无外部资源、无外链；本页为 4 个新模型 × 24 单题 × k=1 的 2 页摘要。</p><!-- PAGE_VERSION_FOOT:BEGIN -->（站点快照）· 本页版本 <b>v1</b>（2026-12-19，<a href="#page-changelog">变更记录</a>）<!-- PAGE_VERSION_FOOT:END --></footer><!-- PAGE_VERSION_LOG:BEGIN -->
+<section id="page-changelog" class="pagechangelog">
+  <h2>本页变更记录</h2>
+  <table><thead><tr><th>版本</th><th>日期</th><th>变更原因</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://gitlab.ai4everyone.top/mch/web/-/commit/491fcf15dff12da020eeaf000d141f6e9ce26b15" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v1</a></td><td>2026-12-19</td><td>发布 model-compare v004：用固定 dsh 0.3.0-rc.4、24 单题 × k=1、effort=high 的 96-job 实验更新 ModelHub 近 2 个月新模型对比（4 可测模型，Flash/V4-Flash/V4-Flash-Vision-Exp/Codex-Auto-Review；2 安全模型受限、旧 Dev 已下架）；保留 v001/v002 frozen 页，口径由旧 6 组×k=1 S 可选集切换为同题 24 题×k=1 单次筛选，不能与旧页直接混比。</td></tr>
+    </tbody></table>
+  <p class="pv-note">版本号只增不减；每次修改正文都必须同步本表（更新版本号 + 写清原因）。门：<code>ops/page-version/check_page_versions.py</code>。</p>
+  <p class="pv-note pv-hist"><strong>历史版本：</strong><a href="https://gitlab.ai4everyone.top/mch/web/-/commits/main/sites/opensource/model-compare-v004.html">在 GitLab 查看本页逐版提交</a>（数据源：页面版本真源 <code>page-versions-opensource.json</code> 记版本号/日期/原因；每个版本的正文快照在 git 提交历史里，一个提交=一个版本，可看该版正文与差异）。</p>
+</section>
+<!-- PAGE_VERSION_LOG:END -->
+<!-- LOCALPATH:BEGIN -->
+<aside class="local-path">本地路径：<code>/data/dev/web/sites/opensource/model-compare-v004.html</code></aside>
+<!-- LOCALPATH:END -->
+</body></html>

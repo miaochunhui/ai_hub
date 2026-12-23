@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AIHub 详细：参考架构与产品 · L2 Hard 基准与 DSH 实测 · 开源项目</title>
-<meta name="description" content="L2 hard 基准：24 个多文件/多步任务，DSH deepseek-flash max k=2 并行实测 44/48（91.67%）；质量均值 4.76；p50 141.519s；两个 cli 任务持续失败；高于 40–80% 校准目标，需加深。">
+<title>AIHub 详细：参考架构与产品 · Hard 基准与 DSH 历史实测（已并入 100m） · 开源项目</title>
+<meta name="description" content="历史参考：旧 L2 hard 基准（已并入 100m）24 个多文件/多步任务，DSH deepseek-flash max k=2 并行实测 44/48（91.67%）；质量均值 4.76；p50 141.519s；两个 cli 任务持续失败；高于 40–80% 校准目标，需加深。">
 <style>
 :root{--bg:#f6f7f9;--card:#fff;--ink:#1f2430;--ink2:#5b6472;--line:#dfe3e9;--accent:#1d4ed8;--code:#f2f4f7;--soft:#eef3ff}
 *{box-sizing:border-box}
@@ -84,34 +84,34 @@ pre,table,.table-wrap,blockquote{break-inside:avoid}
 </head>
 <body>
 <nav class="topnav" aria-label="栏目路径">
-<a href="../../../../index.html">开源项目</a><span class="sep">/</span><a href="../../../../index.html#ai">AI</a><span class="sep">/</span><span aria-current="page">AIHub 详细：参考架构与产品 · L2 Hard 基准与 DSH 实测</span>
+<a href="../../../../index.html">开源项目</a><span class="sep">/</span><a href="../../../../index.html#ai">AI</a><span class="sep">/</span><span aria-current="page">AIHub 详细：参考架构与产品 · Hard 基准与 DSH 历史实测（已并入 100m）</span>
 </nav>
 <main class="wrap">
 <header class="page">
-<p class="kicker">开源项目 · AI 板块 · 数据/调研截至 2026-12-19</p>
-<h1>AIHub 详细：参考架构与产品 · L2 Hard 基准与 DSH 实测</h1>
+<p class="kicker">开源项目 · AI 板块 · 数据/调研截至 2026-12-23</p>
+<h1>AIHub 详细：参考架构与产品 · Hard 基准与 DSH 历史实测（已并入 100m）</h1>
 <p class="sub">24 个多文件/多步任务（8 类×3），k=2，DSH 0.3.0-rc.4 + modelhub/deepseek-flash effort max 实测：44/48 通过（91.67%），总墙钟 1182.022s（19.70 分钟）。</p>
 <p class="ai-links">AI 板块：<span class="current">AIHub</span> · <a href="../../../../ai/harness/index.html">harness</a> · <a href="../../../../ai/model/index.html">model</a></p>
-<details class="toc" open><summary>本页目录</summary><ol><li><a href="#sec-1">L2 Hard 基准与 DSH 实测（aihub-hard-v1）</a></li></ol></details>
+<details class="toc" open><summary>本页目录</summary><ol><li><a href="#sec-1">旧 L2 Hard 基准与 DSH 实测（aihub-hard-v1，已并入 100m）</a></li></ol></details>
 </header>
 <article class="card">
-<p><strong>说明（2026-12-19）。</strong> 四档运行时基准已设为 <code>3m</code> / <code>10m</code> / <code>30m</code> / <code>100m</code>；本页 24 个 hard 任务包已并入 <code>100m</code> 档（与 64 个 fast 任务组成 88 题，k=1，估算约 95–99 分钟）。本页保留其历史 DSH k=2 基线（44/48、91.67%）；新命令请用 <code>--tier 100m</code>，旧 <code>--tier hard</code> 不再作为顶层 tier。</p>
+<p><strong>说明（2026-12-23 更新）。</strong> 运行时体系为五档 <code>3m</code> / <code>10m</code> / <code>30m</code> / <code>100m</code> / <code>full</code>：30m 为统一 64 题项目级正交主档（整体交付耗时+完整性、k=5、cap 1800s）；3m/10m 为小档诊断；100m（88 题=fast 64+hard 24）保留 6000s 已接受超长例外；full 为 full-tests Top 30 外部题库分桶。本页 24 个 hard 任务包已并入 100m 档；本页 DSH k=2 基线（44/48、91.67%）为历史/参考，不与当前项目级主档混算。</p>
 <p><strong>所属总览。</strong> <a href="../../../index.html">返回 AIHub 总览</a> · <a href="../../index.html">参考架构与产品</a> · <a href="../index.html">Benchmark</a></p>
-<h2 id="sec-1">L2 Hard 基准与 DSH 实测（aihub-hard-v1）</h2>
+<h2 id="sec-1">旧 L2 Hard 基准与 DSH 实测（aihub-hard-v1，已并入 100m）</h2>
 <p><strong>数据集。</strong> 24 个多文件/多步任务 = 8 类 × 3（bugfix、feature、migration、algorithm、data-processing、config-migration、data-structures、cli-tool）；3FS 数据根 <code>/hf3fs-jd/data/tmp/aihub-benchmark-hard-v1/</code>；<code>manifest.json</code>：repeats=2、per-episode timeout 1800s、global cap 7200s。参考解验证 24/24 通过；fixture 按预期失败；protected 未改、仅 allowed_paths。</p>
 <p><strong>实测协议。</strong> run <code>dsh-hard-baseline-k2-20261219-final</code>；DSH 0.3.0-rc.4，profile headless；provider modelhub，model deepseek-flash，reasoningEffort max；24 任务 × k=2 = 48 episodes；8 个 DSH worker 并行（每 episode 独立工作区与临时 HOME，HOME 路径含 repeat）；单 episode 超时 1800s、全局上限 7200s；独立 verifier 检查可见/隐藏测试、protected 与 allowed_paths；成本/合规不设门。</p>
 <p><strong>结果。</strong></p>
 <div class="table-wrap"><table><thead><tr><th scope="col">指标</th><th scope="col">实测</th></tr></thead><tbody><tr><td>计划/执行</td><td>48 / 48</td></tr><tr><td>通过 / 失败</td><td><strong>44 / 4</strong>（通过率 <strong>91.67%</strong>）</td></tr><tr><td>quality 均值</td><td>4.7604 / 5</td></tr><tr><td>严格质量门</td><td>未通过（4 个失败 episode）</td></tr><tr><td>总墙钟 / 臂跨度</td><td>1182.022s（19.70 分钟） / 1172.928s</td></tr><tr><td>p50 / p95</td><td>141.519s / 370.928s</td></tr><tr><td>DHR(120s)</td><td>37.5%</td></tr><tr><td>超时 / run error / verifier error</td><td>0 / 0 / 0</td></tr></tbody></table></div>
 <p><strong>分类（每类 3 题×k=2=6 episodes）。</strong> algorithm、bugfix、config-migration、data-processing、data-structures、feature、migration 均 6/6；<strong>cli-tool 2/6</strong>。</p>
 <p><strong>失败。</strong> <code>cli-tool-hard-02</code> 两次重复均隐藏测试失败（quality 4.25，可见 9/9）；<code>cli-tool-hard-03</code> 两次均可见+隐藏失败（quality 0.0，<code>packctl/cli.py</code> 的 <code>main</code> 仍为 <code>NotImplementedError</code>）。其余 22 个任务两次重复均通过。</p>
-<p><strong>校准判断。</strong> 观测通过率 91.67% <strong>高于 hard 档 40–80% 目标</strong>：当前 L2 对 DSH 偏容易，但有 2 个 cli 任务稳定失败（k=2 两次都失败，提供区分信号）；需进一步加深/重校准后再作为区分度排名档。该结果是基线测量，不作排名。</p>
+<p><strong>校准判断。</strong> 观测通过率 91.67% <strong>高于 hard 档 40–80% 目标</strong>：该旧 hard 档对 DSH 偏容易，但有 2 个 cli 任务稳定失败（k=2 两次都失败，提供区分信号）；需进一步加深/重校准后再作为区分度排名档。该结果是基线测量，不作排名。</p>
 <p><strong>无效尝试。</strong> 早期 run <code>dsh-hard-baseline-k2-20261219</code> 因 <code>run_sixarm.py</code> 的临时 HOME 未含 repeat、并发 k=2 重复共享 DSH_HOME 出现 MISSING_CREDENTIAL/ENOENT，已判定无效；已在 GitLab <code>run_sixarm.py</code> 修复 HOME 路径包含 repeat。<code>dsh-hard-baseline-k2-20261219-rerun</code> 中断仅 3 episodes。仅 <code>...-final</code> 有效。</p>
-<p><strong>数据与代码。</strong> 运行产物：3FS <code>/hf3fs-jd/data/tmp/aihub-benchmark-hard-v1/runs/dsh-hard-baseline-k2-20261219-final/</code>；报告 <code>hard-baseline-k2-report.md/.json</code>；代码 GitLab <code>ops/aihub-benchmark/</code>；历史 hard 任务包运行命令：<code>--data-dir /hf3fs-jd/data/tmp/aihub-benchmark-hard-v1</code>；新四档见 <a href="../index.html">Benchmark 入口</a>。</p>
-<p><strong>边界。</strong> 单一模型/配置；8 并行 worker；k=2；24 任务；无置信区间/排名；质量门失败时速度仅诊断；成本/合规不设门；校准目标未达需加深。</p>
+<p><strong>数据与代码。</strong> 运行产物：3FS <code>/hf3fs-jd/data/tmp/aihub-benchmark-hard-v1/runs/dsh-hard-baseline-k2-20261219-final/</code>；报告 <code>hard-baseline-k2-report.md/.json</code>；代码 GitLab <code>ops/aihub-benchmark/</code>；历史 hard 任务包运行命令：<code>--data-dir /hf3fs-jd/data/tmp/aihub-benchmark-hard-v1</code>；历史 hard 包已并入 100m，五档见 <a href="../index.html">Benchmark 入口</a>。</p>
+<p><strong>边界。</strong> 本页为旧逐题历史协议参考，不参与当前 30m 项目级正交主档；单一模型/配置；8 并行 worker；k=2；24 任务；无置信区间/排名；质量门失败时速度仅诊断；成本/合规不设门；校准目标未达需加深。</p>
 </article>
 </main>
 <footer class="doc-updated">
-  <p>最后修改：2026-12-23 12:17:20 +08:00</p>
+  <p>最后修改：2026-12-23 15:57:30 +08:00</p>
   <p>本页版本：<strong>v3</strong>（2026-12-19，<a href="#page-changelog">变更记录</a>）</p>
 </footer>
 <section class="page-changelog" id="page-changelog">

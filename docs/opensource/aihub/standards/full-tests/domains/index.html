@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIHub 详细：测评标准 · 全量测试 · Domain 聚类 · 开源项目</title>
+<meta name="description" content="full-tests Top 30 domain 聚类：7 个 domain 的题量加权计数/占比与等权 benchmark 数/占比、子域、跨切面能力、Top5 集中度、方法边界。">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2430;--ink2:#5b6472;--line:#dfe3e9;--accent:#1d4ed8;--code:#f2f4f7;--soft:#eef3ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,32px)}
+nav.topnav{max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,28px) clamp(16px,3vw,32px) 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.9rem}
+nav.topnav a{color:var(--accent);text-decoration:none;font-weight:700}
+nav.topnav .sep{color:var(--ink2)}
+nav.topnav span[aria-current]{color:var(--ink)}
+header.page,article.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.5vw,26px);margin:0 0 18px}
+header.page h1{margin:0 0 8px;font-size:clamp(1.5rem,3.2vw,2.05rem);line-height:1.25}
+.kicker{margin:0 0 8px;color:var(--ink2);font-size:.85rem;font-weight:700;letter-spacing:.02em}
+.sub{color:var(--ink2);margin:0;max-width:84ch}
+.ai-links{margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line);font-size:.9rem}
+.ai-links a{font-weight:700;text-decoration:none;margin-right:12px}
+.ai-links .current{font-weight:800;color:var(--ink)}
+h2{margin:1.5em 0 .5em;font-size:1.28rem;line-height:1.3;scroll-margin-top:12px}
+h3{margin:1.15em 0 .4em;font-size:1.08rem;scroll-margin-top:12px}
+h4{margin:1em 0 .35em;font-size:1rem}
+p,li{line-height:1.72;overflow-wrap:anywhere;word-break:normal}
+p{margin:.65em 0}
+ul,ol{margin:.45em 0;padding-left:1.4em}
+li{margin:.28em 0}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+code{background:var(--code);border-radius:4px;padding:1px 5px;word-break:break-word;font-size:.9em}
+pre{margin:.7em 0;padding:12px 14px;background:var(--code);border:1px solid var(--line);border-radius:8px;overflow-x:hidden;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.82rem;line-height:1.55}
+pre code{background:transparent;padding:0}
+blockquote{margin:.8em 0;padding:.6em 1em;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+blockquote p{margin:.3em 0}
+.table-wrap{overflow-x:auto;margin:.8em 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.86rem;min-width:680px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--code);font-weight:700;white-space:normal}
+tr:last-child td{border-bottom:0}
+td:last-child,th:last-child{border-right:0}
+td,th{overflow-wrap:anywhere}
+.toc{margin:14px 0 0;color:var(--ink2);font-size:.9rem}
+.toc summary{cursor:pointer;font-weight:700;color:var(--ink2)}
+.toc ol{margin:.5em 0 0;columns:2;column-gap:28px}
+@media(max-width:720px){.toc ol{columns:1}}
+details.fold{margin:1em 0;border:1px solid var(--line);border-radius:8px;padding:.45em .8em;background:var(--card)}
+details.fold summary{cursor:pointer;font-weight:700;color:var(--ink)}
+details.fold[open] summary{margin-bottom:.35em}
+details.fold .fold-body{font-size:.95em}
+footer.doc-updated{max-width:1080px;margin:0 auto;padding:14px clamp(16px,3vw,32px) 36px;border-top:1px solid var(--line);color:var(--ink2);font-size:.85rem}
+footer.doc-updated p{margin:0}
+.page-changelog{max-width:1080px;margin:0 auto;padding:10px clamp(16px,3vw,32px) 30px;border-top:1px solid var(--line);color:var(--ink2);font-size:.78rem}
+.page-changelog h2{font-size:.95rem;margin:.2em 0 .4em;color:var(--ink2)}
+.page-changelog-table{min-width:0;font-size:.74rem}
+.page-changelog-table td,.page-changelog-table th{padding:3px 6px}
+.page-changelog .pv-note{font-size:.7rem;margin:.35em 0 0}
+
+@media print{
+@page{size:A4;margin:14mm}
+body{background:#fff;font-size:10.5pt;line-height:1.5}
+.wrap{max-width:none;padding:0}
+nav.topnav,.toc,.ai-links,footer.doc-updated{display:none}
+header.page,article.card{border:0;border-radius:0;padding:0;margin:0 0 8mm}
+header.page h1{font-size:18pt}
+.kicker{font-size:8pt}
+h2{font-size:13pt;margin:1em 0 .35em;break-after:avoid}
+h3{font-size:11.5pt;margin:.85em 0 .3em;break-after:avoid}
+p,li{line-height:1.5}
+pre,table,.table-wrap,blockquote{break-inside:avoid}
+.page-changelog{display:block;padding:.4mm 0 0;margin:0;font-size:5.6pt;line-height:1.1;border-top:1px solid #ddd;break-inside:auto}
+.page-changelog h2{display:inline;font-size:6.2pt;margin:0 .5em 0 0;line-height:1.1}
+.page-changelog-table{display:inline-table;width:auto;font-size:5.6pt;min-width:0;line-height:1.1}
+.page-changelog-table thead{display:none}
+.page-changelog-table td,.page-changelog-table th{padding:0 2px;border:0}
+.page-changelog tbody tr:nth-child(n+2){display:none}
+.page-changelog .pv-note{display:none}
+.page-changelog.no-print{display:none}
+}
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="栏目路径">
+<a href="../../../../index.html">开源项目</a><span class="sep">/</span><a href="../../../../index.html#ai">AI</a><span class="sep">/</span><span aria-current="page">AIHub 详细：测评标准 · 全量测试 · Domain 聚类</span>
+</nav>
+<main class="wrap">
+<header class="page">
+<p class="kicker">开源项目 · AI 板块 · 数据/调研截至 2026-12-23</p>
+<h1>AIHub 详细：测评标准 · 全量测试 · Domain 聚类</h1>
+<p class="sub">对 full-tests Top 30（101,318 题/任务/实例）按主能力划为 7 个 domain，给出题量加权与等权 benchmark 覆盖两种口径，并标注子域、跨切面能力标签、集中度与方法边界。</p>
+<p class="ai-links">AI 板块：<span class="current">AIHub</span> · <a href="../../../../ai/harness/index.html">harness</a> · <a href="../../../../ai/model/index.html">model</a></p>
+<details class="toc" open><summary>本页目录</summary><ol><li><a href="#sec-1">口径与总计</a></li><li><a href="#sec-2">7 个 domain：题量加权与等权</a></li><li><a href="#sec-3">子域构成与主域归属</a></li><li><a href="#sec-4">跨切面能力聚类（正交标签，不重复计数）</a></li><li><a href="#sec-5">等权 vs 题量加权</a></li><li><a href="#sec-6">方法与边界</a></li></ol></details>
+</header>
+<article class="card">
+<p><strong>所属总览。</strong> <a href="../../../index.html">返回 AIHub 总览</a> · <a href="../../index.html">测评标准</a> · <a href="../index.html">全量测试</a></p>
+<h2 id="sec-1">口径与总计</h2>
+<ul>
+<li>数据源：<a href="../index.html">全量测试 Top 30</a> 收录口径，<strong>31 条 benchmark 条目 / 101,318 题/任务/实例</strong>（名义 Top 30；MMLU 与 MMLU-Pro 并列 #1，各计 1 条）。每条 benchmark 仅归一个主 domain，合计校验 101,318 / 31。
+</li>
+<li><strong>题量加权</strong> = 域内题/任务/实例数 ÷ 101,318，反映样本池规模；<strong>等权</strong> = 域内 benchmark 条目数 ÷ 31，反映覆盖广度。两者均非难度/能力重要性权重；统计单位含题/任务/实例/配置，非同质样本量。
+</li>
+<li><strong>Top5 集中度</strong>：RepoBench 23,561、WorkArena-L1 19,912、MMLU 14,042、CodeContests 13,328、MMLU-Pro 12,032，合计 <strong>82,875（81.80%）</strong>；Top3 domain 加权 <strong>92.05%</strong>、等权 <strong>74.19%</strong>。
+</li></ul>
+<h2 id="sec-2">7 个 domain：题量加权与等权</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Domain</th><th scope="col">题量加权</th><th scope="col">加权占比</th><th scope="col">等权 benchmark</th><th scope="col">等权占比</th></tr></thead><tbody><tr><td>软件工程与代码</td><td>42,762</td><td>42.21%</td><td>10</td><td>32.26%</td></tr><tr><td>知识与 STEM/数学</td><td>28,151</td><td>27.78%</td><td>6</td><td>19.35%</td></tr><tr><td>Agentic 桌面/Web/终端/SaaS</td><td>22,348</td><td>22.06%</td><td>7</td><td>22.58%</td></tr><tr><td>工具调用与对话</td><td>6,731</td><td>6.64%</td><td>4</td><td>12.90%</td></tr><tr><td>数据/SQL</td><td>1,034</td><td>1.02%</td><td>1</td><td>3.23%</td></tr><tr><td>ML/研究</td><td>88</td><td>0.09%</td><td>2</td><td>6.45%</td></tr><tr><td>综合多域</td><td>204</td><td>0.20%</td><td>1</td><td>3.23%</td></tr><tr><td><strong>合计</strong></td><td><strong>101,318</strong></td><td><strong>100%</strong></td><td><strong>31</strong></td><td><strong>100%</strong></td></tr></tbody></table></div>
+<p>注：占比四舍五入，个别行相加可能有 0.01 个百分点误差；以未舍入值为准。</p>
+<h2 id="sec-3">子域构成与主域归属</h2>
+<ul>
+<li><strong>软件工程与代码（10 项）</strong>：仓库/修复 SWE-bench Verified 500、SWE-bench Pro 642、SWE-Lancer 1,488、RepoBench v1.1 23,561；函数/竞赛/多语言 HumanEval 164、MBPP 974、LiveCodeBench 880、Aider Polyglot 225、CodeContests 13,328；数据科学代码 DS-1000 1,000。RepoBench+CodeContests 占本域 86.27%。
+</li>
+<li><strong>知识与 STEM/数学（6 项）</strong>：MMLU 14,042、MMLU-Pro 12,032（占本域 92.62%）；GPQA Diamond 198；AIME 60；GSM8K 1,319；MATH-500 500。
+</li>
+<li><strong>Agentic 桌面/Web/终端/SaaS（7 项）</strong>：WorkArena-L1 19,912（占本域 89.10%）；WebArena 812、WebVoyager 643、MiniWoB++ 100；OSWorld 368；Terminal-Bench 47；GAIA 466。
+</li>
+<li><strong>工具调用与对话（4 项）</strong>：BFCL v3 5,251（占本域 78.01%）；tau2 900；Arena-Hard 500；MT-Bench 80。
+</li>
+<li><strong>数据/SQL（1 项）</strong>：Spider 1,034。<strong>ML/研究（2 项）</strong>：MLE-bench 75、MLAgentBench 13。<strong>综合多域（1 项）</strong>：BIG-bench 204 tasks。
+</li>
+<li><strong>归属边界</strong>：按任务对象/输出/环境/verifier/交互主能力单一归属；GAIA→Agentic，Spider→数据/SQL，MT-Bench/Arena-Hard→工具对话，DS-1000→软件代码；跨切面标签可重复。
+</li></ul>
+<h2 id="sec-4">跨切面能力聚类（正交标签，不重复计数）</h2>
+<ul>
+<li><strong>环境</strong>：纯文本无环境（MMLU、AIME、GSM8K）→ 自包含代码（HumanEval、MBPP）→ 仓库/长上下文（RepoBench、SWE-bench、SWE-Lancer）→ 终端（Terminal-Bench）→ OS/浏览器/SaaS（OSWorld、WebArena、WorkArena、tau2）。
+</li>
+<li><strong>Verifier</strong>：精确匹配/规则（知识/数学）；单测/编译/执行（HumanEval、MBPP、RepoBench、DS-1000、CodeContests）；隐藏补丁测试（SWE-bench、SWE-Lancer）；API AST/schema（BFCL）；状态/任务校验（OSWorld、WebArena、WorkArena、tau2）；SQL 执行（Spider）；LLM judge（MT-Bench、Arena-Hard）；ML 指标（MLE-bench、MLAgentBench）。
+</li>
+<li><strong>交互</strong>：单轮作答/提交（MMLU、GPQA、AIME、HumanEval）与多轮工具/环境交互（BFCL、tau2、WebArena、OSWorld、WorkArena、Terminal-Bench、GAIA）并存；需记录轮次、权限、预算。
+</li>
+<li><strong>长程</strong>：短题/单文件（MMLU、GSM8K、HumanEval）→ 长上下文仓库补全（RepoBench）→ 多步修复/交付（SWE-bench Pro、SWE-Lancer、WorkArena-L1、OSWorld、WebArena、MLE-bench）；与 cap/预算强相关。
+</li>
+<li><strong>Tool/动作空间</strong>：无工具、函数/API、shell、浏览器 DOM、GUI/OS、SaaS 操作对应不同 harness 能力，不能按 domain 题量外推。
+</li></ul>
+<h2 id="sec-5">等权 vs 题量加权</h2>
+<ul>
+<li><strong>偏离最大</strong>：ML/研究 0.09% vs 6.45%（约 72×）、综合多域 0.20% vs 3.23%、数据/SQL 1.02% vs 3.23%、工具对话 6.64% vs 12.90%；小体量独立 benchmark 在等权放大。反向：知识 27.78% vs 19.35%、软件 42.21% vs 32.26%，被 MMLU 家族与 RepoBench/CodeContests 等大集放大；Agentic 22.06% vs 22.58% 接近。
+</li>
+<li><strong>使用</strong>：加权描述样本规模/题池与成本；等权描述覆盖广度（macro 平均）；并列报告，不把 101,318 当同质同难度题池，不对跨 benchmark 原始分直接相加求均分。
+</li></ul>
+<h2 id="sec-6">方法与边界</h2>
+<ul>
+<li><strong>方法</strong>：主能力分 7 域，再以环境/verifier/交互/长程/tool 五个跨切面补充可多选标签；domain 单标签穷尽互斥并校验 101,318 / 31；属编辑分析，不是心理测量/难度分层。
+</li>
+<li><strong>单位/版本</strong>：题/任务/实例/配置（tau2 6 语言×3 域×50）/多 split（RepoBench v1.1 三项）混计；版本变化改总量（SWE-bench 完整 test 2,294、Terminal-Bench v4.1.0 68），不与旧口径直接比较。
+</li>
+<li><strong>覆盖边界</strong>：仅 Top 30 收录条目（含并列 31 条），折叠题库未计；不构成效果排名；外部题库未全量跑分，不与自建 3m/10m/30m/100m/5-bank 混算。接入需固定版本/许可、隔离环境、独立 verifier，记录 harness/模型/超时/并发/预算，先 pilot 再分层对比。
+</li></ul>
+</article>
+</main>
+<footer class="doc-updated">
+  <p>最后修改：2026-12-23 15:57:30 +08:00</p>
+  <p>本页版本：<strong>v2</strong>（2026-12-23，<a href="#page-changelog">变更记录</a>）</p>
+</footer>
+<section class="page-changelog" id="page-changelog">
+<h2>本页变更记录</h2>
+<table class="page-changelog-table"><thead><tr><th>版本</th><th>日期</th><th>变更原因</th></tr></thead><tbody><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/09d9dd5eac3fc65abc5fbd738845b103bba08859" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v2</a></td><td>2026-12-23</td><td>新增 full-tests Top 30 Domain 聚类页：7 domain 题量加权/等权（软件工程 42,762/10 项、知识 STEM 28,151/6 项、Agentic 22,348/7 项）、Top5 集中度 82,875=81.80%、Top3 加权 92.05%/等权 74.19%、跨切面能力与方法边界</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/09d9dd5eac3fc65abc5fbd738845b103bba08859" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v1</a></td><td>2026-12-23</td><td>新增 full-tests Top30 domain 聚类页：7 domain 题量加权/等权、子域、跨切面能力、Top5 集中度、方法边界</td></tr></tbody></table>
+<p class="pv-note">版本号只增不减；每个版本号链接到对应 GitLab 提交；每次修改正文须同步更新本表与页脚版本。</p>
+</section>
+</body>
+</html>

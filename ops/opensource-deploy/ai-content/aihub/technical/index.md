@@ -46,12 +46,12 @@ asof: 2026-12-21
 
 **ablation 差距：** 确定性版 88.146s（2.81×），差距主要来自 `gradebook` 首次超时重试与 planner+supervisor 开销；监督发生在子任务结束后，无法提前干预超时。
 
-**历史 120s 标准 10m/30m 实测（质量门优先；不参与 2026-12-22 300s 公平重测排名）。** 同协议 k=3、prompt 原样保留：10m（24 题，DSH child）双方均 3/3 质量门（72/72 Q5），SOTA pi 55.32s vs mesh 175.19s，可比较（mesh 更慢 3.17×）；30m（64 题，pi child）mesh 190/192 Q4.9965（r1/r3 63/64，未过 3/3），30m 已发布 SOTA 基线仅 claude-code 通过 3/3（64/64 Q5）；双方未同时通过 3/3 质量门，30m 耗时对比无效（撤回此前 1.77× 对比；pi 独立复测 192/192 Q5 仅作记录）。详见 [10m](./mesh-10m/index.html)、[30m](./mesh-30m/index.html)。
+**历史 120s 逐题 10m/30m 实测（仅历史/参考，不参与当前 30m 项目级正交主档）。** 同协议 k=3：10m（DSH child）双方旧 3/3 质量门（72/72 Q5），旧参考 pi 55.32s vs mesh 175.19s；30m（pi child）mesh 190/192（r1/r3 63/64），旧质量门仅 claude-code 3/3（64/64 Q5）；30m 耗时对比无效（撤回 1.77×）。当前正式 30m 为 bank-A 64 题单项目正交主档（整体交付耗时+完整性、k=5、cap 1800s；固定 deepseek-flash 测 harness，固定 dsh 测模型待重跑），见 [测评标准](../standards/index.html) 与 [测评结果](../results/index.html)；[10m](./mesh-10m/index.html)、[30m](./mesh-30m/index.html) 仅历史。
 
 ## 5. MVP 差距与下一步
 
 - 拆解器输入仍是主控提供的任务清单与 TASK.md（无自主工具探索/会话式读文件），依赖关系仍简单（无真实 DAG/合并冲突）。
 - 监督器是**完成后审查**；无实时心跳/进行中审查/提前取消/动态缩小子任务。
-- 10m/30m、24/64 工作包与 k=3 已验证；10m 用 DSH child、30m 用 pi child；10m 双方均过 3/3 质量门可比；30m mesh 未过 3/3 质量门，未与唯一 30m 基线 claude-code 对照，不能比较耗时；未测 100m、混合 harness（claude-code/OpenWorker/Codex）异构路由与质量方差。
+- 上述 10m/30m、24/64 与 k=3 仅旧逐题历史；当前正式主档是 30m 项目级正交（bank-A 64 题、k=5、整体交付耗时+完整性）；100m/full 与混合 harness 待统一测。
 - 固定线程池并发；无动态调度/优先级/心跳重试/预算记账/token 成本/配额准入/证据重放；无生产安全隔离。
-- 下一步（详见 [发展规划](../roadmap/index.html)）：实时监督器与超时预算、30m/100m k≥3、多 child harness adapter、真实依赖 DAG 与冲突集成、预算/重试/成本与证据重放。
+- 下一步（详见 [发展规划](../roadmap/index.html)）：实时监督器与超时预算、30m 正交 Harness 轴 7 臂 k=5 已完成/Model 轴统一重跑、100m/full 分桶、多 child harness adapter、真实依赖 DAG 与冲突集成、预算/重试/成本与证据重放。

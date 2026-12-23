@@ -10,6 +10,7 @@ Protocol (formal, project-level whole-tier delivery):
 
   * 3m  : cap 180s, 8 tasks
   * 10m : cap 600s, 24 tasks
+  * 30m : cap 1800s, 64 tasks (bank-A; unified orthogonal harness-axis tier)
 
 Metric semantics used here (matching runner ops/aihub-benchmark/run_project.py):
   complete          = all planned tasks passed AND process exited on its own within cap
@@ -54,6 +55,7 @@ ARMS = ['pi', 'opencode', 'claude-code', 'dsh', 'codex', 'antigravity', 'openwor
 TIERS = {
     '3m': {'cap_s': 180.0, 'tasks_planned': 8},
     '10m': {'cap_s': 600.0, 'tasks_planned': 24},
+    '30m': {'cap_s': 1800.0, 'tasks_planned': 64},
 }
 REPEATS_EXPECTED = 5
 

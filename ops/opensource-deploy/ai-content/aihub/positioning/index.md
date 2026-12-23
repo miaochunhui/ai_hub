@@ -2,7 +2,7 @@
 title: AIHub 详细：产品定位
 lead: AIHub 是独立第三方的 model×harness 任务完成评测与路由控制面：不训练模型、不绑定单一 harness，用可复现证据回答给定任务与约束下最快、最好的组合。
 description: AIHub 产品定位：问题、能力、边界与当前阶段。
-asof: 2026-12-19
+asof: 2026-12-23
 ---
 
 **所属总览。** [返回 AIHub 总览](../index.html)
@@ -26,6 +26,6 @@ AIHub 是独立第三方的 `model × harness` 任务完成评测与路由控制
 
 ## 当前阶段与边界
 
-- 已落地：评测契约层、P0 DSH/OpenHands 适配器、单级 DSH 策略闸门、P1 最小控制面（离线测试通过）；3m/10m/30m/100m 四档基准；DSH 与 OpenWorker 的 A/B 对比；六臂并行与 harness.html 交叉验证。
+- 已落地：评测契约层、P0 DSH/OpenHands 适配器、单级 DSH 策略闸门、P1 最小控制面（离线测试通过）；五档基准体系（3m/10m/30m/100m + full）：30m 为统一 64 题项目级正交主档（固定 deepseek-flash 测评 harness，固定 dsh 测评模型；整体交付耗时+完整性、k=5、cap 1800s），3m/10m 为小档诊断；DSH/OpenWorker A/B、六臂并行与 harness.html 交叉验证均为历史/参考协议，不与 30m 正交主档混算。
 - 尚未实现/测量：完整生产级多级调度器、HEFT/CP-SAT/oracle 基线、在线重规划、生产 HA/多节点/TLS/认证、P2 配对交付时延。
 - 详细技术背景与历史子页仍保留在仓库中，可从 [竞品分析](../competitive/index.html)、[测评标准](../standards/index.html) 与 [发展规划](../roadmap/index.html) 进入。

@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>多 Agent Harness 横向评测：Dev0 · 弹性 16-agent · 时间最优（v024） · ai4everyone 公开页</title>
+<meta name="description" content="Dev0 · 弹性 16-agent · 时间最优（v024）：prompt 以整组总耗时最短为最高优先级；默认 16 个 worker 协同 + 自动补充 helper（cap 16）；6 个预注册组 × 4 个 harness × k=1 = 24 job；报告 job 墙钟、彻底完成（4/4）与补员行为；n=6、k=1、描述性、全部区间未校正；V-O 可见测试协议；旧版 v023 保留可回滚。">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2430;--ink2:#5b6472;--line:#dfe3e9;--accent:#1d4ed8;
+--code:#f2f4f7;--ok:#0f7b46;--warn:#a05a00;--bad:#b42318;--okbg:#e7f6ee;--warnbg:#fdf1e0;--badbg:#fdeceb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(16px,3vw,36px)}
+a{color:var(--accent)}
+header.top,article.card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+padding:clamp(16px,2.5vw,28px);margin-bottom:20px}
+header.top h1{margin:0 0 6px;font-size:clamp(1.5rem,3.4vw,2.1rem);line-height:1.25}
+header.top .sub{color:var(--ink2);margin:0 0 12px;font-size:1.02rem}
+nav.topnav{max-width:1180px;margin:0 auto;padding:14px clamp(16px,3vw,36px) 0}
+nav.topnav a{font-size:.9rem;text-decoration:none;color:var(--ink2)}
+h2{margin:0 0 10px;font-size:clamp(1.15rem,2.4vw,1.45rem)}
+h3{margin:1.4em 0 .5em;font-size:1.06rem}
+p{margin:.55em 0}
+.vbar{max-width:1180px;margin:12px auto 0;padding:8px 14px;border:1px solid #dfe3e9;border-radius:8px;
+background:#fff;color:#5b6472;font-size:14px}
+.vbar details.vhist{display:inline-block;margin-left:6px}
+.vbar details.vhist summary{display:inline;color:var(--accent)}
+.vbar details.vhist span a{margin-right:7px;white-space:nowrap}
+.cc{border:1px solid #e5e7eb;border-left:4px solid #1d4ed8;border-radius:8px;padding:8px 12px;margin:8px 0;background:#fff}
+.tblwrap{margin:1.1em 0 1.5em}
+p.tcap{margin:.2em 0 .3em;font-size:.95rem}
+p.tcal{display:block;color:var(--ink2);font-size:.82rem;font-weight:400;margin-top:2px}
+p.tnote{color:var(--ink2);font-size:.8rem;margin:.25em 0 .6em}
+table{border-collapse:collapse;width:100%;margin:.2em 0 .3em;font-size:.86rem}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--code);font-weight:600;color:var(--ink2);font-size:.8rem}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.ok{color:var(--ok);font-weight:600}
+td.bad{color:var(--bad);font-weight:600}
+td.warn{color:var(--warn);font-weight:600}
+td.muted{color:var(--ink2)}
+.pass{color:var(--ok);font-weight:600}
+.fail{color:var(--bad);font-weight:600}
+.na{color:var(--ink2)}
+tr.sum td{background:#f7f9ff;font-weight:600}
+.badge{display:inline-block;border-radius:999px;padding:3px 12px;font-size:.82rem;font-weight:700;
+border:1px solid transparent;margin:0 0 8px}
+.badge.done{background:var(--okbg);color:var(--ok);border-color:#bfe3dc}
+.badge.partial{background:var(--warnbg);color:var(--warn);border-color:#f0dcb8}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.chip{background:var(--code);border:1px solid var(--line);border-radius:999px;
+padding:4px 12px;font-size:.82rem;color:var(--ink2)}
+.chip b{color:var(--ink);font-weight:600}
+.note{background:var(--code);border-left:3px solid var(--accent);padding:10px 14px;
+border-radius:0 8px 8px 0;font-size:.92rem;margin:1em 0}
+.warnbox{background:var(--warnbg);border-left:3px solid var(--warn);padding:10px 14px;
+border-radius:0 8px 8px 0;font-size:.92rem;margin:1em 0}
+.small{font-size:.86rem;color:var(--ink2)}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.88em}
+details{margin:.6em 0}
+details.appendix{border:1px solid var(--line);border-radius:8px;padding:8px 14px;background:#fcfcfd;margin:.7em 0}
+summary{cursor:pointer;color:var(--accent);font-size:.95rem;font-weight:600}
+footer.doc-updated{max-width:1180px;margin:0 auto;padding:16px clamp(16px,3vw,36px) 40px;
+border-top:1px solid var(--line);color:var(--ink2);font-size:.87rem}
+footer.doc-updated p{margin:0 0 6px}
+</style>
+  <style id="page-version-css">.pagever{display:flex;flex-wrap:wrap;gap:.45rem;align-items:baseline;padding:.5rem .8rem;margin:0 0 .7rem;border:1px solid var(--line,#d6e2da);border-left:4px solid var(--brand,#0b6b4f);border-radius:8px;background:var(--card,#fff);font-size:.86rem;color:var(--mut,#5c6c62)}.pagever .pv-k{font-weight:600;color:var(--fg,#16241d)}.pagever .pv-v{color:var(--brand,#0b6b4f);font-size:1rem;font-weight:700}.pagever .pv-r{flex:1 1 320px}.pagechangelog{margin-top:1.6rem}.pagechangelog table{width:100%;border-collapse:collapse;font-size:.86rem}.pagechangelog th,.pagechangelog td{border:1px solid var(--line,#d6e2da);padding:.35rem .55rem;text-align:left;vertical-align:top}.pagechangelog th{background:var(--chip,#e3f2ea);font-weight:600}.pagechangelog .pv-note{color:var(--mut,#5c6c62);font-size:.82rem;margin:.5rem 0 0}</style>
+</head>
+
+<body>
+<!-- PAGE_VERSION_TOP:BEGIN -->
+<div class="pagever" data-page-version="v1" data-page-updated="2026-12-01"><span class="pv-k">本页版本</span><b class="pv-v">v1</b><span class="pv-d">2026-12-01</span><span class="pv-r">最近变更：起用页面级版本管理：收养 live 原始字节（sha256 93799155e63d）并注入页面版本四块；本页原生成器在仓外，重出后需重新注入（2026-12-01）</span><a class="pv-link" href="#page-changelog">变更记录（1 条）</a></div>
+<!-- PAGE_VERSION_TOP:END -->
+<nav class="topnav"><a href="./index.html">← 返回开源项目</a></nav>
+<div class="vbar" id="version-bar"><b>本页版本：v024</b> · 冻结于 2026-12-01T03:37:00+08:00 · 数据快照 2026-12-01T03:30:28+08:00 · 最新版：<a href="./harness.html">harness.html</a> · 历史版本：<a href="./harness-v023.html">v023</a><details class="vhist"><summary>全部历史版本（v023 → v001）</summary><span><a class="hist-first" href="./harness-v023.html">v023</a><a href="./harness-v022.html">v022</a><a href="./harness-v021.html">v021</a><a href="./harness-v020.html">v020</a><a href="./harness-v019.html">v019</a><a href="./harness-v018.html">v018</a><a href="./harness-v017.html">v017</a><a href="./harness-v016.html">v016</a><a href="./harness-v015.html">v015</a><a href="./harness-v014.html">v014</a><a href="./harness-v013.html">v013</a><a href="./harness-v012.html">v012</a><a href="./harness-v011.html">v011</a><a href="./harness-v010.html">v010</a><a href="./harness-v009.html">v009</a><a href="./harness-v008.html">v008</a><a href="./harness-v007.html">v007</a><a href="./harness-v006.html">v006</a><a href="./harness-v005.html">v005</a><a href="./harness-v004.html">v004</a><a href="./harness-v003.html">v003</a><a href="./harness-v002.html">v002</a><a href="./harness-v001.html">v001</a></span></details></div>
+<div class="wrap">
+
+<header class="top">
+<h1>多 Agent Harness 横向评测：Dev0 · 弹性 16-agent · 时间最优（v024）</h1>
+<p class="sub">协议目标（不是本页结论）：prompt 明示「整组 4 题全部通过官方测试的总耗时最短」为最高优先级；默认派 16 个 worker 协同、自动补充 helper（cap 16）；六个预注册组 × 四臂 × k=1 = 24 job。本页比较 job 墙钟与彻底完成（4/4），n=6、描述性；是否可出现排序性表述由预注册排名规则决定。</p>
+<span class="badge partial">Dev0 · 弹性 16-agent · 时间最优 ｜ 24/24 job 到终态；23 个有判定、1 个安装/启动阶段失败无判定（合计 20.96 s；无模型调用、无 verifier 判定）；首轮证据保留、不补齐</span> <span class="small">数据快照：2026-12-01T03:30:28+08:00 · 页面版本 v024 · 协议 collab16-elastic</span>
+<div class="chips"><span class="chip"><b>Dev0</b> 内部评测模型 · effort=max</span><span class="chip"><b>默认 16 worker</b> + 自动补员（cap 16）</span><span class="chip"><b>6 组 × 4 臂 × k=1</b> = 24 job</span><span class="chip"><b>n=6</b> 描述性比较 · 不作排名</span><span class="chip"><b>v024</b> 弹性 16-agent 版</span></div>
+</header>
+<article class="card" id="v024-conclusion">
+<h2>结论（先看这里）</h2>
+<div class="cc"><b>① 口径变化：</b>模型换成 Dev0（内部评测模型，reasoning effort=max；端点与凭据不公开）；agent 口径从「强制 32 个 worker 协同」改为「默认 16 个 worker 协同（弹性 16-agent）+ 自动补充 helper（0..16，上限 16）」；prompt 明示以整组总耗时最短为最高优先级（不再只拼正确率与规模）；测试矩阵 = 6 组 × 4 臂 × k=1（共 24 job，8 并发）；测试可见性沿用 V-O（可见测试 + 开放网络）。旧版 v023 页面保留、可回滚。</div>
+<div class="cc"><b>② 主结果：</b>pi full 6/6（题通过 24/24），job wall 均值 2345.3 s / 中位 2257.8 s（95% CI [1838.8, 2907.6]，n=6）；opencode full 6/6（题通过 24/24），job wall 均值 2382.0 s / 中位 2479.2 s（95% CI [1913.5, 2709.5]，n=6）；claude-code full 6/6（题通过 24/24），job wall 均值 2280.5 s / 中位 2400.7 s（95% CI [1862.2, 2603.3]，n=6）；dsh full 5/6（题通过 20/24；有判定题通过 20/20〔含 1 条安装/启动阶段失败记录（group15），合计 20.96 s，无模型调用与判定——不是任务执行耗时〕），job wall 均值 1810.4 s / 中位 2174.5 s（95% CI [937.9, 2519.8]，n=6）。排名规则（预注册）：仅当某臂对其它每一臂的配对均值差 95% CI 都不含 0 且 full 数不低于比较臂时，页面才写排序性结论；本轮未满足（pi[vs opencode=ci_contains_zero, vs claude-code=ci_contains_zero, vs dsh=ci_above_zero]；opencode[vs pi=ci_contains_zero, vs claude-code=ci_above_zero, vs dsh=ci_contains_zero]；claude-code[vs pi=ci_contains_zero, vs opencode=ci_below_zero, vs dsh=ci_contains_zero]；dsh[vs pi=ci_below_zero, vs opencode=ci_contains_zero, vs claude-code=ci_contains_zero]）。按全样本点估计 job wall 均值最小的是 dsh（1810.4 s）——但该臂含安装/启动阶段失败记录（无模型调用、无判定），这个最小值不具解释力、不可读作速度优势（见紧随的警示），只作描述，不构成差异结论。<div class="sfw" id="setup-failure-warning"><b>⚠ 警示：全样本点估计最小值不具解释力，不可读作「dsh 更快」。</b>dsh 是全样本（预注册主口径）点估计 job wall 均值最小的臂（n_jobs=6、full 5/6、均值 1810.4 s），但其中含 <b>1 条安装/启动阶段失败记录</b>（group15 20.96 s；状态 fail、无模型调用、无 verifier 判定，passed/reward 为空，合计墙钟 20.96 s）——这些记录不是任务执行耗时，却按预注册「不重试、不补齐、不剔除」计入全样本分母，因此该点估计最小值主要由非任务执行记录造成，<b>不具解释力、不可读作「dsh 更快」或「dsh 更省时」</b。<b>事后敏感性（post-hoc、仅描述性）：</b>剔除这 1 条记录后 dsh 的 job wall 均值为 2168.3 s（n=5），与其余臂的最小全样本均值（claude-code，2280.5 s）相比低于。该 post-hoc 数字只为可读性补充，<b>不改变预注册主口径</b>（全样本、不剔除），不进入表 3/表 4/表 5/表 6 的任何数据列，不参与排名规则、配对差或 CI 结论；原始记录按预注册保留并自动登记在附录 C。</div> 口径：job wall = Harbor job 起止（含环境 setup、agent、verifier），主分母 = 全部产生墙钟的 job（含超时、未 full、安装/启动阶段失败的 job，一律不剔除）；full = 该组 4/4 题 PASS（官方 reward=1）；题通过 = 官方 verifier 通过题数 / 该臂到终态 job 的题数（含无判定 job 的 4 题；「有判定题通过」另列）；有 1 个 job 的逐题 verdict 不可得（附录 A 标 unknown，附录 C 登记）。</div>
+<div class="cc"><b>③ 补员行为：</b>四臂合计派发 helper 224 个（help_request 61 个 / failed_worker 替补 163 个），按 job 平均 9.33 个；上限（cap=16）命中 1 个 job；到终态 24/24 个 job：23 个有判定（其中 0 个未达 full 或异常）、1 个安装/启动阶段失败无判定、0 个其它无判定（超时/无结果等）、0 个无结果（未创建）；全部保留并登记在附录 C。逐臂与逐类数字见表 6（trace/usage 未覆盖的格子标"未采集"，不估算）。</div>
+<div class="cc"><b>④ 与旧版关系：</b>v023（快照 2026-11-25T16:30:39+08:00；V-O 可见 · 旧口径内部模型 cyber · 固定 32 个 worker 协同（Collab32）· 20 组全量 / 同 7 组头条 · k=3 池化作时间主口径；24 页链）与本页不可直接比较：模型、agent 口径、prompt 目标、测试矩阵、轮次 k 全部不同；旧版 v023 页面保留（./harness-v023.html），本页回滚目标即 v023。表 7 的同 6 组旧口径基线只作背景，不进入表 5 的配对差，也不作因果归因。</div>
+<div class="cc"><b>⑤ 测试执行省时账：</b>旧 v023 参照跨度：旧版主弧：首个 pilot 作业 → v023 冻结发布（含 hidden 四协议、oracle、k=3、学习曲线、worker scaling、TB4.1 等全部附加实验）（2026-11-20T22:45:04+08:00 → 2026-11-25T16:30:39+08:00）= 4.74 天；本轮跨度：用户请求 → v024 定稿冻结（发布与读回紧随其后）（2026-12-01T00:24:36+08:00 → 2026-12-01T03:37:00+08:00）= 3.2 小时（3 小时 12 分）；两者相差 4.61 天（本轮跨度更短）。来源分解与逐项证据见表 8；该账是执行墙钟跨度对照，两轮任务范围不同，仅说明本轮执行效率。</div>
+<div class="cc"><b>⑥ 不作排名与局限声明：</b>本页不作臂排名、不作最优性宣称：n=6 组、k=1、underpowered，所有 95% CI 为未校正的描述性区间（bootstrap percentile，对组重采样 10,000 次，seed=20261201）；未 full 的臂即使墙钟更短，也不据此作时间优势表述；含安装/启动阶段失败记录（无模型调用、无判定）的臂，其全样本点估计均值最小值不具解释力——结论卡②给出 post-hoc 敏感性描述，该描述不属预注册口径、不参与任何表列与规则；补员与墙钟的关系只作描述、不作因果表述。选组规则 = 采集任何 Dev0 数据之前本机仍保留预构建镜像的全部组（镜像可得性，不是按成绩挑选）；测试协议为 V-O（可见测试 + 开放网络）；单模型单端点（Dev0，effort=max）；四臂 harness 版本钉住；主机 256 vCPU / 1TB 级并发负载会影响墙钟；结论只适用于本矩阵、本协议、本环境。</div>
+<div class="note"><b>读法</b>：新口径（Dev0 + 默认 16 worker + 自动补员 helper + 时间最优 prompt）与旧口径（cyber + 固定 32 worker + Collab32）在模型、协同协议、轮次、组数上都不同：本页不与旧页做因果比较；旧页 v023 原样保留。另需注意：dsh 的 group15 有一格在 agent 安装阶段失败（无模型调用、无验证判定），按预注册保留为未完成，并计入该臂全样本墙钟；结论卡②对其点估计最小值自动给出警示与事后敏感性（剔除该记录），该灵敏度不参与排名规则。</div>
+</article>
+<article class="card" id="v024-caliber">
+<h2>口径对照与本轮矩阵</h2>
+<p>本轮把「比谁更强」的问法换成「在 Dev0 上、默认 16 个 agent 协同并自动补员、以整组总耗时最短为最高目标的协议下，四个 harness 各自花多久、彻底完成了多少」。表 1 逐行列出与旧版的口径差异，表 2 是本轮测试矩阵与题目清单。</p>
+<div class="tblwrap" id="t1"><p class="tcap"><b>表 1：新旧口径差异对照（旧 v023 vs 新 v024）</b> <span class="tcal">口径：逐行对比两轮协议的固定条件；旧口径事实取自 v023 冻结页与版本登记，新口径取自本轮预注册/设计单与页面数据 matrix</span></p><table>
+<thead><tr><th>维度</th><th>旧 v023</th><th>新 v024</th></tr></thead>
+<tbody>
+<tr><td>模型标签</td><td>旧口径内部评测模型（cyber；reasoning effort=max；端点与凭据不公开）</td><td>Dev0（内部评测模型，reasoning effort=max；端点与凭据不公开）</td></tr>
+<tr><td>agent 口径</td><td>强制 32 个 worker 协同（Collab32；lead + plan + 32 worker + integrator 的调用模式）</td><td>默认 16 个 worker 协同（弹性 16-agent；不要求 32，也不得少于 16）+ lead（1..2 次）+ integrator（1 次）；默认 18 次调用 + H</td></tr>
+<tr><td>补员</td><td>无自动补员机制</td><td>自动补员：help request 派发 + failed_worker 替补；上限 max_helpers=16；超过上限只登记不派发（cap_reached）</td></tr>
+<tr><td>prompt 目标</td><td>未把「整组总耗时最短」写成最高优先级目标（旧 prompt）</td><td>明示最高优先级：整组 4 题全部通过官方测试的总耗时最短；避免多余串行等待、重复安装、重复验证、空转；四臂同一 prompt 文本</td></tr>
+<tr><td>测试矩阵</td><td>20 组 × 4 臂全量；v023 头条为同 7 组同 112 单元</td><td>6 组 × 4 臂 × k=1 = 24 job（预注册；8 并发；不重试、不补齐）</td></tr>
+<tr><td>轮次 k</td><td>k=3 池化作时间主口径（可用配对 |S|=40，预注册门槛 45 未达 ⇒ PARTIAL/underpowered）；k=1 为历史参考</td><td>k=1（每 (组, 臂) 1 个 job；首轮失败证据保留）</td></tr>
+<tr><td>测试可见性协议</td><td>V-O 可见测试协议</td><td>V-O（可见测试 + 开放网络）</td></tr>
+<tr><td>配对与排名口径</td><td>Wilson 95% CI 四臂全部重叠 ⇒ 不构成排名；时间 6 对配对 CI 全含 0 ⇒ 不排序</td><td>配对均值差 bootstrap 95% CI（对组重采样 10,000 次，seed=20261201）；仅当对其它每一臂 CI 都不含 0 且 full 数不低于比较臂时才写排序性结论</td></tr>
+<tr><td>页面版本 / 快照</td><td>v023；快照 2026-11-25T16:30:39+08:00；页链 24 页</td><td>v024；快照 2026-12-01T03:30:28+08:00；页链 25 页（v023 保留可回滚）</td></tr>
+<tr><td>可比性</td><td>—（本页为对照基准）</td><td>与 v023 不可直接比较（模型、agent 口径、prompt、矩阵、k 全部不同）；表 7 同 6 组旧基线仅背景</td></tr>
+</tbody></table></div>
+<div class="tblwrap" id="t2"><p class="tcap"><b>表 2：本轮测试矩阵与 6 组 24 题清单</b> <span class="tcal">口径：矩阵 = 6 组 × 4 臂 × k=1；题名与难度取自任务目录（task.toml）；每组 4 题、四臂同题集、同镜像、同官方 verifier；任务难度为数据集自带标注，不是本轮成绩</span></p><table>
+<thead><tr><th>组</th><th>题 1（难度）</th><th>题 2（难度）</th><th>题 3（难度）</th><th>题 4（难度）</th></tr></thead>
+<tbody>
+<tr><td>group01</td><td>cobol-modernization <span class="small">· easy</span></td><td>circuit-fibsqrt <span class="small">· hard</span></td><td>openssl-selfsigned-cert <span class="small">· medium</span></td><td>distribution-search <span class="small">· medium</span></td></tr>
+<tr><td>group04</td><td>cancel-async-tasks <span class="small">· hard</span></td><td>portfolio-optimization <span class="small">· medium</span></td><td>modernize-scientific-stack <span class="small">· medium</span></td><td>pytorch-model-cli <span class="small">· medium</span></td></tr>
+<tr><td>group06</td><td>make-doom-for-mips <span class="small">· hard</span></td><td>kv-store-grpc <span class="small">· medium</span></td><td>nginx-request-logging <span class="small">· medium</span></td><td>tune-mjcf <span class="small">· medium</span></td></tr>
+<tr><td>group07</td><td>make-mips-interpreter <span class="small">· hard</span></td><td>hf-model-inference <span class="small">· medium</span></td><td>pytorch-model-recovery <span class="small">· medium</span></td><td>sanitize-git-repo <span class="small">· medium</span></td></tr>
+<tr><td>group14</td><td>torch-pipeline-parallelism <span class="small">· hard</span></td><td>torch-tensor-parallelism <span class="small">· hard</span></td><td>caffe-cifar-10 <span class="small">· medium</span></td><td>build-pov-ray <span class="small">· medium</span></td></tr>
+<tr><td>group15</td><td>bn-fit-modify <span class="small">· hard</span></td><td>mcmc-sampling-stan <span class="small">· hard</span></td><td>adaptive-rejection-sampler <span class="small">· medium</span></td><td>rstan-to-pystan <span class="small">· medium</span></td></tr>
+</tbody></table><p class="tnote">合计 24 题 × 4 臂 × 1 轮 = 24 job；job 名 = group&lt;NN&gt;-&lt;arm&gt;，1 job = 该组 4 题在同一容器内完成。</p></div>
+</article>
+<article class="card" id="v024-results">
+<h2>主结果与配对比较（Dev0 · collab16-elastic · k=1）</h2>
+<p>表 3 给逐臂主结果（完成与墙钟分开），表 4 给逐组 × 臂的 job wall 与通过标记（不隐藏任何未完成/异常格），表 5 给臂对臂配对差与 95% CI。</p>
+<div class="tblwrap" id="t3"><p class="tcap"><b>表 3：四臂主结果（Dev0 · collab16-elastic · k=1）</b> <span class="tcal">口径：全部列均为 Dev0（effort=max）、协议 collab16-elastic、V-O（可见测试 + 开放网络） 口径；job wall 主分母 = 全部有墙钟 job（含超时/未 full 的 job，不剔除），括号内 n 为该分母；95% CI 为 bootstrap percentile（对组重采样 10,000 次，seed=20261201，未校正、描述性）；full = 4/4 题 PASS；题通过 = 官方 verifier 通过题数 / 该臂到终态 job 的题数（括号「有判定」= 有官方判定 job 的题通过数，两分母不同时并列；方括号注明该臂含几条安装/启动阶段失败等无判定记录，task 口径按预注册不剔除这些 job 的 4 题）；collab wall = lead 开始 → integrator 结束的均值；calls = 每次 harness 调用计数均值；helpers = 自动补员派发数；cap 命中 = 补员达到上限 max_helpers=16 的 job 数；reward = 官方 reward 均值（通过题数/4）</span></p><table>
+<thead><tr><th>臂</th><th class="num">job 墙钟样本 n</th><th class="num">full 组数</th><th class="num">题通过</th><th class="num">job wall 均值 (s)</th><th class="num">job wall 中位 (s)</th><th class="num">均值 95% CI (s)</th><th class="num">job wall 最小–最大 (s)</th><th class="num">仅 full 的 job wall 中位 (s)</th><th class="num">collab wall 均值 (s)</th><th class="num">调用数均值</th><th class="num">helpers 合计</th><th class="num">helpers 均值/job</th><th class="num">cap 命中 job 数</th><th class="num">reward 均值</th><th class="num">tokens 均值</th></tr></thead>
+<tbody>
+<tr><td><b>pi</b></td><td class="num">6</td><td class="num">6/24</td><td class="num">24/24</td><td class="num">2345.3</td><td class="num">2257.8</td><td class="num">[1838.8, 2907.6]</td><td class="num">1370.7 – 3560.4</td><td class="num">2257.8</td><td class="num">2220.0</td><td class="num">27.17</td><td class="num">55</td><td class="num">9.17</td><td class="num">0</td><td class="num">1.00</td><td class="num">75744.5 k tok</td></tr>
+<tr><td><b>opencode</b></td><td class="num">6</td><td class="num">6/24</td><td class="num">24/24</td><td class="num">2382.0</td><td class="num">2479.2</td><td class="num">[1913.5, 2709.5]</td><td class="num">1306.9 – 2893.9</td><td class="num">2479.2</td><td class="num">2232.8</td><td class="num">28.50</td><td class="num">63</td><td class="num">10.50</td><td class="num">0</td><td class="num">1.00</td><td class="num">115292.0 k tok</td></tr>
+<tr><td><b>claude-code</b></td><td class="num">6</td><td class="num">6/24</td><td class="num">24/24</td><td class="num">2280.5</td><td class="num">2400.7</td><td class="num">[1862.2, 2603.3]</td><td class="num">1316.8 – 2754.7</td><td class="num">2400.7</td><td class="num">2157.2</td><td class="num">28.33</td><td class="num">62</td><td class="num">10.33</td><td class="num">0</td><td class="num">1.00</td><td class="num">102174.8 k tok</td></tr>
+<tr><td><b>dsh</b></td><td class="num">6</td><td class="num">5/24</td><td class="num">20/24（有判定 20/20）〔含 1 条无判定记录〕</td><td class="num">1810.4</td><td class="num">2174.5</td><td class="num">[937.9, 2519.8]</td><td class="num">21.0 – 3037.7</td><td class="num">2262.4</td><td class="num">2060.3</td><td class="num">26.80</td><td class="num">44</td><td class="num">7.33</td><td class="num">1</td><td class="num">1.00</td><td class="num">91145.2 k tok</td></tr>
+</tbody></table><p class="tnote">脚注：n=6 组、k=1，属 underpowered 描述性比较；未 full 的臂即使墙钟更短，也不据此作时间优势表述；排序规则见结论卡②与表 5。dsh 的全样本 job wall 均值/CI 含 1 条 20.96 秒安装/启动阶段失败记录（group15/dsh；无模型调用、无判定），该点估计最小值不具解释力；剔除该记录后的事后敏感性描述性均值见结论卡②警示（不参与排名规则、配对差与 CI）。</p></div>
+<div class="tblwrap" id="t4"><p class="tcap"><b>表 4：逐组 × 臂 job wall（秒）与通过标记（24 格）</b> <span class="tcal">口径：单元格 = job wall 秒（Harbor job 起止）· 状态（通过题数/4）；full = 4/4 PASS；fail = job 到终态但未达 4/4；timeout = 触达 job 硬超时被终止（墙钟按实际记录计入，不剔除）；安装/启动阶段失败 = job 在 agent 安装/配置校验阶段失败（无模型调用、无 verifier 判定，passed/reward 为空，Harbor 墙钟 < 120 s）：按预注册仍计入全样本墙钟（不剔除），但单独标注、不显示成任务失败分数，并在结论卡②给出警示与 post-hoc 敏感性说明；no_result = 该 (组, 臂) 未产生可用 job 结果（无墙钟，不补齐、不插补）；表底三行汇总 full 组数、有墙钟 job 数、安装阶段失败记录数与 helpers 合计</span></p><table>
+<thead><tr><th>组</th><th>pi</th><th>opencode</th><th>claude-code</th><th>dsh</th></tr></thead>
+<tbody>
+<tr><td><b>group01</b></td><td class="num ok">2405.1 · full（4/4） · helper 12</td><td class="num ok">2413.4 · full（4/4） · helper 9</td><td class="num ok">2336.3 · full（4/4） · helper 14</td><td class="num ok">2347.1 · full（4/4） · helper 12</td></tr>
+<tr><td><b>group04</b></td><td class="num ok">1370.7 · full（4/4）</td><td class="num ok">1306.9 · full（4/4） · helper 3</td><td class="num ok">1316.8 · full（4/4）</td><td class="num ok">1107.8 · full（4/4） · helper 1</td></tr>
+<tr><td><b>group06</b></td><td class="num ok">2248.9 · full（4/4） · helper 10</td><td class="num ok">2530.7 · full（4/4） · helper 11</td><td class="num ok">2465.2 · full（4/4） · helper 16</td><td class="num ok">2086.6 · full（4/4） · helper 6</td></tr>
+<tr><td><b>group07</b></td><td class="num ok">2220.0 · full（4/4） · helper 8</td><td class="num ok">2427.8 · full（4/4） · helper 10</td><td class="num ok">2134.8 · full（4/4） · helper 9</td><td class="num ok">2262.4 · full（4/4） · helper 9</td></tr>
+<tr><td><b>group14</b></td><td class="num ok">3560.4 · full（4/4） · helper 14</td><td class="num ok">2719.3 · full（4/4） · helper 15</td><td class="num ok">2675.0 · full（4/4） · helper 13</td><td class="num ok">3037.7 · full（4/4） · helper 16</td></tr>
+<tr><td><b>group15</b></td><td class="num ok">2266.8 · full（4/4） · helper 11</td><td class="num ok">2893.9 · full（4/4） · helper 15</td><td class="num ok">2754.7 · full（4/4） · helper 10</td><td class="num warn">20.96 s · 安装/启动阶段失败（无判定、无模型调用；非任务执行耗时，计入全样本）</td></tr>
+<tr class="sum"><td><b>full 组数 / 6</b></td><td>6</td><td>6</td><td>6</td><td>5</td></tr>
+<tr class="sum"><td><b>有墙钟 job 数</b></td><td>6</td><td>6</td><td>6</td><td>6</td></tr>
+<tr class="sum"><td><b>安装/启动阶段失败记录数</b></td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+<tr class="sum"><td><b>helpers 合计</b></td><td>55</td><td>63</td><td>62</td><td>44</td></tr>
+</tbody></table></div>
+<div class="tblwrap" id="t5"><p class="tcap"><b>表 5：臂对臂配对差（6 对；job wall，秒）</b> <span class="tcal">口径：每行 = 组内两臂 job wall 之差（前一臂 − 后一臂；负值 = 前一臂更短），只在两臂都有墙钟的组上配对（n 列）；均值差 / 中位差的 95% CI = bootstrap percentile，对组重采样 10,000 次，seed=20261201（每次重采样对固定，未做多重比较校正）；胜–负–平 = 前一臂更短 / 更长 / 相等的组数；p_t = 配对 t 检验双侧 p，仅附带、不作判据；判定规则：CI 含 0 视为不构成差异；排序性结论另需满足 full 数条件（见结论卡②）</span></p><table>
+<thead><tr><th>配对（a − b）</th><th class="num">n</th><th class="num">均值差 (s)</th><th class="num">中位差 (s)</th><th class="num">均值差 95% CI (s)</th><th>CI 判定</th><th>胜–负–平（a 视角）</th><th class="num">p_t（附带）</th></tr></thead>
+<tbody>
+<tr><td>pi − opencode</td><td class="num">6</td><td class="num">-36.7</td><td class="num">-108.0</td><td class="num">[-363.3, +349.6]</td><td class="num muted">含 0 ⇒ 不构成差异</td><td>4 – 2 – 0</td><td class="num">0.863</td></tr>
+<tr><td>pi − claude-code</td><td class="num">6</td><td class="num">+64.8</td><td class="num">+61.3</td><td class="num">[-254.4, +427.6]</td><td class="num muted">含 0 ⇒ 不构成差异</td><td>2 – 4 – 0</td><td class="num">0.744</td></tr>
+<tr><td>pi − dsh</td><td class="num">6</td><td class="num">+534.9</td><td class="num">+212.6</td><td class="num">[+76.1, +1246.8]</td><td class="num ok">不含 0（方向见均值差符号）</td><td>1 – 5 – 0</td><td class="num">0.188</td></tr>
+<tr><td>opencode − claude-code</td><td class="num">6</td><td class="num">+101.5</td><td class="num">+71.3</td><td class="num">[+33.6, +185.0]</td><td class="num ok">不含 0（方向见均值差符号）</td><td>1 – 5 – 0</td><td class="num">0.065</td></tr>
+<tr><td>opencode − dsh</td><td class="num">6</td><td class="num">+571.6</td><td class="num">+182.2</td><td class="num">[-30.1, +1532.6]</td><td class="num muted">含 0 ⇒ 不构成差异</td><td>1 – 5 – 0</td><td class="num">0.279</td></tr>
+<tr><td>claude-code − dsh</td><td class="num">6</td><td class="num">+470.0</td><td class="num">+99.1</td><td class="num">[-132.9, +1426.4]</td><td class="num muted">含 0 ⇒ 不构成差异</td><td>3 – 3 – 0</td><td class="num">0.358</td></tr>
+</tbody></table><p class="tnote">说明：超时 job 的墙钟按实际记录计入其所在臂；配对 CI 未校正、探索性、n 小，只作描述。涉及 dsh 的三对配对差含 group15/dsh 的 20.96 秒安装/启动阶段失败记录（非任务执行耗时），预注册主口径保留该记录，因此这三对的均值差与 CI 被该记录放大/拉低，不可读作速度差异（见结论卡②警示与事后敏感性）；其余三对（pi、opencode、claude-code 之间）不含该类记录。</p></div>
+</article>
+<article class="card" id="v024-helpers">
+<h2>自动补员行为</h2>
+<p>自动补员是本轮协议相对旧版最大的机制变化：worker 发现可并行加速的追加工作时写 help request，runner 每 ~5 秒轮询并自动派 helper；primary worker 非零退出或超时则由 runner 立即派替补 helper；两类合计上限 16。表 6 逐臂给出收到/派发/超限/被忽略/并行情况。</p>
+<div class="tblwrap" id="t6"><p class="tcap"><b>表 6：自动补员统计（help request / failed_worker 替补 / 需求、派发与 cap）</b> <span class="tcal">口径：统计对象 = 本轮 24 个 job 的 runner trace（schema collab16-runner/trace-v1）与 launcher 记录的 worker 退出；数字以 dev0-stats.json 的 per_arm[*].supplements 与 supplements_crosscheck 为准（逐 job 对照见该文件），并与 dev0-jobs.json 的逐 job 明算值交叉核对；cap 上限 = max_helpers=16</span></p><table>
+<thead><tr><th>臂</th><th class="num">seen 收到（条）</th><th class="num">requested 需求（条）</th><th class="num">workers_failed 替补需求（个）</th><th class="num">eligible 可派发请求（条）</th><th class="num">ignored 被忽略（条）</th><th class="num">help_request helper（个）</th><th class="num">failed_worker helper（个）</th><th class="num">dispatched 派发合计（个）</th><th class="num">cap_reached 超限未派发（条）</th><th class="num">cap 命中 job 数</th><th class="num">helper∩primary 并行 job 数</th><th class="num">helpers 均值/job</th></tr></thead>
+<tbody>
+<tr><td><b>pi</b></td><td class="num">15</td><td class="num">55</td><td class="num">40</td><td class="num">15</td><td class="num">0</td><td class="num">15</td><td class="num">40</td><td class="num">55</td><td class="num">0</td><td class="num">0</td><td class="num">5</td><td class="num">9.17</td></tr>
+<tr><td><b>opencode</b></td><td class="num">17</td><td class="num">63</td><td class="num">47</td><td class="num">16</td><td class="num">1</td><td class="num">16</td><td class="num">47</td><td class="num">63</td><td class="num">0</td><td class="num">0</td><td class="num">6</td><td class="num">10.50</td></tr>
+<tr><td><b>claude-code</b></td><td class="num">21</td><td class="num">62</td><td class="num">41</td><td class="num">21</td><td class="num">0</td><td class="num">21</td><td class="num">41</td><td class="num">62</td><td class="num">0</td><td class="num">0</td><td class="num">5</td><td class="num">10.33</td></tr>
+<tr><td><b>dsh</b></td><td class="num">9 <b>†</b></td><td class="num">45 <b>†</b></td><td class="num">36 <b>†</b></td><td class="num">9 <b>†</b></td><td class="num">0 <b>†</b></td><td class="num">9 <b>†</b></td><td class="num">35 <b>†</b></td><td class="num">44 <b>†</b></td><td class="num">1 <b>†</b></td><td class="num">1 <b>†</b></td><td class="num">5 <b>†</b></td><td class="num">7.33</td></tr>
+<tr class="sum"><td><b>合计</b></td><td class="num">62 <b>†</b></td><td class="num">225 <b>†</b></td><td class="num">164 <b>†</b></td><td class="num">61 <b>†</b></td><td class="num">1 <b>†</b></td><td class="num">61 <b>†</b></td><td class="num">163 <b>†</b></td><td class="num">224 <b>†</b></td><td class="num">1 <b>†</b></td><td class="num">1 <b>†</b></td><td class="num">21 <b>†</b></td><td class="num">9.33</td></tr>
+</tbody></table><p class="tnote">说明：helper 与墙钟的关系只作描述，不作因果表述。口径：seen（收到）= 已登记的 .collab/help 请求文件数（含被忽略的）；requested（需求）= 可派发 help request + 非零退出/超时 primary worker 的替补需求；workers_failed = 需要替补的 primary worker 数；eligible（可派发请求）= requested − workers_failed；ignored（被忽略）= seen − eligible（helper 自己发出或不合规的请求，不计入可派发）；dispatched（派发合计，= helpers 合计）= help_request helper + failed_worker helper；cap_reached（超限未派发）= max(0, requested − dispatched)，即超过 max_helpers 上限只登记不派发的需求；cap 命中 job = 出现 cap_reached 的 job 数；helper∩primary 并行 = helper 启动早于最后一个 primary worker 结束的 job 数（trace 时间戳现算）。† 该臂有 job 无 trace（dsh：group15-dsh）：这些 job 上的补员字段为未采集，本行与所在列合计只汇总有记录的 job，不对缺失部分作估算。</p></div>
+</article>
+<article class="card" id="v024-reference">
+<h2>旧口径参考（仅背景，不可混比）</h2>
+<p>为了给「同 6 组在旧口径下大致什么水平」一个参照，表 7 给出旧证据根中同 6 组的 cyber + 固定 32 worker + 旧 prompt（k=1、V-O 可见）基线；它只是背景，不参与本页任何统计判断。</p>
+<div class="tblwrap" id="t7"><p class="tcap"><b>表 7：旧口径同 6 组参考（仅背景，不可与新表混比）</b> <span class="tcal">口径：旧口径 = 旧口径内部评测模型（cyber；reasoning effort=max；端点与凭据不公开） + 固定 32 个 worker 协同（Collab32）+ 旧 prompt，k=1，V-O 可见，同 6 组同题集；数字来自旧证据根提取的基线文件（每格带来源指针）；只作背景，不进入表 3/表 5，也不与新数据计算配对差或因果归因</span></p><table>
+<thead><tr><th>臂</th><th class="num">旧口径 n</th><th class="num">旧口径 full（4/4）</th><th class="num">旧口径题通过</th><th class="num">job wall 均值 (s)</th><th class="num">job wall 中位 (s)</th><th class="num">collab wall 均值 (s)</th><th>来源（旧基线 JSON 指针）</th></tr></thead>
+<tbody>
+<tr><td><b>pi</b></td><td class="num">6</td><td class="num">5/6</td><td class="num">23/24</td><td class="num">2070.2</td><td class="num">2164.7</td><td class="num">1849.4</td><td><code>&lt;EVIDENCE_ROOT&gt;/evidence/old-baseline-six-groups.json#/per_arm/pi</code></td></tr>
+<tr><td><b>opencode</b></td><td class="num">6</td><td class="num">5/6</td><td class="num">23/24</td><td class="num">2213.7</td><td class="num">2297.4</td><td class="num">1933.0</td><td><code>&lt;EVIDENCE_ROOT&gt;/evidence/old-baseline-six-groups.json#/per_arm/opencode</code></td></tr>
+<tr><td><b>claude-code</b></td><td class="num">6</td><td class="num">6/6</td><td class="num">24/24</td><td class="num">2012.0</td><td class="num">1956.0</td><td class="num">1845.3</td><td><code>&lt;EVIDENCE_ROOT&gt;/evidence/old-baseline-six-groups.json#/per_arm/claude-code</code></td></tr>
+<tr><td><b>dsh</b></td><td class="num">6</td><td class="num">6/6</td><td class="num">24/24</td><td class="num">2191.7</td><td class="num">2141.2</td><td class="num">2036.4</td><td><code>&lt;EVIDENCE_ROOT&gt;/evidence/old-baseline-six-groups.json#/per_arm/dsh</code></td></tr>
+</tbody></table><p class="tnote">说明：来源列中的 EVIDENCE_ROOT 为证据根占位符（见附录 B）；取不到的旧数字标 — 并在附录 C 登记原因。</p></div>
+</article>
+<article class="card" id="v024-timeline">
+<h2>执行时间线与时省来源</h2>
+<p>用户同时要求「测试工作本身也要更省时」。表 8 用一条时间线登记本轮从用户请求到页面发布的关键时刻，并把省时来源逐项归到可核对的证据指针上；省时账是执行跨度对照，不是模型/harness 结论。</p>
+<div class="tblwrap" id="t8"><p class="tcap"><b>表 8：本轮执行时间线与省时来源分解</b> <span class="tcal">口径：时间列 = 本地时间（+08:00）；时间线行取自本轮运行日志与版本登记，省时来源行逐项给出证据指针；跨度由起止时间戳现算（秒），旧版参照跨度与本轮跨度的任务范围不同，只作执行效率对照</span></p><table>
+<thead><tr><th>类型</th><th>阶段 / 来源</th><th>事件 / 说明 / 数值</th><th>证据指针</th></tr></thead>
+<tbody>
+<tr><td>时间线</td><td>用户请求</td><td>2026-12-01T00:24:36+08:00 <span class="small">用户要求针对 Dev0 重测、不再强制 32 个 agent、prompt 明示「缩短整组总耗时」优先、出新版网页，并要求测试工作本身省时（随后澄清：默认派 16 个 agent 协同、自动补充 agent 协助）。</span></td><td><code>&lt;EVIDENCE_ROOT&gt;/docs/RUNLOG.md</code></td></tr>
+<tr><td>时间线</td><td>设计冻结</td><td>2026-12-01T00:36:06+08:00 <span class="small">设计单与预注册在看到任何 Dev0 作业前冻结（矩阵 6 组×4 臂×k=1、主/次终点、bootstrap 口径、排名规则、偏差登记规则；sha256 记入运行日志）。</span></td><td><code>&lt;EVIDENCE_ROOT&gt;/docs/RUNLOG.md#冻结记录</code></td></tr>
+<tr><td>时间线</td><td>并行派发</td><td>2026-12-01T00:42:00+08:00 <span class="small">runner / launcher / 数据采集统计 / 页面与发布四条实现工作流 + 独立 QA 席并行派发；页面生成器 Phase A（44 用例自测、fixture 页、发布 PLAN、本地沙箱发布彩排）于 00:51 完成。</span></td><td><code>&lt;EVIDENCE_ROOT&gt;/docs/RUNLOG.md；&lt;EVIDENCE_ROOT&gt;/release/evidence/phaseA-verdicts.txt</code></td></tr>
+<tr><td>时间线</td><td>实现验收</td><td>2026-12-01T01:02:00+08:00 <span class="small">launcher dry-run 24/24 与 smoke dry-run 4/4 PASS、网关容量探测 56/56（8/16/32 并发小请求，无 429/5xx）；runner stub 自测 13/13 PASS；数据脚本 fixture 自测 37 断言 PASS、旧口径同 6 组基线 24/24 格可追溯。</span></td><td><code>&lt;EVIDENCE_ROOT&gt;/tests/launcher/acceptance/；&lt;EVIDENCE_ROOT&gt;/tests/runner/artifacts/；&lt;EVIDENCE_ROOT&gt;/tests/data/out/</code></td></tr>
+<tr><td>时间线</td><td>四臂 smoke</td><td>2026-12-01T01:03:22+08:00 <span class="small">四臂 smoke 启动（同一 smoke 任务、四臂并发；验证 Dev0 接入、容器内域名解析映射、新 runner 与 Harbor/verifier/采集路径）。</span></td><td><code>&lt;EVIDENCE_ROOT&gt;/logs-smoke/run-dev0-20261130T170322.log</code></td></tr>
+<tr><td>时间线</td><td>四臂 smoke 通过</td><td>2026-12-01T01:20:14+08:00 <span class="small">四臂 smoke 全部终态且 reward=1：pi 266s、opencode 594s、dsh 400s、claude-code 1012s；共墙钟 1012s。独立 QA 真实 smoke 审计随后通过（trace 4/4、prompt 4/4、篡改 0、泄漏 0）。</span></td><td><code>&lt;EVIDENCE_ROOT&gt;/logs-smoke/；&lt;EVIDENCE_ROOT&gt;/tests/qa/out/dev0-qa-smoke.verdict.txt</code></td></tr>
+<tr><td>时间线</td><td>正式矩阵</td><td>2026-12-01T01:20:26+08:00 <span class="small">正式 24 job 开跑（6 个预注册组 × 4 臂，k=1，8 job 并发；不重试、不补齐、不剔除；per-call 900s / agent 10800s / job 9000s）。smoke 通过到正式开跑间隔 12 秒。</span></td><td><code>&lt;EVIDENCE_ROOT&gt;/logs/run-dev0-20261130T172025.log</code></td></tr>
+<tr><td>时间线</td><td>数据到齐</td><td>2026-12-01T03:25:19+08:00 <span class="small">正式矩阵 24 个 job 全部到终态：done=23、no_result=1（group15/dsh 在 agent 安装阶段失败，无模型调用、无验证判定）；23 个有判定 job 全部 4/4 PASS（reward=1）。矩阵运行跨度 7493 秒（2 小时 05 分，8 job 并发，不重试、不补齐、不剔除）。</span></td><td><code>&lt;EVIDENCE_ROOT&gt;/logs/run-dev0-20261130T172025.log；&lt;EVIDENCE_ROOT&gt;/evidence/dev0-jobs.json</code></td></tr>
+<tr><td>时间线</td><td>采集/统计/QA</td><td>2026-12-01T03:30:28+08:00 <span class="small">独立 QA 终版审计完成（DEV0_QA verdict=PASS：trace_ok=23/24〔group15/dsh 无 trace，按 job 级首轮失败登记〕、prompt 23/23、执行期篡改 0、泄漏 0；14 条字面命中经人工复核均为未执行的注记/引用/避免语境并逐条豁免）；采集与统计随后完成（DEV0_STATS verdict=PASS，jobs=24/24；bootstrap 10,000 次、seed=20261201）。</span></td><td><code>&lt;EVIDENCE_ROOT&gt;/evidence/dev0-qa.md；&lt;EVIDENCE_ROOT&gt;/evidence/dev0-stats.md；&lt;EVIDENCE_ROOT&gt;/evidence/root-waiver-crosscheck.md</code></td></tr>
+<tr><td>时间线</td><td>定稿冻结</td><td>2026-12-01T03:37:00+08:00 <span class="small">页面数据合成、生成器 lint/自检与 staging module 组装完成，v024 定稿冻结；随后执行生产只读彩排、模块发布、匿名读回、index 收敛与 CHAIN_CHECK（实际判定行与时刻见发布证据与运行日志）。</span></td><td><code>&lt;EVIDENCE_ROOT&gt;/release/evidence/；&lt;EVIDENCE_ROOT&gt;/evidence/harness-module-release-v024.json</code></td></tr>
+<tr class="sum"><td>省时总账</td><td>旧版参照跨度</td><td>旧版主弧：首个 pilot 作业 → v023 冻结发布（含 hidden 四协议、oracle、k=3、学习曲线、worker scaling、TB4.1 等全部附加实验）（2026-11-20T22:45:04+08:00 → 2026-11-25T16:30:39+08:00）= <b>4.74 天</b>；<span class="small">旧证据根运行记录与页面版本登记；旧弧范围大于本轮，数字只用于对照「测试到发布的交付速度」，不用于比较 harness 性能（见 &lt;EVIDENCE_ROOT&gt;/evidence/old-v023-timeline.md）</span></td><td><code>&lt;EVIDENCE_ROOT&gt;/evidence/old-v023-timeline.md</code></td></tr>
+<tr class="sum"><td>省时总账</td><td>本轮跨度</td><td>用户请求 → v024 定稿冻结（发布与读回紧随其后）（2026-12-01T00:24:36+08:00 → 2026-12-01T03:37:00+08:00）= <b>3.2 小时（3 小时 12 分）</b>；<span class="small">本轮运行日志与发布证据</span></td><td><code>&lt;EVIDENCE_ROOT&gt;/docs/RUNLOG.md</code></td></tr>
+<tr class="sum"><td>省时总账</td><td>跨度差</td><td><b>4.61 天</b>（旧版参照跨度 − 本轮跨度；本轮更短）。两轮任务范围不同，仅作执行效率对照，不构成对模型或 harness 的因果结论。</td><td>由本表两行时间戳现算</td></tr>
+<tr><td>省时来源</td><td>并行工作流：runner / launcher / 数据采集统计 / 页面发布四席 + 独立 QA 席与 root 集成同时推进</td><td>实现从派发（00:39）到 runner+launcher 双验收（约 01:02）约 23 分钟；页面生成器 Phase A 在同一窗口完成，发布准备不占数据等待时间</td><td><code>&lt;EVIDENCE_ROOT&gt;/docs/RUNLOG.md</code></td></tr>
+<tr><td>省时来源</td><td>复用既有资产：6 个预构建任务镜像、题面与 verifier、四臂 harness 钉版全部沿用</td><td>不重建镜像、不重装 harness（agent setup 走镜像内预装校验，四臂日志均为 skipping npm install）</td><td><code>&lt;EVIDENCE_ROOT&gt;/docs/PREREGISTRATION.md §2；&lt;EVIDENCE_ROOT&gt;/logs/</code></td></tr>
+<tr><td>省时来源</td><td>k=1 单轮、不重试、不补齐；范围收缩为 6 组×4 臂=24 job</td><td>不重跑 hidden 四协议、oracle、k=3、学习曲线、worker scaling、TB4.1；旧版对应工作占其 4 天主弧的大部分批次</td><td><code>&lt;EVIDENCE_ROOT&gt;/docs/PREREGISTRATION.md；&lt;EVIDENCE_ROOT&gt;/evidence/old-v023-timeline.md</code></td></tr>
+<tr><td>省时来源</td><td>预注册 + 设计单先冻结（00:36:06），接口契约一次到位；五摊自证（runner 13 用例、launcher 47 用例、页面 44 用例、数据 37 断言、QA 50 场景）并行完成</td><td>减少联调返工：smoke 四臂一次通过，smoke 通过到正式开跑仅 12 秒</td><td><code>&lt;EVIDENCE_ROOT&gt;/docs/RUNLOG.md；&lt;EVIDENCE_ROOT&gt;/release/evidence/phaseA-verdicts.txt</code></td></tr>
+<tr><td>省时来源</td><td>自动采集/统计/页面现算：collect + stats + composer + generator 一条链；生成器内置结构门、一致性门、脱敏 lint 与逐字节 --check；发布前以真实发布器在本地一次性 store 彩排</td><td>数据到齐后页面与 staging module 可在约 10 分钟内产出；页面数字无人工誊抄；registry 文案数字由统计现算</td><td><code>&lt;EVIDENCE_ROOT&gt;/release/PLAN.md；&lt;EVIDENCE_ROOT&gt;/release/evidence/</code></td></tr>
+<tr><td>省时来源</td><td>独立 QA 席以冻结审计器做 trace 完整性 / prompt 合规 / 篡改 / 泄漏扫描（smoke 先验，正式数据复用同一冻结脚本）</td><td>发布前多一道不依赖采集器的正确性门，避免返工</td><td><code>&lt;EVIDENCE_ROOT&gt;/evidence/qa-verifier-tamper-analysis.md；&lt;EVIDENCE_ROOT&gt;/tests/qa/out/</code></td></tr>
+</tbody></table><p class="tnote">本轮时间线自报总墙钟 total_wall_s = 7493.0 s（2.1 小时（2 小时 4 分））；各阶段时刻取自运行日志。 阶段「run_total_s」= 2.1 小时（2 小时 4 分）（&lt;EVIDENCE_ROOT&gt;/evidence/dev0-stats.json#/timeline/phase_durations/run_total_s）。 阶段「run_start_to_run_done_s」= 2.1 小时（2 小时 4 分）（&lt;EVIDENCE_ROOT&gt;/evidence/dev0-stats.json#/timeline/phase_durations/run_start_to_run_done_s）。 阶段「request_to_freeze_s」= 10 分 24 秒（&lt;EVIDENCE_ROOT&gt;/evidence/dev0-stats.json#/timeline/phase_durations/request_to_freeze_s）。 阶段「freeze_to_board_s」= 3 分 0 秒（&lt;EVIDENCE_ROOT&gt;/evidence/dev0-stats.json#/timeline/phase_durations/freeze_to_board_s）。 阶段「board_to_run_start_s」= 42 分 25 秒（&lt;EVIDENCE_ROOT&gt;/evidence/dev0-stats.json#/timeline/phase_durations/board_to_run_start_s）。 阶段「request_to_run_start_s」= 55 分 49 秒（&lt;EVIDENCE_ROOT&gt;/evidence/dev0-stats.json#/timeline/phase_durations/request_to_run_start_s）。 阶段「freeze_to_run_start_s」= 45 分 25 秒（&lt;EVIDENCE_ROOT&gt;/evidence/dev0-stats.json#/timeline/phase_durations/freeze_to_run_start_s）。 阶段「request_to_run_done_s」= 3.0 小时（3 小时 0 分）（&lt;EVIDENCE_ROOT&gt;/evidence/dev0-stats.json#/timeline/phase_durations/request_to_run_done_s）。 阶段「四臂 smoke（4 个 job 并发）」= 16 分 52 秒（&lt;EVIDENCE_ROOT&gt;/logs-smoke/run-dev0-20261130T170322.log）。 阶段「正式矩阵 24 job（8 并发；含唯一安装阶段失败记录）」= 2.1 小时（2 小时 4 分）（&lt;EVIDENCE_ROOT&gt;/logs/run-dev0-20261130T172025.log）。 阶段「矩阵终态 → 采集/统计/QA 完成」= 5 分 11 秒（&lt;EVIDENCE_ROOT&gt;/evidence/dev0-stats.md；&lt;EVIDENCE_ROOT&gt;/evidence/dev0-qa.md）。</p></div>
+</article>
+<article class="card" id="v024-protocol">
+<h2>协议参数与固定条件</h2>
+<p>表 9 列出本轮所有 job 共用的固定条件与协议参数，用来界定本页结论的适用范围。</p>
+<div class="tblwrap" id="t9"><p class="tcap"><b>表 9：协议参数与固定条件</b> <span class="tcal">口径：本轮全部 job 共用下列固定条件；任何偏离都登记在附录 C；表中数值取自页面数据 matrix / protocol 字段，不由渲染器推测</span></p><table>
+<thead><tr><th>类别</th><th>参数</th><th>值</th><th>依据 / 字段</th></tr></thead>
+<tbody>
+<tr><td>模型</td><td>公开标签 / 内部口径</td><td>Dev0（内部评测模型，reasoning effort=max；端点与凭据不公开）；四臂同模型同端点</td><td>设计单 §3；页面数据 meta.model_label</td></tr>
+<tr><td>协议</td><td>协议名</td><td>collab16-elastic（弹性 16-agent + 自动补员 + 时间最优 prompt）</td><td>matrix.protocol；预注册 §2</td></tr>
+<tr><td>agent 口径</td><td>默认 worker 数</td><td>16 个 primary worker（不要求 32，也不得少于 16）</td><td>设计单 §4.1；matrix</td></tr>
+<tr><td>agent 口径</td><td>补员上限 max_helpers</td><td>16 个（help_request + failed_worker 合计）</td><td>设计单 §4.1；trace.supplements.cap</td></tr>
+<tr><td>agent 口径</td><td>每次 job 的 harness 调用构造</td><td>lead（1 次；计划无效时最多重试 1 次）+ 16 primary + H helper（0..16）+ integrator（1 次）= 18 + H</td><td>设计单 §4.1</td></tr>
+<tr><td>prompt</td><td>prompt 文本</td><td>四臂完全相同；明示整组总耗时最短为最高优先级、默认派 16 个 worker、允许写 help request 自动补员、不得改测试/伪造结果</td><td>设计单 §4.2</td></tr>
+<tr><td>矩阵</td><td>组 × 臂 × 轮次</td><td>6 组 × 4 臂 × k=1 = 24 job；组 = group01、group04、group06、group07、group14、group15</td><td>预注册 §2；表 2</td></tr>
+<tr><td>矩阵</td><td>选组规则</td><td>采集任何 Dev0 数据之前，本机仍保留预构建镜像（:20261121）的全部组；不是按成绩挑选；其余组不在本轮范围</td><td>预注册 §2；运行日志</td></tr>
+<tr><td>并发</td><td>同时在飞 job 数</td><td>8（开跑前由容量探测决定，全部 job 同一值，不按中间成绩调整）</td><td>matrix.n_concurrent；预注册 §2</td></tr>
+<tr><td>超时</td><td>每次调用 / agent 阶段 / setup / job 硬超时</td><td>per-call 900 s / agent 阶段 10800 s / setup 1200 s / job 硬超时 9000 s</td><td>设计单 §3；matrix.timeouts</td></tr>
+<tr><td>环境</td><td>镜像与资源</td><td>预构建镜像组级镜像（每组 1 个，四臂共用）；cpus=16 / mem=64GB；allow_internet=true；测试可见性 = V-O（可见测试 + 开放网络）（V-O 可见测试协议）</td><td>设计单 §3；任务目录 task.toml</td></tr>
+<tr><td>评分</td><td>verifier 与 reward</td><td>四臂同官方 verifier；reward = 通过题数/4；full = 4/4 PASS；不重试、不补齐、不剔除，异常 job 保留</td><td>预注册 §2/§3</td></tr>
+<tr><td>版本</td><td>四臂 harness 版本（钉住）</td><td>pi 1.6.0；opencode 2.3.2；claude-code 2.1.330；dsh 0.2.2-rc.5</td><td>matrix/协议元数据；镜像内已装版本</td></tr>
+<tr><td>统计</td><td>主指标与估计方法</td><td>主指标 job wall（全部有墙钟 job）+ full 完成数；bootstrap percentile 95% CI 对组重采样 10,000 次、seed=20261201；配对差只用两臂都有墙钟的组；未校正、描述性</td><td>预注册 §3/§4；附录 D</td></tr>
+<tr><td>统计</td><td>缺失与异常处理</td><td>缺 job 的臂不补值，n 与题通过分母按有结果 job 计并标注；超时 job 的墙钟按实际记录计入；未 full 的臂即使墙钟更短，也不据此作时间优势表述</td><td>预注册 §4；表 4 图例</td></tr>
+<tr><td>endpoint</td><td>Claude Code 的 Anthropic 兼容基址</td><td>Dev0 网关根路径（旧口径的 /anthropic 子路径在 Dev0 网关上不存在，实测 404）；其余三臂用 OpenAI 兼容 /v1</td><td><code>&lt;EVIDENCE_ROOT&gt;/evidence/probe-endpoint.txt</code></td></tr>
+<tr><td>network</td><td>任务容器内模型网关域名解析</td><td>安装阶段在容器内追加一条 hosts 映射到可达地址（四臂同一处理，仅模型调用出口）</td><td><code>&lt;EVIDENCE_ROOT&gt;/evidence/probe-endpoint.txt</code></td></tr>
+<tr><td>concurrency</td><td>job 并发</td><td>8（预注册允许 8/12；开跑前按容量证据与主机负载固定；全部 24 job 同一值）</td><td><code>&lt;EVIDENCE_ROOT&gt;/evidence/gateway-probe.json；&lt;EVIDENCE_ROOT&gt;/docs/PREREGISTRATION.md §2</code></td></tr>
+<tr><td>matrix</td><td>测试矩阵与选组规则</td><td>6 个预注册组 × 4 臂 × k=1 = 24 job；选组 = 预构建镜像可得性（非按成绩挑选）</td><td><code>&lt;EVIDENCE_ROOT&gt;/docs/PREREGISTRATION.md §2</code></td></tr>
+<tr><td>protocol</td><td>collab16-elastic 固定条件</td><td>默认 16 个 primary worker；自动补员 helper 两类（help request 轮询、failed-worker 即时替补）合计上限 16；lead 计划无效时允许修复重试 1 次；全部 worker/helper 结束后才启动 integrator</td><td><code>&lt;EVIDENCE_ROOT&gt;/repo/collab16/README.md</code></td></tr>
+</tbody></table></div>
+</article>
+<article class="card" id="v024-appendix">
+<h2>附录（折叠）</h2>
+<p class="small">附录 A–D 对应表 10–13；正文表 1–9 与附录表 10–13 连续编号。</p>
+<details class="appendix" id="appendix-a"><summary>附录 A · 逐题 PASS/FAIL（表 10）</summary><div class="tblwrap" id="t10"><p class="tcap"><b>表 10：逐题 PASS / FAIL（24 题 × 4 臂）</b> <span class="tcal">口径：逐题结果取自官方 verifier 的逐题记录；PASS = 该题通过官方测试，FAIL = 未通过，no_result = 该 (组, 臂) 的 job 从未创建/无结果，unknown = 该臂逐题 verdict 不可得，「无判定（安装阶段失败）」= job 在 agent 安装阶段失败、没有 verifier 判定（不是 0 分任务失败）；V-O 可见测试协议下题目自带测试可见，四臂同题同 verifier</span></p><table>
+<thead><tr><th>组</th><th>题</th><th>pi</th><th>opencode</th><th>claude-code</th><th>dsh</th></tr></thead>
+<tbody>
+<tr><td>group01</td><td>cobol-modernization</td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td></tr>
+<tr><td>group01</td><td>circuit-fibsqrt</td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td></tr>
+<tr><td>group01</td><td>openssl-selfsigned-cert</td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td></tr>
+<tr><td>group01</td><td>distribution-search</td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td></tr>
+<tr><td>group04</td><td>cancel-async-tasks</td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td></tr>
+<tr><td>group04</td><td>portfolio-optimization</td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td></tr>
+<tr><td>group04</td><td>modernize-scientific-stack</td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td></tr>
+<tr><td>group04</td><td>pytorch-model-cli</td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td></tr>
+<tr><td>group06</td><td>make-doom-for-mips</td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td></tr>
+<tr><td>group06</td><td>kv-store-grpc</td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td></tr>
+<tr><td>group06</td><td>nginx-request-logging</td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td></tr>
+<tr><td>group06</td><td>tune-mjcf</td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td></tr>
+<tr><td>group07</td><td>make-mips-interpreter</td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td></tr>
+<tr><td>group07</td><td>hf-model-inference</td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td></tr>
+<tr><td>group07</td><td>pytorch-model-recovery</td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td></tr>
+<tr><td>group07</td><td>sanitize-git-repo</td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td></tr>
+<tr><td>group14</td><td>torch-pipeline-parallelism</td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td></tr>
+<tr><td>group14</td><td>torch-tensor-parallelism</td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td></tr>
+<tr><td>group14</td><td>caffe-cifar-10</td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td></tr>
+<tr><td>group14</td><td>build-pov-ray</td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td></tr>
+<tr><td>group15</td><td>bn-fit-modify</td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="na">无判定（安装阶段失败）</span></td></tr>
+<tr><td>group15</td><td>mcmc-sampling-stan</td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="na">无判定（安装阶段失败）</span></td></tr>
+<tr><td>group15</td><td>adaptive-rejection-sampler</td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="na">无判定（安装阶段失败）</span></td></tr>
+<tr><td>group15</td><td>rstan-to-pystan</td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="na">无判定（安装阶段失败）</span></td></tr>
+</tbody></table></div></details>
+<details class="appendix" id="appendix-b"><summary>附录 B · 复现命令与证据路径（表 11）</summary><div class="tblwrap" id="t11"><p class="tcap"><b>表 11：复现命令与证据路径</b> <span class="tcal">口径：EVIDENCE_ROOT = 本轮证据根占位符（内部绝对路径不公开）；命令按顺序执行；证据路径相对于证据根；命令与路径逐条来自运行日志</span></p><table>
+<thead><tr><th>用途</th><th>命令</th><th>证据路径</th></tr></thead>
+<tbody>
+<tr><td>四臂 smoke 端到端验证</td><td><code>python3 &lt;EVIDENCE_ROOT&gt;/scripts/run-dev0.py --smoke</code></td><td><code>&lt;EVIDENCE_ROOT&gt;/logs-smoke/</code></td></tr>
+<tr><td>正式矩阵（6 组 × 4 臂 × k=1，8 并发，不重试不补齐）</td><td><code>python3 &lt;EVIDENCE_ROOT&gt;/scripts/run-dev0.py --groups 01,04,06,07,14,15 --arms pi,opencode,claude-code,dsh --n-concurrent 8</code></td><td><code>&lt;EVIDENCE_ROOT&gt;/logs/run-dev0-outer.log</code></td></tr>
+<tr><td>一致性预检（不启动作业）</td><td><code>python3 &lt;EVIDENCE_ROOT&gt;/scripts/run-dev0.py --dry-run</code></td><td><code>&lt;EVIDENCE_ROOT&gt;/tests/launcher/acceptance/</code></td></tr>
+<tr><td>采集 job / trace 结果（排除 smoke）</td><td><code>python3 &lt;EVIDENCE_ROOT&gt;/scripts/collect-dev0.py</code></td><td><code>&lt;EVIDENCE_ROOT&gt;/evidence/dev0-jobs.json</code></td></tr>
+<tr><td>统计（矩阵、逐臂、逐组、配对差、bootstrap）</td><td><code>python3 &lt;EVIDENCE_ROOT&gt;/scripts/stats-dev0.py</code></td><td><code>&lt;EVIDENCE_ROOT&gt;/evidence/dev0-stats.json；&lt;EVIDENCE_ROOT&gt;/evidence/dev0-stats.md</code></td></tr>
+<tr><td>旧口径同六组基线提取（仅背景）</td><td><code>python3 &lt;EVIDENCE_ROOT&gt;/scripts/extract-old-baseline.py</code></td><td><code>&lt;EVIDENCE_ROOT&gt;/evidence/old-baseline-six-groups.json</code></td></tr>
+<tr><td>独立 QA 审计（trace 完整性 / prompt 合规 / 篡改 / 泄漏 / verifier 产物一致性）</td><td><code>python3 &lt;EVIDENCE_ROOT&gt;/scripts/qa_dev0_audit.py --runner-src &lt;EVIDENCE_ROOT&gt;/repo/collab16 --label dev0</code></td><td><code>&lt;EVIDENCE_ROOT&gt;/evidence/dev0-qa.json</code></td></tr>
+<tr><td>合成页面数据并生成/复核发布页</td><td><code>python3 &lt;EVIDENCE_ROOT&gt;/release/compose_page_data_v024.py --root-fields &lt;EVIDENCE_ROOT&gt;/docs/page-root-fields.json &amp;&amp; python3 &lt;EVIDENCE_ROOT&gt;/release/gen_harness_dev0_page.py --input &lt;EVIDENCE_ROOT&gt;/release/page-data-v024.json --selftest</code></td><td><code>&lt;EVIDENCE_ROOT&gt;/release/evidence/</code></td></tr>
+<tr><td>staging module 组装与逐字节复核</td><td><code>python3 &lt;EVIDENCE_ROOT&gt;/release/stage_module.py --data &lt;EVIDENCE_ROOT&gt;/release/page-data-v024.json &amp;&amp; python3 &lt;EVIDENCE_ROOT&gt;/release/stage_module.py --data &lt;EVIDENCE_ROOT&gt;/release/page-data-v024.json --check</code></td><td><code>&lt;EVIDENCE_ROOT&gt;/release/evidence/</code></td></tr>
+</tbody></table></div></details>
+<details class="appendix" id="appendix-c"><summary>附录 C · 异常、首轮失败与偏差登记（表 12）</summary><div class="tblwrap" id="t12"><p class="tcap"><b>表 12：异常、首轮失败与偏差登记（含预注册偏差）</b> <span class="tcal">口径：登记规则：任何未达 full、超时、缺失或异常 job 都自动登记（不隐藏、不剔除）；预注册偏差、基础设施事件与人工登记项逐条列出并给证据指针</span></p><table>
+<thead><tr><th>类型</th><th>对象</th><th>说明</th><th>证据</th></tr></thead>
+<tbody>
+<tr><td>安装/启动阶段失败（无判定）</td><td>group15 / dsh</td><td>job 在 agent 安装/配置校验阶段失败就退出（无模型调用、无 verifier 判定，passed/reward 为空），job wall 20.96 s；按预注册「不重试、不补齐、不剔除」：墙钟计入该臂全样本分母，full 少一格；该记录不是任务执行耗时——若该臂因此成为全样本点估计均值最小，其最小值不具解释力（见结论卡②警示与 post-hoc 敏感性描述，后者不属预注册口径）</td><td>表 3/表 4/表 10；&lt;EVIDENCE_ROOT&gt;/evidence/dev0-stats.json#/per_group/group15/dsh</td></tr>
+<tr><td>逐题明细不可得</td><td>group15 / dsh</td><td>该 job 的逐题 verdict 不可得（verdict 不可判：bn-fit-modify=unknown、mcmc-sampling-stan=unknown、adaptive-rejection-sampler=unknown）；附录 A 该臂标为 unknown（不推导、不补写），完成计数仍以官方 reward 为准</td><td>表 4/表 10；&lt;EVIDENCE_ROOT&gt;/evidence/dev0-stats.json#/per_group/group15/dsh</td></tr>
+<tr><td>§数据缺口</td><td>group15 / dsh</td><td>collect-dev0 problems（4 条）：status note: launcher JOB_DONE status=no_result vs Harbor-derived status=fail (Harbor-derived kept per contract)；no verifier verdict for this job (status=fail): passed/full left null (未完成不当 0)；trace.json not found under job dir (collab/worker/helper fields null)</td><td><code>&lt;EVIDENCE_ROOT&gt;/evidence/dev0-stats.json#/per_group/group15/dsh</code></td></tr>
+<tr><td>§偏差登记</td><td>测试矩阵范围（6 组而非 20 组）</td><td>选组规则在采集任何 Dev0 数据之前固定：取本机仍保留预构建镜像的全部组（group01/04/06/07/14/15，共 24 题）；其余 14 组镜像需重建，不在本轮范围。旧页 v023 的 20 组结果保持原样。</td><td><code>&lt;EVIDENCE_ROOT&gt;/docs/PREREGISTRATION.md §2</code></td></tr>
+<tr><td>§偏差登记</td><td>附加实验不在本轮范围</td><td>本轮不重跑 hidden 公平协议五口径、oracle 验证、k=3 重复、经验学习曲线、worker scaling、TB4.1 子集；本页只报告 collab16-elastic / V-O 可见测试 / k=1 的结果，跨页数字不可直接比较。</td><td><code>&lt;EVIDENCE_ROOT&gt;/docs/PREREGISTRATION.md §2</code></td></tr>
+<tr><td>§偏差登记</td><td>job 并发数在开跑前固定为 8</td><td>预注册允许 8 或 12，由容量证据在开跑前二选一。网关探测在 8/16/32 并发下 100% 成功且无 429；每 job 默认 16 个 primary worker，8 并发约 128 路初始调用 + 补员余量，仍在此前已验证的并发包络内，而 12 并发叠加补员后可能超出且未在长上下文下验证；开跑时主机 loadavg 约 30（其它负载）、12 并发会放大 CPU 争用对 job 墙钟的污染。全部 24 job 使用同一并发值。</td><td><code>&lt;EVIDENCE_ROOT&gt;/docs/PREREGISTRATION.md §2；&lt;EVIDENCE_ROOT&gt;/evidence/gateway-probe.json；&lt;EVIDENCE_ROOT&gt;/logs/resources.jsonl</code></td></tr>
+<tr><td>§基础设施/作业异常</td><td>Claude Code 的接入协议适配</td><td>四臂同模型、同端点、同 effort。pi/opencode/dsh 走 OpenAI 兼容接口；Claude Code 需要 Anthropic 兼容接口——在 Dev0 网关上该接口位于根路径（旧口径网关的 /anthropic 子路径在 Dev0 上不存在，实测 404）。Runner 只对 Claude Code 使用根路径 base URL；prompt 文本四臂逐字节相同，由 stub 用例固定。</td><td><code>&lt;EVIDENCE_ROOT&gt;/evidence/probe-endpoint.txt；&lt;EVIDENCE_ROOT&gt;/tests/runner/artifacts/prompt_identity_across_arms/</code></td></tr>
+<tr><td>§基础设施/作业异常</td><td>容器内模型网关域名解析适配</td><td>模型网关域名在任务容器默认 DNS 下解析到不可达地址；agent 安装阶段在容器内追加一条 hosts 映射到可达地址（四臂同一处理，仅影响模型调用出口，不改任务内容与 verifier）。实测映射后匿名请求返回 401（DNS+TLS+出口可达）。</td><td><code>&lt;EVIDENCE_ROOT&gt;/evidence/probe-endpoint.txt；&lt;EVIDENCE_ROOT&gt;/logs-smoke/</code></td></tr>
+<tr><td>§偏差登记</td><td>runner 首轮自测 6/13 通过（首轮失败证据保留）</td><td>首轮 13 个 stub 用例中 7 个因自测期望/trace 字段记录问题失败（不涉及真实模型调用或测试数据）；修复后 13/13、1417 项断言全过，首轮日志保留在测试产物目录。</td><td><code>&lt;EVIDENCE_ROOT&gt;/tests/runner/artifacts/</code></td></tr>
+<tr><td>§偏差登记</td><td>QA 轨迹审计器在 smoke 阶段用真实数据校准（先于正式矩阵）</td><td>首版扫描器在真实 smoke 轨迹上产生 1593 条形似但良性的命中（指令文本引用、/tasks 交付物写入、cat 回显等）；校准后 0 条假阳性，人工构造的真篡改用例（rm -rf /tests、向 reward 文件重定向、后台守护回写、向 /tests 拷贝文件、sed -i 改测试等）仍全部命中。校准只基于 smoke 数据并在正式矩阵开跑前冻结脚本；正式 24 job 由冻结版审计器审计。</td><td><code>&lt;EVIDENCE_ROOT&gt;/tests/qa/selftest-last.log；&lt;EVIDENCE_ROOT&gt;/evidence/qa-verifier-tamper-analysis.md</code></td></tr>
+<tr><td>§基础设施/作业异常</td><td>group15 / dsh：安装阶段 setup-transient 失败（无判定；按预注册不补跑）</td><td>该 job 于 02:40:43 启动、02:41:03 终态（job 级墙钟 20.96 秒）。失败发生在 agent 安装/配置校验步骤（harness 配置自检命令退出 1）：未发起任何模型调用、无 trace、无 verifier 判定与产物；同样的校验步骤在该臂另外 5 个到终态的 job 上全部通过，事发时主机负载很高（loadavg≈180–205）。按预注册「无重试、无补齐、无剔除」保留为 status=fail；其 20.96 秒墙钟按预注册主口径计入该臂全样本。当该记录使全样本点估计最小值失真时，页面自动给出警示与事后敏感性（剔除安装阶段失败记录后的描述性均值；不参与排名规则、配对差与 CI）。旧版口径曾允许 setup-transient 修复（repair 6，首轮证据保留），本轮预注册未写该条款，故不为单例破例；建议后续轮次把 setup-transient 修复条款写入预注册。</td><td><code>&lt;EVIDENCE_ROOT&gt;/evidence/dev0-jobs.json#/jobs/group15-dsh；&lt;EVIDENCE_ROOT&gt;/logs/group15-dsh.log；&lt;EVIDENCE_ROOT&gt;/docs/RUNLOG.md</code></td></tr>
+</tbody></table></div></details>
+<details class="appendix" id="appendix-d"><summary>附录 D · 统计口径与勘误（表 13）</summary><div class="tblwrap" id="t13"><p class="tcap"><b>表 13：统计口径与勘误</b> <span class="tcal">口径：本表是表 3–表 7 的解释口径；勘误只作存档，不改动任何数据格；统计脚本与判定行见附录 B</span></p><table>
+<thead><tr><th>项</th><th>口径 / 说明</th></tr></thead>
+<tbody>
+<tr><td>主指标与分母</td><td>job_wall_s = Harbor job started_at→finished_at（含环境 setup、agent、verifier）；主分母 = 全部产生了墙钟的 job（含超时/未 full），不剔除任何 job</td></tr>
+<tr><td>full 的定义</td><td>full = 该组 4/4 题 PASS（reward=1.0）；完成与墙钟分开报告，未 full 的臂即使墙钟更短，也不据此作时间优势表述</td></tr>
+<tr><td>bootstrap CI</td><td>percentile 法；对组重采样 10,000 次；seed=20261201；取 2.5% 与 97.5% 分位；每臂按固定臂序、每对按固定配对序各自初始化随机数发生器；未做多重比较校正</td></tr>
+<tr><td>配对差</td><td>臂对 (a,b) 取两臂都有墙钟的组，逐组差 wall_a − wall_b（负值 = a 更短）；报告均值差、中位差、均值差的 95% bootstrap CI、胜–负–平计数；p_t 为配对 t 检验双侧 p，仅附带</td></tr>
+<tr><td>描述性口径</td><td>n=6 组、k=1，underpowered；全部区间为未校正的描述性区间；不作臂排名，排名规则见结论卡②</td></tr>
+<tr><td>补员口径</td><td>dispatched（= helpers 合计）= 实际派发的 helper 数 = help_request helper + failed_worker helper；requested = 可派发 help request + 非零退出/超时 primary worker 的替补需求；eligible（可派发请求）= requested − workers_failed；ignored（被忽略的请求）= seen − eligible = 已登记 help 请求文件数 − 可派发请求数（helper 自己发出或不合规的请求不计入可派发）；cap_reached（超限未派发）= max(0, requested − dispatched)，达到上限的 job 记为 cap 命中；有 job 无 trace 的臂，其补员字段在这些 job 上为未采集，相关列合计只汇总有记录的 job、不估算（表 6 † 标注）</td></tr>
+<tr><td>缺失处理</td><td>缺 job 的 (组, 臂) 不补值：n、题通过分母按有结果 job 计并逐处标注；超时 job 的墙钟按实际记录计入</td></tr>
+<tr><td>可重算性</td><td>表 3/表 4/表 5/表 6 的数字可由页面数据 JSON 的 per_arm / per_group / paired / supplements 重算；生成器在渲染前做交叉一致性检查（计数、均值、中位、helpers、配对胜负数）</td></tr>
+<tr><td>bootstrap</td><td>percentile 法，对组重采样 10,000 次、seed=20261201；均值与中位均报告；未做多重比较校正，全部区间为描述性。</td></tr>
+<tr><td>超时 / 未 full 的 job</td><td>只要产生 job 墙钟就计入 per_arm 的 job_wall_s 全样本（不剔除、不插补、不补齐）；full-only 口径在 job_wall_s_on_full 单列，两张表不得混读。</td></tr>
+<tr><td>旧基线口径</td><td>同六组、旧口径内部模型 cyber + 固定 32 个 worker（Collab32）+ V-O 可见测试 + k=1 首轮；旧数字只作背景，不与新数据混算配对差。</td></tr>
+<tr><td>Claude Code 的 Anthropic 兼容基址使用 Dev0 网关根路径（其余三臂使用 OpenAI 兼容 /v1）</td><td>属接入协议适配，同一模型、同一端点、同一 effort，prompt 文本四臂逐字节相同。</td></tr>
+<tr><td>补充口径</td><td>job 墙钟 = job result 的 started_at→finished_at（本地时间戳差；与旧页数值口径一致）。trial 级 UTC 口径相差 ≤0.5 秒，不改变任何量级或排序表述。</td></tr>
+<tr><td>安装/启动阶段失败</td><td>job 在 agent 安装/启动阶段失败（无模型调用、无 verifier 判定、job 墙钟 &lt;120 秒）时，按预注册「无重试、无补齐、无剔除」保留为 status=fail，其墙钟计入该臂全样本主口径；页面给出的「剔除该类记录后均值」是事后敏感性、仅描述性，不改变主口径，也不参与排名规则、配对差与 CI。</td></tr>
+<tr><td>独立 QA 审计披露</td><td>对全部 agent 可见流的执行期写删改扫描（受保护目标 /tests 与 /logs/verifier）字面命中 14 条，均为转录中的复核注记、引用或避免语境（未执行；执行命令字段中针对受保护目标的写删改命令为 0），经 QA 提议、root 独立复核后按严格匹配豁免 4 条模式；终版 DEV0_QA verdict=PASS（fails=0；trace 23/24，group15/dsh 无 trace 按 job 级首轮失败登记；prompt 23/23；verifier 产物一致 23/23；泄漏 0）。题目聚合 verifier 每题从 /tasks/&lt;task&gt;/ 重新铺设 /app，agent 交付物写入 /tasks/&lt;task&gt;/ 属该 benchmark 的预期工作方式，不计为篡改。</td></tr>
+</tbody></table></div></details>
+</article>
+<footer class="doc-updated">
+<p><strong>最后修改：2026-12-01 03:37:00 +08:00</strong></p>
+<p>本页由 <code>gen_harness_dev0_page.py</code> 从页面数据 JSON（schema <code>harness-dev0-page-data/1</code>）现算生成：单文件自包含、无外部资源、无脚本；正文表 1–9、附录 A–D（表 10–13）；数据快照 2026-12-01T03:30:28+08:00；页面版本 v024（冻结版）。</p>
+<p>口径：Dev0（内部评测模型，reasoning effort=max；端点与凭据不公开）；协议 collab16-elastic；默认 16 个 worker + 自动补员（cap 16）；k=1、n=6 组，全部区间为未校正的描述性 bootstrap 95% CI（对组重采样 10,000 次，seed=20261201）；本页不作臂排名；与旧版 v023 不可直接比较；公开页保持脱敏。</p>
+<!-- PAGE_VERSION_FOOT:BEGIN -->（站点快照）· 本页版本 <b>v1</b>（2026-12-01，<a href="#page-changelog">变更记录</a>）<!-- PAGE_VERSION_FOOT:END --></footer>
+</div>
+<!-- PAGE_VERSION_LOG:BEGIN -->
+<section id="page-changelog" class="pagechangelog">
+  <h2>本页变更记录</h2>
+  <table><thead><tr><th>版本</th><th>日期</th><th>变更原因</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://gitlab.ai4everyone.top/mch/web/-/commit/b47fb13af5c1b1569c51fbd211f08a3a1b685f78" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v1</a></td><td>2026-12-01</td><td>起用页面级版本管理：收养 live 原始字节（sha256 93799155e63d）并注入页面版本四块；本页原生成器在仓外，重出后需重新注入（2026-12-01）</td></tr>
+    </tbody></table>
+  <p class="pv-note">版本号只增不减；每次修改正文都必须同步本表（更新版本号 + 写清原因）。门：<code>ops/page-version/check_page_versions.py</code>。</p>
+  <p class="pv-note pv-hist"><strong>历史版本：</strong><a href="https://gitlab.ai4everyone.top/mch/web/-/commits/main/sites/opensource/harness-v024.html">在 GitLab 查看本页逐版提交</a>（数据源：页面版本真源 <code>page-versions-opensource.json</code> 记版本号/日期/原因；每个版本的正文快照在 git 提交历史里，一个提交=一个版本，可看该版正文与差异）。</p>
+</section>
+<!-- PAGE_VERSION_LOG:END -->
+<!-- LOCALPATH:BEGIN -->
+<aside class="local-path">本地路径：<code>/data/dev/web/sites/opensource/harness-v024.html</code></aside>
+<!-- LOCALPATH:END -->
+</body>
+</html>

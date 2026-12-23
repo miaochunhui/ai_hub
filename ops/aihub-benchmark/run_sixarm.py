@@ -118,7 +118,7 @@ def arm_command(arm: str, prompt: str, home: Path, env: dict[str, str]) -> tuple
     if arm == 'antigravity':
         key = e.get('MODELHUB_API_KEY', '')
         e['AGY_LLM_GATEWAY_API_KEY'] = key; e['AGY_LLM_GATEWAY_KEY'] = key
-        return [BIN[arm], '-p', prompt, '--model', MODEL, '--no-server', '--output-format', 'json', '--dangerously-skip-permissions', '--print-timeout', '880s', '--effort', 'high'], None, e
+        return [BIN[arm], '-p', prompt, '--model', MODEL, '--no-server', '--output-format', 'json', '--dangerously-skip-permissions', '--print-timeout', '1810s', '--effort', 'high'], None, e
     if arm == 'openworker':
         e['AIHUB_OPENWORKER_BIN'] = BIN['openworker']
         e['AIHUB_OPENWORKER_HOME'] = str(home / 'openworker')

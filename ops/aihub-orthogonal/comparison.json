@@ -1,0 +1,6299 @@
+{
+  "schema": "aihub.project-delivery-analysis.v1",
+  "generated_at": "2026-12-23T15:38:12+0800",
+  "source_root": "/hf3fs-jd/data/tmp/aihub-harness-30m-20261223",
+  "protocol": "project-level whole-tier delivery: one complete project delivery per (tier x repeat x arm), no per-task sandbox/cgroup/per-task timeout, tier-level global cap only (3m=180s, 10m=600s), independent verifier post-delivery; complete = all tasks passed AND exited within cap; timeout & completeness=1.0 reported separately as deadline-complete but not exited within cap",
+  "metric_definitions": {
+    "complete": "tasks_passed==tasks_planned AND completeness integrity ok AND not timed_out AND not run_error AND returncode==0 (runner result)",
+    "complete_count": "count of strict complete runs out of 5 repeats",
+    "completeness": "independent verifier tasks_passed/tasks_planned on delivered snapshot",
+    "overall_delivery_time": "wall_s of EVERY project run (all k=5 runs): overall_delivery_mean_s and per-run overall_delivery_values; timed-out/not-exited runs are observed at the global cap (right-censored) and are NOT actual completion times",
+    "makespan_complete": "auxiliary: wall_s of strict complete deliveries only: median/min/max; not the primary overall delivery time metric",
+    "makespan_full_delivery": "wall_s of all completeness==1.0 deliveries (incl. deadline-cutoff ones): median/min/max",
+    "deadline_full_timeout": "timed_out AND completeness==1.0: delivered fully verified content at cap but process did not exit within cap (SIGKILL); NOT strict complete"
+  },
+  "arms_order": [
+    "pi",
+    "opencode",
+    "claude-code",
+    "dsh",
+    "codex",
+    "antigravity",
+    "openworker"
+  ],
+  "tiers": {
+    "30m": {
+      "tier": "30m",
+      "cap_s": 1800.0,
+      "tasks_planned": 64,
+      "expected_repeats": 5,
+      "status": "complete",
+      "preliminary": false,
+      "repeats_with_summary": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "repeats_pending": [],
+      "arms": {
+        "pi": {
+          "runs": 5,
+          "repeats_covered": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "complete_count": 4,
+          "complete_of": "4/5",
+          "complete_rate": 0.8,
+          "complete_repeats": [
+            1,
+            2,
+            3,
+            5
+          ],
+          "completeness_mean": 0.997,
+          "completeness_min": 0.984,
+          "completeness_max": 1.0,
+          "completeness_values": [
+            {
+              "repeat": 1,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 2,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 3,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 4,
+              "completeness": 0.9844
+            },
+            {
+              "repeat": 5,
+              "completeness": 1.0
+            }
+          ],
+          "full_delivery_count": 4,
+          "full_delivery_of": "4/5",
+          "makespan_complete_median_s": 836.172,
+          "makespan_complete_min_s": 652.71,
+          "makespan_complete_max_s": 1293.864,
+          "makespan_complete_n": 4,
+          "makespan_full_delivery_median_s": 836.172,
+          "makespan_full_delivery_min_s": 652.71,
+          "makespan_full_delivery_max_s": 1293.864,
+          "makespan_full_delivery_n": 4,
+          "overall_delivery_mean_s": 850.582,
+          "overall_delivery_values": [
+            {
+              "repeat": 1,
+              "wall_s": 652.71,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 2,
+              "wall_s": 879.913,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 3,
+              "wall_s": 792.431,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 4,
+              "wall_s": 633.991,
+              "timed_out": false,
+              "complete": false,
+              "completeness": 0.9844
+            },
+            {
+              "repeat": 5,
+              "wall_s": 1293.864,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            }
+          ],
+          "overall_delivery_note": "wall-clock per project run; all k=5 runs included; timed-out runs are observed at cap (right-censored)",
+          "wall_all_median_s": 792.431,
+          "wall_all_min_s": 633.991,
+          "wall_all_max_s": 1293.864,
+          "timeout_count": 0,
+          "timeout_repeats": [],
+          "timeout_partial_count": 0,
+          "deadline_full_timeout_count": 0,
+          "deadline_full_timeout_runs": [],
+          "run_error_count": 0,
+          "quality_mean": 4.999,
+          "quality_min": 4.995,
+          "quality_max": 5.0,
+          "quality_values": [
+            {
+              "repeat": 1,
+              "quality_mean": 5.0
+            },
+            {
+              "repeat": 2,
+              "quality_mean": 5.0
+            },
+            {
+              "repeat": 3,
+              "quality_mean": 5.0
+            },
+            {
+              "repeat": 4,
+              "quality_mean": 4.9948
+            },
+            {
+              "repeat": 5,
+              "quality_mean": 5.0
+            }
+          ],
+          "tasks_passed_total": 319,
+          "tasks_planned_total": 320,
+          "failures_total_task_failures": 1,
+          "task_failures": [
+            {
+              "repeat": 4,
+              "task_id": "log-summary",
+              "quality_score": 4.67,
+              "reasons": [
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.9844
+            }
+          ],
+          "task_failure_summary": [
+            {
+              "task_id": "log-summary",
+              "fail_count": 1,
+              "repeats": [
+                4
+              ],
+              "reasons": [
+                "hidden tests failed"
+              ]
+            }
+          ],
+          "classes": {
+            "complete": [
+              1,
+              2,
+              3,
+              5
+            ],
+            "incomplete_no_timeout": [
+              4
+            ]
+          },
+          "runs_detail": [
+            {
+              "repeat": 1,
+              "wall_s": 652.71,
+              "complete": true,
+              "completeness": 1.0,
+              "timed_out": false,
+              "tasks_passed": 64,
+              "tasks_planned": 64,
+              "quality_mean": 5.0,
+              "returncode": 0,
+              "run_error": null,
+              "class": "complete",
+              "source": "result.json"
+            },
+            {
+              "repeat": 2,
+              "wall_s": 879.913,
+              "complete": true,
+              "completeness": 1.0,
+              "timed_out": false,
+              "tasks_passed": 64,
+              "tasks_planned": 64,
+              "quality_mean": 5.0,
+              "returncode": 0,
+              "run_error": null,
+              "class": "complete",
+              "source": "result.json"
+            },
+            {
+              "repeat": 3,
+              "wall_s": 792.431,
+              "complete": true,
+              "completeness": 1.0,
+              "timed_out": false,
+              "tasks_passed": 64,
+              "tasks_planned": 64,
+              "quality_mean": 5.0,
+              "returncode": 0,
+              "run_error": null,
+              "class": "complete",
+              "source": "result.json"
+            },
+            {
+              "repeat": 4,
+              "wall_s": 633.991,
+              "complete": false,
+              "completeness": 0.9844,
+              "timed_out": false,
+              "tasks_passed": 63,
+              "tasks_planned": 64,
+              "quality_mean": 4.9948,
+              "returncode": 0,
+              "run_error": null,
+              "class": "incomplete_no_timeout",
+              "source": "result.json"
+            },
+            {
+              "repeat": 5,
+              "wall_s": 1293.864,
+              "complete": true,
+              "completeness": 1.0,
+              "timed_out": false,
+              "tasks_passed": 64,
+              "tasks_planned": 64,
+              "quality_mean": 5.0,
+              "returncode": 0,
+              "run_error": null,
+              "class": "complete",
+              "source": "result.json"
+            }
+          ]
+        },
+        "opencode": {
+          "runs": 5,
+          "repeats_covered": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "complete_count": 3,
+          "complete_of": "3/5",
+          "complete_rate": 0.6,
+          "complete_repeats": [
+            1,
+            2,
+            3
+          ],
+          "completeness_mean": 0.991,
+          "completeness_min": 0.969,
+          "completeness_max": 1.0,
+          "completeness_values": [
+            {
+              "repeat": 1,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 2,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 3,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 4,
+              "completeness": 0.9688
+            },
+            {
+              "repeat": 5,
+              "completeness": 0.9844
+            }
+          ],
+          "full_delivery_count": 3,
+          "full_delivery_of": "3/5",
+          "makespan_complete_median_s": 430.759,
+          "makespan_complete_min_s": 425.326,
+          "makespan_complete_max_s": 540.453,
+          "makespan_complete_n": 3,
+          "makespan_full_delivery_median_s": 430.759,
+          "makespan_full_delivery_min_s": 425.326,
+          "makespan_full_delivery_max_s": 540.453,
+          "makespan_full_delivery_n": 3,
+          "overall_delivery_mean_s": 518.022,
+          "overall_delivery_values": [
+            {
+              "repeat": 1,
+              "wall_s": 430.759,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 2,
+              "wall_s": 425.326,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 3,
+              "wall_s": 540.453,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 4,
+              "wall_s": 504.799,
+              "timed_out": false,
+              "complete": false,
+              "completeness": 0.9688
+            },
+            {
+              "repeat": 5,
+              "wall_s": 688.774,
+              "timed_out": false,
+              "complete": false,
+              "completeness": 0.9844
+            }
+          ],
+          "overall_delivery_note": "wall-clock per project run; all k=5 runs included; timed-out runs are observed at cap (right-censored)",
+          "wall_all_median_s": 504.799,
+          "wall_all_min_s": 425.326,
+          "wall_all_max_s": 688.774,
+          "timeout_count": 0,
+          "timeout_repeats": [],
+          "timeout_partial_count": 0,
+          "deadline_full_timeout_count": 0,
+          "deadline_full_timeout_runs": [],
+          "run_error_count": 0,
+          "quality_mean": 4.996,
+          "quality_min": 4.988,
+          "quality_max": 5.0,
+          "quality_values": [
+            {
+              "repeat": 1,
+              "quality_mean": 5.0
+            },
+            {
+              "repeat": 2,
+              "quality_mean": 5.0
+            },
+            {
+              "repeat": 3,
+              "quality_mean": 5.0
+            },
+            {
+              "repeat": 4,
+              "quality_mean": 4.9917
+            },
+            {
+              "repeat": 5,
+              "quality_mean": 4.9883
+            }
+          ],
+          "tasks_passed_total": 317,
+          "tasks_planned_total": 320,
+          "failures_total_task_failures": 3,
+          "task_failures": [
+            {
+              "repeat": 4,
+              "task_id": "cli-tool-08",
+              "quality_score": 4.8,
+              "reasons": [
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.9688
+            },
+            {
+              "repeat": 4,
+              "task_id": "log-summary",
+              "quality_score": 4.67,
+              "reasons": [
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.9688
+            },
+            {
+              "repeat": 5,
+              "task_id": "feature-04",
+              "quality_score": 4.25,
+              "reasons": [
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.9844
+            }
+          ],
+          "task_failure_summary": [
+            {
+              "task_id": "cli-tool-08",
+              "fail_count": 1,
+              "repeats": [
+                4
+              ],
+              "reasons": [
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "feature-04",
+              "fail_count": 1,
+              "repeats": [
+                5
+              ],
+              "reasons": [
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "log-summary",
+              "fail_count": 1,
+              "repeats": [
+                4
+              ],
+              "reasons": [
+                "hidden tests failed"
+              ]
+            }
+          ],
+          "classes": {
+            "complete": [
+              1,
+              2,
+              3
+            ],
+            "incomplete_no_timeout": [
+              4,
+              5
+            ]
+          },
+          "runs_detail": [
+            {
+              "repeat": 1,
+              "wall_s": 430.759,
+              "complete": true,
+              "completeness": 1.0,
+              "timed_out": false,
+              "tasks_passed": 64,
+              "tasks_planned": 64,
+              "quality_mean": 5.0,
+              "returncode": 0,
+              "run_error": null,
+              "class": "complete",
+              "source": "result.json"
+            },
+            {
+              "repeat": 2,
+              "wall_s": 425.326,
+              "complete": true,
+              "completeness": 1.0,
+              "timed_out": false,
+              "tasks_passed": 64,
+              "tasks_planned": 64,
+              "quality_mean": 5.0,
+              "returncode": 0,
+              "run_error": null,
+              "class": "complete",
+              "source": "result.json"
+            },
+            {
+              "repeat": 3,
+              "wall_s": 540.453,
+              "complete": true,
+              "completeness": 1.0,
+              "timed_out": false,
+              "tasks_passed": 64,
+              "tasks_planned": 64,
+              "quality_mean": 5.0,
+              "returncode": 0,
+              "run_error": null,
+              "class": "complete",
+              "source": "result.json"
+            },
+            {
+              "repeat": 4,
+              "wall_s": 504.799,
+              "complete": false,
+              "completeness": 0.9688,
+              "timed_out": false,
+              "tasks_passed": 62,
+              "tasks_planned": 64,
+              "quality_mean": 4.9917,
+              "returncode": 0,
+              "run_error": null,
+              "class": "incomplete_no_timeout",
+              "source": "result.json"
+            },
+            {
+              "repeat": 5,
+              "wall_s": 688.774,
+              "complete": false,
+              "completeness": 0.9844,
+              "timed_out": false,
+              "tasks_passed": 63,
+              "tasks_planned": 64,
+              "quality_mean": 4.9883,
+              "returncode": 0,
+              "run_error": null,
+              "class": "incomplete_no_timeout",
+              "source": "result.json"
+            }
+          ]
+        },
+        "claude-code": {
+          "runs": 5,
+          "repeats_covered": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "complete_count": 4,
+          "complete_of": "4/5",
+          "complete_rate": 0.8,
+          "complete_repeats": [
+            1,
+            2,
+            4,
+            5
+          ],
+          "completeness_mean": 0.997,
+          "completeness_min": 0.984,
+          "completeness_max": 1.0,
+          "completeness_values": [
+            {
+              "repeat": 1,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 2,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 3,
+              "completeness": 0.9844
+            },
+            {
+              "repeat": 4,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 5,
+              "completeness": 1.0
+            }
+          ],
+          "full_delivery_count": 4,
+          "full_delivery_of": "4/5",
+          "makespan_complete_median_s": 888.859,
+          "makespan_complete_min_s": 648.98,
+          "makespan_complete_max_s": 1368.394,
+          "makespan_complete_n": 4,
+          "makespan_full_delivery_median_s": 888.859,
+          "makespan_full_delivery_min_s": 648.98,
+          "makespan_full_delivery_max_s": 1368.394,
+          "makespan_full_delivery_n": 4,
+          "overall_delivery_mean_s": 940.63,
+          "overall_delivery_values": [
+            {
+              "repeat": 1,
+              "wall_s": 648.98,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 2,
+              "wall_s": 739.44,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 3,
+              "wall_s": 908.057,
+              "timed_out": false,
+              "complete": false,
+              "completeness": 0.9844
+            },
+            {
+              "repeat": 4,
+              "wall_s": 1368.394,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 5,
+              "wall_s": 1038.277,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            }
+          ],
+          "overall_delivery_note": "wall-clock per project run; all k=5 runs included; timed-out runs are observed at cap (right-censored)",
+          "wall_all_median_s": 908.057,
+          "wall_all_min_s": 648.98,
+          "wall_all_max_s": 1368.394,
+          "timeout_count": 0,
+          "timeout_repeats": [],
+          "timeout_partial_count": 0,
+          "deadline_full_timeout_count": 0,
+          "deadline_full_timeout_runs": [],
+          "run_error_count": 0,
+          "quality_mean": 4.999,
+          "quality_min": 4.995,
+          "quality_max": 5.0,
+          "quality_values": [
+            {
+              "repeat": 1,
+              "quality_mean": 5.0
+            },
+            {
+              "repeat": 2,
+              "quality_mean": 5.0
+            },
+            {
+              "repeat": 3,
+              "quality_mean": 4.9948
+            },
+            {
+              "repeat": 4,
+              "quality_mean": 5.0
+            },
+            {
+              "repeat": 5,
+              "quality_mean": 5.0
+            }
+          ],
+          "tasks_passed_total": 319,
+          "tasks_planned_total": 320,
+          "failures_total_task_failures": 1,
+          "task_failures": [
+            {
+              "repeat": 3,
+              "task_id": "log-summary",
+              "quality_score": 4.67,
+              "reasons": [
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.9844
+            }
+          ],
+          "task_failure_summary": [
+            {
+              "task_id": "log-summary",
+              "fail_count": 1,
+              "repeats": [
+                3
+              ],
+              "reasons": [
+                "hidden tests failed"
+              ]
+            }
+          ],
+          "classes": {
+            "complete": [
+              1,
+              2,
+              4,
+              5
+            ],
+            "incomplete_no_timeout": [
+              3
+            ]
+          },
+          "runs_detail": [
+            {
+              "repeat": 1,
+              "wall_s": 648.98,
+              "complete": true,
+              "completeness": 1.0,
+              "timed_out": false,
+              "tasks_passed": 64,
+              "tasks_planned": 64,
+              "quality_mean": 5.0,
+              "returncode": 0,
+              "run_error": null,
+              "class": "complete",
+              "source": "result.json"
+            },
+            {
+              "repeat": 2,
+              "wall_s": 739.44,
+              "complete": true,
+              "completeness": 1.0,
+              "timed_out": false,
+              "tasks_passed": 64,
+              "tasks_planned": 64,
+              "quality_mean": 5.0,
+              "returncode": 0,
+              "run_error": null,
+              "class": "complete",
+              "source": "result.json"
+            },
+            {
+              "repeat": 3,
+              "wall_s": 908.057,
+              "complete": false,
+              "completeness": 0.9844,
+              "timed_out": false,
+              "tasks_passed": 63,
+              "tasks_planned": 64,
+              "quality_mean": 4.9948,
+              "returncode": 0,
+              "run_error": null,
+              "class": "incomplete_no_timeout",
+              "source": "result.json"
+            },
+            {
+              "repeat": 4,
+              "wall_s": 1368.394,
+              "complete": true,
+              "completeness": 1.0,
+              "timed_out": false,
+              "tasks_passed": 64,
+              "tasks_planned": 64,
+              "quality_mean": 5.0,
+              "returncode": 0,
+              "run_error": null,
+              "class": "complete",
+              "source": "result.json"
+            },
+            {
+              "repeat": 5,
+              "wall_s": 1038.277,
+              "complete": true,
+              "completeness": 1.0,
+              "timed_out": false,
+              "tasks_passed": 64,
+              "tasks_planned": 64,
+              "quality_mean": 5.0,
+              "returncode": 0,
+              "run_error": null,
+              "class": "complete",
+              "source": "result.json"
+            }
+          ]
+        },
+        "dsh": {
+          "runs": 5,
+          "repeats_covered": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "complete_count": 3,
+          "complete_of": "3/5",
+          "complete_rate": 0.6,
+          "complete_repeats": [
+            1,
+            3,
+            5
+          ],
+          "completeness_mean": 0.997,
+          "completeness_min": 0.984,
+          "completeness_max": 1.0,
+          "completeness_values": [
+            {
+              "repeat": 1,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 2,
+              "completeness": 0.9844
+            },
+            {
+              "repeat": 3,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 4,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 5,
+              "completeness": 1.0
+            }
+          ],
+          "full_delivery_count": 4,
+          "full_delivery_of": "4/5",
+          "makespan_complete_median_s": 1418.189,
+          "makespan_complete_min_s": 1073.392,
+          "makespan_complete_max_s": 1679.65,
+          "makespan_complete_n": 3,
+          "makespan_full_delivery_median_s": 1548.919,
+          "makespan_full_delivery_min_s": 1073.392,
+          "makespan_full_delivery_max_s": 1800.081,
+          "makespan_full_delivery_n": 4,
+          "overall_delivery_mean_s": 1446.747,
+          "overall_delivery_values": [
+            {
+              "repeat": 1,
+              "wall_s": 1073.392,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 2,
+              "wall_s": 1262.422,
+              "timed_out": false,
+              "complete": false,
+              "completeness": 0.9844
+            },
+            {
+              "repeat": 3,
+              "wall_s": 1679.65,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 4,
+              "wall_s": 1800.081,
+              "timed_out": true,
+              "complete": false,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 5,
+              "wall_s": 1418.189,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            }
+          ],
+          "overall_delivery_note": "wall-clock per project run; all k=5 runs included; timed-out runs are observed at cap (right-censored)",
+          "wall_all_median_s": 1418.189,
+          "wall_all_min_s": 1073.392,
+          "wall_all_max_s": 1800.081,
+          "timeout_count": 1,
+          "timeout_repeats": [
+            4
+          ],
+          "timeout_partial_count": 0,
+          "deadline_full_timeout_count": 1,
+          "deadline_full_timeout_runs": [
+            {
+              "repeat": 4,
+              "wall_s": 1800.081,
+              "completeness": 1.0,
+              "tasks_passed": 64,
+              "tasks_planned": 64,
+              "quality_mean": 5.0,
+              "returncode": -9,
+              "cap_s": 1800.0,
+              "note": "delivered workspace verified complete (completeness=1.0) at the global cap, but agent process did not exit within cap and was killed (SIGKILL); counted as NOT strictly complete"
+            }
+          ],
+          "run_error_count": 0,
+          "quality_mean": 4.999,
+          "quality_min": 4.995,
+          "quality_max": 5.0,
+          "quality_values": [
+            {
+              "repeat": 1,
+              "quality_mean": 5.0
+            },
+            {
+              "repeat": 2,
+              "quality_mean": 4.9948
+            },
+            {
+              "repeat": 3,
+              "quality_mean": 5.0
+            },
+            {
+              "repeat": 4,
+              "quality_mean": 5.0
+            },
+            {
+              "repeat": 5,
+              "quality_mean": 5.0
+            }
+          ],
+          "tasks_passed_total": 319,
+          "tasks_planned_total": 320,
+          "failures_total_task_failures": 1,
+          "task_failures": [
+            {
+              "repeat": 2,
+              "task_id": "log-summary",
+              "quality_score": 4.67,
+              "reasons": [
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.9844
+            }
+          ],
+          "task_failure_summary": [
+            {
+              "task_id": "log-summary",
+              "fail_count": 1,
+              "repeats": [
+                2
+              ],
+              "reasons": [
+                "hidden tests failed"
+              ]
+            }
+          ],
+          "classes": {
+            "complete": [
+              1,
+              3,
+              5
+            ],
+            "deadline_full_timeout": [
+              4
+            ],
+            "incomplete_no_timeout": [
+              2
+            ]
+          },
+          "runs_detail": [
+            {
+              "repeat": 1,
+              "wall_s": 1073.392,
+              "complete": true,
+              "completeness": 1.0,
+              "timed_out": false,
+              "tasks_passed": 64,
+              "tasks_planned": 64,
+              "quality_mean": 5.0,
+              "returncode": 0,
+              "run_error": null,
+              "class": "complete",
+              "source": "result.json"
+            },
+            {
+              "repeat": 2,
+              "wall_s": 1262.422,
+              "complete": false,
+              "completeness": 0.9844,
+              "timed_out": false,
+              "tasks_passed": 63,
+              "tasks_planned": 64,
+              "quality_mean": 4.9948,
+              "returncode": 0,
+              "run_error": null,
+              "class": "incomplete_no_timeout",
+              "source": "result.json"
+            },
+            {
+              "repeat": 3,
+              "wall_s": 1679.65,
+              "complete": true,
+              "completeness": 1.0,
+              "timed_out": false,
+              "tasks_passed": 64,
+              "tasks_planned": 64,
+              "quality_mean": 5.0,
+              "returncode": 0,
+              "run_error": null,
+              "class": "complete",
+              "source": "result.json"
+            },
+            {
+              "repeat": 4,
+              "wall_s": 1800.081,
+              "complete": false,
+              "completeness": 1.0,
+              "timed_out": true,
+              "tasks_passed": 64,
+              "tasks_planned": 64,
+              "quality_mean": 5.0,
+              "returncode": -9,
+              "run_error": null,
+              "class": "deadline_full_timeout",
+              "source": "result.json"
+            },
+            {
+              "repeat": 5,
+              "wall_s": 1418.189,
+              "complete": true,
+              "completeness": 1.0,
+              "timed_out": false,
+              "tasks_passed": 64,
+              "tasks_planned": 64,
+              "quality_mean": 5.0,
+              "returncode": 0,
+              "run_error": null,
+              "class": "complete",
+              "source": "result.json"
+            }
+          ]
+        },
+        "codex": {
+          "runs": 5,
+          "repeats_covered": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "complete_count": 4,
+          "complete_of": "4/5",
+          "complete_rate": 0.8,
+          "complete_repeats": [
+            1,
+            2,
+            3,
+            5
+          ],
+          "completeness_mean": 0.997,
+          "completeness_min": 0.984,
+          "completeness_max": 1.0,
+          "completeness_values": [
+            {
+              "repeat": 1,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 2,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 3,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 4,
+              "completeness": 0.9844
+            },
+            {
+              "repeat": 5,
+              "completeness": 1.0
+            }
+          ],
+          "full_delivery_count": 4,
+          "full_delivery_of": "4/5",
+          "makespan_complete_median_s": 973.701,
+          "makespan_complete_min_s": 638.762,
+          "makespan_complete_max_s": 1191.778,
+          "makespan_complete_n": 4,
+          "makespan_full_delivery_median_s": 973.701,
+          "makespan_full_delivery_min_s": 638.762,
+          "makespan_full_delivery_max_s": 1191.778,
+          "makespan_full_delivery_n": 4,
+          "overall_delivery_mean_s": 1021.65,
+          "overall_delivery_values": [
+            {
+              "repeat": 1,
+              "wall_s": 638.762,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 2,
+              "wall_s": 816.741,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 3,
+              "wall_s": 1191.778,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 4,
+              "wall_s": 1330.307,
+              "timed_out": false,
+              "complete": false,
+              "completeness": 0.9844
+            },
+            {
+              "repeat": 5,
+              "wall_s": 1130.661,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            }
+          ],
+          "overall_delivery_note": "wall-clock per project run; all k=5 runs included; timed-out runs are observed at cap (right-censored)",
+          "wall_all_median_s": 1130.661,
+          "wall_all_min_s": 638.762,
+          "wall_all_max_s": 1330.307,
+          "timeout_count": 0,
+          "timeout_repeats": [],
+          "timeout_partial_count": 0,
+          "deadline_full_timeout_count": 0,
+          "deadline_full_timeout_runs": [],
+          "run_error_count": 0,
+          "quality_mean": 4.999,
+          "quality_min": 4.995,
+          "quality_max": 5.0,
+          "quality_values": [
+            {
+              "repeat": 1,
+              "quality_mean": 5.0
+            },
+            {
+              "repeat": 2,
+              "quality_mean": 5.0
+            },
+            {
+              "repeat": 3,
+              "quality_mean": 5.0
+            },
+            {
+              "repeat": 4,
+              "quality_mean": 4.9948
+            },
+            {
+              "repeat": 5,
+              "quality_mean": 5.0
+            }
+          ],
+          "tasks_passed_total": 319,
+          "tasks_planned_total": 320,
+          "failures_total_task_failures": 1,
+          "task_failures": [
+            {
+              "repeat": 4,
+              "task_id": "log-summary",
+              "quality_score": 4.67,
+              "reasons": [
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.9844
+            }
+          ],
+          "task_failure_summary": [
+            {
+              "task_id": "log-summary",
+              "fail_count": 1,
+              "repeats": [
+                4
+              ],
+              "reasons": [
+                "hidden tests failed"
+              ]
+            }
+          ],
+          "classes": {
+            "complete": [
+              1,
+              2,
+              3,
+              5
+            ],
+            "incomplete_no_timeout": [
+              4
+            ]
+          },
+          "runs_detail": [
+            {
+              "repeat": 1,
+              "wall_s": 638.762,
+              "complete": true,
+              "completeness": 1.0,
+              "timed_out": false,
+              "tasks_passed": 64,
+              "tasks_planned": 64,
+              "quality_mean": 5.0,
+              "returncode": 0,
+              "run_error": null,
+              "class": "complete",
+              "source": "result.json"
+            },
+            {
+              "repeat": 2,
+              "wall_s": 816.741,
+              "complete": true,
+              "completeness": 1.0,
+              "timed_out": false,
+              "tasks_passed": 64,
+              "tasks_planned": 64,
+              "quality_mean": 5.0,
+              "returncode": 0,
+              "run_error": null,
+              "class": "complete",
+              "source": "result.json"
+            },
+            {
+              "repeat": 3,
+              "wall_s": 1191.778,
+              "complete": true,
+              "completeness": 1.0,
+              "timed_out": false,
+              "tasks_passed": 64,
+              "tasks_planned": 64,
+              "quality_mean": 5.0,
+              "returncode": 0,
+              "run_error": null,
+              "class": "complete",
+              "source": "result.json"
+            },
+            {
+              "repeat": 4,
+              "wall_s": 1330.307,
+              "complete": false,
+              "completeness": 0.9844,
+              "timed_out": false,
+              "tasks_passed": 63,
+              "tasks_planned": 64,
+              "quality_mean": 4.9948,
+              "returncode": 0,
+              "run_error": null,
+              "class": "incomplete_no_timeout",
+              "source": "result.json"
+            },
+            {
+              "repeat": 5,
+              "wall_s": 1130.661,
+              "complete": true,
+              "completeness": 1.0,
+              "timed_out": false,
+              "tasks_passed": 64,
+              "tasks_planned": 64,
+              "quality_mean": 5.0,
+              "returncode": 0,
+              "run_error": null,
+              "class": "complete",
+              "source": "result.json"
+            }
+          ]
+        },
+        "antigravity": {
+          "runs": 5,
+          "repeats_covered": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "complete_count": 4,
+          "complete_of": "4/5",
+          "complete_rate": 0.8,
+          "complete_repeats": [
+            1,
+            3,
+            4,
+            5
+          ],
+          "completeness_mean": 0.997,
+          "completeness_min": 0.984,
+          "completeness_max": 1.0,
+          "completeness_values": [
+            {
+              "repeat": 1,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 2,
+              "completeness": 0.9844
+            },
+            {
+              "repeat": 3,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 4,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 5,
+              "completeness": 1.0
+            }
+          ],
+          "full_delivery_count": 4,
+          "full_delivery_of": "4/5",
+          "makespan_complete_median_s": 974.333,
+          "makespan_complete_min_s": 727.061,
+          "makespan_complete_max_s": 1118.805,
+          "makespan_complete_n": 4,
+          "makespan_full_delivery_median_s": 974.333,
+          "makespan_full_delivery_min_s": 727.061,
+          "makespan_full_delivery_max_s": 1118.805,
+          "makespan_full_delivery_n": 4,
+          "overall_delivery_mean_s": 916.434,
+          "overall_delivery_values": [
+            {
+              "repeat": 1,
+              "wall_s": 841.915,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 2,
+              "wall_s": 787.638,
+              "timed_out": false,
+              "complete": false,
+              "completeness": 0.9844
+            },
+            {
+              "repeat": 3,
+              "wall_s": 727.061,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 4,
+              "wall_s": 1106.751,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 5,
+              "wall_s": 1118.805,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            }
+          ],
+          "overall_delivery_note": "wall-clock per project run; all k=5 runs included; timed-out runs are observed at cap (right-censored)",
+          "wall_all_median_s": 841.915,
+          "wall_all_min_s": 727.061,
+          "wall_all_max_s": 1118.805,
+          "timeout_count": 0,
+          "timeout_repeats": [],
+          "timeout_partial_count": 0,
+          "deadline_full_timeout_count": 0,
+          "deadline_full_timeout_runs": [],
+          "run_error_count": 0,
+          "quality_mean": 4.998,
+          "quality_min": 4.991,
+          "quality_max": 5.0,
+          "quality_values": [
+            {
+              "repeat": 1,
+              "quality_mean": 5.0
+            },
+            {
+              "repeat": 2,
+              "quality_mean": 4.9906
+            },
+            {
+              "repeat": 3,
+              "quality_mean": 5.0
+            },
+            {
+              "repeat": 4,
+              "quality_mean": 5.0
+            },
+            {
+              "repeat": 5,
+              "quality_mean": 5.0
+            }
+          ],
+          "tasks_passed_total": 319,
+          "tasks_planned_total": 320,
+          "failures_total_task_failures": 1,
+          "task_failures": [
+            {
+              "repeat": 2,
+              "task_id": "bugfix-03",
+              "quality_score": 4.4,
+              "reasons": [
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.9844
+            }
+          ],
+          "task_failure_summary": [
+            {
+              "task_id": "bugfix-03",
+              "fail_count": 1,
+              "repeats": [
+                2
+              ],
+              "reasons": [
+                "hidden tests failed"
+              ]
+            }
+          ],
+          "classes": {
+            "complete": [
+              1,
+              3,
+              4,
+              5
+            ],
+            "incomplete_no_timeout": [
+              2
+            ]
+          },
+          "runs_detail": [
+            {
+              "repeat": 1,
+              "wall_s": 841.915,
+              "complete": true,
+              "completeness": 1.0,
+              "timed_out": false,
+              "tasks_passed": 64,
+              "tasks_planned": 64,
+              "quality_mean": 5.0,
+              "returncode": 0,
+              "run_error": null,
+              "class": "complete",
+              "source": "result.json"
+            },
+            {
+              "repeat": 2,
+              "wall_s": 787.638,
+              "complete": false,
+              "completeness": 0.9844,
+              "timed_out": false,
+              "tasks_passed": 63,
+              "tasks_planned": 64,
+              "quality_mean": 4.9906,
+              "returncode": 0,
+              "run_error": null,
+              "class": "incomplete_no_timeout",
+              "source": "result.json"
+            },
+            {
+              "repeat": 3,
+              "wall_s": 727.061,
+              "complete": true,
+              "completeness": 1.0,
+              "timed_out": false,
+              "tasks_passed": 64,
+              "tasks_planned": 64,
+              "quality_mean": 5.0,
+              "returncode": 0,
+              "run_error": null,
+              "class": "complete",
+              "source": "result.json"
+            },
+            {
+              "repeat": 4,
+              "wall_s": 1106.751,
+              "complete": true,
+              "completeness": 1.0,
+              "timed_out": false,
+              "tasks_passed": 64,
+              "tasks_planned": 64,
+              "quality_mean": 5.0,
+              "returncode": 0,
+              "run_error": null,
+              "class": "complete",
+              "source": "result.json"
+            },
+            {
+              "repeat": 5,
+              "wall_s": 1118.805,
+              "complete": true,
+              "completeness": 1.0,
+              "timed_out": false,
+              "tasks_passed": 64,
+              "tasks_planned": 64,
+              "quality_mean": 5.0,
+              "returncode": 0,
+              "run_error": null,
+              "class": "complete",
+              "source": "result.json"
+            }
+          ]
+        },
+        "openworker": {
+          "runs": 5,
+          "repeats_covered": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "complete_count": 0,
+          "complete_of": "0/5",
+          "complete_rate": 0.0,
+          "complete_repeats": [],
+          "completeness_mean": 0.0,
+          "completeness_min": 0.0,
+          "completeness_max": 0.0,
+          "completeness_values": [
+            {
+              "repeat": 1,
+              "completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "completeness": 0.0
+            }
+          ],
+          "full_delivery_count": 0,
+          "full_delivery_of": "0/5",
+          "makespan_complete_median_s": null,
+          "makespan_complete_min_s": null,
+          "makespan_complete_max_s": null,
+          "makespan_complete_n": 0,
+          "makespan_full_delivery_median_s": null,
+          "makespan_full_delivery_min_s": null,
+          "makespan_full_delivery_max_s": null,
+          "makespan_full_delivery_n": 0,
+          "overall_delivery_mean_s": 6.579,
+          "overall_delivery_values": [
+            {
+              "repeat": 1,
+              "wall_s": 7.347,
+              "timed_out": false,
+              "complete": false,
+              "completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "wall_s": 6.398,
+              "timed_out": false,
+              "complete": false,
+              "completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "wall_s": 6.197,
+              "timed_out": false,
+              "complete": false,
+              "completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "wall_s": 6.553,
+              "timed_out": false,
+              "complete": false,
+              "completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "wall_s": 6.398,
+              "timed_out": false,
+              "complete": false,
+              "completeness": 0.0
+            }
+          ],
+          "overall_delivery_note": "wall-clock per project run; all k=5 runs included; timed-out runs are observed at cap (right-censored)",
+          "wall_all_median_s": 6.398,
+          "wall_all_min_s": 6.197,
+          "wall_all_max_s": 7.347,
+          "timeout_count": 0,
+          "timeout_repeats": [],
+          "timeout_partial_count": 0,
+          "deadline_full_timeout_count": 0,
+          "deadline_full_timeout_runs": [],
+          "run_error_count": 0,
+          "quality_mean": 0.777,
+          "quality_min": 0.777,
+          "quality_max": 0.777,
+          "quality_values": [
+            {
+              "repeat": 1,
+              "quality_mean": 0.7766
+            },
+            {
+              "repeat": 2,
+              "quality_mean": 0.7766
+            },
+            {
+              "repeat": 3,
+              "quality_mean": 0.7766
+            },
+            {
+              "repeat": 4,
+              "quality_mean": 0.7766
+            },
+            {
+              "repeat": 5,
+              "quality_mean": 0.7766
+            }
+          ],
+          "tasks_passed_total": 0,
+          "tasks_planned_total": 320,
+          "failures_total_task_failures": 320,
+          "task_failures": [
+            {
+              "repeat": 1,
+              "task_id": "bugfix-02",
+              "quality_score": 2.79,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "bugfix-03",
+              "quality_score": 1.87,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "bugfix-04",
+              "quality_score": 1.66,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "bugfix-05",
+              "quality_score": 2.69,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "bugfix-06",
+              "quality_score": 3.47,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "bugfix-07",
+              "quality_score": 2.69,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "bugfix-08",
+              "quality_score": 0.97,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "task1-bugfix-intervals",
+              "quality_score": 2.7,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "feature-02",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "feature-03",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "feature-04",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "feature-05",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "feature-06",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "feature-07",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "feature-08",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "task2-feature-csvstats",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "migration-02",
+              "quality_score": 2.88,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "migration-03",
+              "quality_score": 1.27,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "migration-04",
+              "quality_score": 0.88,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "migration-05",
+              "quality_score": 1.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "migration-06",
+              "quality_score": 0.43,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "migration-07",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "migration-08",
+              "quality_score": 0.5,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "task3-migration-config",
+              "quality_score": 1.6,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "algorithm-02",
+              "quality_score": 0.86,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "algorithm-03",
+              "quality_score": 3.14,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "algorithm-04",
+              "quality_score": 0.86,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "algorithm-05",
+              "quality_score": 0.89,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "algorithm-06",
+              "quality_score": 0.57,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "algorithm-07",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "algorithm-08",
+              "quality_score": 1.78,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "dedupe-events",
+              "quality_score": 1.43,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "data-processing-02",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "data-processing-03",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "data-processing-04",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "data-processing-05",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "data-processing-06",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "data-processing-07",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "data-processing-08",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "gradebook",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "config-migration-02",
+              "quality_score": 1.57,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "config-migration-03",
+              "quality_score": 1.33,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "config-migration-04",
+              "quality_score": 0.29,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "config-migration-05",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "config-migration-06",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "config-migration-07",
+              "quality_score": 1.33,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "config-migration-08",
+              "quality_score": 2.04,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "json-to-env",
+              "quality_score": 2.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "data-structures-02",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "data-structures-03",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "data-structures-04",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "data-structures-05",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "data-structures-06",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "data-structures-07",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "data-structures-08",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "lru-cache",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "cli-tool-02",
+              "quality_score": 1.03,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "cli-tool-03",
+              "quality_score": 0.78,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "cli-tool-04",
+              "quality_score": 1.2,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "cli-tool-05",
+              "quality_score": 0.54,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "cli-tool-06",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "cli-tool-07",
+              "quality_score": 0.66,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "cli-tool-08",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 1,
+              "task_id": "log-summary",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "bugfix-02",
+              "quality_score": 2.79,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "bugfix-03",
+              "quality_score": 1.87,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "bugfix-04",
+              "quality_score": 1.66,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "bugfix-05",
+              "quality_score": 2.69,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "bugfix-06",
+              "quality_score": 3.47,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "bugfix-07",
+              "quality_score": 2.69,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "bugfix-08",
+              "quality_score": 0.97,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "task1-bugfix-intervals",
+              "quality_score": 2.7,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "feature-02",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "feature-03",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "feature-04",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "feature-05",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "feature-06",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "feature-07",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "feature-08",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "task2-feature-csvstats",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "migration-02",
+              "quality_score": 2.88,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "migration-03",
+              "quality_score": 1.27,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "migration-04",
+              "quality_score": 0.88,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "migration-05",
+              "quality_score": 1.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "migration-06",
+              "quality_score": 0.43,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "migration-07",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "migration-08",
+              "quality_score": 0.5,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "task3-migration-config",
+              "quality_score": 1.6,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "algorithm-02",
+              "quality_score": 0.86,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "algorithm-03",
+              "quality_score": 3.14,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "algorithm-04",
+              "quality_score": 0.86,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "algorithm-05",
+              "quality_score": 0.89,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "algorithm-06",
+              "quality_score": 0.57,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "algorithm-07",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "algorithm-08",
+              "quality_score": 1.78,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "dedupe-events",
+              "quality_score": 1.43,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "data-processing-02",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "data-processing-03",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "data-processing-04",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "data-processing-05",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "data-processing-06",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "data-processing-07",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "data-processing-08",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "gradebook",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "config-migration-02",
+              "quality_score": 1.57,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "config-migration-03",
+              "quality_score": 1.33,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "config-migration-04",
+              "quality_score": 0.29,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "config-migration-05",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "config-migration-06",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "config-migration-07",
+              "quality_score": 1.33,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "config-migration-08",
+              "quality_score": 2.04,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "json-to-env",
+              "quality_score": 2.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "data-structures-02",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "data-structures-03",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "data-structures-04",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "data-structures-05",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "data-structures-06",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "data-structures-07",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "data-structures-08",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "lru-cache",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "cli-tool-02",
+              "quality_score": 1.03,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "cli-tool-03",
+              "quality_score": 0.78,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "cli-tool-04",
+              "quality_score": 1.2,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "cli-tool-05",
+              "quality_score": 0.54,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "cli-tool-06",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "cli-tool-07",
+              "quality_score": 0.66,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "cli-tool-08",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 2,
+              "task_id": "log-summary",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "bugfix-02",
+              "quality_score": 2.79,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "bugfix-03",
+              "quality_score": 1.87,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "bugfix-04",
+              "quality_score": 1.66,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "bugfix-05",
+              "quality_score": 2.69,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "bugfix-06",
+              "quality_score": 3.47,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "bugfix-07",
+              "quality_score": 2.69,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "bugfix-08",
+              "quality_score": 0.97,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "task1-bugfix-intervals",
+              "quality_score": 2.7,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "feature-02",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "feature-03",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "feature-04",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "feature-05",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "feature-06",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "feature-07",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "feature-08",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "task2-feature-csvstats",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "migration-02",
+              "quality_score": 2.88,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "migration-03",
+              "quality_score": 1.27,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "migration-04",
+              "quality_score": 0.88,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "migration-05",
+              "quality_score": 1.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "migration-06",
+              "quality_score": 0.43,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "migration-07",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "migration-08",
+              "quality_score": 0.5,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "task3-migration-config",
+              "quality_score": 1.6,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "algorithm-02",
+              "quality_score": 0.86,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "algorithm-03",
+              "quality_score": 3.14,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "algorithm-04",
+              "quality_score": 0.86,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "algorithm-05",
+              "quality_score": 0.89,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "algorithm-06",
+              "quality_score": 0.57,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "algorithm-07",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "algorithm-08",
+              "quality_score": 1.78,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "dedupe-events",
+              "quality_score": 1.43,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "data-processing-02",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "data-processing-03",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "data-processing-04",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "data-processing-05",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "data-processing-06",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "data-processing-07",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "data-processing-08",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "gradebook",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "config-migration-02",
+              "quality_score": 1.57,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "config-migration-03",
+              "quality_score": 1.33,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "config-migration-04",
+              "quality_score": 0.29,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "config-migration-05",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "config-migration-06",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "config-migration-07",
+              "quality_score": 1.33,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "config-migration-08",
+              "quality_score": 2.04,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "json-to-env",
+              "quality_score": 2.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "data-structures-02",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "data-structures-03",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "data-structures-04",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "data-structures-05",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "data-structures-06",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "data-structures-07",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "data-structures-08",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "lru-cache",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "cli-tool-02",
+              "quality_score": 1.03,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "cli-tool-03",
+              "quality_score": 0.78,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "cli-tool-04",
+              "quality_score": 1.2,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "cli-tool-05",
+              "quality_score": 0.54,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "cli-tool-06",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "cli-tool-07",
+              "quality_score": 0.66,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "cli-tool-08",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 3,
+              "task_id": "log-summary",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "bugfix-02",
+              "quality_score": 2.79,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "bugfix-03",
+              "quality_score": 1.87,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "bugfix-04",
+              "quality_score": 1.66,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "bugfix-05",
+              "quality_score": 2.69,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "bugfix-06",
+              "quality_score": 3.47,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "bugfix-07",
+              "quality_score": 2.69,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "bugfix-08",
+              "quality_score": 0.97,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "task1-bugfix-intervals",
+              "quality_score": 2.7,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "feature-02",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "feature-03",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "feature-04",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "feature-05",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "feature-06",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "feature-07",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "feature-08",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "task2-feature-csvstats",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "migration-02",
+              "quality_score": 2.88,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "migration-03",
+              "quality_score": 1.27,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "migration-04",
+              "quality_score": 0.88,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "migration-05",
+              "quality_score": 1.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "migration-06",
+              "quality_score": 0.43,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "migration-07",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "migration-08",
+              "quality_score": 0.5,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "task3-migration-config",
+              "quality_score": 1.6,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "algorithm-02",
+              "quality_score": 0.86,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "algorithm-03",
+              "quality_score": 3.14,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "algorithm-04",
+              "quality_score": 0.86,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "algorithm-05",
+              "quality_score": 0.89,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "algorithm-06",
+              "quality_score": 0.57,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "algorithm-07",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "algorithm-08",
+              "quality_score": 1.78,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "dedupe-events",
+              "quality_score": 1.43,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "data-processing-02",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "data-processing-03",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "data-processing-04",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "data-processing-05",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "data-processing-06",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "data-processing-07",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "data-processing-08",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "gradebook",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "config-migration-02",
+              "quality_score": 1.57,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "config-migration-03",
+              "quality_score": 1.33,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "config-migration-04",
+              "quality_score": 0.29,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "config-migration-05",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "config-migration-06",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "config-migration-07",
+              "quality_score": 1.33,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "config-migration-08",
+              "quality_score": 2.04,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "json-to-env",
+              "quality_score": 2.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "data-structures-02",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "data-structures-03",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "data-structures-04",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "data-structures-05",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "data-structures-06",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "data-structures-07",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "data-structures-08",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "lru-cache",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "cli-tool-02",
+              "quality_score": 1.03,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "cli-tool-03",
+              "quality_score": 0.78,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "cli-tool-04",
+              "quality_score": 1.2,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "cli-tool-05",
+              "quality_score": 0.54,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "cli-tool-06",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "cli-tool-07",
+              "quality_score": 0.66,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "cli-tool-08",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 4,
+              "task_id": "log-summary",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "bugfix-02",
+              "quality_score": 2.79,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "bugfix-03",
+              "quality_score": 1.87,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "bugfix-04",
+              "quality_score": 1.66,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "bugfix-05",
+              "quality_score": 2.69,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "bugfix-06",
+              "quality_score": 3.47,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "bugfix-07",
+              "quality_score": 2.69,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "bugfix-08",
+              "quality_score": 0.97,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "task1-bugfix-intervals",
+              "quality_score": 2.7,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "feature-02",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "feature-03",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "feature-04",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "feature-05",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "feature-06",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "feature-07",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "feature-08",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "task2-feature-csvstats",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "migration-02",
+              "quality_score": 2.88,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "migration-03",
+              "quality_score": 1.27,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "migration-04",
+              "quality_score": 0.88,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "migration-05",
+              "quality_score": 1.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "migration-06",
+              "quality_score": 0.43,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "migration-07",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "migration-08",
+              "quality_score": 0.5,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "task3-migration-config",
+              "quality_score": 1.6,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "algorithm-02",
+              "quality_score": 0.86,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "algorithm-03",
+              "quality_score": 3.14,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "algorithm-04",
+              "quality_score": 0.86,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "algorithm-05",
+              "quality_score": 0.89,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "algorithm-06",
+              "quality_score": 0.57,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "algorithm-07",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "algorithm-08",
+              "quality_score": 1.78,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "dedupe-events",
+              "quality_score": 1.43,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "data-processing-02",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "data-processing-03",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "data-processing-04",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "data-processing-05",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "data-processing-06",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "data-processing-07",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "data-processing-08",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "gradebook",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "config-migration-02",
+              "quality_score": 1.57,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "config-migration-03",
+              "quality_score": 1.33,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "config-migration-04",
+              "quality_score": 0.29,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "config-migration-05",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "config-migration-06",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "config-migration-07",
+              "quality_score": 1.33,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "config-migration-08",
+              "quality_score": 2.04,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "json-to-env",
+              "quality_score": 2.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "data-structures-02",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "data-structures-03",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "data-structures-04",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "data-structures-05",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "data-structures-06",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "data-structures-07",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "data-structures-08",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "lru-cache",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "cli-tool-02",
+              "quality_score": 1.03,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "cli-tool-03",
+              "quality_score": 0.78,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "cli-tool-04",
+              "quality_score": 1.2,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "cli-tool-05",
+              "quality_score": 0.54,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "cli-tool-06",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "cli-tool-07",
+              "quality_score": 0.66,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "cli-tool-08",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            },
+            {
+              "repeat": 5,
+              "task_id": "log-summary",
+              "quality_score": 0.0,
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ],
+              "run_timed_out": false,
+              "run_completeness": 0.0
+            }
+          ],
+          "task_failure_summary": [
+            {
+              "task_id": "algorithm-02",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "algorithm-03",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "algorithm-04",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "algorithm-05",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "algorithm-06",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "algorithm-07",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "algorithm-08",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "bugfix-02",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "bugfix-03",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "bugfix-04",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "bugfix-05",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "bugfix-06",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "bugfix-07",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "bugfix-08",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "cli-tool-02",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "cli-tool-03",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "cli-tool-04",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "cli-tool-05",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "cli-tool-06",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "cli-tool-07",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "cli-tool-08",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "config-migration-02",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "config-migration-03",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "config-migration-04",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "config-migration-05",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "config-migration-06",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "config-migration-07",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "config-migration-08",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "data-processing-02",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "data-processing-03",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "data-processing-04",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "data-processing-05",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "data-processing-06",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "data-processing-07",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "data-processing-08",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "data-structures-02",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "data-structures-03",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "data-structures-04",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "data-structures-05",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "data-structures-06",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "data-structures-07",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "data-structures-08",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "dedupe-events",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "feature-02",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "feature-03",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "feature-04",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "feature-05",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "feature-06",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "feature-07",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "feature-08",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "gradebook",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "json-to-env",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "log-summary",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "lru-cache",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "migration-02",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "migration-03",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "migration-04",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "migration-05",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "migration-06",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "migration-07",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "migration-08",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "task1-bugfix-intervals",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "task2-feature-csvstats",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            },
+            {
+              "task_id": "task3-migration-config",
+              "fail_count": 5,
+              "repeats": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "reasons": [
+                "visible tests failed",
+                "hidden tests failed"
+              ]
+            }
+          ],
+          "classes": {
+            "incomplete_no_timeout": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "runs_detail": [
+            {
+              "repeat": 1,
+              "wall_s": 7.347,
+              "complete": false,
+              "completeness": 0.0,
+              "timed_out": false,
+              "tasks_passed": 0,
+              "tasks_planned": 64,
+              "quality_mean": 0.7766,
+              "returncode": 1,
+              "run_error": null,
+              "class": "incomplete_no_timeout",
+              "source": "result.json"
+            },
+            {
+              "repeat": 2,
+              "wall_s": 6.398,
+              "complete": false,
+              "completeness": 0.0,
+              "timed_out": false,
+              "tasks_passed": 0,
+              "tasks_planned": 64,
+              "quality_mean": 0.7766,
+              "returncode": 1,
+              "run_error": null,
+              "class": "incomplete_no_timeout",
+              "source": "result.json"
+            },
+            {
+              "repeat": 3,
+              "wall_s": 6.197,
+              "complete": false,
+              "completeness": 0.0,
+              "timed_out": false,
+              "tasks_passed": 0,
+              "tasks_planned": 64,
+              "quality_mean": 0.7766,
+              "returncode": 1,
+              "run_error": null,
+              "class": "incomplete_no_timeout",
+              "source": "result.json"
+            },
+            {
+              "repeat": 4,
+              "wall_s": 6.553,
+              "complete": false,
+              "completeness": 0.0,
+              "timed_out": false,
+              "tasks_passed": 0,
+              "tasks_planned": 64,
+              "quality_mean": 0.7766,
+              "returncode": 1,
+              "run_error": null,
+              "class": "incomplete_no_timeout",
+              "source": "result.json"
+            },
+            {
+              "repeat": 5,
+              "wall_s": 6.398,
+              "complete": false,
+              "completeness": 0.0,
+              "timed_out": false,
+              "tasks_passed": 0,
+              "tasks_planned": 64,
+              "quality_mean": 0.7766,
+              "returncode": 1,
+              "run_error": null,
+              "class": "incomplete_no_timeout",
+              "source": "result.json"
+            }
+          ]
+        }
+      },
+      "ranking_complete_tier": [
+        {
+          "arm": "pi",
+          "complete_count": 4,
+          "complete_of": "4/5",
+          "full_delivery_count": 4,
+          "completeness_mean": 0.997,
+          "completeness_min": 0.984,
+          "makespan_complete_median_s": 836.172,
+          "makespan_complete_max_s": 1293.864,
+          "quality_mean": 4.999,
+          "timeout_count": 0
+        },
+        {
+          "arm": "claude-code",
+          "complete_count": 4,
+          "complete_of": "4/5",
+          "full_delivery_count": 4,
+          "completeness_mean": 0.997,
+          "completeness_min": 0.984,
+          "makespan_complete_median_s": 888.859,
+          "makespan_complete_max_s": 1368.394,
+          "quality_mean": 4.999,
+          "timeout_count": 0
+        },
+        {
+          "arm": "codex",
+          "complete_count": 4,
+          "complete_of": "4/5",
+          "full_delivery_count": 4,
+          "completeness_mean": 0.997,
+          "completeness_min": 0.984,
+          "makespan_complete_median_s": 973.701,
+          "makespan_complete_max_s": 1191.778,
+          "quality_mean": 4.999,
+          "timeout_count": 0
+        },
+        {
+          "arm": "antigravity",
+          "complete_count": 4,
+          "complete_of": "4/5",
+          "full_delivery_count": 4,
+          "completeness_mean": 0.997,
+          "completeness_min": 0.984,
+          "makespan_complete_median_s": 974.333,
+          "makespan_complete_max_s": 1118.805,
+          "quality_mean": 4.998,
+          "timeout_count": 0
+        },
+        {
+          "arm": "dsh",
+          "complete_count": 3,
+          "complete_of": "3/5",
+          "full_delivery_count": 4,
+          "completeness_mean": 0.997,
+          "completeness_min": 0.984,
+          "makespan_complete_median_s": 1418.189,
+          "makespan_complete_max_s": 1679.65,
+          "quality_mean": 4.999,
+          "timeout_count": 1
+        },
+        {
+          "arm": "opencode",
+          "complete_count": 3,
+          "complete_of": "3/5",
+          "full_delivery_count": 3,
+          "completeness_mean": 0.991,
+          "completeness_min": 0.969,
+          "makespan_complete_median_s": 430.759,
+          "makespan_complete_max_s": 540.453,
+          "quality_mean": 4.996,
+          "timeout_count": 0
+        },
+        {
+          "arm": "openworker",
+          "complete_count": 0,
+          "complete_of": "0/5",
+          "full_delivery_count": 0,
+          "completeness_mean": 0.0,
+          "completeness_min": 0.0,
+          "makespan_complete_median_s": null,
+          "makespan_complete_max_s": null,
+          "quality_mean": 0.777,
+          "timeout_count": 0
+        }
+      ]
+    }
+  },
+  "notes": [
+    "30m dsh: 1 run(s) timed out at cap (r4) with completeness=1.0 -> deadline-complete but not exited within cap; not counted as strict complete, content was fully delivered"
+  ]
+}

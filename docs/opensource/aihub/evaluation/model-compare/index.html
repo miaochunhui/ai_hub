@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIHub 详细：Model 轴测评 · 开源项目</title>
+<meta name="description" content="AIHub Model 轴测评：正交模型×harness 矩阵；固定 harness dsh、统一 30m 64 题项目级待重跑；历史 v006 90 模型参考。">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2430;--ink2:#5b6472;--line:#dfe3e9;--accent:#1d4ed8;--code:#f2f4f7;--soft:#eef3ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,32px)}
+nav.topnav{max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,28px) clamp(16px,3vw,32px) 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.9rem}
+nav.topnav a{color:var(--accent);text-decoration:none;font-weight:700}
+nav.topnav .sep{color:var(--ink2)}
+nav.topnav span[aria-current]{color:var(--ink)}
+header.page,article.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.5vw,26px);margin:0 0 18px}
+header.page h1{margin:0 0 8px;font-size:clamp(1.5rem,3.2vw,2.05rem);line-height:1.25}
+.kicker{margin:0 0 8px;color:var(--ink2);font-size:.85rem;font-weight:700;letter-spacing:.02em}
+.sub{color:var(--ink2);margin:0;max-width:84ch}
+.ai-links{margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line);font-size:.9rem}
+.ai-links a{font-weight:700;text-decoration:none;margin-right:12px}
+.ai-links .current{font-weight:800;color:var(--ink)}
+h2{margin:1.5em 0 .5em;font-size:1.28rem;line-height:1.3;scroll-margin-top:12px}
+h3{margin:1.15em 0 .4em;font-size:1.08rem;scroll-margin-top:12px}
+h4{margin:1em 0 .35em;font-size:1rem}
+p,li{line-height:1.72;overflow-wrap:anywhere;word-break:normal}
+p{margin:.65em 0}
+ul,ol{margin:.45em 0;padding-left:1.4em}
+li{margin:.28em 0}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+code{background:var(--code);border-radius:4px;padding:1px 5px;word-break:break-word;font-size:.9em}
+pre{margin:.7em 0;padding:12px 14px;background:var(--code);border:1px solid var(--line);border-radius:8px;overflow-x:hidden;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.82rem;line-height:1.55}
+pre code{background:transparent;padding:0}
+blockquote{margin:.8em 0;padding:.6em 1em;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+blockquote p{margin:.3em 0}
+.table-wrap{overflow-x:auto;margin:.8em 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.86rem;min-width:680px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--code);font-weight:700;white-space:normal}
+tr:last-child td{border-bottom:0}
+td:last-child,th:last-child{border-right:0}
+td,th{overflow-wrap:anywhere}
+.toc{margin:14px 0 0;color:var(--ink2);font-size:.9rem}
+.toc summary{cursor:pointer;font-weight:700;color:var(--ink2)}
+.toc ol{margin:.5em 0 0;columns:2;column-gap:28px}
+@media(max-width:720px){.toc ol{columns:1}}
+details.fold{margin:1em 0;border:1px solid var(--line);border-radius:8px;padding:.45em .8em;background:var(--card)}
+details.fold summary{cursor:pointer;font-weight:700;color:var(--ink)}
+details.fold[open] summary{margin-bottom:.35em}
+details.fold .fold-body{font-size:.95em}
+footer.doc-updated{max-width:1080px;margin:0 auto;padding:14px clamp(16px,3vw,32px) 36px;border-top:1px solid var(--line);color:var(--ink2);font-size:.85rem}
+footer.doc-updated p{margin:0}
+.page-changelog{max-width:1080px;margin:0 auto;padding:10px clamp(16px,3vw,32px) 30px;border-top:1px solid var(--line);color:var(--ink2);font-size:.78rem}
+.page-changelog h2{font-size:.95rem;margin:.2em 0 .4em;color:var(--ink2)}
+.page-changelog-table{min-width:0;font-size:.74rem}
+.page-changelog-table td,.page-changelog-table th{padding:3px 6px}
+.page-changelog .pv-note{font-size:.7rem;margin:.35em 0 0}
+
+@media print{
+@page{size:A4;margin:14mm}
+body{background:#fff;font-size:10.5pt;line-height:1.5}
+.wrap{max-width:none;padding:0}
+nav.topnav,.toc,.ai-links,footer.doc-updated{display:none}
+header.page,article.card{border:0;border-radius:0;padding:0;margin:0 0 8mm}
+header.page h1{font-size:18pt}
+.kicker{font-size:8pt}
+h2{font-size:13pt;margin:1em 0 .35em;break-after:avoid}
+h3{font-size:11.5pt;margin:.85em 0 .3em;break-after:avoid}
+p,li{line-height:1.5}
+pre,table,.table-wrap,blockquote{break-inside:avoid}
+.page-changelog{display:block;padding:.4mm 0 0;margin:0;font-size:5.6pt;line-height:1.1;border-top:1px solid #ddd;break-inside:auto}
+.page-changelog h2{display:inline;font-size:6.2pt;margin:0 .5em 0 0;line-height:1.1}
+.page-changelog-table{display:inline-table;width:auto;font-size:5.6pt;min-width:0;line-height:1.1}
+.page-changelog-table thead{display:none}
+.page-changelog-table td,.page-changelog-table th{padding:0 2px;border:0}
+.page-changelog tbody tr:nth-child(n+2){display:none}
+.page-changelog .pv-note{display:none}
+.page-changelog.no-print{display:none}
+}
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="栏目路径">
+<a href="../../../index.html">开源项目</a><span class="sep">/</span><a href="../../../index.html#ai">AI</a><span class="sep">/</span><span aria-current="page">AIHub 详细：Model 轴测评</span>
+</nav>
+<main class="wrap">
+<header class="page">
+<p class="kicker">开源项目 · AI 板块 · 数据/调研截至 2026-12-23</p>
+<h1>AIHub 详细：Model 轴测评</h1>
+<p class="sub">正交测评的 Model 轴：固定 harness（dsh）与统一 30m 题库，与 Harness 轴（固定 deepseek-flash）正交；历史 model-compare v006（固定 dsh 0.3.0-rc.4、24 题×k=1）作为参考归档，不混算。</p>
+<p class="ai-links">AI 板块：<span class="current">AIHub</span> · <a href="../../../ai/harness/index.html">harness</a> · <a href="../../../ai/model/index.html">model</a></p>
+<details class="toc" open><summary>本页目录</summary><ol><li><a href="#sec-1">1. 统一 Model 轴测评（正交矩阵）</a></li><li><a href="#sec-2">2. 历史参考：ModelHub 新模型对比 v006</a></li></ol></details>
+</header>
+<article class="card">
+<p><strong>所属总览。</strong> <a href="../../index.html">返回 AIHub 总览</a> · <a href="../../standards/index.html">测评标准</a> · <a href="../../results/index.html">测评结果</a> · <a href="../harness/index.html">Harness 轴</a> · <a href="legacy/model-compare.html">历史完整页</a> · <a href="https://docs.miaochunhui.cn/projects/opensource/model-compare.html" target="_blank" rel="noopener noreferrer">旧入口</a></p>
+<h2 id="sec-1">1. 统一 Model 轴测评（正交矩阵）</h2>
+<ul>
+<li><strong>正交设计</strong>：模型轴固定 harness = <code>dsh</code>（统一版本/配置），仅改变模型；harness 轴固定模型 = <code>deepseek-flash</code>，仅改变 harness；两轴使用<strong>同一 30m 题库/标准</strong>（64 题完整项目、k=5、项目级 cap 1800s、整体交付耗时+完整性、独立 verifier）。
+</li>
+<li><strong>当前状态</strong>：Harness 轴（固定 deepseek-flash）已完成/见 <a href="../../results/index.html">结果页</a>；Model 轴（固定 dsh）的 30m 项目级统一重跑待做；历史 model-compare v006 的 24 题×k=1 结果不作为新矩阵正式结论。
+</li>
+<li><strong>矩阵呈现</strong>：results 页以 model×harness 矩阵展示；只有完成统一 30m 协议的组合进入同一比较，旧协议只作历史参考。
+</li></ul>
+<h2 id="sec-2">2. 历史参考：ModelHub 新模型对比 v006</h2>
+<blockquote><p>完整归档：<a href="legacy/model-compare.html">model-compare.html</a> · <a href="https://docs.miaochunhui.cn/projects/opensource/model-compare.html" target="_blank" rel="noopener noreferrer">旧入口</a>（v006 · 90 模型面 · 31 新 ID · 固定 dsh 0.3.0-rc.4 · 24 题×k=1 · effort=high · 360 job；与 AIHub 30m 项目级协议不同，<strong>不能混算</strong>）。</p></blockquote>
+<ul>
+<li>模型面：ModelHub <code>/v1/models</code> 返回 90 个模型 ID，近 2 个月新 ID 31 个；15 个可正式测试 + 5 冒烟超时 + 9 不可用 + 2 受限。
+</li>
+<li>正式测试（15 个可测新模型×24 题×k=1）：点估计有效完成数较多 <code>V4-Flash</code> 24/24、timeout 0、成功任务平均耗时 548.5s；<code>GPT-6.3-Astra</code> 23/24、timeout 0、惩罚墙钟 475.7s。k=1 仅单次筛查，不能推断重复稳定性/通用排名。
+</li>
+<li>专题复核（k=3，GPT-6.2-Sol vs Flash，144 job）：Sol 惩罚墙钟 352.9s vs Flash 570.0s（平均差 -217.1s，95% CI -339.1~-104.1，置换 p=0.00117），但 Flash 有效率 97.2% 高于 Sol 90.3%（差异不显著）。
+</li>
+<li>历史结论：仅限该页协议（固定 dsh、24 题、k=1/k=3、effort=high）；不作为 AIHub 新统一 30m Model 轴正式结果。
+</li></ul>
+</article>
+</main>
+<footer class="doc-updated">
+  <p>最后修改：2026-12-23 15:57:30 +08:00</p>
+  <p>本页版本：<strong>v2</strong>（2026-12-23，<a href="#page-changelog">变更记录</a>）</p>
+</footer>
+<section class="page-changelog" id="page-changelog">
+<h2>本页变更记录</h2>
+<table class="page-changelog-table"><thead><tr><th>版本</th><th>日期</th><th>变更原因</th></tr></thead><tbody><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/09d9dd5eac3fc65abc5fbd738845b103bba08859" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v2</a></td><td>2026-12-23</td><td>Model 轴口径复核：固定 dsh 0.3.0-rc.4、统一 30m bank-A 64 题/k=5/cap 1800s/整体交付耗时+完整性待统一重跑；v006（90 模型/24 题×k=1）仅历史参考、不混算</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/09d9dd5eac3fc65abc5fbd738845b103bba08859" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v1</a></td><td>2026-12-23</td><td>整合 model-compare.html v006（90 模型/固定 dsh/24 题×k=1）参考；建立正交 Model 轴定义与统一 30m 重跑说明</td></tr></tbody></table>
+<p class="pv-note">版本号只增不减；每个版本号链接到对应 GitLab 提交；每次修改正文须同步更新本表与页脚版本。</p>
+</section>
+</body>
+</html>

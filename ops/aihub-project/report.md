@@ -12,7 +12,7 @@
 
 ## 2. 方法与环境
 
-- 模型 `modelhub/deepseek-flash` max；7 臂：`pi`、`opencode`、`claude-code`、`dsh`、`codex`、`antigravity`、`openworker`；同日期/初始项目包/工具链/cap；每 repeat 7 臂并行，repeat 间顺序执行。
+- 模型 ModelHub `deepseek-flash` max；7 臂：`pi`、`opencode`、`claude-code`、`dsh`、`codex`、`antigravity`、`openworker`；同日期/初始项目包/工具链/cap；每 repeat 7 臂并行，repeat 间顺序执行。
 - 数据根 `/hf3fs-jd/data/tmp/aihub-30m-banks-20261222/bank-A`；3m/10m 从同一 manifest 过滤 8/24 题；独立 verifier `ops/aihub-benchmark/verify.py`；运行器 `ops/aihub-benchmark/run_project.py`。
 - 3m/10m 共享 `lru-cache`、`task3-migration-config`（10m 独立题 22/24），预先存在。
 - 3m 运行 10:18:34–10:33:59；10m 运行 10:34:07–11:23:21（均为 2026-12-23 +08:00）；10m r2 antigravity 首次 SIGBUS 后整次重跑替换。
@@ -59,7 +59,7 @@
 
 - 按**整体交付耗时均值（全部 5 次，含 cap 右删失）**：3m `opencode` 33.44s 最低，其后 claude-code 46.33s、pi 52.10s、openworker 66.01s、antigravity 88.84s、dsh 172.17s*、codex 175.54s*；10m `opencode` 164.98s 最低，其后 pi 227.59s、openworker 328.72s、antigravity 334.24s、claude-code 341.07s、codex 389.38s、dsh 577.93s*。
 - 完整性并列：`opencode`、`claude-code`、`openworker` 两档均 5/5；`pi` 3m 4/5、10m 5/5；`antigravity` 3m 4/5、10m 5/5；`codex` 3m 3/5、10m 4/5；`dsh` 两档均 1/5（4 次超时）。`dsh`/`codex` 3m 的整体均值包含 cap，不能解读为真实更快；不完整/超时交付不宣称比完整交付更快。
-- 本报告只覆盖 3m/10m 项目级数据，未给出 30m/100m/full 项目级结论；30m 旧逐题结果仅历史/诊断，30m 项目级重跑待做；100m 6000s 为已接受例外，full 为外部 Top 30 分桶、尚未全量跑分。
+- 本报告只覆盖 3m/10m 项目级数据，未给出 30m/100m/full 项目级结论；30m 旧逐题结果仅历史/诊断，30m 项目级正交 Harness 轴已完成（见 `ops/aihub-orthogonal/report.md` 与共享 `aihub-harness-30m-20261223/`；Model 轴固定 dsh 待统一重跑）；100m 6000s 为已接受例外，full 为外部 Top 30 分桶、尚未全量跑分。
 
 ## 6. 限制
 

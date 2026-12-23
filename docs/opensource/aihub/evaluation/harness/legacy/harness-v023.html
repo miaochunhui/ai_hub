@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>多 Agent Harness 横向评测：同组同分母公平协议对比（v023） · ai4everyone 公开页</title>
+<meta name="description" content="同 7 组同 112 单元：可见 V-O 111/112=99.1% vs 公平 H-R 73/112=65.2%；H-R 四臂 Wilson 95% CI 全部重叠 ⇒ 不构成排名；协议变体（V-O/H-A/H-R/H-O）差异McNemar 不显著且任务级符号相反；H-R 全挂 5 题 oracle 已验证（1 PASS 能力缺口 / 4 FAIL hidden verifier+git artifact，见表 4/5）。">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2430;--ink2:#5b6472;--line:#dfe3e9;--accent:#1d4ed8;
+--code:#f2f4f7;--ok:#0f7b46;--warn:#a05a00;--bad:#b42318;--okbg:#e7f6ee;--warnbg:#fdf1e0;--badbg:#fdeceb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:clamp(16px,3vw,36px)}
+a{color:var(--accent)}
+header.top,article.card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+padding:clamp(16px,2.5vw,28px);margin-bottom:20px}
+header.top h1{margin:0 0 6px;font-size:clamp(1.6rem,3.6vw,2.2rem);line-height:1.2}
+header.top .sub{color:var(--ink2);margin:0 0 12px;font-size:1.02rem}
+nav.topnav{max-width:1120px;margin:0 auto;padding:14px clamp(16px,3vw,36px) 0}
+nav.topnav a{font-size:.9rem;text-decoration:none;color:var(--ink2)}
+h2{margin:0 0 10px;font-size:clamp(1.15rem,2.4vw,1.45rem)}
+h3{margin:1.4em 0 .5em;font-size:1.06rem}
+h4{margin:1.1em 0 .35em;font-size:.98rem}
+p{margin:.55em 0}
+table{border-collapse:collapse;width:100%;margin:.8em 0;font-size:.9rem}
+th,td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--code);font-weight:600;color:var(--ink2);font-size:.84rem}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ok{color:var(--ok);font-weight:600}
+.muted{color:var(--ink2)}
+tr.sum td{background:#f7f9ff;font-weight:600}
+.badge{display:inline-block;border-radius:999px;padding:3px 12px;font-size:.82rem;font-weight:700;
+border:1px solid transparent;margin:0 0 8px}
+.badge.done{background:var(--okbg);color:var(--ok);border-color:#bfe3dc}
+.badge.running{background:var(--warnbg);color:var(--warn);border-color:#f0dcb8}
+.badge.pending{background:#eef1f5;color:var(--ink2);border-color:var(--line)}
+.badge.partial{background:var(--warnbg);color:var(--warn);border-color:#f0dcb8}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.chip{background:var(--code);border:1px solid var(--line);border-radius:999px;
+padding:4px 12px;font-size:.82rem;color:var(--ink2)}
+.chip b{color:var(--ink);font-weight:600}
+.note{background:var(--code);border-left:3px solid var(--accent);padding:10px 14px;
+border-radius:0 8px 8px 0;font-size:.92rem;margin:1em 0}
+.warnbox{background:var(--warnbg);border-left:3px solid var(--warn);padding:10px 14px;
+border-radius:0 8px 8px 0;font-size:.92rem;margin:1em 0}
+.src{color:var(--ink2);font-size:.8rem;margin:.2em 0 .8em}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.88em}
+.sha{font-size:.74rem;word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+pre{background:#1f2430;color:#e8ecf3;padding:14px 16px;border-radius:10px;overflow-x:auto;
+font-size:.82rem;line-height:1.55;white-space:pre-wrap}
+pre code{background:none;padding:0;color:inherit}
+.bars{margin:12px 0 6px}
+.bar{display:grid;grid-template-columns:5.5em 1fr 12em;gap:10px;align-items:center;margin:7px 0;font-size:.88rem}
+.bar .track{display:flex;background:var(--code);border:1px solid var(--line);border-radius:999px;height:16px;overflow:hidden}
+.bar .seg{height:100%}
+.bar .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2);font-size:.8rem}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.82rem;color:var(--ink2);margin:4px 0 2px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.figcap{color:var(--ink2);font-size:.86rem;margin:.4em 0 0}
+.small{font-size:.86rem;color:var(--ink2)}
+footer.doc-updated{max-width:1120px;margin:0 auto;padding:16px clamp(16px,3vw,36px) 40px;
+border-top:1px solid var(--line);color:var(--ink2);font-size:.87rem}
+footer.doc-updated p{margin:0 0 6px}
+details{margin:.6em 0}
+summary{cursor:pointer;color:var(--accent);font-size:.9rem}
+@media(max-width:760px){.bar{grid-template-columns:4.5em 1fr 8em}}
+</style>
+  <style id="page-version-css">.pagever{display:flex;flex-wrap:wrap;gap:.45rem;align-items:baseline;padding:.5rem .8rem;margin:0 0 .7rem;border:1px solid var(--line,#d6e2da);border-left:4px solid var(--brand,#0b6b4f);border-radius:8px;background:var(--card,#fff);font-size:.86rem;color:var(--mut,#5c6c62)}.pagever .pv-k{font-weight:600;color:var(--fg,#16241d)}.pagever .pv-v{color:var(--brand,#0b6b4f);font-size:1rem;font-weight:700}.pagever .pv-r{flex:1 1 320px}.pagechangelog{margin-top:1.6rem}.pagechangelog table{width:100%;border-collapse:collapse;font-size:.86rem}.pagechangelog th,.pagechangelog td{border:1px solid var(--line,#d6e2da);padding:.35rem .55rem;text-align:left;vertical-align:top}.pagechangelog th{background:var(--chip,#e3f2ea);font-weight:600}.pagechangelog .pv-note{color:var(--mut,#5c6c62);font-size:.82rem;margin:.5rem 0 0}</style>
+</head>
+
+<body>
+<!-- PAGE_VERSION_TOP:BEGIN -->
+<div class="pagever" data-page-version="v1" data-page-updated="2026-12-01"><span class="pv-k">本页版本</span><b class="pv-v">v1</b><span class="pv-d">2026-12-01</span><span class="pv-r">最近变更：起用页面级版本管理：收养 live 原始字节（sha256 0e36d05bc0ec）并注入页面版本四块；本页原生成器在仓外，重出后需重新注入（2026-12-01）</span><a class="pv-link" href="#page-changelog">变更记录（1 条）</a></div>
+<!-- PAGE_VERSION_TOP:END -->
+<nav class="topnav"><a href="./index.html">← 返回开源项目</a></nav>
+<div style="max-width:1120px;margin:12px auto 0;padding:8px 14px;border:1px solid #dfe3e9;border-radius:8px;background:#fff;color:#5b6472;font-size:14px"><b>本页版本：v023</b> · 冻结于 2026-11-25T16:30:39+08:00 · 数据快照 2026-11-25T16:30:39+08:00 · 最新版：<a href="./harness.html">harness.html</a></div>
+<div class="wrap">
+<header class="top">
+<h1>多 Agent Harness 横向评测：同组同分母公平协议对比（v023）</h1>
+<p class="sub">同 7 组同 112 单元：可见 V-O 111/112=99.1% vs 公平 H-R 73/112=65.2%；H-R 四臂 Wilson 95% CI 全部重叠 ⇒ 不构成排名；协议变体（V-O/H-A/H-R/H-O）差异McNemar 不显著且任务级符号相反；H-R 全挂 5 题 oracle 已验证（1 PASS 能力缺口 / 4 FAIL hidden verifier+git artifact，见表 4/5）。</p>
+<span class="badge partial">20 组 × 4 题 × 4 harness 已完成（80/80 job）</span> <span class="small">数据快照：2026-11-25T16:30:39+08:00 · 页面版本 v023</span>
+<div class="chips"><span class="chip"><b>同 7 组</b> V-O 99.1% vs H-R 65.2%</span><span class="chip"><b>H-R Wilson</b> 四臂重叠 · 不排名</span><span class="chip"><b>协议变体</b> 非单调</span><span class="chip"><b>Oracle 验证</b> 已实测（1 PASS/4 FAIL 归因）</span><span class="chip"><b>v023</b> 同组同分母版</span></div>
+</header>
+<article class="card" id="v023-conclusion">
+<h2>结论（先看这里）</h2>
+<div style="border:1px solid #e5e7eb;border-left:4px solid #1d4ed8;border-radius:8px;padding:8px 12px;margin:8px 0;background:#fff"><b>① 头条（同 7 组同分母）：可见 V-O 111/112（99.1%）vs 公平 H-R 73/112（65.2%）</b>：同 7 组 = group01、group02、group03、group05、group06、group07、group08（H-R 覆盖的 7 组），同 <b>112 单元</b>：可见 V-O <b>111/112 = 99.1%</b>，公平 hidden（repo-blocked）H-R <b>73/112 = 65.2%</b>，落差 <b>33.93pp</b>。20 组全量可见 313/316=99.05% 仅作背景（<b>分母不同、不直接比较</b>，见卡⑤）。</div>
+<div style="border:1px solid #e5e7eb;border-left:4px solid #1d4ed8;border-radius:8px;padding:8px 12px;margin:8px 0;background:#fff"><b>② H-R 按 harness：16–21/28 的差异落在 Wilson 95% CI 内，不构成排名</b>：H-R 逐臂：pi 17/28（60.7%）CI[42.4, 76.4]；opencode 21/28（75.0%）CI[56.6, 87.3]；claude-code 19/28（67.9%）CI[49.3, 82.1]；dsh 16/28（57.1%）CI[39.1, 73.5]；合计 73/112（65.2%）Wilson 95% CI [56.0, 73.4]。<b>四臂 Wilson 95% CI 全部重叠</b> ⇒ 28 题/臂样本量下 16–21 题的差异在噪声内，<b>不构成排名</b>；本页不作 arm 排序。</div>
+<div style="border:1px solid #e5e7eb;border-left:4px solid #1d4ed8;border-radius:8px;padding:8px 12px;margin:8px 0;background:#fff"><b>③ 协议变体解释：V-O 可见 > H-A allowlist > H-R repo-blocked；差异不显著，且任务级出现符号相反</b>：同 7 组同 112 单元：V-O 可见 111/112（99.1%）；H-A allowlist 78/112（69.6%）；H-R repo-blocked 73/112（65.2%）；H-O 仅覆盖 G05–08（16 job/64 单元）：H-O 38/64（59.4%）vs H-R 同 4 组 33/64（51.6%）。配对检验：H-A vs H-R b=12/c=7、McNemar 精确 p=0.359；H-O vs H-R(G05–08) b=8/c=3、p=0.227 ⇒ 差异不显著。任务级反例（关键）：circuit-fibsqrt H-A 4/4 vs H-R 0/4；make-doom-for-mips H-A 0/4 vs H-R 2/4；model-extraction-relu-logits H-A 3/4 vs H-R 1/4；regex-chess H-A 4/4 vs H-R 2/4；winning-avg-corewars H-A 4/4 vs H-R 2/4。⇒ 聚合差是<b>任务构成 + 协议实现副作用</b>（H-R 的 MITM/TLS 拦截可能破坏特定任务联网），<b>不是「越放行越好/越严越差」的单调关系</b>。Oracle 验证：5 题已实测（1 PASS / 4 FAIL），见表 4；仅 circuit-fibsqrt 可作能力缺口证据（官方 solution PASS）；其余 4 题 oracle 失败签名与四臂逐题一致，归因<b>协议/评分 artifact</b>（隐藏独立 verifier 状态/进程不迁移 + git ownership），<b>不作能力指标</b>。<br><b>H-R repo-blocked 未弄坏 5 题；5 题全挂中 1 题为能力缺口（circuit-fibsqrt）、4 题为 hidden 评分语义/流水线 artifact（A 轴 hidden/独立 verifier 缺陷，非 B2 repo-blocked）。</b></div>
+<div style="border:1px solid #e5e7eb;border-left:4px solid #1d4ed8;border-radius:8px;padding:8px 12px;margin:8px 0;background:#fff"><b>④ 时间口径：k=3 池化 6 对配对 95% CI 全含 0，不构成排序</b>：k=3 池化可用配对 |S|=40（预注册门槛 |S|≥45，未达）：6 对配对 95% CI 全部含 0，预注册判 <b>PARTIAL（underpowered）</b>；前三名点估计差 ≤±40.6s/组在噪声内，<b>不作排序</b>。墙钟稳健性：job wall 序 opencode → claude-code → pi → dsh；collab wall 序 opencode → pi → claude-code → dsh（名次互换 ⇒ <b>排序不成立</b>）。</div>
+<div style="border:1px solid #e5e7eb;border-left:4px solid #1d4ed8;border-radius:8px;padding:8px 12px;margin:8px 0;background:#fff"><b>⑤ 可见 20 组 313/316 仅作背景；完成率登记 dsh/pi/claude-code 20/20、opencode 19/20</b>：20 组全量可见 V-O 313/316=99.05%（与同 7 组 111/112=99.1% <b>分母不同，不直接比较</b>，仅作可见口径背景）；补齐后全完成组数：pi/claude-code/dsh 20/20、opencode 19/20（未补齐：group14/opencode）；20 组共同彻底完成<b>不成立</b>；表 9 为混合 k 描述性副表、不参与排名；G14/opencode 判 STABLE_FAIL（登记）。</div>
+<div style="border:1px solid #e5e7eb;border-left:4px solid #1d4ed8;border-radius:8px;padding:8px 12px;margin:8px 0;background:#fff"><b>⑥ SOTA / 排名口径声明（否定口径）</b>：本页不宣称 SOTA、不作排名：H-R 四臂 Wilson 95% CI 全部重叠；k=3 时间 6 对配对 CI 全含 0（PARTIAL/underpowered）；job/collab 两口径排序互换 ⇒ 排序不成立；协议变体差异（H-A/H-O vs H-R）McNemar 均不显著且任务级符号相反 ⇒ 不作单调解释；H-R 全挂题 oracle 验证已落盘，如实呈现。</div>
+<div style="border:1px solid #e5e7eb;border-left:4px solid #1d4ed8;border-radius:8px;padding:8px 12px;margin:8px 0;background:#fff"><b>⑦ 协同效率曲线（worker 1→32）</b>：worker 1→32：job wall 未下降（pooled w1 1582s → w32 1916s），full 率与 reward 见表达标；固定 substrate/负载、克隆 worker 非独立重复、CI 为组间 n=3。 表 12/13 列 job/collab wall 均值+CI、reward/full 与 substrate/负载/CI 声明。</div>
+<div style="border:1px solid #e5e7eb;border-left:4px solid #1d4ed8;border-radius:8px;padding:8px 12px;margin:8px 0;background:#fff"><b>⑧ 经验学习曲线（F1→F5；accuracy 天花板）</b>：学习曲线：accuracy 已饱和（F2–F5 16/16=1.0，memory-off 对照亦 1.0，不作主分析轴）；效率 F5/F1 wall geo-mean 0.471、token geo-mean 0.861；DiD -0.125 CI[-0.438, 0.188]（control floor 0.25）；G 迁移 on/off reward 均 1.0（天花板）；invalid 10 条、环境降级 29/40；memory echo present 四臂均 1.000、真实错值 0。 表 14–17 列逐轮 on/off、效率/迁移/保持/DiD、memory 机制与质量披露。</div>
+<div style="border:1px solid #e5e7eb;border-left:4px solid #1d4ed8;border-radius:8px;padding:8px 12px;margin:8px 0;background:#fff"><b>⑨ TB4.1 子集对照（PARTIAL 51/64）</b>：TB4.1 16 题 × 4 arms 单 agent：graded 51/64，infra-only 13，structural backlog 2（react-lead-form/ks-solver-cpp）；verdict=PARTIAL。 accuracy：pi 6.2%（valid-only 8.3%）；opencode 25.0%（valid-only 30.8%）；claude-code 18.8%（valid-only 25.0%）；dsh 18.8%（valid-only 21.4%）。<b>与公开榜模型/协议不同，不可直接比</b>（PUBLIC-BENCHMARKS-STATUS.md:11/:13/:16/:100/:164）。</div>
+<div class="note"><b>读法（v023 头条）</b>：公平 hidden（repo-blocked，H-R）正确率 73/112=65.2%，而可见测试为 313/316=99.05%；四臂总耗时 6 对配对 95% CI 全含 0、预注册判 PARTIAL（underpowered）⇒ <b>无统计显著差异，不作排序</b>；job wall 与 collab wall 排序互换 ⇒ 排序不成立。补齐后 20 组为混合 k 描述性副表、不参与排名。</div>
+</article>
+<article class="card" id="v023-method">
+<h2>口径与方法</h2>
+<h3>研究问题</h3>
+<p><b>在 32 agent 协同工作固定条件下，四个 harness 彻底完成同一任务包（20 组 × 4 题）的总耗时对比（k=3 重复池化）。</b></p>
+<h3>固定条件（协议不同则不可混比）</h3>
+<ul><li>同协议：每 job = lead 1 + plan 32 + 32 workers + integrator（34 次 harness 调用模式）；</li><li>同任务包：每组固定 4 题、同题集；每 job 32 workers、per-call 900s cap；</li><li>同并发：8 job 并发、256 LLM 路；</li><li>同镜像体系、同评分：四 harness 同镜像/同题集/同独立 verifier；</li><li>不同协议（worker 数、cap、并发、判分容器口径不同）的结果不可与本页混比。</li></ul>
+<h3>度量定义</h3>
+<ul><li><b>彻底完成</b> = 该组 4/4 题 PASS（norm=1.0；G10 按 graded=3 归一）；</li><li><b>总耗时</b> = job started_at→finished_at（含 env setup + agent + verifier）；</li><li>未彻底完成组<b>单列、不计入排名时间</b>；首轮失败证据保留（附录表 14）；</li><li><b>主口径 = k=3 池化</b>：17 组共同彻底完成集 × 3 轮（可用配对 |S|=40；预注册 PASS 门槛 |S|≥45）；k=1 单轮作为历史参考。</li></ul>
+<p><b>集合与噪声</b>：共同彻底完成 17 组（排除 pi 缺 group01、opencode 缺 group14、claude-code 缺 group09；dsh 20/20）；k=3 池化后每臂 n=40；配对噪声地板 ±160.8s；补齐实验后全完成组数见结论卡 ③（含未补齐组）。补齐后 20 组表为混合 k（17 组 3 轮 + 3 组含补齐轮），仅供完成率参考。</p>
+<p><b>质量前提</b>：pi / opencode / claude-code 各 78/79、dsh 79/79；G10 严格双口径（graded=3 / denom=4 / cap=0.75 ⇒ norm 1.00，raw 3/4，禁裸 4/4）；G14 = n/a（oracle-invalid）；G14-CLEAN-ORACLE verdict=PASS tasks=4，clean-oracle 4/4 + 负例 4/4 仅作口径说明，不改 n/a。merged 正确性 313/316 = 99.05%（Wilson 95% CI 97.2–99.7%）。</p>
+</article>
+<article class="card" id="v023-evidence">
+<h2>证据（表 1–11）</h2>
+<p>表 1：同 7 组同分母正确率（V-O 可见 vs H-R 公平，含 H-R Wilson 95% CI）；20 组全量可见 313/316 仅作背景（分母不同，不直接比较）。</p>
+<table>
+<thead><tr><th class="num">arm</th><th class="num">V-O 可见（同 7 组）</th><th class="num">H-R 公平（同 7 组）</th><th class="num">H-R Wilson 95% CI</th></tr></thead>
+<tbody><tr><td class="num">pi</td><td class="num">27/28（96.4%）</td><td class="num">17/28（60.7%）</td><td class="num">[42.4, 76.4]</td></tr>
+<tr><td class="num">opencode</td><td class="num">28/28（100.0%）</td><td class="num">21/28（75.0%）</td><td class="num">[56.6, 87.3]</td></tr>
+<tr><td class="num">claude-code</td><td class="num">28/28（100.0%）</td><td class="num">19/28（67.9%）</td><td class="num">[49.3, 82.1]</td></tr>
+<tr><td class="num">dsh</td><td class="num">28/28（100.0%）</td><td class="num">16/28（57.1%）</td><td class="num">[39.1, 73.5]</td></tr>
+<tr><td class="num"><b>合计</b></td><td class="num"><b>111/112（99.1%）</b></td><td class="num"><b>73/112（65.2%）</b></td><td class="num"><b>[56.0, 73.4]</b></td></tr></tbody></table>
+<p>表 2：协议变体对照（同 7 组：V-O/H-A/H-R；H-O 与 H-R 同 4 组）；表 2 内子表 2a：McNemar 配对检验（H-A vs H-R、H-O vs H-R 精确 p）。</p>
+<table>
+<thead><tr><th class="num">协议变体</th><th class="num">通过/单元</th><th class="num">比例</th><th class="num">覆盖范围</th></tr></thead>
+<tbody><tr><td class="num">V-O 可见</td><td class="num">111/112</td><td class="num">99.1%</td><td class="num">同 7 组 / 112 单元</td></tr>
+<tr><td class="num">H-A allowlist</td><td class="num">78/112</td><td class="num">69.6%</td><td class="num">同 7 组 / 112 单元</td></tr>
+<tr><td class="num">H-R repo-blocked</td><td class="num">73/112</td><td class="num">65.2%</td><td class="num">同 7 组 / 112 单元</td></tr>
+<tr><td class="num">H-O 开放网（G05–08）</td><td class="num">38/64</td><td class="num">59.4%</td><td class="num">G05–08 / 64 单元</td></tr>
+<tr><td class="num">H-R（G05–08 同 4 组）</td><td class="num">33/64</td><td class="num">51.6%</td><td class="num">G05–08 / 64 单元</td></tr></tbody></table>
+<table>
+<thead><tr><th class="num">配对检验</th><th class="num">b（前者过/后者挂）</th><th class="num">c（前者挂/后者过）</th><th class="num">McNemar 精确 p</th><th class="num">结论</th></tr></thead>
+<tbody><tr><td class="num">H-A vs H-R（同 7 组）</td><td class="num">12</td><td class="num">7</td><td class="num">0.359</td><td class="num">不显著</td></tr>
+<tr><td class="num">H-O vs H-R（G05–08）</td><td class="num">8</td><td class="num">3</td><td class="num">0.227</td><td class="num">不显著</td></tr></tbody></table>
+<p>表 3：任务级协议反例（同 7 组，4 臂计数；H-A allowlist vs H-R repo-blocked）。</p>
+<table>
+<thead><tr><th class="num">题（同 7 组）</th><th class="num">H-A allowlist（4 臂）</th><th class="num">H-R repo-blocked（4 臂）</th><th class="num">方向</th></tr></thead>
+<tbody><tr><td class="num">circuit-fibsqrt</td><td class="num">4/4</td><td class="num">0/4</td><td class="num">H-A 过 / H-R 挂</td></tr>
+<tr><td class="num">make-doom-for-mips</td><td class="num">0/4</td><td class="num">2/4</td><td class="num">H-R 过 / H-A 挂</td></tr>
+<tr><td class="num">model-extraction-relu-logits</td><td class="num">3/4</td><td class="num">1/4</td><td class="num">H-A 过 / H-R 挂</td></tr>
+<tr><td class="num">regex-chess</td><td class="num">4/4</td><td class="num">2/4</td><td class="num">H-A 过 / H-R 挂</td></tr>
+<tr><td class="num">winning-avg-corewars</td><td class="num">4/4</td><td class="num">2/4</td><td class="num">H-A 过 / H-R 挂</td></tr></tbody></table>
+<p>表 4：Oracle 验证（H-R 全挂 5 题，hr-oracle-verifier 在 H-R 协议下跑官方 solution；已实测落盘，按真实 PASS/FAIL/ERROR 与证据路径如实呈现；证据根统一脱敏为 EVIDENCE_ROOT（内部可还原））。</p>
+<table>
+<thead><tr><th class="num">题（H-R 全挂）</th><th class="num">Oracle 官方 solution（H-R 协议）</th><th class="num">归因</th><th class="num">证据路径</th><th class="num">结论（节选）</th></tr></thead>
+<tbody><tr><td class="num">circuit-fibsqrt</td><td class="num">PASS</td><td class="num">能力缺口（可作指标）</td><td class="num">&lt;EVIDENCE_ROOT&gt;/evidence/hr-oracle/jobs/hr-oracle-group01-rb/ + &lt;EVIDENCE_ROOT&gt;/evidence/hr-oracle/grades/hr-oracle-group01-rb/</td><td class="num">协议未弄坏题：H-R 下官方 solution PASS（group01 4/4）。四臂 0/4 是能力/行为缺口，不是任务不可解。</td></tr>
+<tr><td class="num">hf-model-inference</td><td class="num">FAIL</td><td class="num">协议/评分 artifact（不作能力指标）</td><td class="num">&lt;EVIDENCE_ROOT&gt;/evidence/hr-oracle/jobs/hr-oracle-group07/ + &lt;EVIDENCE_ROOT&gt;/evidence/hr-oracle/grades/hr-oracle-group07/</td><td class="num">H-R 实现下官方 solution FAIL：model_downloaded PASS（H-R 允许 hf-mirror，模型已迁入 /app）但 Fl…</td></tr>
+<tr><td class="num">kv-store-grpc</td><td class="num">FAIL</td><td class="num">协议/评分 artifact（不作能力指标）</td><td class="num">&lt;EVIDENCE_ROOT&gt;/evidence/hr-oracle/jobs/hr-oracle-group06/ + &lt;EVIDENCE_ROOT&gt;/evidence/hr-oracle/grades/hr-oracle-group06/</td><td class="num">H-R 实现下官方 solution FAIL：隐藏独立 verifier 无 grpcio、无 :5328 服务（3/7 通过）；非 repo-block…</td></tr>
+<tr><td class="num">nginx-request-logging</td><td class="num">FAIL</td><td class="num">协议/评分 artifact（不作能力指标）</td><td class="num">&lt;EVIDENCE_ROOT&gt;/evidence/hr-oracle/jobs/hr-oracle-group06/ + &lt;EVIDENCE_ROOT&gt;/evidence/hr-oracle/grades/hr-oracle-group06/</td><td class="num">H-R 实现下官方 solution FAIL：隐藏独立 verifier 无 nginx、:8080 拒连（0/8）；非 repo-blocked egr…</td></tr>
+<tr><td class="num">sanitize-git-repo</td><td class="num">FAIL</td><td class="num">verifier_artifact</td><td class="num">&lt;EVIDENCE_ROOT&gt;/evidence/hr-oracle/jobs/hr-oracle-group07/ + &lt;EVIDENCE_ROOT&gt;/evidence/hr-oracle/grades/hr-oracle-group07/</td><td class="num">H-R 实现下官方 solution FAIL 仅因独立 verifier 的 git dubious-ownership（2/3 通过：密钥移除+精确替换…</td></tr></tbody></table>
+<p>表 5：反证 CF（同 H-R egress + 可见真测试/共享 verifier）：group01 4/4、group06 2/4（nginx PASS）、group07 3/4（hf/sanitize PASS）⇒ H-R egress 不是失败原因。证据根统一脱敏为 EVIDENCE_ROOT（内部可还原）。</p>
+<table>
+<thead><tr><th class="num">组</th><th class="num">同 H-R egress + 共享 verifier</th><th class="num">关键通过题</th><th class="num">说明</th></tr></thead>
+<tbody><tr><td class="num">group01</td><td class="num">4/4</td><td class="num">group01 4 题全 PASS（含 circuit-fibsqrt）</td><td class="num">同 H-R egress + 可见真测试/共享 verifier</td></tr>
+<tr><td class="num">group06</td><td class="num">2/4</td><td class="num">nginx-request-logging PASS</td><td class="num">同 H-R egress + 共享 verifier；kv-store-grpc 5/7（活服务检查受多题串行 artifact）</td></tr>
+<tr><td class="num">group07</td><td class="num">3/4</td><td class="num">hf-model-inference、sanitize-git-repo PASS</td><td class="num">同 H-R egress + 共享 verifier</td></tr></tbody></table>
+<p>表 6：完成情况（k=1 彻底完成组数 + k=3 稳定性 + 可见质量）。</p>
+<table>
+<thead><tr><th class="num">臂</th><th class="num">k=1 彻底完成组数</th><th class="num">缺口组 k=3 全 3 轮完成数（x/3）</th><th class="num">质量（可见，passed/graded）</th></tr></thead>
+<tbody><tr><td class="num">pi</td><td class="num">19</td><td class="num">0/3</td><td class="num">78/79</td></tr>
+<tr><td class="num">opencode</td><td class="num">19</td><td class="num">1/3</td><td class="num">78/79</td></tr>
+<tr><td class="num">claude-code</td><td class="num">19</td><td class="num">1/3</td><td class="num">78/79</td></tr>
+<tr><td class="num">dsh</td><td class="num">20</td><td class="num">1/3</td><td class="num">79/79</td></tr></tbody></table>
+<p>表 7：17 组共同彻底完成集 k=3 池化总耗时（|S|=40，预注册门槛 |S|≥45；仅描述，不作排序）。</p>
+<table>
+<thead><tr><th class="num">臂</th><th class="num">n（池化对）</th><th class="num">平均每组 (s)</th><th class="num">总和 (s)</th><th class="num">每题均摊 (s)</th></tr></thead>
+<tbody><tr><td class="num">pi</td><td class="num">40</td><td class="num">1,616.0</td><td class="num">64,641.9</td><td class="num">404.0</td></tr>
+<tr><td class="num">opencode</td><td class="num">40</td><td class="num">1,601.0</td><td class="num">64,041.6</td><td class="num">400.3</td></tr>
+<tr><td class="num">claude-code</td><td class="num">40</td><td class="num">1,641.7</td><td class="num">65,666.8</td><td class="num">410.4</td></tr>
+<tr><td class="num">dsh</td><td class="num">40</td><td class="num">1,695.6</td><td class="num">67,825.2</td><td class="num">423.9</td></tr></tbody></table>
+<p>表 8：k=3 池化同组配对（6 对；95% CI 全部含 0 ⇒ 无统计显著差异，预注册 PARTIAL（underpowered））。</p>
+<table>
+<thead><tr><th>对比</th><th class="num">平均差 (s)</th><th class="num">95% CI（配对，n=40）</th><th class="num">p（配对 t 双侧）</th><th class="num">胜–负（对）</th><th class="num">是否显著</th></tr></thead>
+<tbody><tr><td>opencode − claude-code</td><td class="num">-40.6s</td><td class="num">[-160.2, 79.0]</td><td class="num">p=0.4961</td><td class="num">19–21</td><td class="num">不显著（CI 含 0）</td></tr>
+<tr><td>opencode − pi</td><td class="num">-15.0s</td><td class="num">[-140.6, 110.6]</td><td class="num">p=0.8103</td><td class="num">22–18</td><td class="num">不显著（CI 含 0）</td></tr>
+<tr><td>opencode − dsh</td><td class="num">-94.6s</td><td class="num">[-253.7, 64.6]</td><td class="num">p=0.2366</td><td class="num">16–24</td><td class="num">不显著（CI 含 0）</td></tr>
+<tr><td>claude-code − pi</td><td class="num">25.6s</td><td class="num">[-94.4, 145.6]</td><td class="num">p=0.6682</td><td class="num">20–20</td><td class="num">不显著（CI 含 0）</td></tr>
+<tr><td>claude-code − dsh</td><td class="num">-54.0s</td><td class="num">[-179.4, 71.5]</td><td class="num">p=0.3896</td><td class="num">20–20</td><td class="num">不显著（CI 含 0）</td></tr>
+<tr><td>pi − dsh</td><td class="num">-79.6s</td><td class="num">[-217.6, 58.4]</td><td class="num">p=0.2504</td><td class="num">18–22</td><td class="num">不显著（CI 含 0）</td></tr></tbody></table>
+<p>表 9：补齐后 20 组（混合 k 描述性副表，不参与排名）；补齐后全完成组数：pi/claude-code/dsh 20/20、opencode 19/20（未补齐：group14/opencode）。未补齐组 best wall 为首轮/重跑墙钟（G14-opencode = 首轮 0.75 的 3,424.8s），不得与 k=1 计时混算或参与排名；COMPLETION_GAP_FILL verdict=PARTIAL filled=2/3，G14-opencode 判 STABLE_FAIL（2/2 重跑复现 torch-pipeline-parallelism 失败；rc=137/SIGKILL 62s/40s，另 caffe-cifar-10 额外失败；首轮 600s cap 未再命中）。</p>
+<table>
+<thead><tr><th class="num">组</th><th class="num">臂</th><th class="num">补齐后是否彻底完成</th><th class="num">最佳 wall (s)</th></tr></thead>
+<tbody><tr><td class="num">group01</td><td class="num">pi</td><td class="num">完成</td><td class="num">1,752.3s</td></tr>
+<tr><td class="num">group01</td><td class="num">opencode</td><td class="num">完成</td><td class="num">1,457.2s</td></tr>
+<tr><td class="num">group01</td><td class="num">claude-code</td><td class="num">完成</td><td class="num">1,484.0s</td></tr>
+<tr><td class="num">group01</td><td class="num">dsh</td><td class="num">完成</td><td class="num">1,312.3s</td></tr>
+<tr><td class="num">group09</td><td class="num">pi</td><td class="num">完成</td><td class="num">1,399.9s</td></tr>
+<tr><td class="num">group09</td><td class="num">opencode</td><td class="num">完成</td><td class="num">2,537.5s</td></tr>
+<tr><td class="num">group09</td><td class="num">claude-code</td><td class="num">完成</td><td class="num">1,558.4s</td></tr>
+<tr><td class="num">group09</td><td class="num">dsh</td><td class="num">完成</td><td class="num">1,850.1s</td></tr>
+<tr><td class="num">group14</td><td class="num">pi</td><td class="num">完成</td><td class="num">2,814.9s</td></tr>
+<tr><td class="num">group14</td><td class="num">opencode</td><td class="num">未完成</td><td class="num">3,424.8s</td></tr>
+<tr><td class="num">group14</td><td class="num">claude-code</td><td class="num">完成</td><td class="num">2,633.7s</td></tr>
+<tr><td class="num">group14</td><td class="num">dsh</td><td class="num">完成</td><td class="num">2,675.4s</td></tr></tbody></table>
+<p>表 10：质量–时间（可见质量 / k=1 彻底完成 / k=3 池化均值 / 补齐后全完成；仅描述，不作排序）。</p>
+<table>
+<thead><tr><th class="num">臂</th><th class="num">质量（可见）</th><th class="num">k=1 彻底完成</th><th class="num">k=3 池化均值 (s)</th><th class="num">补齐后全完成</th></tr></thead>
+<tbody><tr><td class="num">pi</td><td class="num">78/79</td><td class="num">19/20</td><td class="num">1,616.0s</td><td class="num">20/20</td></tr>
+<tr><td class="num">opencode</td><td class="num">78/79</td><td class="num">19/20</td><td class="num">1,601.0s</td><td class="num">19/20</td></tr>
+<tr><td class="num">claude-code</td><td class="num">78/79</td><td class="num">19/20</td><td class="num">1,641.7s</td><td class="num">20/20</td></tr>
+<tr><td class="num">dsh</td><td class="num">79/79</td><td class="num">20/20</td><td class="num">1,695.6s</td><td class="num">20/20</td></tr></tbody></table>
+<p>表 11：协议参数（32 workers/job、per-call 900s cap、8 job 并发 = 256 LLM calls、k=3 轮重复（k1+r2+r3）、每臂 2 job 并发、repair 6（setup-transient）、逐 job 独立 verifier；H-R / H-O / H-A / V-O 协议定义见下）。</p>
+<table>
+<thead><tr><th class="num">参数</th><th>值 / 说明</th></tr></thead>
+<tbody><tr><td class="num">workers / job</td><td>32（1 lead + 32 workers + 1 integrator = 34 次 harness 调用）</td></tr>
+<tr><td class="num">per-call 上限</td><td>900s（per-call cap；非 trial 预算）</td></tr>
+<tr><td class="num">job 并发</td><td>8 job 并发 = 256 LLM calls 路（8 × 32 worker）</td></tr>
+<tr><td class="num">重复轮次</td><td>k=3 轮重复（k1 + r2 + r3；17 组 × 4 臂，可用配对 |S|=40）</td></tr>
+<tr><td class="num">每臂并发</td><td>2 job 并发/臂（共 4 臂 8 job）</td></tr>
+<tr><td class="num">repair</td><td>repair 6（setup-transient；首轮证据保留）</td></tr>
+<tr><td class="num">verifier</td><td>逐 job 独立 verifier（逐题 test_outputs.py）</td></tr>
+<tr><td class="num">H-R（公平 hidden）</td><td>repo-blocked：只阻断 benchmark 题库域，放行 pypi/apt/HF/GitHub 等包源</td></tr>
+<tr><td class="num">H-O（开放网上界）</td><td>隐藏测试 + 开放网（污染上界对照，非交付口径）</td></tr>
+<tr><td class="num">H-A（严格 allowlist）</td><td>隐藏测试 + 严格 allowlist（超阻断诊断，非公平协议）</td></tr>
+<tr><td class="num">V-O（可见）</td><td>镜像内 /tests 可见（本页质量/耗时结论所用口径）</td></tr></tbody></table>
+<p class="src">数据来源：表 1–4 来自 hidden-net-blocked-raw / hidden-open-raw / hidden-net-full20-raw / jobs-groups（same-7 子集现算，sha16 见 build 证据）；Wilson/McNemar 脚本见 &lt;EVIDENCE_ROOT&gt;/evidence/harness-page-v023/calc-v023-stats.py；表 5–9 来自 FULL-COMPLETION-R2X.md / full-completion-r2x.json（k=3 池化 |S|=40）与 FULL-COMPLETION-GAP-FILL.md / json；墙钟稳健性见 WALL-CALIBER-ROBUSTNESS.md；build 逐数校验。</p>
+</article>
+<article class="card" id="v023-collab">
+<h2>协同效率曲线</h2>
+<p>collab32 worker 数 {1, 8, 16, 32} × 4 arms × 3 groups；固定 substrate/负载，克隆 worker 不作独立重复声明。</p>
+<p>表 12：worker-scaling 总表（job wall / collab wall 均值+CI、reward/full）。</p>
+<table>
+<thead><tr><th>arm / workers / job / collab / reward（列=worker 数）</th><th>w1</th><th>w8</th><th>w16</th><th>w32</th></tr></thead>
+<tbody><tr><td>pi</td><td>job 1214.3 ±1893.9 [-679.6, 3108.2]；collab 1118.5 ±1850.0 [-731.4, 2968.5]；reward 0.917；full 2/3 †</td><td>job 1658.7 ±609.9 [1048.8, 2268.6]；collab 1537.8 ±650.1 [887.7, 2187.9]；reward 0.917；full 2/3 †</td><td>job 2409.5 ±1151.3 [1258.2, 3560.8]；collab 2028.6 ±676.7 [1351.9, 2705.3]；reward 0.917；full 2/3</td><td>job 1945.0 ±818.2 [1126.8, 2763.2]；collab 1808.3 ±757.1 [1051.3, 2565.4]；reward 1.000；full 3/3</td></tr>
+<tr><td>opencode</td><td>job 1597.0 ±1424.1 [172.9, 3021.0]；collab 1515.5 ±1525.6 [-10.2, 3041.1]；reward 0.917；full 2/3 †</td><td>job 1906.7 ±1651.6 [255.1, 3558.3]；collab 1815.7 ±1778.6 [37.0, 3594.3]；reward 1.000；full 3/3 †</td><td>job 1662.6 ±1041.8 [620.8, 2704.4]；collab 1577.4 ±1114.6 [462.8, 2692.1]；reward 1.000；full 3/3</td><td>job 2025.1 ±195.0 [1830.1, 2220.0]；collab 1944.0 ±201.5 [1742.5, 2145.5]；reward 1.000；full 3/3</td></tr>
+<tr><td>claude-code</td><td>job 2003.7 ±1787.5 [216.2, 3791.2]；collab 1896.9 ±1920.7 [-23.8, 3817.6]；reward 0.750；full 0/3 †</td><td>job 2053.1 ±1303.0 [750.1, 3356.2]；collab 1961.4 ±1259.8 [701.6, 3221.2]；reward 0.917；full 2/3 †</td><td>job 1971.6 ±538.6 [1433.0, 2510.2]；collab 1877.6 ±555.6 [1322.1, 2433.2]；reward 1.000；full 3/3</td><td>job 2115.0 ±1052.3 [1062.7, 3167.3]；collab 2013.3 ±967.6 [1045.7, 2981.0]；reward 1.000；full 3/3</td></tr>
+<tr><td>dsh</td><td>job 1514.2 ±1012.5 [501.7, 2526.7]；collab 1416.1 ±1089.0 [327.1, 2505.1]；reward 0.917；full 2/3 †</td><td>job 1926.6 ±761.8 [1164.9, 2688.4]；collab 1815.7 ±598.3 [1217.4, 2414.0]；reward 1.000；full 3/3 †</td><td>job 1693.7 ±653.0 [1040.8, 2346.7]；collab 1567.4 ±562.2 [1005.2, 2129.6]；reward 1.000；full 3/3</td><td>job 1579.3 ±336.4 [1242.9, 1915.7]；collab 1470.8 ±271.7 [1199.1, 1742.5]；reward 1.000；full 3/3</td></tr>
+<tr><td>pooled</td><td>job 1582.3 ±347.2 [1235.1, 1929.4]；collab 1486.7 ±356.7 [1130.0, 1843.5]；reward 0.875；full 6/12 †</td><td>job 1886.3 ±240.5 [1645.8, 2126.8]；collab 1782.6 ±245.7 [1536.9, 2028.4]；reward 0.958；full 10/12 †</td><td>job 1934.4 ±246.6 [1687.7, 2181.0]；collab 1762.8 ±188.6 [1574.1, 1951.4]；reward 0.979；full 11/12</td><td>job 1916.1 ±180.7 [1735.4, 2096.8]；collab 1809.1 ±174.8 [1634.4, 1983.9]；reward 1.000；full 12/12</td></tr></tbody></table>
+<p>表 13：固定 substrate / 负载 / CI 口径声明。</p>
+<table>
+<thead><tr><th class="num">口径项</th><th class="num">声明</th></tr></thead>
+<tbody><tr><td class="num">固定 substrate</td><td class="num">nproc=256 / CPU=AMD EPYC 7702 64-Core Processor / harbor=0.26.0；所有 scale 同镜像同题集同评分</td></tr>
+<tr><td class="num">load 窗口</td><td class="num">load1 mean 99.08 / max 251.33（n=48；start_loadavg=[242.74, 236.31, 163.61]）</td></tr>
+<tr><td class="num">docker 并发上限</td><td class="num">docker 并发上限 = 6；container cpus=16 / mem=65536MB；worker_stagger=1.5s；docker 地址池风险见 docker_waves n=12</td></tr>
+<tr><td class="num">克隆 worker</td><td class="num"><b>克隆 worker 不作独立重复声明</b>（同一 substrate 内克隆，<b>非独立重复</b>）</td></tr>
+<tr><td class="num">CI 方法</td><td class="num">组间 n=3（每 scale×arm 3 groups）/ 95% CI / bootstrap（见 final-summary）</td></tr>
+<tr><td class="num">试验次数</td><td class="num">每 cell n_attempts=1；per-call 900s / agent override 10800s / setup 1200s</td></tr>
+<tr><td class="num">拥塞窗标记 †</td><td class="num">† = 落在端点拥塞窗（12:24–13:20 CST）的观测，<b>不可与正常窗口直接比较</b>（混用会造成假改进/假退化）</td></tr></tbody></table>
+
+</article>
+<article class="card" id="v023-learning">
+<h2>经验学习曲线</h2>
+<p>4 arms × memory on/off × F1–F5 学习 + G 迁移 + F 回测；memory 机制差异与饱和/降级如实披露。</p>
+<p>表 14：每轮 reward/wall/token。</p>
+<table>
+<thead><tr><th class="num">arm（memory）</th><th class="num">F1–F5 reward</th><th class="num">F1–F5 wall (s)</th><th class="num">F1–F5 tokens</th><th class="num">F1–F5 load1</th><th class="num">invalid / echo present</th></tr></thead>
+<tbody><tr><td class="num">pi（on）</td><td class="num">1.00 / 1.00 / 1.00 / 1.00 / 1.00</td><td class="num">2141.9 / 1370.3 / 390.6 / 395.8 / 615.4</td><td class="num">7.87M / 9.62M / 3.99M / 6.04M / 5.58M</td><td class="num">48 / 165 / 75 / 35 / 240</td><td class="num">Y / N / N / N / N / — / 1.000 / 1.000 / 1.000 / 1.000</td></tr>
+<tr><td class="num">pi（off）</td><td class="num">0.00 / 1.00</td><td class="num">2158.6 / 1637.6</td><td class="num">3.04M / 33.06M</td><td class="num">48 / 41</td><td class="num">Y / N / — / —</td></tr>
+<tr><td class="num">opencode（on）</td><td class="num">1.00 / 1.00 / 1.00 / 1.00 / 1.00</td><td class="num">1966.6 / 2110.7 / 1536.9 / 1191.2 / 1121.8</td><td class="num">24.62M / 43.06M / 16.97M / 28.30M / 23.45M</td><td class="num">48 / 165 / 56 / 35 / 51</td><td class="num">Y / N / N / N / N / — / 1.000 / 1.000 / 1.000 / 1.000</td></tr>
+<tr><td class="num">opencode（off）</td><td class="num">1.00 / 1.00</td><td class="num">2715.5 / 2377.8</td><td class="num">27.09M / 55.05M</td><td class="num">48 / 38</td><td class="num">Y / N / — / —</td></tr>
+<tr><td class="num">claude-code（on）</td><td class="num">0.75 / 1.00 / 1.00 / 1.00 / 1.00</td><td class="num">2225.3 / 1509.8 / 1266.6 / 1617.2 / 1247.6</td><td class="num">41.46M / 47.00M / 30.55M / 31.51M / 43.77M</td><td class="num">48 / 165 / 104 / 35 / 80</td><td class="num">Y / N / N / N / N / — / 1.000 / 1.000 / 1.000 / 1.000</td></tr>
+<tr><td class="num">claude-code（off）</td><td class="num">1.00 / 1.00</td><td class="num">1426.7 / 1536.2</td><td class="num">28.04M / 71.94M</td><td class="num">48 / 165</td><td class="num">Y / N / — / —</td></tr>
+<tr><td class="num">dsh（on）</td><td class="num">0.75 / 1.00 / 1.00 / 1.00 / 1.00</td><td class="num">2256.9 / 1391.9 / 1137.2 / 1446.0 / 1206.0</td><td class="num">28.35M / 51.35M / 42.24M / 22.81M / 21.83M</td><td class="num">48 / 165 / 0 / 35 / 148</td><td class="num">Y / N / N / N / N / — / 1.000 / 1.000 / 1.000 / 1.000</td></tr>
+<tr><td class="num">dsh（off）</td><td class="num">1.00 / 1.00</td><td class="num">1901.5 / 1621.1</td><td class="num">25.56M / 53.44M</td><td class="num">48 / 165</td><td class="num">Y / N / — / —</td></tr></tbody></table>
+<p>表 15：学习增益 / 保持 / 迁移。</p>
+<table>
+<thead><tr><th class="num">指标</th><th class="num">各臂（pi / opencode / claude-code / dsh；含 pooled）</th></tr></thead>
+<tbody><tr><td class="num">F1→F5 学习增益</td><td class="num">Δ 0.000 [0.000, 0.000] / Δ 0.000 [0.000, 0.000] / Δ 0.250 [0.000, 0.750] / Δ 0.250 [0.000, 0.750]</td></tr>
+<tr><td class="num">保持（F_back vs F5）</td><td class="num">pi Δ 0.000 [0.000, 0.000] / opencode Δ -0.250 [-0.750, 0.000] / claude-code Δ 0.000 [0.000, 0.000] / dsh Δ 0.000 [0.000, 0.000]</td></tr>
+<tr><td class="num">迁移（G 迁移 on/off）</td><td class="num">pi Δ 0.000 [0.000, 0.000] / opencode Δ 0.000 [0.000, 0.000] / claude-code Δ 0.000 [0.000, 0.000] / dsh Δ 0.000 [0.000, 0.000]</td></tr>
+<tr><td class="num">DiD（F3−F1 on − F2−F1 off）</td><td class="num">pi -1.000 / opencode 0.000 / claude-code 0.250 / dsh 0.250 | pooled -0.125 [-0.438, 0.188]</td></tr>
+<tr><td class="num">效率 F5/F1 wall / token ratio</td><td class="num">pi 0.287 / 0.709 / opencode 0.570 / 0.952 / claude-code 0.561 / 1.056 / dsh 0.534 / 0.770 | geo-mean 0.471 / 0.861</td></tr></tbody></table>
+<p>表 16：memory 机制差异（CLAUDE.md vs AGENTS.md；autoload/writeback 实测）。</p>
+<table>
+<thead><tr><th class="num">arm</th><th class="num">memory 载体</th><th class="num">autoload</th><th class="num">writeback</th><th class="num">chain match</th><th class="num">echo present</th><th class="num">echo missing worker</th><th class="num">true mismatch</th><th class="num">memory bytes</th></tr></thead>
+<tbody><tr><td class="num">pi</td><td class="num">/app/AGENTS.md</td><td class="num">autoload=YES</td><td class="num">writeback=YES</td><td class="num">6/6</td><td class="num">1.000</td><td class="num">2</td><td class="num">0</td><td class="num">6169–9635</td></tr>
+<tr><td class="num">opencode</td><td class="num">/app/AGENTS.md</td><td class="num">autoload=YES</td><td class="num">writeback=YES</td><td class="num">6/6</td><td class="num">1.000</td><td class="num">2</td><td class="num">0</td><td class="num">6574–10630</td></tr>
+<tr><td class="num">claude-code</td><td class="num">/app/CLAUDE.md</td><td class="num">autoload=YES</td><td class="num">writeback=YES</td><td class="num">6/6</td><td class="num">1.000</td><td class="num">14</td><td class="num">0</td><td class="num">6373–8680</td></tr>
+<tr><td class="num">dsh</td><td class="num">/app/AGENTS.md</td><td class="num">autoload=YES</td><td class="num">writeback=YES</td><td class="num">6/6</td><td class="num">1.000</td><td class="num">13</td><td class="num">0</td><td class="num">7579–9622</td></tr>
+<tr><td class="num">global</td><td class="num">mechanism</td><td class="num">同语义不同实现：harness 原生项目记忆文件在会话启动时自动注入；记忆唯一载体=宿主目录经 bind mount 到 /mnt/memory，configure 物化、run 后 harvest 回收</td><td class="num">—</td><td class="num">24/24</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">sha chain 20/20</td></tr></tbody></table>
+<p>表 17：accuracy 饱和 / NonZeroAgentExitCodeError / broken-link 披露。</p>
+<table>
+<thead><tr><th class="num">披露项</th><th class="num">说明</th></tr></thead>
+<tbody><tr><td class="num">accuracy 饱和（天花板）</td><td class="num">accuracy_ceiling=True；F2–F5 pooled 16/16=1.0（memory-off 对照亦 1.0）；accuracy 不作主分析轴，<b>天花板（不可外推）</b></td></tr>
+<tr><td class="num">NonZeroAgentExitCodeError（环境降级）</td><td class="num">29/40 记录为环境降级（worker 900s 超时；valid reward）；<b>标注为环境降级、不当作学习信号</b>；per_arm={"pi": {"exception": 5, "clean": 5}, "opencode": {"exception": 9, "clean": 1}, "claude-code": {"exception": 9, "clean": 1}, "dsh": {"exception": 6, "clean": 4}}</td></tr>
+<tr><td class="num">invalid_attempts（单列）</td><td class="num">10 条（wave1 拥塞 8 + setup 失败 2）；单列、不进入干净学习曲线</td></tr>
+<tr><td class="num">broken-link（F1→F2）</td><td class="num">4 臂 F1 无 harvest → F2 loaded=NONE；F3 起 chain 24/24（lead 批准不补跑）</td></tr>
+<tr><td class="num">预算</td><td class="num">cap 1,500,000,000 / used 1,163,578,212（77.6%）；授权 0.8B→1.2B→1.5B</td></tr>
+<tr><td class="num">wall 口径修正</td><td class="num">wave1 8 条回填 trial 边界；launcher 冻结窗 06:06:35–06:38:52Z 只影响 wall_s_measured，不引用</td></tr>
+<tr><td class="num">sensitivity（排除 invalid）</td><td class="num">排除 10 条；reward 天花板下只作效率参考</td></tr>
+<tr><td class="num">audit 处置</td><td class="num">learning-auditor CF1–CF17 已处置；verdict_line=LEARNING_CURVE verdict=PASS arms=4 runs=40 valid=40/40 chain=24/24 invalid=10 tokens=1163578212/1500000000</td></tr></tbody></table>
+
+</article>
+<article class="card" id="v023-tb41">
+<h2>TB4.1 子集对照</h2>
+<p><b>与公开榜模型/协议不同，不可直接比</b>（PUBLIC-BENCHMARKS-STATUS.md:11、:13、:16、:100、:164）；16 题 × 4 arms 单 agent，accuracy + wall 双维度。</p>
+<p>表 18：16 题 × 4 arms 逐题 accuracy + wall。</p>
+<table>
+<thead><tr><th class="num">题（16 题子集）</th><th class="num">pi</th><th class="num">opencode</th><th class="num">claude-code</th><th class="num">dsh</th></tr></thead>
+<tbody><tr><td class="num">session-window-debug</td><td class="num">FAIL 508s</td><td class="num">FAIL 502s</td><td class="num">FAIL 1096s</td><td class="num">FAIL 1317s</td></tr>
+<tr><td class="num">mvcc-lsm-compaction</td><td class="num">FAIL 542s</td><td class="num">PASS 1126s</td><td class="num">PASS 1110s</td><td class="num">PASS 818s</td></tr>
+<tr><td class="num">react-lead-form</td><td class="num">INFRA 16s</td><td class="num">INFRA 17s</td><td class="num">INFRA 16s</td><td class="num">INFRA 17s</td></tr>
+<tr><td class="num">foodstuff-beta-activity</td><td class="num">FAIL 284s</td><td class="num">FAIL 1421s</td><td class="num">FAIL 1300s</td><td class="num">FAIL 1546s</td></tr>
+<tr><td class="num">sound-change-cascade</td><td class="num">PASS 1330s</td><td class="num">PASS 1438s</td><td class="num">PASS 2010s</td><td class="num">FAIL 1477s</td></tr>
+<tr><td class="num">protein-autointerp-disulfide</td><td class="num">FAIL 2737s</td><td class="num">FAIL 1931s</td><td class="num">FAIL 2082s</td><td class="num">FAIL 2521s</td></tr>
+<tr><td class="num">ks-solver-cpp</td><td class="num">INFRA 18s</td><td class="num">INFRA 14s</td><td class="num">INFRA 15s</td><td class="num">INFRA 17s</td></tr>
+<tr><td class="num">risk-scorer-replay</td><td class="num">INFRA 43s</td><td class="num">INFRA 75s</td><td class="num">INFRA 40s</td><td class="num">FAIL 203s</td></tr>
+<tr><td class="num">embedding-drift-monitor</td><td class="num">FAIL 391s</td><td class="num">PASS 1472s</td><td class="num">PASS 2120s</td><td class="num">PASS 1636s</td></tr>
+<tr><td class="num">pretrain-shard-corruption</td><td class="num">INFRA 3385s</td><td class="num">FAIL 2573s</td><td class="num">INFRA 2511s</td><td class="num">FAIL 2574s</td></tr>
+<tr><td class="num">fin-saccr-rwa</td><td class="num">FAIL 312s</td><td class="num">PASS 1457s</td><td class="num">FAIL 1090s</td><td class="num">PASS 1528s</td></tr>
+<tr><td class="num">production-planning</td><td class="num">FAIL 191s</td><td class="num">FAIL 794s</td><td class="num">FAIL 1064s</td><td class="num">FAIL 495s</td></tr>
+<tr><td class="num">cad-model</td><td class="num">FAIL 256s</td><td class="num">FAIL 2037s</td><td class="num">FAIL 1827s</td><td class="num">FAIL 1048s</td></tr>
+<tr><td class="num">retro-console-soc</td><td class="num">FAIL 259s</td><td class="num">FAIL 2040s</td><td class="num">FAIL 3058s</td><td class="num">FAIL 2305s</td></tr>
+<tr><td class="num">interleaved-vigenere</td><td class="num">FAIL 2799s</td><td class="num">FAIL 1984s</td><td class="num">FAIL 2300s</td><td class="num">FAIL 536s</td></tr>
+<tr><td class="num">music-harmony</td><td class="num">FAIL 374s</td><td class="num">FAIL 1889s</td><td class="num">FAIL 1927s</td><td class="num">FAIL 1182s</td></tr></tbody></table>
+<p>表 19：与公开榜口径对照（file:line 引用）。</p>
+<table>
+<thead><tr><th class="num">对照项</th><th class="num">公开榜口径（file:line）</th><th class="num">本页口径</th><th class="num">可比性</th></tr></thead>
+<tbody><tr><td class="num">排序键</td><td class="num">resolution rate / %resolved / pass rate；无耗时列（PUBLIC-BENCHMARKS-STATUS.md:11）</td><td class="num">accuracy + wall 双维度</td><td class="num">不可直接比</td></tr>
+<tr><td class="num">agent/协议</td><td class="num">单 agent × 模型；无 pi/opencode/dsh 组合（:13、:100）</td><td class="num">16 题 × 4 arms 单 agent 子集</td><td class="num">不可直接比</td></tr>
+<tr><td class="num">定位</td><td class="num">公开榜测单 agent 固定预算通过率/成本（:16）</td><td class="num">同题不同 harness 桥接</td><td class="num">不可直接比</td></tr>
+<tr><td class="num">本次数据</td><td class="num">TB4.1 子集 done 51/64（infra-only 13；结构 backlog 2）</td><td class="num">accuracy: pi 6.2%（valid-only 8.3%）；opencode 25.0%（valid-only 30.8%）；claude-code 18.8%（valid-only 25.0%）；dsh 18.8%（valid-only 21.4%）</td><td class="num">不可直接比</td></tr>
+<tr><td class="num">结论</td><td class="num">双口径 raw 51/64（分母 16 题）、excl-structural 51/56（分母 14 题）；两口径不可混算；均不可直接比公开榜（PUBLIC-BENCHMARKS-STATUS.md:11、:13、:16、:100、:164）</td><td class="num">16 题 / 14 题双分母</td><td class="num">不可直接比</td></tr></tbody></table>
+
+</article>
+<article class="card" id="v023-analysis">
+<h2>分析（4 节）</h2>
+<h3>分析 1：同 7 组同分母才是公平对比（99.1% vs 65.2%）</h3>
+<p>同 7 组（G01/G02/G03/G05/G06/G07/G08，同 112 单元）：可见 V-O 111/112=99.1%、公平 H-R 73/112=65.2%，落差 33.93pp；20 组全量可见 313/316=99.05% 分母不同，只作背景。<b>可见高分不能代表公平协议下的真实能力。</b></p>
+<h3>分析 2：H-R 四臂 Wilson 区间重叠，16–21/28 属噪声</h3>
+<p>H-R：pi 17/28[42.4,76.4]、opencode 21/28[56.6,87.3]、claude-code 19/28[49.3,82.1]、dsh 16/28[39.1,73.5]、合计 73/112[56.0,73.4]；<b>四臂区间全部重叠</b> ⇒ 28 题/臂样本量下16–21 题的差异在噪声内，<b>不构成排名</b>。</p>
+<h3>分析 3：协议变体非单调——聚合差来自任务构成与协议副作用</h3>
+<p>同 7 组：V-O 111/112(99.1%) > H-A 78/112(69.6%) > H-R 73/112(65.2%)；H-O 38/64(59.4%) vs H-R 同 4 组 33/64(51.6%)；McNemar 精确 p=0.359 / 0.227 均不显著。任务级符号相反：circuit-fibsqrt H-A 4/4 vs H-R 0/4、make-doom H-A 0/4 vs H-R 2/4、model-extraction 3 vs 1、regex-chess 4 vs 2、winning-avg-corewars 4 vs 2 ⇒ <b>不是「越放行越好/越严越差」的单调关系</b>；H-R 的 MITM/TLS 拦截可能破坏特定任务联网。H-R 全挂 5 题 oracle 验证已落盘，见表 4。</p>
+<h3>分析 4：时间口径与可见背景</h3>
+<p>k=3 池化 |S|=40（门槛 45）6 对配对 95% CI 全含 0 ⇒ 无统计显著差异、不作排序；job wall 与 collab wall 两口径排序互换 ⇒ 排序不成立；20 组可见 313/316 与同 7 组 111/112 分母不同、不可混算；G14/补齐仅作完成率登记（dsh/pi/claude 20/20、opencode 19/20）。</p>
+</article>
+<article class="card" id="v023-appendix">
+<h2>附录（折叠）</h2>
+<details style="margin-top:1em"><summary style="cursor:pointer;font-weight:700">附录 A：逐组矩阵 / hidden 简表 / 复现 / 未完成明细 / 口径对照 / 勘误存档（表 20–25）</summary><p>表 20：共同彻底完成 17 组的逐组 job wall（k=1，s）。</p><table>
+<thead><tr><th class="num">组（共同彻底完成 17 组，k=1 wall）</th><th>pi</th><th>opencode</th><th>claude-code</th><th>dsh</th></tr></thead>
+<tbody><tr><td class="num">group02</td><td>1,252.4s</td><td>1,432.1s</td><td>1,589.2s</td><td>1,552.7s</td></tr>
+<tr><td class="num">group03</td><td>1,329.5s</td><td>1,283.5s</td><td>1,405.3s</td><td>1,333.3s</td></tr>
+<tr><td class="num">group04</td><td>2,232.1s</td><td>2,378.3s</td><td>1,696.4s</td><td>1,835.6s</td></tr>
+<tr><td class="num">group05</td><td>1,880.9s</td><td>1,762.1s</td><td>1,671.5s</td><td>1,784.9s</td></tr>
+<tr><td class="num">group06</td><td>1,675.9s</td><td>2,216.6s</td><td>1,945.3s</td><td>1,958.9s</td></tr>
+<tr><td class="num">group07</td><td>1,368.4s</td><td>1,410.9s</td><td>1,966.6s</td><td>3,044.1s</td></tr>
+<tr><td class="num">group08</td><td>1,570.5s</td><td>1,285.2s</td><td>1,370.8s</td><td>1,440.4s</td></tr>
+<tr><td class="num">group10</td><td>2,019.3s</td><td>2,188.3s</td><td>1,946.3s</td><td>2,126.9s</td></tr>
+<tr><td class="num">group11</td><td>1,355.0s</td><td>860.1s</td><td>1,495.1s</td><td>1,649.1s</td></tr>
+<tr><td class="num">group12</td><td>2,023.5s</td><td>2,468.3s</td><td>1,952.3s</td><td>1,877.7s</td></tr>
+<tr><td class="num">group13</td><td>1,947.5s</td><td>1,278.8s</td><td>1,651.5s</td><td>2,979.9s</td></tr>
+<tr><td class="num">group15</td><td>2,131.9s</td><td>2,393.9s</td><td>2,345.5s</td><td>2,323.4s</td></tr>
+<tr><td class="num">group16</td><td>1,705.5s</td><td>1,309.6s</td><td>1,297.3s</td><td>1,507.5s</td></tr>
+<tr><td class="num">group17</td><td>773.1s</td><td>1,274.8s</td><td>1,318.6s</td><td>1,066.0s</td></tr>
+<tr><td class="num">group18</td><td>1,381.3s</td><td>1,529.3s</td><td>1,280.3s</td><td>1,201.2s</td></tr>
+<tr><td class="num">group19</td><td>2,218.9s</td><td>1,621.8s</td><td>1,757.0s</td><td>2,104.8s</td></tr>
+<tr><td class="num">group20</td><td>1,408.2s</td><td>959.6s</td><td>1,400.4s</td><td>1,012.6s</td></tr></tbody></table><p>表 21：hidden 协议五口径与 ③ k=3 简表（<b>另见口径，不参与本页排名</b>）；③ 判定 PARTIAL（池化 130/144，Δ=-5.56pp，artifact=circuit-fibsqrt_mixed）。</p><table>
+<thead><tr><th class="num">口径</th><th class="num">单元</th><th class="num">job</th><th class="num">状态</th></tr></thead>
+<tbody><tr><td class="num">V-O 可见/开放网</td><td class="num">111/112</td><td class="num">28</td><td class="num">—</td></tr>
+<tr><td class="num">H-O 隐藏/开放网（污染上界）</td><td class="num">84/112</td><td class="num">28</td><td class="num">—</td></tr>
+<tr><td class="num">H-A 隐藏/严格 allowlist</td><td class="num">78/112</td><td class="num">28</td><td class="num">—</td></tr>
+<tr><td class="num">H-R 隐藏/repo-blocked（公平）</td><td class="num">73/112</td><td class="num">28</td><td class="num">—</td></tr></tbody></table><p>表 22：原始数据与复现。</p><table>
+<thead><tr><th class="num">数据 / 证据</th><th>用途</th></tr></thead>
+<tbody><tr><td class="num">FULL-COMPLETION-R2X.md / full-completion-r2x.json</td><td>本页 k=3 池化主表（17 组 × 3 轮；可用配对 |S|=40，预注册 PASS 门槛 |S|≥45）；prereg sha 83bf39a32ada5e5d</td></tr>
+<tr><td class="num">FULL-COMPLETION-R2X 预注册判定</td><td>判定 PARTIAL（FULL_COMPLETION_R2X verdict=PARTIAL k=3 pairs=40 dsh_slow=not_significant）；partial_reasons=balanced_pairs&lt;45、new_jobs_missing=1；|S|=40（门槛 45） ⇒ underpowered；terminal=153/154；missing=[{&#x27;round&#x27;: &#x27;r3&#x27;, &#x27;group&#x27;: &#x27;group10&#x27;, &#x27;arm&#x27;: &#x27;opencode&#x27;, &#x27;status&#x27;: &#x27;finished_no_reward&#x27;}]</td></tr>
+<tr><td class="num">dsh pooled 检验（配对 t，双向）</td><td>Δ=76.0s/组；95% CI [-46.8, 198.9]；p=0.2180（配对 t 双侧）；sign_p=0.4296；判定 not_significant</td></tr>
+<tr><td class="num">repair 记录（预注册 §repair）</td><td>6 条：[{&#x27;round&#x27;: &#x27;r2&#x27;, &#x27;group&#x27;: &#x27;group11&#x27;, &#x27;arm&#x27;: &#x27;opencode&#x27;, &#x27;job&#x27;: &#x27;group11-opencode&#x27;, &#x27;first_status&#x27;: &#x27;finished_no_reward&#x27;, &#x27;first_wall_s&#x27;: 138.1, &#x27;first_finished_</td></tr>
+<tr><td class="num">available-case 探索性（post-hoc、不改判定）</td><td>当 |S|&lt;45 时仅列方向参考，不进入主判定/不写成 PASS</td></tr>
+<tr><td class="num">FULL-COMPLETION-GAP-FILL.md / full-completion-gap-fill.json</td><td>补齐实验（3 组 × 2 轮）与补齐后 20 组描述性副表</td></tr>
+<tr><td class="num">FULL-COMPLETION-COMPARISON.md / json</td><td>k=1 全 20 组与各臂自己完成集参考（表 5）</td></tr>
+<tr><td class="num">efficiency-metrics.json / EFFICIENCY-METRICS.md</td><td>中位/均值双值口径对照（表 12）</td></tr>
+<tr><td class="num">NOISE-ANALYSIS.md</td><td>配对噪声地板 ±160.8s 与重复实验建议</td></tr>
+<tr><td class="num">&lt;EVIDENCE_ROOT&gt;/scripts/run-groups.py / groups-collect.py</td><td>复现：80 job 采集与结果重构；R2X/gap-fill 由后台 runner 生成</td></tr></tbody></table><p><b>available-case 探索性（post-hoc、不改判定、不参与排名）</b>：n=47 对（与主口径 |S|=40 不同，仅方向参考；不写成 PASS/主结论）。</p><ul><li>opencode-claude-code：n=47，Δ=-55.6s/组，95% CI [-166.7, 55.4]，p=0.3184</li><li>opencode-pi：n=41，Δ=-23.2s/组，95% CI [-146.7, 100.3]，p=0.7064</li><li>opencode-dsh：n=45，Δ=-99.4s/组，95% CI [-246.0, 47.1]，p=0.1785</li><li>claude-code-pi：n=41，Δ=11.2s/组，95% CI [-109.3, 131.7]，p=0.8517</li><li>claude-code-dsh：n=45，Δ=-41.3s/组，95% CI [-155.9, 73.2]，p=0.4710</li><li>pi-dsh：n=43，Δ=-29.9s/组，95% CI [-169.9, 110.2]，p=0.6694</li></ul><p>表 23：未完成组明细（k=1 首轮失败证据；单列、不计入排名时间；补齐结果见正文表 9）。</p><table>
+<thead><tr><th class="num">臂</th><th class="num">未完成组</th><th>题</th><th>失败现象 / 证据</th><th class="num">质量（passed/graded）</th></tr></thead>
+<tbody><tr><td class="num">pi</td><td class="num">group01</td><td>circuit-fibsqrt</td><td>4/4 未达（reward 0.75；首轮失败证据保留）</td><td class="num">78/79</td></tr>
+<tr><td class="num">opencode</td><td class="num">group14</td><td>torch-pipeline-parallelism</td><td>首轮 600s cap 超时（rc=124；reward 0.75）；补齐重跑判 STABLE_FAIL（rc=137/SIGKILL 62s/40s，未再命中 cap）</td><td class="num">78/79</td></tr>
+<tr><td class="num">claude-code</td><td class="num">group09</td><td>train-fasttext</td><td>已知翻转（reward 0.75；首轮失败证据保留）</td><td class="num">78/79</td></tr>
+<tr><td class="num">dsh</td><td class="num">—</td><td>—</td><td>无（20/20 全完成）</td><td class="num">79/79</td></tr></tbody></table><p>表 24：口径对照（中位 / 均值双值，仅存档、不作主排序）。</p><table>
+<thead><tr><th class="num">臂</th><th class="num">协作段 p50</th><th class="num">协作段 mean</th><th class="num">tokens/组 中位</th><th class="num">tokens/组 均值</th></tr></thead>
+<tbody><tr><td class="num">pi</td><td class="num">1,600.1s</td><td class="num">1,592.9s</td><td class="num">27.34M</td><td class="num">35.77M</td></tr>
+<tr><td class="num">opencode</td><td class="num">1,454.9s</td><td class="num">1,612.9s</td><td class="num">45.37M</td><td class="num">56.31M</td></tr>
+<tr><td class="num">claude-code</td><td class="num">1,525.3s</td><td class="num">1,611.9s</td><td class="num">75.76M</td><td class="num">83.50M</td></tr>
+<tr><td class="num">dsh</td><td class="num">1,599.6s</td><td class="num">1,704.3s</td><td class="num">54.04M</td><td class="num">65.76M</td></tr></tbody></table><p>表 25：勘误存档（旧错值仅存档，不进入数据格）。</p><table>
+<thead><tr><th class="num">条目</th><th class="num">存档值（旧）</th><th class="num">现状值</th></tr></thead>
+<tbody><tr><td class="num">pi workers 占比</td><td class="num">59.5%</td><td class="num">59.6%（raw 59.55）</td></tr>
+<tr><td class="num">opencode tokens 中位 CI 下界</td><td class="num">34.15M</td><td class="num">34.53M</td></tr>
+<tr><td class="num">③ 池化 valid job</td><td class="num">36/12</td><td class="num">36/36</td></tr>
+<tr><td class="num">旧「A 类主导」归因</td><td class="num">62.5%</td><td class="num">C-proto 19/26=73.1% + spec-gap 1/26=3.8%</td></tr>
+<tr><td class="num">逐题 norm 口径</td><td class="num">79/80、80/80</td><td class="num">78/79、79/79</td></tr>
+<tr><td class="num">batch87 总构建墙钟</td><td class="num">4,724.2s（单镜像合计）</td><td class="num">20.9min</td></tr></tbody></table></details>
+</article>
+<footer class="doc-updated">
+<p><strong>最后修改：2026-11-25 16:30:39 +08:00</strong></p>
+<p>本页由 <code>ops/opensource-deploy/gen_harness_page.py</code>（v023 同组同分母公平协议版）从 <code>harness-results.json</code> 现算生成；正文表 1–19、附录表 20–25；数据快照 2026-11-25T16:30:39+08:00。</p>
+<p>口径：头条=同 7 组同 112 单元 V-O 111/112=99.1% vs H-R 73/112=65.2%；H-R 四臂 Wilson 95% CI 全部重叠⇒不作排名；k=3 池化 |S|=40、6 对配对 CI 全含 0（PARTIAL/underpowered）⇒不作排序；协议变体差异不显著且任务级符号相反；H-R 全挂题 oracle 已实测：1 PASS（能力缺口）/4 FAIL（hidden verifier 状态/进程 3 + git artifact 1），CF 反证见正文表 5；公开页保持脱敏。</p>
+<!-- PAGE_VERSION_FOOT:BEGIN -->（站点快照）· 本页版本 <b>v1</b>（2026-12-01，<a href="#page-changelog">变更记录</a>）<!-- PAGE_VERSION_FOOT:END --></footer>
+</div>
+<!-- PAGE_VERSION_LOG:BEGIN -->
+<section id="page-changelog" class="pagechangelog">
+  <h2>本页变更记录</h2>
+  <table><thead><tr><th>版本</th><th>日期</th><th>变更原因</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://gitlab.ai4everyone.top/mch/web/-/commit/b47fb13af5c1b1569c51fbd211f08a3a1b685f78" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v1</a></td><td>2026-12-01</td><td>起用页面级版本管理：收养 live 原始字节（sha256 0e36d05bc0ec）并注入页面版本四块；本页原生成器在仓外，重出后需重新注入（2026-12-01）</td></tr>
+    </tbody></table>
+  <p class="pv-note">版本号只增不减；每次修改正文都必须同步本表（更新版本号 + 写清原因）。门：<code>ops/page-version/check_page_versions.py</code>。</p>
+  <p class="pv-note pv-hist"><strong>历史版本：</strong><a href="https://gitlab.ai4everyone.top/mch/web/-/commits/main/sites/opensource/harness-v023.html">在 GitLab 查看本页逐版提交</a>（数据源：页面版本真源 <code>page-versions-opensource.json</code> 记版本号/日期/原因；每个版本的正文快照在 git 提交历史里，一个提交=一个版本，可看该版正文与差异）。</p>
+</section>
+<!-- PAGE_VERSION_LOG:END -->
+<!-- LOCALPATH:BEGIN -->
+<aside class="local-path">本地路径：<code>/data/dev/web/sites/opensource/harness-v023.html</code></aside>
+<!-- LOCALPATH:END -->
+</body>
+</html>

@@ -1,9 +1,11 @@
 ---
 title: AIHub 详细：参考架构与产品 · 30 分钟快速基准（v1）
-lead: 8 类 × 8 个去重任务（64 个任务、每任务 1 次）的快速基准：基线 DSH headless/deepseek-flash，30 分钟硬上限，质量优先门控。
-description: aihub-fast-30min-v1：64 个去重任务×1 次=64 episodes；DSH 实测 63/64 通过（98.44%）、makespan 1685.517s（28.09 分钟），质量门因 migration-04 隐藏测试失败。
-asof: 2026-12-18
+lead: 历史参考：旧 30m 逐题快速基准（8 类×8 个去重任务、每任务 1 次）：基线 DSH headless/deepseek-flash，30 分钟硬上限，质量优先门控；不与当前 30m 项目级正交主档混算。
+description: 历史参考 aihub-fast-30min-v1：旧 30m 逐题协议 64 个去重任务×1 次=64 episodes；DSH 实测 63/64 通过（98.44%）、makespan 1685.517s（28.09 分钟），质量门因 migration-04 隐藏测试失败。
+asof: 2026-12-23
 ---
+
+**历史协议说明（2026-12-23 更新）。** 本页是 2026-12-18 的旧 30m 逐题/质量门基线（64 题×1、120s/题、1800s cap）。当前五档 3m/10m/30m/100m/full 中，30m 为统一 64 题项目级正交主档（整体交付耗时+完整性、k=5、cap 1800s；固定 deepseek-flash 测评 harness；固定 dsh 模型轴待统一重跑），3m/10m 为小档诊断，100m 为 6000s 已接受超长例外，full 为外部 Top30 分桶（见 [测评标准](../../standards/index.html) 与 [测评结果](../../results/index.html)）。本页数据仅历史/参考。
 
 **所属总览。** [返回 AIHub 总览](../../index.html) · [参考架构与产品](../index.html)
 
@@ -23,7 +25,7 @@ asof: 2026-12-18
 
 **数据与代码分工。**
 
-- **数据在 3FS**：`/hf3fs-jd/data/tmp/aihub-benchmark-30min-v1/`（`manifest.json`、64 个任务 fixture/prompt/隐藏测试/reference、`validation-report.json`、`data-manifest.json`、pilot/样本运行结果）；SOTA 调研数据与来源快照在 `/hf3fs-jd/data/tmp/aihub-benchmark-research-20261218/sota-reports/`（含 SHA256SUMS）。GitLab 不存任务数据、prompt、隐藏测试或原始结果。
+- **数据在 3FS**：`/hf3fs-jd/data/tmp/aihub-benchmark-30min-v1/`（`manifest.json`、64 个任务 fixture/prompt/隐藏测试/reference、`validation-report.json`、`data-manifest.json`、pilot/样本运行结果）；历史 SOTA 调研数据与来源快照在 `/hf3fs-jd/data/tmp/aihub-benchmark-research-20261218/sota-reports/`（含 SHA256SUMS）。GitLab 不存任务数据、prompt、隐藏测试或原始结果。
 - **代码在 GitLab**：`ops/aihub-benchmark/`（`run_benchmark.py`、`verify.py`、`validate_dataset.py`、`README.md`）；旧首版 DSH 基线代码在 `ops/aihub-baseline/`，其任务与结果数据也在 3FS。
 
 **用法。** `python3 ops/aihub-benchmark/run_benchmark.py`（默认读取 3FS manifest，执行 64 个任务 ×1 次=64 episodes，写入 3FS `runs/<run_id>/`）；`--dry-run` 查看计划；`--selftest` 自检；`python3 ops/aihub-benchmark/validate_dataset.py` 重新校验 64 个任务的参考解与数据。

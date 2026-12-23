@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AIHub 详细：两层架构标准 10m 实测 · 开源项目</title>
-<meta name="description" content="两层架构 LLM mesh 标准 10m benchmark 实测与 SOTA pi 同协议对比、开销分解与结论。">
+<title>AIHub 详细：两层架构标准 10m 实测（旧逐题协议历史参考） · 开源项目</title>
+<meta name="description" content="历史参考：两层架构 LLM mesh 在旧 10m 逐题协议下的实测与参照 pi 同协议对比、开销分解与结论；不参与当前 30m 正交主档排名。">
 <style>
 :root{--bg:#f6f7f9;--card:#fff;--ink:#1f2430;--ink2:#5b6472;--line:#dfe3e9;--accent:#1d4ed8;--code:#f2f4f7;--soft:#eef3ff}
 *{box-sizing:border-box}
@@ -84,28 +84,28 @@ pre,table,.table-wrap,blockquote{break-inside:avoid}
 </head>
 <body>
 <nav class="topnav" aria-label="栏目路径">
-<a href="../../../index.html">开源项目</a><span class="sep">/</span><a href="../../../index.html#ai">AI</a><span class="sep">/</span><span aria-current="page">AIHub 详细：两层架构标准 10m 实测</span>
+<a href="../../../index.html">开源项目</a><span class="sep">/</span><a href="../../../index.html#ai">AI</a><span class="sep">/</span><span aria-current="page">AIHub 详细：两层架构标准 10m 实测（旧逐题协议历史参考）</span>
 </nav>
 <main class="wrap">
 <header class="page">
-<p class="kicker">开源项目 · AI 板块 · 数据/调研截至 2026-12-20</p>
-<h1>AIHub 详细：两层架构标准 10m 实测</h1>
-<p class="sub">两层架构 LLM mesh 与 SOTA 方案 pi 在标准 10m（24 题、120s/题、600s cap、k=3、4 worker）下均 72/72 通过 Q5；mesh 均值 175.19s，是 SOTA pi 55.32s 的 3.17 倍，尚无速度或质量优势。</p>
+<p class="kicker">开源项目 · AI 板块 · 数据/调研截至 2026-12-23</p>
+<h1>AIHub 详细：两层架构标准 10m 实测（旧逐题协议历史参考）</h1>
+<p class="sub">历史参考：2026-12-20 旧 10m 逐题协议（24 题、120s/题、600s cap、k=3、4 worker）下，两层架构 LLM mesh 与旧协议参照方案 pi 均 72/72 通过 Q5；mesh 均值 175.19s，是参照 pi 55.32s 的 3.17 倍，无速度或质量优势。当前 10m 为项目级小档诊断（24 题=1 项目、k=5、cap 600s），30m 为正式正交主档。</p>
 <p class="ai-links">AI 板块：<span class="current">AIHub</span> · <a href="../../../ai/harness/index.html">harness</a> · <a href="../../../ai/model/index.html">model</a></p>
 <details class="toc" open><summary>本页目录</summary><ol><li><a href="#sec-1">1. 实测结果</a></li><li><a href="#sec-2">2. 解释与局限</a></li></ol></details>
 </header>
 <article class="card">
 <p><strong>所属总览。</strong> <a href="../../index.html">返回 AIHub 总览</a> · <a href="../index.html">技术方案</a> · <a href="../../results/index.html">测评结果</a> · <a href="../../standards/index.html">测评标准</a> · <a href="../../data-sharing/index.html">数据共享</a></p>
-<p><strong>历史协议说明。</strong> 本页为 2026-12-20 的 120s 协议实测；2026-12-22 起 SOTA 相对排名采用 300s 安全超时的七臂公平重测（见 <a href="../../results/index.html">测评结果</a> 与 <a href="../../standards/index.html">测评标准</a>），本页两层架构结果不参与该排名。</p>
-<p><strong>口径。</strong> 标准 10m 档：24 个 fast 任务（8 类×3）、单题 120s、全局 600s、4 worker、<code>modelhub/deepseek-flash</code>（reasoning max）、同一独立 verifier、k=3 独立重复。任务 prompt 原样保留（含 <code>Do not use subagents or workflows</code>）。<strong>SOTA 方案</strong>取当前 10m 均值第 1 的 <code>pi</code>，按同一独立协议本轮复测；已发布七臂公平 10m SOTA（七臂并行、每臂 4 worker、28 并发、k=3）列作参考。</p>
+<p><strong>历史协议说明。</strong> 本页为 2026-12-20 旧 10m 逐题（120s/题）协议实测。当前为五档 3m/10m/30m/100m/full：<strong>30m 为项目级正交主档</strong>（bank-A 64 题=1 项目；固定 deepseek-flash 测评 harness，固定 dsh 模型轴待重跑；整体交付耗时+完整性、k=5、cap 1800s）；<strong>3m/10m 为项目级小档诊断</strong>（10m：24 题=1 项目、k=5、cap 600s；见 <a href="../../results/index.html">测评结果</a> 与 <a href="../../standards/index.html">测评标准</a>）。本页仅为历史/参考，不参与当前 30m 主档或项目级 10m 诊断排名。</p>
+<p><strong>口径（旧逐题历史协议）。</strong> 24 个 fast 任务（8 类×3）、单题 120s、全局 600s、4 worker、<code>modelhub/deepseek-flash</code>（reasoning max）、同一独立 verifier、k=3 独立重复；任务 prompt 原样保留（含 <code>Do not use subagents or workflows</code>）。<strong>旧协议参照方案</strong>为当时 10m 均值第 1 的 <code>pi</code>，按同一协议本轮复测；已发布旧七臂 10m 参考（七臂并行、每臂 4 worker、28 并发、k=3）仅历史参考，非当前主档排名。</p>
 <h2 id="sec-1">1. 实测结果</h2>
-<div class="table-wrap"><table><thead><tr><th scope="col">方案</th><th scope="col">3 次 makespan（s）</th><th scope="col">均值</th><th scope="col">通过</th><th scope="col">Quality</th><th scope="col">3/3 质量门</th></tr></thead><tbody><tr><td><strong>SOTA pi（本轮同协议复测）</strong></td><td>56.60 / 56.97 / 52.41</td><td><strong>55.32s</strong></td><td>72/72</td><td>5.00</td><td>是</td></tr><tr><td><strong>两层架构 LLM mesh</strong>（LLM planner + LLM supervisor + DSH child）</td><td>169.36 / 181.59 / 174.60</td><td><strong>175.19s</strong></td><td>72/72</td><td>5.00</td><td>是</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th scope="col">方案</th><th scope="col">3 次 makespan（s）</th><th scope="col">均值</th><th scope="col">通过</th><th scope="col">Quality</th><th scope="col">3/3 质量门</th></tr></thead><tbody><tr><td><strong>旧协议参照 pi（本轮同协议复测）</strong></td><td>56.60 / 56.97 / 52.41</td><td><strong>55.32s</strong></td><td>72/72</td><td>5.00</td><td>是</td></tr><tr><td><strong>两层架构 LLM mesh</strong>（LLM planner + LLM supervisor + DSH child）</td><td>169.36 / 181.59 / 174.60</td><td><strong>175.19s</strong></td><td>72/72</td><td>5.00</td><td>是</td></tr></tbody></table></div>
 <ul>
-<li><strong>结论：</strong> 两者均 3×24 全部通过、Q5；mesh 均值耗时 <strong>175.19s</strong>，是 SOTA pi <strong>55.32s 的 3.17 倍</strong>；通过率/质量相同，没有速度或质量优势。
+<li><strong>结论：</strong> 两者均 3×24 全部通过、Q5；mesh 均值耗时 <strong>175.19s</strong>，是旧协议参照 pi <strong>55.32s 的 3.17 倍</strong>；通过率/质量相同，没有速度或质量优势（旧协议历史结论，不参与当前主档排名）。
 </li>
 <li><strong>Mesh 开销（3 次均值）：</strong> planner 6.12s、setup 26.92s、dispatch 142.05s、supervisor 合计 20.83s；每次 24 个 child 全部一次成功（无 retry）。
 </li>
-<li><strong>与已发布 SOTA 七臂参考：</strong> pi 57.1s、opencode 64.5s、antigravity 67.1s、claude-code 70.1s、OpenWorker 95.9s、dsh 181.1s、codex 255.4s；均 24/24 Q5（codex 两次 23/24）。该表为七臂并行（28 并发）；本轮 pi 与 mesh 为独立单臂 4 worker，本轮 pi 55.32s 与已发布 pi 57.1s 接近。mesh 与 dsh 的 181.1s 数值接近，但并发协议不同，不能直接排名。
+<li><strong>与已发布旧七臂 10m 参考（历史）：</strong> pi 57.1s、opencode 64.5s、antigravity 67.1s、claude-code 70.1s、OpenWorker 95.9s、dsh 181.1s、codex 255.4s；均 24/24 Q5（codex 两次 23/24）。该表为七臂并行（28 并发）；本轮 pi 与 mesh 为独立单臂 4 worker，本轮 pi 55.32s 与已发布 pi 57.1s 接近。mesh 与 dsh 的 181.1s 数值接近，但并发协议不同，不能直接排名。
 </li></ul>
 <h2 id="sec-2">2. 解释与局限</h2>
 <ul>
@@ -113,16 +113,16 @@ pre,table,.table-wrap,blockquote{break-inside:avoid}
 </li>
 <li><strong>已验证：</strong> LLM 拆解器可对 24 个 10m 任务生成 24 个独立工作包（0 次 invalid）；LLM supervisor 对 72 个 child 结果全部决定 accept；24 个任务均通过独立 verifier；全局 600s cap 内完成（实际 169–182s）。
 </li>
-<li><strong>局限：</strong> k=3 小样本、仅重测 SOTA 代表 pi（非七臂全量重跑）；独立单臂 4 worker 与已发布七臂 28 并发不是同一并发协议；10m 任务对质量区分度低；未测 30m/100m、混合 child adapter、复杂依赖/集成、成本/token 细分。
+<li><strong>局限：</strong> 旧逐题协议 k=3 小样本、仅重测参照 pi（非七臂全量重跑）；独立单臂 4 worker 与已发布七臂 28 并发不是同一并发协议；10m 任务对质量区分度低；不构成当前项目级 10m 诊断或 30m 正交主档结论；未测 30m/100m、混合 child adapter、复杂依赖/集成、成本/token 细分。
 </li>
-<li><strong>下一步：</strong> 接入 pi/OpenWorker 等更快 child adapter、压缩 setup/planner/supervisor 开销、提高并发与任务分解粒度；在 10m 复测后再进行 30m/100m 与 k≥5 的确认；对速度、成本、质量分别报告。
+<li><strong>下一步：</strong> 接入 pi/OpenWorker 等更快 child adapter、压缩 setup/planner/supervisor 开销、提高并发与任务分解粒度；按当前协议在 30m 正交主档（k=5）与 100m 端到端验证，3m/10m 仅作小档诊断；对速度、成本、质量分别报告。
 </li>
 <li><strong>证据：</strong> 共享数据 <code>/hf3fs-jd/shared/aihub/aihub-mesh-10m-20261220/</code>（<code>report.md</code>、<code>comparison.json</code>、<code>runs/standard-10m-sota-pi-r1..r3-20261220/</code>、<code>runs/standard-10m-mesh-llm-r1..r3-20261220/</code>、<code>mesh.log</code>、<code>run.log</code>）；仓库副本 <code>ops/aihub-mesh-10m/</code>。
 </li></ul>
 </article>
 </main>
 <footer class="doc-updated">
-  <p>最后修改：2026-12-23 12:17:20 +08:00</p>
+  <p>最后修改：2026-12-23 15:57:30 +08:00</p>
   <p>本页版本：<strong>v2</strong>（2026-12-22，<a href="#page-changelog">变更记录</a>）</p>
 </footer>
 <section class="page-changelog" id="page-changelog">

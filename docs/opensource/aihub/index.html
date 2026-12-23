@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AIHub · 开源项目</title>
-<meta name="description" content="AIHub 总览：产品定位、技术方案、竞品分析、测评标准、测评结果、发展规划六个部分。">
+<meta name="description" content="AIHub 总览：产品定位、技术方案、竞品分析、测评标准（五档+30m 正交）、测评结果（model×harness 正交）、发展规划与数据共享。">
 <style>
 :root{--bg:#f6f7f9;--card:#fff;--ink:#1f2430;--ink2:#5b6472;--line:#dfe3e9;--accent:#1d4ed8;--code:#f2f4f7;--soft:#eef3ff}
 *{box-sizing:border-box}
@@ -88,7 +88,7 @@ pre,table,.table-wrap,blockquote{break-inside:avoid}
 </nav>
 <main class="wrap">
 <header class="page">
-<p class="kicker">开源项目 · AI 板块 · 数据/调研截至 2026-12-19</p>
+<p class="kicker">开源项目 · AI 板块 · 数据/调研截至 2026-12-23</p>
 <h1>AIHub</h1>
 <p class="sub">独立第三方 model×harness 任务完成评测与路由控制面：以 harness of harnesses 封装优秀 harness，在给定任务与约束下找出最快、最好完成任务的组合，并用可复现证据持续验证。</p>
 <p class="ai-links">AI 板块：<span class="current">AIHub</span> · <a href="../ai/harness/index.html">harness</a> · <a href="../ai/model/index.html">model</a></p>
@@ -104,9 +104,11 @@ pre,table,.table-wrap,blockquote{break-inside:avoid}
 </li>
 <li><a href="./competitive/index.html">竞品分析</a>：按知名度与效果排序的 Top 10 竞品与简要分析，其余竞品折叠展开。
 </li>
-<li><a href="./standards/index.html">测评标准</a>：3m / 10m / 30m / 100m 四档、质量门、验证协议、证据与复现要求。
+<li><a href="./standards/index.html">测评标准</a>：<strong>五档</strong> <code>3m / 10m / 30m / 100m / full</code>；正式主档 30m（bank-A 64 题=单项目，约 30 分钟题量）按正交 model×harness 测评（固定 <code>deepseek-flash</code> 测评 harness，固定 <code>dsh</code> 测评模型）；项目级整体交付耗时+完整性、k=5、cap 1800s；历史 harness.html / model-compare.html 已整合为参考页，不混算。
 </li>
-<li><a href="./results/index.html">测评结果</a>：单 Agent（10m/30m k=3 SOTA、稳定性与显著性）与 Agent Teams 实测分析。
+<li><a href="./results/index.html">测评结果</a>：<strong>model×harness 正交矩阵</strong>；Harness 轴（固定 deepseek-flash、统一 30m 64 题项目级）整体交付耗时/完整性与 7 臂运行（openworker 5/5 repeats rc=1 为 proxy 基础设施失败，如实标注）；Model 轴（固定 dsh、统一 30m）待重跑；3m/10m 小档诊断；旧逐题 30m/5-bank 仅历史。
+</li>
+<li><a href="./evaluation/harness/index.html">Harness 轴测评</a> · <a href="./evaluation/model-compare/index.html">Model 轴测评</a>：整合历史 harness.html v035 与 model-compare.html v006；与统一 30m 正式协议明确区分。
 </li>
 <li><a href="./roadmap/index.html">发展规划</a>：harness-of-harnesses 分阶段工作计划、验收标准、风险与边界。
 </li>
@@ -115,12 +117,12 @@ pre,table,.table-wrap,blockquote{break-inside:avoid}
 </article>
 </main>
 <footer class="doc-updated">
-  <p>最后修改：2026-12-23 12:17:20 +08:00</p>
-  <p>本页版本：<strong>v5</strong>（2026-12-20，<a href="#page-changelog">变更记录</a>）</p>
+  <p>最后修改：2026-12-23 15:57:30 +08:00</p>
+  <p>本页版本：<strong>v6</strong>（2026-12-23，<a href="#page-changelog">变更记录</a>）</p>
 </footer>
 <section class="page-changelog" id="page-changelog">
 <h2>本页变更记录</h2>
-<table class="page-changelog-table"><thead><tr><th>版本</th><th>日期</th><th>变更原因</th></tr></thead><tbody><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/58ce57f86e8664dcf4f24716c124c55da7fc593c" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v5</a></td><td>2026-12-20</td><td>总览增加《数据共享》入口</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/fbf79887c7b3eb185c841a5827ce2ece583dcefe" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v4</a></td><td>2026-12-19</td><td>首页增加《技术方案》子页；结构更新为六个部分</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/6c6a4e8d452293014803af04210b7e8a89239d7b" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v3</a></td><td>2026-12-19</td><td>增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/d7ad19e32f6283b0dda3363b68121499a045a6b6" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v2</a></td><td>2026-12-19</td><td>docs(aihub): restructure overview into five sections and record harness comparison</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/5cea646d9648dc1da53a6ec7a5a5a01a13ffeb79" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v1</a></td><td>2026-12-18</td><td>docs(aihub): consolidate benchmark hub and simplify index navigation</td></tr></tbody></table>
+<table class="page-changelog-table"><thead><tr><th>版本</th><th>日期</th><th>变更原因</th></tr></thead><tbody><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/09d9dd5eac3fc65abc5fbd738845b103bba08859" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v6</a></td><td>2026-12-23</td><td>首页更新为五档+30m 正交 model×harness 口径：新增 Harness 轴/Model 轴/Domain 聚类入口；摘要记录 30m Harness 轴结果（opencode 518.02s/3/5、pi 850.58s/4/5 等）、openworker proxy 基础设施失败、Model 轴待重跑与 full 101,318</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/58ce57f86e8664dcf4f24716c124c55da7fc593c" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v5</a></td><td>2026-12-20</td><td>总览增加《数据共享》入口</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/fbf79887c7b3eb185c841a5827ce2ece583dcefe" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v4</a></td><td>2026-12-19</td><td>首页增加《技术方案》子页；结构更新为六个部分</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/6c6a4e8d452293014803af04210b7e8a89239d7b" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v3</a></td><td>2026-12-19</td><td>增加《本页变更记录》与页脚版本标识，纳入 AIHub 页面级变更记录</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/d7ad19e32f6283b0dda3363b68121499a045a6b6" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v2</a></td><td>2026-12-19</td><td>docs(aihub): restructure overview into five sections and record harness comparison</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/5cea646d9648dc1da53a6ec7a5a5a01a13ffeb79" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v1</a></td><td>2026-12-18</td><td>docs(aihub): consolidate benchmark hub and simplify index navigation</td></tr></tbody></table>
 <p class="pv-note">版本号只增不减；每个版本号链接到对应 GitLab 提交；每次修改正文须同步更新本表与页脚版本。</p>
 </section>
 </body>

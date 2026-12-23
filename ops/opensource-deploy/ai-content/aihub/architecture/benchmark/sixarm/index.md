@@ -1,13 +1,15 @@
 ---
 title: AIHub 详细：参考架构与产品 · 六臂并行测试（v1）
-lead: 六个 harness（pi、opencode、claude-code、dsh、codex、antigravity）在 aihub-fast-30min-v1 的 64 个去重任务上并行实测：384 episodes 全部执行，总墙钟 733.559s（12.23 分钟）。
-description: 六臂并行测试：pi/opencode/claude-code/dsh/codex/antigravity ×64 任务，384 episodes，总墙钟 733.559s；380/384 通过；列出失败任务与版本矩阵。
-asof: 2026-12-18
+lead: 历史参考：六个 harness（pi、opencode、claude-code、dsh、codex、antigravity）在旧 30m 逐题协议 aihub-fast-30min-v1 的 64 个去重任务上并行实测：384 episodes 全部执行，总墙钟 733.559s（12.23 分钟）；不与当前 30m 项目级正交主档混算。
+description: 历史参考六臂并行测试：旧 30m 逐题协议 pi/opencode/claude-code/dsh/codex/antigravity ×64 任务，384 episodes，总墙钟 733.559s；380/384 通过；列出失败任务与版本矩阵。
+asof: 2026-12-23
 ---
 
 **所属总览。** [返回 AIHub 总览](../../../index.html) · [参考架构与产品](../../index.html) · [Benchmark](../index.html)
 
 ## 六臂并行测试（aihub-fast-30min-v1）
+
+**历史协议说明（2026-12-23 更新）。** 本页为旧六臂逐题并行协议（6 臂×64 题×1、120s/题）。当前五档 3m/10m/30m/100m/full 中，30m 为统一 64 题项目级正交主档（整体交付耗时+完整性、k=5、cap 1800s；固定 deepseek-flash 测评 harness，固定 dsh 模型轴待重跑），3m/10m 为小档诊断，100m 为 6000s 例外，full 为外部 Top30（见 [测评标准](../../../standards/index.html) 与 [测评结果](../../../results/index.html)）。本页仅历史/参考，不与当前 30m 正交结果混算。
 
 **依据与范围。** 参考 [harness 六臂评测](https://docs.miaochunhui.cn/projects/opensource/harness.html) 的六个 harness 臂（pi、opencode、claude-code、dsh、codex、antigravity）；本页是 AIHub 的独立并行实测，不复用参考页数据，也不与其 24 道 Terminal-Bench 单题 ×k=2 协议混算或跨版本排名。
 

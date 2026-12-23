@@ -88,26 +88,26 @@ pre,table,.table-wrap,blockquote{break-inside:avoid}
 </nav>
 <main class="wrap">
 <header class="page">
-<p class="kicker">开源项目 · AI 板块 · 数据/调研截至 2026-12-21</p>
+<p class="kicker">开源项目 · AI 板块 · 数据/调研截至 2026-12-23</p>
 <h1>AIHub 详细：两层架构标准 30m 实测</h1>
-<p class="sub">两层架构 LLM mesh（pi child）标准 30m k=3：mesh 190/192 Q4.9965（r1/r3 63/64），未通过 3/3 质量门；按质量门优先口径不做 30m 耗时对比（30m SOTA 基线仅 claude-code 3/3 64/64 Q5，撤回此前 1.77× 对比）。</p>
+<p class="sub">历史参考：两层架构 LLM mesh（pi child）旧 30m 逐题 k=3 协议（非当前项目级主档）：mesh 190/192 Q4.9965（r1/r3 63/64），未通过 3/3 质量门；按质量门优先口径不做 30m 耗时对比（旧七臂 30m 逐题参考中仅 claude-code 3/3 64/64 Q5，撤回此前 1.77× 对比；当前 30m 主档见 results）。</p>
 <p class="ai-links">AI 板块：<span class="current">AIHub</span> · <a href="../../../ai/harness/index.html">harness</a> · <a href="../../../ai/model/index.html">model</a></p>
 <details class="toc" open><summary>本页目录</summary><ol><li><a href="#sec-1">1. 实测结果</a></li><li><a href="#sec-2">2. 两层架构在什么情况下更有效</a></li><li><a href="#sec-3">3. 改进方向</a></li></ol></details>
 </header>
 <article class="card">
 <p><strong>所属总览。</strong> <a href="../../index.html">返回 AIHub 总览</a> · <a href="../index.html">技术方案</a> · <a href="../../results/index.html">测评结果</a> · <a href="../../standards/index.html">测评标准</a> · <a href="../../data-sharing/index.html">数据共享</a></p>
-<p><strong>历史协议说明。</strong> 本页为 2026-12-21 的 120s 协议实测；不参与 2026-12-22 300s 公平重测排名；其 30m 未通过 3/3 质量门，耗时对比无效。</p>
-<p><strong>口径。</strong> 标准 30m 档：64 个 fast 任务（8 类×8）、单题 120s、全局 1800s cap、4 worker、<code>modelhub/deepseek-flash</code> max、同一独立 verifier、k=3 独立重复。task prompt 原样保留（含 <code>Do not use subagents or workflows</code>）；两层架构使用 <strong>pi 作为 child harness</strong>（<code>--child-arm pi --preserve-constraints</code>）。参照方案 <code>pi</code> 按同一独立协议复测（仅作记录，非 30m SOTA 基线）；已发布 30m SOTA 基线为 claude-code（唯一 3/3 64/64 Q5）；七臂 28 并发 k=3 仅列参考。</p>
+<p><strong>历史协议说明。</strong> 本页为 2026-12-21 的旧 30m 逐题（120s/题、k=3）历史协议实测；旧 30m/5-bank 逐题与旧逐题 300s 协议重测均为历史/参考。当前五档 3m/10m/30m/100m/full 中，30m 为项目级正交主档（bank-A 64 题=1 项目、整体交付耗时+完整性、k=5、cap 1800s；固定 deepseek-flash 测评 harness，固定 dsh 模型轴待重跑），3m/10m 为小档诊断，100m 6000s 例外，full 外部 Top30（见 <a href="../../results/index.html">测评结果</a> 与 <a href="../../standards/index.html">测评标准</a>）。其 30m 未通过 3/3 质量门，耗时对比无效。</p>
+<p><strong>口径（旧逐题历史协议）。</strong> 64 个 fast 任务（8 类×8）、单题 120s、全局 1800s cap、4 worker、<code>modelhub/deepseek-flash</code> max、同一独立 verifier、k=3 独立重复；task prompt 原样保留（含 <code>Do not use subagents or workflows</code>）；两层架构使用 <strong>pi 作为 child harness</strong>（<code>--child-arm pi --preserve-constraints</code>）。参照方案 <code>pi</code> 按同协议复测（仅历史记录，非当前主档基线）；旧七臂 30m 逐题参考中仅 claude-code 通过 3/3（64/64 Q5，181.5s，历史参考，非当前主档排名）；七臂 28 并发 k=3 仅历史参考。</p>
 <h2 id="sec-1">1. 实测结果</h2>
-<div class="table-wrap"><table><thead><tr><th scope="col">方案</th><th scope="col">3 次 makespan（s）</th><th scope="col">均值</th><th scope="col">通过</th><th scope="col">Quality</th><th scope="col">3/3 质量门</th></tr></thead><tbody><tr><td>参照 pi（同协议 k=3，非 30m SOTA 基线）</td><td>145.19 / 183.16 / 168.93</td><td>165.76s</td><td>192/192</td><td>5.00</td><td>是</td></tr><tr><td><strong>两层架构 LLM mesh（pi child）</strong></td><td>319.52 / 274.20 / 286.02</td><td><strong>293.25s</strong></td><td>190/192</td><td>4.9965</td><td>否（r2 64/64，r1/r3 63/64）</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th scope="col">方案</th><th scope="col">3 次 makespan（s）</th><th scope="col">均值</th><th scope="col">通过</th><th scope="col">Quality</th><th scope="col">3/3 质量门</th></tr></thead><tbody><tr><td>参照 pi（同协议 k=3，历史记录）</td><td>145.19 / 183.16 / 168.93</td><td>165.76s</td><td>192/192</td><td>5.00</td><td>是</td></tr><tr><td><strong>两层架构 LLM mesh（pi child）</strong></td><td>319.52 / 274.20 / 286.02</td><td><strong>293.25s</strong></td><td>190/192</td><td>4.9965</td><td>否（r2 64/64，r1/r3 63/64）</td></tr></tbody></table></div>
 <ul>
-<li><strong>质量门结论：</strong> mesh 190/192、Quality 4.9965，r1/r3 在 <code>log-summary</code> 隐藏测试失败（Q4.67），未通过 3/3 质量门；30m 已发布 SOTA 基线仅 claude-code 通过 3/3（64/64 Q5，181.5s）；本轮未运行 claude-code mesh 对照。双方未同时通过 3/3 质量门，按质量门优先口径 <strong>不能比较耗时</strong>，撤回此前“mesh 慢 1.77×”的对比结论；原始 makespan（pi 165.76s、mesh 293.25s）仅作记录、不参与 SOTA 结论。
+<li><strong>质量门结论：</strong> mesh 190/192、Quality 4.9965，r1/r3 在 <code>log-summary</code> 隐藏测试失败（Q4.67），未通过 3/3 质量门；旧七臂 30m 逐题参考中仅 claude-code 通过 3/3（64/64 Q5，181.5s，历史参考）；本轮未运行 claude-code mesh 对照。双方未同时通过 3/3 质量门，按质量门优先口径 <strong>不能比较耗时</strong>，撤回此前“mesh 慢 1.77×”的对比结论；原始 makespan（pi 165.76s、mesh 293.25s）仅作历史记录、不参与当前主档排名。
 </li>
 <li><strong>失败与重试：</strong> r1、r3 均在 <code>log-summary</code> 隐藏测试失败（Q4.67），LLM supervisor 各触发 1 次 retry（attempts 65/64/65），重试仍失败；r2 64/64 Q5。失败不是超时或可恢复的可见测试失败，盲重试无法修复。
 </li>
 <li><strong>Mesh 均值开销：</strong> planner 24.47s、setup 79.18s、dispatch 189.34s、supervisor 合计 67.12s；相对 pi 的额外均值约 127s/批。
 </li>
-<li><strong>已发布 30m 参考：</strong> 七臂中仅 claude-code 通过 3/3 质量门（3 次 64/64 Q5，均 181.5s）；其余臂（pi 64/63/64、opencode 63/64/64、antigravity 64/63/64、OpenWorker 64/62/61、dsh 64/60/63、codex 64/64/61）均未过 3/3，按口径只报告质量结果、不参与耗时排名。本轮 pi 独立复测 192/192 Q5 仅作记录，不改变 30m SOTA 基线为 claude-code。
+<li><strong>旧七臂 30m 逐题参考（历史）：</strong> 仅 claude-code 通过 3/3 质量门（3 次 64/64 Q5，均 181.5s）；其余臂（pi 64/63/64、opencode 63/64/64、antigravity 64/63/64、OpenWorker 64/62/61、dsh 64/60/63、codex 64/64/61）均未过 3/3，按口径只报告质量结果、不参与耗时排名。本轮 pi 独立复测 192/192 Q5 仅作历史记录，不构成当前 30m 正交主档排名。
 </li></ul>
 <h2 id="sec-2">2. 两层架构在什么情况下更有效</h2>
 <ul>
@@ -117,7 +117,7 @@ pre,table,.table-wrap,blockquote{break-inside:avoid}
 </li>
 <li><strong>任务可分解或超出单 session 容量。</strong> 30m 的 64 个任务互相独立，mesh 仍是 1 task=1 package，无任务内分解收益；多模块/大任务可拆成独立子包并行、缩短关键路径，并突破单 session 上下文/子代理上限。
 </li>
-<li><strong>异构 child 路由/fallback。</strong> pi 在 10m 最快、30m 独立复测 192/192 Q5，但已发布 30m pi 64/63/64；claude-code 30m 3/3 64/64。mesh 可把易错任务（如 log-summary）路由给 claude-code/OpenWorker，或失败后换 child 重试，以质量/可靠性换时间；纯 pi child 无法体现这一优势。
+<li><strong>异构 child 路由/fallback。</strong> 旧协议下 pi 在 10m 最快、30m 独立复测 192/192 Q5，但旧七臂 30m pi 64/63/64；claude-code 旧 30m 3/3 64/64（均为历史参考）。mesh 可把易错任务（如 log-summary）路由给 claude-code/OpenWorker，或失败后换 child 重试，以质量/可靠性换时间；纯 pi child 无法体现这一优势。
 </li>
 <li><strong>并发/配额与规模。</strong> 当前 30m 不满足双方 3/3 质量门前提，无法确认速度优势；若允许更高并发、任务可拆分或 child 单任务很长，调度/并行收益才会显现。更多任务仅摊薄 planner 固定成本，setup/supervisor 仍按任务线性增长（本次约 2.3s/任务）。
 </li>
@@ -127,16 +127,16 @@ pre,table,.table-wrap,blockquote{break-inside:avoid}
 <ul>
 <li><strong>Lazy supervisor：</strong> 仅失败或 verifier 不通过时调用 supervisor（当前 64 次调用约 67s 合计），预计可省去大部分监督开销；<strong>并行 setup</strong>（79s → 预计 ~10–20s）；简化 planner 输出（24s）；隐藏测试不可见时避免无效重试。
 </li>
-<li><strong>异构 fallback：</strong> pi 为默认 child；对 <code>log-summary</code> 等已知/可识别失败任务 fallback 到 claude-code 或其他 SOTA child；需要多 child 对照数据验证收益与成本。
+<li><strong>异构 fallback：</strong> pi 为默认 child；对 <code>log-summary</code> 等已知/可识别失败任务 fallback 到 claude-code 或其他参考 child；需要多 child 对照数据验证收益与成本。
 </li>
-<li><strong>验证层次：</strong> 先在 30m 做低开销/lazy supervisor 与 fallback 消融；再在 100m/hard、多模块大任务、k≥5 上验证质量/可靠性收益；10m/30m fast 饱和任务不作为 mesh 速度收益场景。
+<li><strong>验证层次：</strong> 当前 30m 正交主档（k=5）与 100m 端到端按项目级交付口径验证；lazy supervisor 与 fallback 消融再在 100m/hard、多模块大任务上验证质量/可靠性收益；旧 10m/30m fast 饱和逐题任务不作为 mesh 速度收益场景。
 </li>
 <li><strong>证据：</strong> 共享数据 <code>/hf3fs-jd/shared/aihub/aihub-mesh-30m-20261221/</code>（<code>report.md</code>、<code>comparison.json</code>、<code>runs/standard-30m-sota-pi-r1..r3-20261221/</code>、<code>runs/standard-30m-mesh-llm-pi-r1..r3-20261221/</code>、<code>run.log</code>）；仓库副本 <code>ops/aihub-mesh-30m/</code>。
 </li></ul>
 </article>
 </main>
 <footer class="doc-updated">
-  <p>最后修改：2026-12-23 12:17:20 +08:00</p>
+  <p>最后修改：2026-12-23 15:57:30 +08:00</p>
   <p>本页版本：<strong>v3</strong>（2026-12-22，<a href="#page-changelog">变更记录</a>）</p>
 </footer>
 <section class="page-changelog" id="page-changelog">

@@ -19,6 +19,7 @@ DEFAULT_OUT = '/hf3fs-jd/data/tmp/aihub-project-20261223'
 TIERS = {
     '3m': {'task_ids': ['task1-bugfix-intervals','task2-feature-csvstats','task3-migration-config','dedupe-events','gradebook','json-to-env','lru-cache','log-summary'], 'cap': 180.0},
     '10m': {'task_ids': ['algorithm-02','algorithm-03','algorithm-04','bugfix-02','bugfix-03','bugfix-04','cli-tool-02','cli-tool-03','cli-tool-04','config-migration-02','config-migration-03','config-migration-05','data-processing-02','data-processing-03','data-processing-04','data-structures-02','data-structures-05','lru-cache','feature-04','feature-05','feature-08','migration-02','migration-07','task3-migration-config'], 'cap': 600.0},
+    '30m': {'cap': 1800.0},
 }
 
 def utc_now():
@@ -132,16 +133,21 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--data-dir', default=DEFAULT_DATA_DIR)
     ap.add_argument('--out-root', default=DEFAULT_OUT)
-    ap.add_argument('--tier', choices=['3m','10m'], required=True)
+    ap.add_argument('--tier', choices=['3m','10m','30m'], required=True)
     ap.add_argument('--arms', default='pi,opencode,claude-code,dsh,codex,antigravity,openworker')
     ap.add_argument('--repeats', type=int, default=5)
     ap.add_argument('--run-id', default=None)
     a = ap.parse_args()
     data_dir = Path(a.data_dir); out_root = Path(a.out_root); tier = a.tier
     manifest = json.loads((data_dir/'manifest.json').read_text())
-    wanted = set(TIERS[tier]['task_ids']); tasks = [t for t in manifest['tasks'] if t['task_id'] in wanted]
-    if len(tasks) != len(wanted):
-        raise SystemExit(f'task mismatch: expected {len(wanted)}, got {len(tasks)}')
+    if tier == '30m':
+        tasks = list(manifest['tasks'])
+    else:
+        wanted = set(TIERS[tier]['task_ids']); tasks = [t for t in manifest['tasks'] if t['task_id'] in wanted]
+        if len(tasks) != len(wanted):
+            raise SystemExit(f'task mismatch: expected {len(wanted)}, got {len(tasks)}')
+    if tier == '30m' and len(tasks) < 64:
+        raise SystemExit(f'30m task bank too small: {len(tasks)}')
     arms = [x.strip() for x in a.arms.split(',') if x.strip()]
     key = six.load_key()
     out_root.mkdir(parents=True, exist_ok=True)
