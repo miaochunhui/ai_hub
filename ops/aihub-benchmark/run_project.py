@@ -6,7 +6,7 @@ tier are delivered together as one project. No per-task sandbox/timeout. Only a 
 global deadline is enforced; completeness is verified after the delivery using the
 independent verifier task-by-task on the delivered workspace snapshot.
 """
-import argparse, concurrent.futures, json, os, shutil, signal, subprocess, sys, time
+import argparse, concurrent.futures, hashlib, json, os, shutil, signal, subprocess, sys, time
 from pathlib import Path
 
 SCRIPT_DIR = Path(__file__).resolve().parent
@@ -16,6 +16,9 @@ import verify
 
 DEFAULT_DATA_DIR = '/hf3fs-jd/data/tmp/aihub-30m-banks-20261222/bank-A'
 DEFAULT_OUT = '/hf3fs-jd/data/tmp/aihub-project-20261223'
+SKILL_FILE = None
+SKILL_TEXT = ''
+SKILL_SHA = None
 TIERS = {
     '3m': {'task_ids': ['task1-bugfix-intervals','task2-feature-csvstats','task3-migration-config','dedupe-events','gradebook','json-to-env','lru-cache','log-summary'], 'cap': 180.0},
     '10m': {'task_ids': ['algorithm-02','algorithm-03','algorithm-04','bugfix-02','bugfix-03','bugfix-04','cli-tool-02','cli-tool-03','cli-tool-04','config-migration-02','config-migration-03','config-migration-05','data-processing-02','data-processing-03','data-processing-04','data-structures-02','data-structures-05','lru-cache','feature-04','feature-05','feature-08','migration-02','migration-07','task3-migration-config'], 'cap': 600.0},
@@ -48,7 +51,16 @@ def build_bundle(data_dir, tier, out_root, rep, arm, tasks, manifest_path):
         p = data_dir / t['prompt_rel']
         ptxt = p.read_text(encoding='utf-8').strip() if p.exists() else ''
         sections.append(f'### Task {i}: {tid}\nDirectory: tasks/{tid}/\n\n{ptxt}\n')
-    prompt = (
+    skill_prefix = ''
+    if SKILL_TEXT:
+        skill_prefix = (
+            '## Soft-skill guidance (generic working principles; not task answers)\n'
+            'Apply these methods where relevant; never memorize task IDs, fixtures, or hidden checks. '
+            'If this guidance conflicts with a task README/prompt, the task contract wins.\n\n'
+            + SKILL_TEXT.strip() + '\n\n---\n\n'
+        )
+        (run_dir / 'SKILL.md').write_text(SKILL_TEXT)
+    prompt = skill_prefix + (
         f'You are delivering the complete {tier} benchmark project in the current directory. '
         f'This is ONE project delivery containing all {len(tasks)} tasks; complete ALL of them. '
         'Each task repository is under tasks/<task_id>/ and has its own README/tests. '
@@ -125,6 +137,7 @@ def run_one_arm(arm, tier, rep, tasks, data_dir, out_root, key):
         'complete': bool(passed == planned and not timed_out and not run_error and returncode == 0),
         'quality_mean': round(sum((r.get('quality_score') or 0) for r in task_results)/planned, 4) if planned else 0.0,
         'task_results': task_results,
+        'skill_file': SKILL_FILE, 'skill_sha256': SKILL_SHA,
     }
     (run_dir / 'result.json').write_text(json.dumps(result, ensure_ascii=False, indent=2)+'\n')
     return result
@@ -137,7 +150,14 @@ def main():
     ap.add_argument('--arms', default='pi,opencode,claude-code,dsh,codex,antigravity,openworker')
     ap.add_argument('--repeats', type=int, default=5)
     ap.add_argument('--run-id', default=None)
+    ap.add_argument('--skill-file', default=None, help='optional generic skill guidance file injected into project prompt')
     a = ap.parse_args()
+    global SKILL_FILE, SKILL_TEXT, SKILL_SHA
+    if a.skill_file:
+        sp = Path(a.skill_file).resolve()
+        SKILL_FILE = str(sp); SKILL_TEXT = sp.read_text(encoding='utf-8') if sp.exists() else ''
+        SKILL_SHA = hashlib.sha256(SKILL_TEXT.encode('utf-8')).hexdigest() if SKILL_TEXT else None
+        print(f'SKILL_LOADED file={SKILL_FILE} sha256={SKILL_SHA} bytes={len(SKILL_TEXT.encode())}', flush=True)
     data_dir = Path(a.data_dir); out_root = Path(a.out_root); tier = a.tier
     manifest = json.loads((data_dir/'manifest.json').read_text())
     if tier == '30m':
@@ -165,7 +185,7 @@ def main():
                     print(f'PROJECT_ARM_ERROR tier={tier} r{rep} {arm} {exc}', flush=True)
         # summary for this tier/repeat
         rep_dir = out_root / tier / f'r{rep}'
-        summary = {'tier': tier, 'repeat': rep, 'cap_s': TIERS[tier]['cap'], 'tasks_planned': len(tasks), 'arms': {}}
+        summary = {'tier': tier, 'repeat': rep, 'cap_s': TIERS[tier]['cap'], 'tasks_planned': len(tasks), 'skill_file': SKILL_FILE, 'skill_sha256': SKILL_SHA, 'arms': {}}
         for arm in arms:
             rp = rep_dir / arm / 'result.json'
             if rp.exists():

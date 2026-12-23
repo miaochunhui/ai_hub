@@ -13,7 +13,7 @@ asof: 2026-12-23
 - [技术方案](./technical/index.html)：harness-of-harnesses 两层架构、adapter 契约、调度/隔离/独立验收、预算与 MVP 实测差距。
 - [竞品分析](./competitive/index.html)：按知名度与效果排序的 Top 10 竞品与简要分析，其余竞品折叠展开。
 - [测评标准](./standards/index.html)：**五档** `3m / 10m / 30m / 100m / full`；正式主档 30m（bank-A 64 题=单项目，约 30 分钟题量）按正交 model×harness 测评（固定 `deepseek-flash` 测评 harness，固定 `dsh` 测评模型）；项目级整体交付耗时+完整性、k=5、cap 1800s；历史 harness.html / model-compare.html 已整合为参考页，不混算。
-- [测评结果](./results/index.html)：**model×harness 正交矩阵**；Harness 轴（固定 deepseek-flash、统一 30m 64 题项目级）整体交付耗时/完整性与 7 臂运行（openworker 5/5 repeats rc=1 为 proxy 基础设施失败，如实标注）；Model 轴（固定 dsh、统一 30m）待重跑；3m/10m 小档诊断；旧逐题 30m/5-bank 仅历史。
-- [Harness 轴测评](./evaluation/harness/index.html) · [Model 轴测评](./evaluation/model-compare/index.html)：整合历史 harness.html v035 与 model-compare.html v006；与统一 30m 正式协议明确区分。
+- [测评结果](./results/index.html)：**model×harness 正交矩阵**；Harness 轴（固定 deepseek-flash、统一 30m 64 题项目级）7 臂整体交付耗时/完整性（openworker 长 prompt 修复后 415.16s/2/5；opencode 518.02s/3/5；pi 850.58s/4/5 等）；Model 轴（固定 dsh、统一 30m）待重跑；3m/10m 小档诊断；旧逐题 30m/5-bank 仅历史。
+- [Harness 轴测评](./evaluation/harness/index.html) · [Model 轴测评](./evaluation/model-compare/index.html) · [Soft Skills 实验](./evaluation/skills/index.html)：整合历史 harness.html v035 与 model-compare.html v006；与统一 30m 正式协议明确区分。
 - [发展规划](./roadmap/index.html)：harness-of-harnesses 分阶段工作计划、验收标准、风险与边界。
 - [数据共享](./data-sharing/index.html)：项目共享数据在 3FS `/hf3fs-jd/shared/aihub/`，所有用户可读不可写；目录、获取/校验、权限与更新流程。

@@ -5,7 +5,7 @@ description: 五档、30m 正交 Harness 轴结果、3m/10m 小档诊断、旧�
 asof: 2026-12-23
 ---
 
-**所属总览。** [返回总览](../../index.html) · [测评标准](../../standards/index.html) · [测评结果](../../results/index.html) · [Harness 轴](../../evaluation/harness/index.html) · [Model 轴](../../evaluation/model-compare/index.html)
+**所属总览。** [返回总览](../../index.html) · [测评标准](../../standards/index.html) · [Soft Skills 实验](../../evaluation/skills/index.html) · [测评结果](../../results/index.html) · [Harness 轴](../../evaluation/harness/index.html) · [Model 轴](../../evaluation/model-compare/index.html)
 
 ## 分级（含 full）
 
@@ -21,21 +21,21 @@ asof: 2026-12-23
 
 ## 30m 统一 bank-A 正交 Harness 轴结果（k=5×7 臂，cap 1800s）
 
-数据 `/hf3fs-jd/data/tmp/aihub-harness-30m-20261223/30m/r{1..5}`（5 份 summary 齐全，35 次整档交付，0 verify 异常/0 run_error；runner `run_project.py`，分析 `analyze_project.py --tiers 30m`）。整体交付耗时=**全部 5 次**均值(s)。
+数据：原 6 臂 `/hf3fs-jd/data/tmp/aihub-harness-30m-20261223`（30 run）；openworker 修复后单独补跑 `/hf3fs-jd/data/tmp/aihub-openworker-30m-20261223`（5 run，非同一轮；`PROJECT_TASKS.md` 短指针）；整体耗时=5 次均值(s)。
 
 | Harness | 均值(s) | 完整/5 | completeness | 超时 |
 | --- | ---: | ---: | ---: | ---: |
+| openworker（修复后） | **415.16** | 2/5 | 0.975 | 0 |
 | opencode | **518.02** | 3/5 | 0.991 | 0 |
 | pi | 850.58 | 4/5 | 0.997 | 0 |
 | antigravity | 916.43 | 4/5 | 0.997 | 0 |
 | claude-code | 940.63 | 4/5 | 0.997 | 0 |
 | codex | 1021.65 | 4/5 | 0.997 | 0 |
 | dsh | 1446.75* | 3/5 | 0.997 | 1 |
-| openworker（proxy 失败，单列） | 6.58 | 0/5 | 0.000 | 0 |
 
-- **openworker 为基础设施/proxy 失败**：5 次均在 6–7s 被 harness 拒绝（proxy 报 `model_not_found`，rc=1、completeness=0.0），如实单列、不计入 harness 能力排名，不当作能力失败、不静默重试或伪造；proxy 修复后按同标准补跑。
-- **耗时与完整性并列**：`opencode` 均值最低（518.02s）但完整 3/5（0.991，r4 62/64、r5 63/64）；`pi`/`claude-code`/`codex`/`antigravity` 均 4/5（0.997，均值 850.58–1021.65s）；`dsh` 均值 1446.75* 含 1 次 cap 右删失，非实际完成耗时。
-- **失败/超时**：`log-summary` 5 臂各失败 1 次（pi r4、opencode r4、claude-code r3、codex r4、dsh r2），为 hidden 尾部空白断言歧义（题面修订项），严格计入 completeness；另 opencode r4 `cli-tool-08`、opencode r5 `feature-04`、antigravity r2 `bugfix-03` 各 1 次。`dsh` r4 在 1800s cap 被 SIGKILL 但快照 64/64 全通过（deadline-full，全内容 4/5），不计 strict `complete`、单列不隐藏。5 次 wall 明细见 [测评结果](../../results/index.html)。
+- **openworker 修复后重跑**：30m 原 5/5 rc=1 是 80KB prompt 被 OpenWorker harness 拒绝（非 ModelHub API 故障）；shim 以 `PROJECT_TASKS.md`+短指针修复后 k=5 均值 **415.16s**、complete **2/5**、completeness **0.975**、0 超时；旧失败保留历史。
+- **耗时与完整性并列**：`openworker` 均值最低（415.16s）但完整仅 2/5（0.975，8 题次失败）；4/5 完整臂中 `pi` 850.58s 最低；`opencode` 518.02s/3/5（0.991）；`antigravity` 916.43s、`claude-code` 940.63s、`codex` 1021.65s 均 4/5；`dsh` 1446.75* 3/5 含 1 次 cap 右删失。无臂在耗时与完整性同时领先，**不宣称 SOTA**。
+- **失败/超时**：openworker 8 题次失败（data-structures-04×2、cli-tool-06/07/08、log-summary、data-processing-03、json-to-env）；其余 6 臂共 8 题次（log-summary×5 为 hidden 空白歧义；opencode cli-tool-08/feature-04、antigravity bugfix-03 各 1）；`dsh` r4 在 cap 被 SIGKILL 但快照 64/64（deadline-full，3/5 strict）。
 
 ## 3m / 10m 项目级小档诊断（非正式 30m 结论）
 
@@ -57,5 +57,5 @@ asof: 2026-12-23
 
 ## 复现与限制
 
-- **复现**：`run_project.py` 一次交付全题、仅档位级 cap，交付后独立 `verify.verify_episode` 校验；分析 `ops/aihub-project/analyze_project.py`；数据/日志 `/hf3fs-jd/data/tmp/aihub-harness-30m-20261223*`；口径见 [测评标准](../../standards/index.html)。
+- **复现/补跑**：openworker 为修复后单独单臂 k=5 补跑（`PROJECT_TASKS.md` 回退，非原 7 臂同轮）；其余 6 臂同轮；`run_project.py` + 独立 verifier；分析 `analyze_project.py`；口径见 [测评标准](../../standards/index.html) · [Soft Skills 实验](../../evaluation/skills/index.html)。
 - **限制**：k=5、单题库（bank-A），不作跨题库/domain/显著性结论；同机工作区/HOME/进程组（非容器/cgroup、无硬配额）；隐藏测试同机可读，依赖 verifier+扫描；Model 轴（固定 dsh）统一重跑待做。

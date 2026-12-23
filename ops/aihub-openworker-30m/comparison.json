@@ -1,0 +1,186 @@
+{
+  "schema": "aihub.openworker-30m-comparison.v1",
+  "date": "2026-12-23",
+  "tier": "30m",
+  "tasks": 64,
+  "model": "modelhub/deepseek-flash",
+  "global_wall_cap_s": 1800,
+  "k": 5,
+  "data_dir": "/hf3fs-jd/data/tmp/aihub-openworker-30m-20261223/30m",
+  "root_cause": "OpenWorker harness rejected the ~80KB single project prompt; not a ModelHub API failure",
+  "fix": "owteams_shim.py writes prompts >40000 bytes verbatim to workspace PROJECT_TASKS.md and sends a short pointer prompt",
+  "before_fix": {
+    "repeats": 5,
+    "returncode_nonzero": 5,
+    "returncode": 1,
+    "wall_s_range": [6, 7],
+    "interpretation": "harness-side prompt-size rejection before model work could start",
+    "modelhub_api_fault": false
+  },
+  "after_fix": [
+    {
+      "repeat": 1,
+      "wall_s": 421.028,
+      "complete": true,
+      "completeness": 1.0,
+      "timed_out": false,
+      "returncode": 0,
+      "tasks_passed": 64,
+      "tasks_planned": 64,
+      "quality_mean": 5.0,
+      "failures": [],
+      "stderr_bytes": 0,
+      "stderr_empty": true,
+      "proxy_404": false,
+      "prompt_bytes": 80805,
+      "project_tasks_md_bytes": 80805,
+      "project_tasks_md_matches_prompt": true,
+      "read_project_tasks_md": true
+    },
+    {
+      "repeat": 2,
+      "wall_s": 385.586,
+      "complete": false,
+      "completeness": 0.9219,
+      "timed_out": false,
+      "returncode": 0,
+      "tasks_passed": 59,
+      "tasks_planned": 64,
+      "quality_mean": 4.6861,
+      "failures": [
+        {
+          "task_id": "data-structures-04",
+          "quality_score": 4.25,
+          "reasons": ["hidden tests failed"]
+        },
+        {
+          "task_id": "cli-tool-06",
+          "quality_score": 0.0,
+          "reasons": ["visible tests failed", "hidden tests failed"]
+        },
+        {
+          "task_id": "cli-tool-07",
+          "quality_score": 0.66,
+          "reasons": ["visible tests failed", "hidden tests failed"]
+        },
+        {
+          "task_id": "cli-tool-08",
+          "quality_score": 0.0,
+          "reasons": ["visible tests failed", "hidden tests failed"]
+        },
+        {
+          "task_id": "log-summary",
+          "quality_score": 0.0,
+          "reasons": ["visible tests failed", "hidden tests failed"]
+        }
+      ],
+      "stderr_bytes": 0,
+      "stderr_empty": true,
+      "proxy_404": false,
+      "prompt_bytes": 80805,
+      "project_tasks_md_bytes": 80805,
+      "project_tasks_md_matches_prompt": true,
+      "read_project_tasks_md": true
+    },
+    {
+      "repeat": 3,
+      "wall_s": 400.206,
+      "complete": false,
+      "completeness": 0.9844,
+      "timed_out": false,
+      "returncode": 0,
+      "tasks_passed": 63,
+      "tasks_planned": 64,
+      "quality_mean": 4.9895,
+      "failures": [
+        {
+          "task_id": "data-processing-03",
+          "quality_score": 4.33,
+          "reasons": ["hidden tests failed"]
+        }
+      ],
+      "stderr_bytes": 0,
+      "stderr_empty": true,
+      "proxy_404": false,
+      "prompt_bytes": 80805,
+      "project_tasks_md_bytes": 80805,
+      "project_tasks_md_matches_prompt": true,
+      "read_project_tasks_md": true
+    },
+    {
+      "repeat": 4,
+      "wall_s": 438.596,
+      "complete": true,
+      "completeness": 1.0,
+      "timed_out": false,
+      "returncode": 0,
+      "tasks_passed": 64,
+      "tasks_planned": 64,
+      "quality_mean": 5.0,
+      "failures": [],
+      "stderr_bytes": 0,
+      "stderr_empty": true,
+      "proxy_404": false,
+      "prompt_bytes": 80805,
+      "project_tasks_md_bytes": 80805,
+      "project_tasks_md_matches_prompt": true,
+      "read_project_tasks_md": true
+    },
+    {
+      "repeat": 5,
+      "wall_s": 430.392,
+      "complete": false,
+      "completeness": 0.9688,
+      "timed_out": false,
+      "returncode": 0,
+      "tasks_passed": 62,
+      "tasks_planned": 64,
+      "quality_mean": 4.9805,
+      "failures": [
+        {
+          "task_id": "json-to-env",
+          "quality_score": 4.5,
+          "reasons": ["hidden tests failed"]
+        },
+        {
+          "task_id": "data-structures-04",
+          "quality_score": 4.25,
+          "reasons": ["hidden tests failed"]
+        }
+      ],
+      "stderr_bytes": 0,
+      "stderr_empty": true,
+      "proxy_404": false,
+      "prompt_bytes": 80805,
+      "project_tasks_md_bytes": 80805,
+      "project_tasks_md_matches_prompt": true,
+      "read_project_tasks_md": true
+    }
+  ],
+  "summary": {
+    "mean_wall_s": 415.162,
+    "mean_completeness": 0.97502,
+    "complete_repeats": 2,
+    "complete_over_5": "2/5",
+    "all_timed_out": false,
+    "all_returncode_zero": true,
+    "tasks_passed_total": 312,
+    "tasks_total": 320,
+    "pass_rate": 0.975,
+    "mean_quality": 4.93122,
+    "unique_failed_task_ids": [
+      "cli-tool-06",
+      "cli-tool-07",
+      "cli-tool-08",
+      "data-processing-03",
+      "data-structures-04",
+      "json-to-env",
+      "log-summary"
+    ],
+    "failed_task_instances": 8,
+    "project_tasks_md_fallback_effective": true,
+    "all_stderr_empty": true,
+    "any_proxy_404": false
+  },
+  "conclusion": "Fallback to PROJECT_TASKS.md resolved the OpenWorker harness rejection: all 5 repeats completed with rc=0, empty stderr, no proxy 404, and 385.6-438.6s wall (mean 415.16s, well under the 1800s cap), versus pre-fix 5/5 rc=1 at 6-7s. 2/5 repeats fully passed 64/64; 312/320 tasks passed overall, with remaining failures being task test failures rather than harness or ModelHub API errors."
+}

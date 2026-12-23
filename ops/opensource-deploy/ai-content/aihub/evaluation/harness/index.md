@@ -5,7 +5,7 @@ description: AIHub Harness 轴测评：固定 deepseek-flash、统一 30m 64 题
 asof: 2026-12-23
 ---
 
-**所属总览。** [返回 AIHub 总览](../../index.html) · [测评标准](../../standards/index.html) · [测评结果](../../results/index.html) · [Model 轴](../model-compare/index.html) · [历史完整页](https://docs.miaochunhui.cn/projects/opensource/harness.html)
+**所属总览。** [Soft Skills 实验](../skills/index.html) · [返回 AIHub 总览](../../index.html) · [测评标准](../../standards/index.html) · [测评结果](../../results/index.html) · [Model 轴](../model-compare/index.html) · [历史完整页](https://docs.miaochunhui.cn/projects/opensource/harness.html)
 
 ## 1. 统一 Harness 轴测评（正式）
 
@@ -13,7 +13,7 @@ asof: 2026-12-23
 - **统一题库与口径**：30m 档 = 64 题（8 categories ×8）作为一个完整项目，由 harness 一次交付；每个（harness×repeat）一个独立项目工作区/HOME/进程组，不按单题拆沙箱/逐题 timeout；项目全局 cap **1800s**。
 - **重复**：k=5；7 臂：`pi`、`opencode`、`claude-code`、`dsh`、`codex`、`antigravity`、`openworker`；同项目包/工具链/模型/版本/cap。
 - **主指标**：整体交付耗时（每次项目交付 wall-clock，5 次全部纳入，超时 cap 右删失标 `*`，5 次均值+明细）与完整性（完整/5、`completeness`、独立 verifier 交付后校验）并列；complete-only makespan 仅辅助。
-- **当前 30m 结果（k=5，整体交付耗时均值/完整/5）**：opencode 518.02s/3/5；pi 850.58s/4/5；antigravity 916.43s/4/5；claude-code 940.63s/4/5；codex 1021.65s/4/5；dsh 1446.75s*/3/5（1 次 cap 右删失）；openworker 5/5 rc=1 基础设施/proxy 失败、不排名。当前统一 30m 题库为 bank-A 64 题；旧 5-bank 逐题研究仅历史/domain 诊断；模型轴固定 dsh 的正交测评待统一 30m 重跑。
+- **当前 30m 结果（k=5，整体交付耗时均值/完整/5）**：openworker 415.16s/2/5（修复后单独同协议补跑，`PROJECT_TASKS.md` 短指针+8 题次失败，非原 7 臂同轮；不宣称 SOTA）；opencode 518.02s/3/5；pi 850.58s/4/5；antigravity 916.43s/4/5；claude-code 940.63s/4/5；codex 1021.65s/4/5；dsh 1446.75s*/3/5（1 次 cap 右删失）。当前统一 30m 题库为 bank-A 64 题；旧 5-bank 逐题研究仅历史/domain 诊断；模型轴固定 dsh 的正交测评待统一 30m 重跑。
 
 ## 2. 历史参考：多 Agent Harness 横向评测 v035
 

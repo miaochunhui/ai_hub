@@ -22,6 +22,17 @@ def main() -> int:
     ensure_home()
     repo = Path.cwd().resolve()
     prompt = sys.stdin.buffer.read()
+    # The OpenWorker harness rejects very large single prompts (the 30m 64-task
+    # project prompt is ~80KB).  Keep the exact same project specification by
+    # writing it to a workspace file and sending a short pointer prompt; this
+    # preserves the task contract while avoiding the harness prompt-size limit.
+    if len(prompt) > 40000:
+        spec = repo / 'PROJECT_TASKS.md'
+        spec.write_bytes(prompt)
+        prompt = (b'The complete project specification (all tasks, directories, allowed paths, '
+                  b'constraints and required test commands) is in ./PROJECT_TASKS.md in the '
+                  b'current directory. Read it first, then deliver ALL tasks exactly as specified. '
+                  b'Do not modify tests or protected files; finish with a concise summary.\n')
     env = os.environ.copy()
     env.update({
         'OW_HOME': str(HOME),

@@ -64,6 +64,7 @@ PAGES = (
     {"out": "aihub/results/index.html", "source": "aihub/results/index.md", "section": "aihub"},
     {"out": "aihub/evaluation/harness/index.html", "source": "aihub/evaluation/harness/index.md", "section": "aihub"},
     {"out": "aihub/evaluation/model-compare/index.html", "source": "aihub/evaluation/model-compare/index.md", "section": "aihub"},
+    {"out": "aihub/evaluation/skills/index.html", "source": "aihub/evaluation/skills/index.md", "section": "aihub"},
 
     {"out": "aihub/roadmap/index.html", "source": "aihub/roadmap/index.md", "section": "aihub"},
     {"out": "aihub/data-sharing/index.html", "source": "aihub/data-sharing/index.md", "section": "aihub"},
@@ -821,6 +822,7 @@ AI_PAGE_SET = frozenset((
     "aihub/architecture/benchmark/hard/index.html",
     "ai/harness/index.html", "ai/model/index.html",
     "aihub/evaluation/harness/index.html", "aihub/evaluation/model-compare/index.html", "aihub/standards/full-tests/domains/index.html",
+    "aihub/evaluation/skills/index.html",
 ))
 
 

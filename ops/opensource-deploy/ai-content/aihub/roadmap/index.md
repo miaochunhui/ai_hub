@@ -10,7 +10,7 @@ asof: 2026-12-23
 ## 当前基线（2026-12-23）
 
 - **五档：** 3m/10m/30m/100m + full。**30m 正式主档**（bank-A 64 题=1 项目）按正交 model×harness（固定 `deepseek-flash` 测评 harness，固定 `dsh` 测评模型；整体交付+完整性、k=5、cap 1800s）；3m/10m 小档诊断；100m 6000s 超长例外；full 为 Top 30（101,318）外部题库分桶。旧 30m/5-bank 逐题、harness.html v035、model-compare v006 仅历史（[测评结果](../results/index.html)）。
-- **已有能力：** 统一任务/verifier/证据、七款 harness 适配基础、单级 DSH 策略闸门、P1 最小控制面；30m Harness 轴按 k=5 运行（openworker 5/5 repeats rc=1 为 proxy 基础设施失败，如实标注），Model 轴待重跑。
+- **已有能力：** 统一任务/verifier/证据、七款 harness 适配基础、单级 DSH 策略闸门、P1 最小控制面；30m Harness 轴 k=5 完成（openworker 长 prompt 修复后 415.16s/2/5；opencode 518.02s/3/5 等）；Model 轴待重跑。
 - **P1 MVP（历史旧逐题 3m 8 题，非当前主档）：** 主控 LLM 拆解+监督+8 DSH child 186.896s vs 单 session 247.92s（**1.33×**），双方 8/8 Q5.0；含 1 次超时 retry。
 - **未实现/未测：** 实时监督、动态超时、>8 工作包、混合 child、DAG/合并冲突、预算/配额、P2 配对交付时延、生产级调度/HA/TLS；30m Model 轴、100m 端到端与 full 全量待做。
 

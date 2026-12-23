@@ -17,15 +17,11 @@ asof: 2026-12-23
 - `aihub-openworker-20261218/`：OpenWorker 证据/脚本/源码；凭证 token 与 browser 运行时已移出，`node_modules` 不共享；`aihub-skills-full-20261219/`：skills 元数据（代码在 GitLab `mch/aihub-vendor:skills/`）。
 - `aihub-skills-test-20261220/`：Skills 系统化测试证据（静态评估、pilot1/pilot2 原始结果、工程评估、测试计划与日志）；只读。
 - 历史/工具目录：2026-12-04 起各阶段调研、同步、基线、适配器、mesh、skills、harness 与 A4 证据（原目录名/只读）。
-- `aihub-mesh-10m-20261220/`：两层架构标准 10m 实测与 SOTA pi 同协议对比证据（`report.md`、`comparison.json`、`runs/`、运行日志）。
-- `aihub-mesh-30m-20261221/`：两层架构 pi child 标准 30m 实测与 SOTA pi 同协议对比证据（`report.md`、`comparison.json`、`runs/`、日志）。
-- `aihub-skills-full-20261221/`：18 个跟踪仓库全量 skills 清单/校验（归档 tar.gz 在 GitLab `mch/aihub-vendor:skills/`，commit `dd2c206`）。
-- `aihub-harness-highstar-20261221/`：高星 harness/agent 框架扩展元数据（新增 19 个，累计 78 个 scoped sources；归档 tar.gz 在 GitLab `mch/aihub-vendor:sources/` commit `a897d5a`）。
-- `aihub-harness-useful-20261221/`：交付效率工具/UI/应用/技能 + OpenWorker 统一归档元数据（新增 24 GitHub + OpenWorker；累计 103 个 sources；归档在 GitLab `mch/aihub-vendor:sources/` commit `181f44a`）。
-- `aihub-multibank-30m-20261222/` 与 `aihub-30m-banks-20261222.tar.gz`：30m 五题库 A–E（各 64 题、validator 64/64）与旧逐题 k=5 历史证据。
-- `aihub-fair300-20261221/`：2026-12-22 逐题 k=5 历史证据（七臂 10m/30m、300s/题、Wilson 95% 门槛）；工作根保留完整 episode。
+- 历史目录：`aihub-mesh-10m/30m-20261220/21`、`aihub-skills-full-20261221`、`aihub-harness-highstar/useful-20261221`、`aihub-multibank-30m-20261222`、`aihub-fair300-20261221` 等为各阶段历史证据（只读）。
 - `aihub-project-20261223/`：2026-12-23 项目级整档交付证据（3m cap 180s、10m cap 600s；7 臂×k=5；整体交付耗时按全部 run，超时 cap 右删失；完整性并列）；只读；结果见 [测评结果](../results/index.html)。
-- `aihub-harness-30m-20261223/`：2026-12-23 30m 正交 Harness 轴（固定 deepseek-flash）项目级整档交付证据（bank-A 64 题、cap 1800s、7 臂×k=5=35 run，含 summary/result、comparison、report、runner、日志与 EVIDENCE_MANIFEST）；openworker 5/5 为基础设施/proxy 失败（`rc=1`、`model_not_found`，非能力失败、不排名）；dsh r4 超时但 64/64 单列；antigravity r4/r5 重跑已披露。
+- `aihub-openworker-30m-20261223/`：openworker 30m 修复后重跑证据（长 prompt → PROJECT_TASKS.md；k=5、415.16s/2/5/0.975；旧 rc=1 保留历史）。
+- `aihub-skills-20261223/`：Soft Skills 日志提炼/反死记硬背审计/10m A/B 证据（A k=5 -3.8% 噪声、B held-out k=1）。
+- `aihub-harness-30m-20261223/`：2026-12-23 30m 正交 Harness 轴（固定 deepseek-flash）项目级整档交付证据（bank-A 64 题、cap 1800s、7 臂×k=5=35 run，含 summary/result、comparison、report、runner、日志与 EVIDENCE_MANIFEST）；openworker 旧 5/5 rc=1 为长 prompt 被 harness 拒绝（非 ModelHub API 故障），已修复重跑并见 `aihub-openworker-30m-20261223/`；dsh r4 超时但 64/64 单列；antigravity r4/r5 重跑已披露。
 - `manifests/`：`MANIFEST.json`、`benchmarks-assets-manifest.json`、`skills-manifest.json`、`SHA256SUMS`（**权威索引**）。
 
 ## 获取、复制与校验

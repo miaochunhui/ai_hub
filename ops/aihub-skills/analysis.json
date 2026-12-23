@@ -1,0 +1,344 @@
+{
+  "root": "/hf3fs-jd/data/tmp/aihub-harness-30m-20261223",
+  "tier": "30m",
+  "failure_by_task": [
+    [
+      "log-summary",
+      5
+    ],
+    [
+      "bugfix-03",
+      1
+    ],
+    [
+      "cli-tool-08",
+      1
+    ],
+    [
+      "feature-04",
+      1
+    ]
+  ],
+  "failure_by_arm": {
+    "antigravity": [
+      [
+        "bugfix-03",
+        1
+      ]
+    ],
+    "dsh": [
+      [
+        "log-summary",
+        1
+      ]
+    ],
+    "claude-code": [
+      [
+        "log-summary",
+        1
+      ]
+    ],
+    "codex": [
+      [
+        "log-summary",
+        1
+      ]
+    ],
+    "opencode": [
+      [
+        "cli-tool-08",
+        1
+      ],
+      [
+        "log-summary",
+        1
+      ],
+      [
+        "feature-04",
+        1
+      ]
+    ],
+    "pi": [
+      [
+        "log-summary",
+        1
+      ]
+    ]
+  },
+  "arm_stats": {
+    "antigravity": {
+      "runs": 5,
+      "complete": 4,
+      "mean_wall_s": 916.434,
+      "walls": [
+        841.915,
+        787.638,
+        727.061,
+        1106.751,
+        1118.805
+      ],
+      "mean_completeness": 0.9969,
+      "timeouts": 0
+    },
+    "claude-code": {
+      "runs": 5,
+      "complete": 4,
+      "mean_wall_s": 940.63,
+      "walls": [
+        648.98,
+        739.44,
+        908.057,
+        1368.394,
+        1038.277
+      ],
+      "mean_completeness": 0.9969,
+      "timeouts": 0
+    },
+    "codex": {
+      "runs": 5,
+      "complete": 4,
+      "mean_wall_s": 1021.65,
+      "walls": [
+        638.762,
+        816.741,
+        1191.778,
+        1330.307,
+        1130.661
+      ],
+      "mean_completeness": 0.9969,
+      "timeouts": 0
+    },
+    "dsh": {
+      "runs": 5,
+      "complete": 3,
+      "mean_wall_s": 1446.747,
+      "walls": [
+        1073.392,
+        1262.422,
+        1679.65,
+        1800.081,
+        1418.189
+      ],
+      "mean_completeness": 0.9969,
+      "timeouts": 1
+    },
+    "opencode": {
+      "runs": 5,
+      "complete": 3,
+      "mean_wall_s": 518.022,
+      "walls": [
+        430.759,
+        425.326,
+        540.453,
+        504.799,
+        688.774
+      ],
+      "mean_completeness": 0.9906,
+      "timeouts": 0
+    },
+    "openworker": {
+      "runs": 5,
+      "complete": 0,
+      "mean_wall_s": 6.579,
+      "walls": [
+        7.347,
+        6.398,
+        6.197,
+        6.553,
+        6.398
+      ],
+      "mean_completeness": 0.0,
+      "timeouts": 0
+    },
+    "pi": {
+      "runs": 5,
+      "complete": 4,
+      "mean_wall_s": 850.582,
+      "walls": [
+        652.71,
+        879.913,
+        792.431,
+        633.991,
+        1293.864
+      ],
+      "mean_completeness": 0.9969,
+      "timeouts": 0
+    }
+  },
+  "workflow_sample_r1_r4": {
+    "antigravity": {
+      "logs": 2,
+      "bytes": 3215,
+      "test_cmds": 2,
+      "tracebacks": 0,
+      "broad_search": 0,
+      "event_top": [
+        [
+          "?",
+          2
+        ]
+      ]
+    },
+    "claude-code": {
+      "logs": 2,
+      "bytes": 47946233,
+      "test_cmds": 1358,
+      "tracebacks": 67,
+      "broad_search": 72,
+      "event_top": [
+        [
+          "system",
+          39765
+        ],
+        [
+          "assistant",
+          131
+        ],
+        [
+          "user",
+          104
+        ]
+      ]
+    },
+    "codex": {
+      "logs": 2,
+      "bytes": 1035601,
+      "test_cmds": 628,
+      "tracebacks": 317,
+      "broad_search": 18,
+      "event_top": [
+        [
+          "item.completed",
+          151
+        ],
+        [
+          "item.started",
+          124
+        ],
+        [
+          "thread.started",
+          2
+        ],
+        [
+          "turn.started",
+          2
+        ],
+        [
+          "turn.completed",
+          2
+        ],
+        [
+          "error",
+          1
+        ]
+      ]
+    },
+    "dsh": {
+      "logs": 2,
+      "bytes": 1975745,
+      "test_cmds": 580,
+      "tracebacks": 32,
+      "broad_search": 25,
+      "event_top": [
+        [
+          "tool_call",
+          571
+        ],
+        [
+          "tool_result",
+          571
+        ],
+        [
+          "status",
+          394
+        ],
+        [
+          "thinking",
+          186
+        ],
+        [
+          "session",
+          2
+        ],
+        [
+          "text",
+          2
+        ],
+        [
+          "final",
+          1
+        ]
+      ]
+    },
+    "opencode": {
+      "logs": 2,
+      "bytes": 2160863,
+      "test_cmds": 921,
+      "tracebacks": 2,
+      "broad_search": 37,
+      "event_top": [
+        [
+          "tool_use",
+          171
+        ],
+        [
+          "step_start",
+          70
+        ],
+        [
+          "step_finish",
+          70
+        ],
+        [
+          "reasoning",
+          68
+        ],
+        [
+          "text",
+          2
+        ]
+      ]
+    },
+    "pi": {
+      "logs": 2,
+      "bytes": 74369580,
+      "test_cmds": 4025,
+      "tracebacks": 254,
+      "broad_search": 161,
+      "event_top": [
+        [
+          "message_update",
+          39245
+        ],
+        [
+          "message_start",
+          181
+        ],
+        [
+          "message_end",
+          179
+        ],
+        [
+          "tool_execution_start",
+          160
+        ],
+        [
+          "tool_execution_end",
+          160
+        ],
+        [
+          "tool_execution_update",
+          39
+        ],
+        [
+          "turn_start",
+          17
+        ],
+        [
+          "turn_end",
+          15
+        ]
+      ]
+    }
+  }
+}

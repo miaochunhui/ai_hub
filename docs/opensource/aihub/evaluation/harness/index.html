@@ -95,7 +95,7 @@ pre,table,.table-wrap,blockquote{break-inside:avoid}
 <details class="toc" open><summary>本页目录</summary><ol><li><a href="#sec-1">1. 统一 Harness 轴测评（正式）</a></li><li><a href="#sec-2">2. 历史参考：多 Agent Harness 横向评测 v035</a></li></ol></details>
 </header>
 <article class="card">
-<p><strong>所属总览。</strong> <a href="../../index.html">返回 AIHub 总览</a> · <a href="../../standards/index.html">测评标准</a> · <a href="../../results/index.html">测评结果</a> · <a href="../model-compare/index.html">Model 轴</a> · <a href="https://docs.miaochunhui.cn/projects/opensource/harness.html" target="_blank" rel="noopener noreferrer">历史完整页</a></p>
+<p><strong>所属总览。</strong> <a href="../skills/index.html">Soft Skills 实验</a> · <a href="../../index.html">返回 AIHub 总览</a> · <a href="../../standards/index.html">测评标准</a> · <a href="../../results/index.html">测评结果</a> · <a href="../model-compare/index.html">Model 轴</a> · <a href="https://docs.miaochunhui.cn/projects/opensource/harness.html" target="_blank" rel="noopener noreferrer">历史完整页</a></p>
 <h2 id="sec-1">1. 统一 Harness 轴测评（正式）</h2>
 <ul>
 <li><strong>固定模型</strong>：ModelHub <code>deepseek-flash</code>（max）；只改变 harness，避免模型差异污染 harness 排名。
@@ -106,7 +106,7 @@ pre,table,.table-wrap,blockquote{break-inside:avoid}
 </li>
 <li><strong>主指标</strong>：整体交付耗时（每次项目交付 wall-clock，5 次全部纳入，超时 cap 右删失标 <code>*</code>，5 次均值+明细）与完整性（完整/5、<code>completeness</code>、独立 verifier 交付后校验）并列；complete-only makespan 仅辅助。
 </li>
-<li><strong>当前 30m 结果（k=5，整体交付耗时均值/完整/5）</strong>：opencode 518.02s/3/5；pi 850.58s/4/5；antigravity 916.43s/4/5；claude-code 940.63s/4/5；codex 1021.65s/4/5；dsh 1446.75s*/3/5（1 次 cap 右删失）；openworker 5/5 rc=1 基础设施/proxy 失败、不排名。当前统一 30m 题库为 bank-A 64 题；旧 5-bank 逐题研究仅历史/domain 诊断；模型轴固定 dsh 的正交测评待统一 30m 重跑。
+<li><strong>当前 30m 结果（k=5，整体交付耗时均值/完整/5）</strong>：openworker 415.16s/2/5（修复后单独同协议补跑，<code>PROJECT_TASKS.md</code> 短指针+8 题次失败，非原 7 臂同轮；不宣称 SOTA）；opencode 518.02s/3/5；pi 850.58s/4/5；antigravity 916.43s/4/5；claude-code 940.63s/4/5；codex 1021.65s/4/5；dsh 1446.75s*/3/5（1 次 cap 右删失）。当前统一 30m 题库为 bank-A 64 题；旧 5-bank 逐题研究仅历史/domain 诊断；模型轴固定 dsh 的正交测评待统一 30m 重跑。
 </li></ul>
 <h2 id="sec-2">2. 历史参考：多 Agent Harness 横向评测 v035</h2>
 <blockquote><p>完整归档：<a href="https://docs.miaochunhui.cn/projects/opensource/harness.html" target="_blank" rel="noopener noreferrer">harness.html</a>（v035 · 六臂 · k=3 · effort=high；24 题 Terminal-Bench 类任务，32 并发/16GB；与 AIHub 30m 项目级协议不同，<strong>不能混算或直接排名</strong>）。</p></blockquote>
@@ -120,12 +120,12 @@ pre,table,.table-wrap,blockquote{break-inside:avoid}
 </article>
 </main>
 <footer class="doc-updated">
-  <p>最后修改：2026-12-23 16:03:13 +08:00</p>
-  <p>本页版本：<strong>v2</strong>（2026-12-23，<a href="#page-changelog">变更记录</a>）</p>
+  <p>最后修改：2026-12-23 21:41:08 +08:00</p>
+  <p>本页版本：<strong>v3</strong>（2026-12-23，<a href="#page-changelog">变更记录</a>）</p>
 </footer>
 <section class="page-changelog" id="page-changelog">
 <h2>本页变更记录</h2>
-<table class="page-changelog-table"><thead><tr><th>版本</th><th>日期</th><th>变更原因</th></tr></thead><tbody><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/64abe7e9240576c22c94fec87cd719fa143ca080" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v2</a></td><td>2026-12-23</td><td>30m Harness 轴 5 份 summary 齐全后发布正式结果：固定 deepseek-flash、bank-A 64 题项目级 k=5；opencode 518.02s/3/5、pi 850.58s/4/5 等，openworker 为 proxy 基础设施失败；历史 v035 仅参考</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/64abe7e9240576c22c94fec87cd719fa143ca080" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v1</a></td><td>2026-12-23</td><td>整合 harness.html v035 六臂横评参考；新增固定 deepseek-flash 的统一 30m Harness 轴（64 题项目级、k=5、整体交付耗时+完整性）</td></tr></tbody></table>
+<table class="page-changelog-table"><thead><tr><th>版本</th><th>日期</th><th>变更原因</th></tr></thead><tbody><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/0a5f9733dcdd2dd78b48c2e5e76cc946dbd45f47" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v3</a></td><td>2026-12-23</td><td>更新 30m 七臂结果含 openworker 415.16s/2/5；添加 Soft Skills 实验入口</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/64abe7e9240576c22c94fec87cd719fa143ca080" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v2</a></td><td>2026-12-23</td><td>30m Harness 轴 5 份 summary 齐全后发布正式结果：固定 deepseek-flash、bank-A 64 题项目级 k=5；opencode 518.02s/3/5、pi 850.58s/4/5 等，openworker 为 proxy 基础设施失败；历史 v035 仅参考</td></tr><tr><td><a href="https://gitlab.ai4everyone.top/mch/ai_hub/-/commit/64abe7e9240576c22c94fec87cd719fa143ca080" target="_blank" rel="noopener noreferrer" title="在 GitLab 查看该版本提交">v1</a></td><td>2026-12-23</td><td>整合 harness.html v035 六臂横评参考；新增固定 deepseek-flash 的统一 30m Harness 轴（64 题项目级、k=5、整体交付耗时+完整性）</td></tr></tbody></table>
 <p class="pv-note">版本号只增不减；每个版本号链接到对应 GitLab 提交；每次修改正文须同步更新本表与页脚版本。</p>
 </section>
 </body>

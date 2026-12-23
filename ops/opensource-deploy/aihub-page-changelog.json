@@ -38,6 +38,12 @@
         "date": "2026-12-23",
         "reason": "首页更新为五档+30m 正交 model×harness 口径：新增 Harness 轴/Model 轴/Domain 聚类入口；摘要记录 30m Harness 轴结果（opencode 518.02s/3/5、pi 850.58s/4/5 等）、openworker proxy 基础设施失败、Model 轴待重跑与 full 101,318",
         "commit": "64abe7e9240576c22c94fec87cd719fa143ca080"
+      },
+      {
+        "version": "v7",
+        "date": "2026-12-23",
+        "reason": "更新 openworker 30m 修复后结果与 Soft Skills 实验入口；五档/30m 正交口径保持一致",
+        "commit": "0a5f9733dcdd2dd78b48c2e5e76cc946dbd45f47"
       }
     ],
     "aihub/positioning/index.html": [
@@ -194,6 +200,12 @@
         "date": "2026-12-23",
         "reason": "标准改为五档（3m/10m/30m/100m/full）与 30m 正交主档（bank-A 64 题、k=5、cap 1800s、整体交付耗时+完整性、独立 verifier）；Harness 轴固定 deepseek-flash、Model 轴固定 dsh 待统一重跑；披露 openworker proxy 失败口径；3m/10m 小档诊断、旧协议历史、100m 例外与 full 101,318 分桶",
         "commit": "64abe7e9240576c22c94fec87cd719fa143ca080"
+      },
+      {
+        "version": "v15",
+        "date": "2026-12-23",
+        "reason": "更新 openworker 长 prompt 修复事实；新增 Soft Skills 软约束层说明（10m A/B 无稳定收益、禁止题目/隐藏断言泄漏）",
+        "commit": "0a5f9733dcdd2dd78b48c2e5e76cc946dbd45f47"
       }
     ],
     "aihub/results/index.html": [
@@ -334,6 +346,12 @@
         "date": "2026-12-23",
         "reason": "结果页改为 model×harness 正交矩阵：新增 30m Harness 轴七臂整体交付耗时均值/5 次范围/完整/5/completeness/超时/失败明细（opencode 518.02s 3/5、pi 850.58s 4/5、antigravity 916.43s 4/5、claude-code 940.63s 4/5、codex 1021.65s 4/5、dsh 1446.75s* 3/5、openworker proxy model_not_found 基础设施失败单列不排名）；Model 轴待重跑；3m/10m 与旧协议降为历史诊断",
         "commit": "64abe7e9240576c22c94fec87cd719fa143ca080"
+      },
+      {
+        "version": "v24",
+        "date": "2026-12-23",
+        "reason": "openworker 30m 修复后重跑结果（415.16s/2/5/0.975）替换旧 infra 失败行；添加 Soft Skills 实验链接与数据根",
+        "commit": "0a5f9733dcdd2dd78b48c2e5e76cc946dbd45f47"
       }
     ],
     "aihub/roadmap/index.html": [
@@ -360,6 +378,12 @@
         "date": "2026-12-19",
         "reason": "更新发展规划：LLM 拆解器/监督器 MVP 结果、实时监督优先项与下一步",
         "commit": "a1fc5f81249ecf97751f5071874e6a1b4cb8724b"
+      },
+      {
+        "version": "v5",
+        "date": "2026-12-23",
+        "reason": "更新 openworker 修复完成状态与 30m Harness 轴结果",
+        "commit": "0a5f9733dcdd2dd78b48c2e5e76cc946dbd45f47"
       }
     ],
     "aihub/strategy/index.html": [
@@ -868,6 +892,12 @@
         "date": "2026-12-23",
         "reason": "Benchmark 页更新为五档+30m 正交主档：新增 30m Harness 轴 7 臂 k=5 结果与失败/超时说明、openworker proxy 基础设施失败单列、Model 轴待统一重跑、旧协议历史不含混算、100m 例外与 full 101,318/domain 聚类入口",
         "commit": "64abe7e9240576c22c94fec87cd719fa143ca080"
+      },
+      {
+        "version": "v18",
+        "date": "2026-12-23",
+        "reason": "更新 openworker 修复后 30m 结果（415.16s/2/5/0.975）、移除旧 proxy 失败结论；添加 Soft Skills 实验链接",
+        "commit": "0a5f9733dcdd2dd78b48c2e5e76cc946dbd45f47"
       }
     ],
     "aihub/architecture/benchmarks/index.html": [
@@ -2394,6 +2424,12 @@
         "date": "2026-12-23",
         "reason": "新增 30m Harness 轴证据目录 aihub-harness-30m-20261223 说明（bank-A 64 题、cap 1800s、7 臂×k=5=35 run、5 summary/35 result、openworker proxy 失败不重试、dsh r4 deadline-full-timeout 与 antigravity 重跑披露）",
         "commit": "64abe7e9240576c22c94fec87cd719fa143ca080"
+      },
+      {
+        "version": "v15",
+        "date": "2026-12-23",
+        "reason": "新增 aihub-openworker-30m-20261223 与 aihub-skills-20261223 共享证据目录；压缩历史目录",
+        "commit": "0a5f9733dcdd2dd78b48c2e5e76cc946dbd45f47"
       }
     ],
     "aihub/competitive/skill-tests/index.html": [
@@ -2450,6 +2486,12 @@
         "date": "2026-12-23",
         "reason": "30m Harness 轴 5 份 summary 齐全后发布正式结果：固定 deepseek-flash、bank-A 64 题项目级 k=5；opencode 518.02s/3/5、pi 850.58s/4/5 等，openworker 为 proxy 基础设施失败；历史 v035 仅参考",
         "commit": "64abe7e9240576c22c94fec87cd719fa143ca080"
+      },
+      {
+        "version": "v3",
+        "date": "2026-12-23",
+        "reason": "更新 30m 七臂结果含 openworker 415.16s/2/5；添加 Soft Skills 实验入口",
+        "commit": "0a5f9733dcdd2dd78b48c2e5e76cc946dbd45f47"
       }
     ],
     "aihub/evaluation/model-compare/index.html": [
@@ -2478,6 +2520,20 @@
         "date": "2026-12-23",
         "reason": "新增 full-tests Top 30 Domain 聚类页：7 domain 题量加权/等权（软件工程 42,762/10 项、知识 STEM 28,151/6 项、Agentic 22,348/7 项）、Top5 集中度 82,875=81.80%、Top3 加权 92.05%/等权 74.19%、跨切面能力与方法边界",
         "commit": "64abe7e9240576c22c94fec87cd719fa143ca080"
+      }
+    ],
+    "aihub/evaluation/skills/index.html": [
+      {
+        "version": "v1",
+        "date": "2026-12-23",
+        "reason": "新增 Soft Skills 实验页：日志提炼通用原则/反死记硬背审计/10m A/B（A k=5 -3.8% 噪声大、B held-out k=1 方向性）与限制",
+        "commit": "09d9dd5eac3fc65abc5fbd738845b103bba08859"
+      },
+      {
+        "version": "v2",
+        "date": "2026-12-23",
+        "reason": "新增 Soft Skills 实验页：日志提炼通用原则、反死记硬背审计、10m A/B 结果与限制",
+        "commit": "0a5f9733dcdd2dd78b48c2e5e76cc946dbd45f47"
       }
     ]
   }

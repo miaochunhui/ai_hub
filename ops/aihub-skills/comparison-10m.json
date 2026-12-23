@@ -1,0 +1,108 @@
+{
+  "A_base": {
+    "n": 5,
+    "complete": 5,
+    "mean_wall": 246.302,
+    "median_wall": 245.047,
+    "walls": [
+      229.165,
+      195.585,
+      286.646,
+      275.066,
+      245.047
+    ],
+    "mean_completeness": 1.0,
+    "completeness": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "skill_sha": null
+  },
+  "A_skill": {
+    "n": 5,
+    "complete": 5,
+    "mean_wall": 236.912,
+    "median_wall": 242.169,
+    "walls": [
+      198.318,
+      251.584,
+      242.169,
+      256.353,
+      236.138
+    ],
+    "mean_completeness": 1.0,
+    "completeness": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "skill_sha": "c720e6f1ace2f37717e6e3606768740e211a8e08a7ac247a616f9ecb44011169"
+  },
+  "B_base": {
+    "n": 1,
+    "complete": 0,
+    "mean_wall": 600.079,
+    "median_wall": 600.079,
+    "walls": [
+      600.079
+    ],
+    "mean_completeness": 1.0,
+    "completeness": [
+      1.0
+    ],
+    "skill_sha": null
+  },
+  "B_skill": {
+    "n": 1,
+    "complete": 1,
+    "mean_wall": 488.662,
+    "median_wall": 488.662,
+    "walls": [
+      488.662
+    ],
+    "mean_completeness": 1.0,
+    "completeness": [
+      1.0
+    ],
+    "skill_sha": "c720e6f1ace2f37717e6e3606768740e211a8e08a7ac247a616f9ecb44011169"
+  },
+  "A_delta": {
+    "mean_wall_diff_s": -9.39,
+    "pct": -3.8,
+    "complete_before_after": [
+      5,
+      5
+    ],
+    "completeness_before_after": [
+      1.0,
+      1.0
+    ],
+    "wall_pairs": [
+      -30.847,
+      55.999,
+      -44.477,
+      -18.713,
+      -8.909
+    ]
+  },
+  "B_delta": {
+    "mean_wall_diff_s": -111.417,
+    "pct": -18.6,
+    "complete_before_after": [
+      0,
+      1
+    ],
+    "completeness_before_after": [
+      1.0,
+      1.0
+    ],
+    "wall_pairs": [
+      -111.417
+    ]
+  }
+}
