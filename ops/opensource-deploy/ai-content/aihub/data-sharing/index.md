@@ -24,7 +24,7 @@ asof: 2026-12-23
 - `aihub-harness-useful-20261221/`：交付效率工具/UI/应用/技能 + OpenWorker 统一归档元数据（新增 24 GitHub + OpenWorker；累计 103 个 sources；归档在 GitLab `mch/aihub-vendor:sources/` commit `181f44a`）。
 - `aihub-multibank-30m-20261222/` 与 `aihub-30m-banks-20261222.tar.gz`：30m 五题库 A–E（各 64 题、validator 64/64）与旧逐题 k=5 历史证据。
 - `aihub-fair300-20261221/`：2026-12-22 逐题 k=5 历史证据（七臂 10m/30m、300s/题、Wilson 95% 门槛）；工作根保留完整 episode。
-- `aihub-project-20261223/`：2026-12-23 项目级整档交付证据（3m cap 180s、10m cap 600s；7 臂×k=5）；只读；结果见 [测评结果](../results/index.html)。
+- `aihub-project-20261223/`：2026-12-23 项目级整档交付证据（3m cap 180s、10m cap 600s；7 臂×k=5；整体交付耗时按全部 run，超时 cap 右删失；完整性并列）；只读；结果见 [测评结果](../results/index.html)。
 - `manifests/`：`MANIFEST.json`、`benchmarks-assets-manifest.json`、`skills-manifest.json`、`SHA256SUMS`（**权威索引**）。
 
 ## 获取、复制与校验

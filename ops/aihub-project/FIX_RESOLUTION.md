@@ -15,3 +15,11 @@
 11. **P2 README/HANDOFF 历史声明**：保留时间线，新增 2026-12-23.3 说明将旧 30m 逐题标为历史；旧条目不改写。
 
 复核命令：`gen_ai_pages.py --check` PASS（134 页 stale=0）；A4 132 页全部 ≤2 A4；独立数值复核（`EVIDENCE_VERIFY.md`）与最终 `comparison.json` 一致；audit 的旧行作为历史记录保留（`FINAL_AUDIT.md`），本文件说明修复后状态。
+
+
+## 2026-12-23.4 主指标调整（用户要求）
+
+- 结果表主指标改为**整体交付耗时**：每个项目交付 run 从开始到进程结束的 wall-clock，k=5 全部 run 纳入；报告每臂 5 次均值 + 5 次明细/范围；超时/未退出 run 在全局 cap 时刻右删失并标 `*`，不得把 cap 当实际完成时间。
+- 完整性与整体交付耗时并列：保留 `完整/5`、completeness 均值/范围；complete-only makespan 降为辅助诊断，不再作为结果表主耗时列。
+- 更新页面：standards（定义）、results（3m/10m 两表与结论）、benchmark（结果表/说明）；report 重写；`analyze_project.py`/`comparison.json` 新增 `overall_delivery_mean_s` 与 `overall_delivery_values`；同步共享证据、metadata 与 changelog。
+- 完整性与耗时结论：整体交付耗时均值两档最低均为 opencode（3m 33.44s、10m 164.98s），且两档 5/5；其余见 results/report。超时 run 与不完整交付不得宣称比完整交付更快。

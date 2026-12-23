@@ -270,6 +270,15 @@ def collect_tier(root: Path, tier: str, repeats_expected: int):
             'makespan_full_delivery_min_s': rnd(min(fw)) if fw else None,
             'makespan_full_delivery_max_s': rnd(max(fw)) if fw else None,
             'makespan_full_delivery_n': len(fw),
+            # overall delivery time = every project run wall-clock (all k=5 runs included;
+            # timed-out runs are observed at the global cap and are right-censored)
+            'overall_delivery_mean_s': rnd(sum(walls)/len(walls)) if walls else None,
+            'overall_delivery_values': [
+                {'repeat': r['repeat'], 'wall_s': r['wall_s'], 'timed_out': r['timed_out'],
+                 'complete': r['complete'], 'completeness': r['completeness']}
+                for r in aruns
+            ],
+            'overall_delivery_note': 'wall-clock per project run; all k=5 runs included; timed-out runs are observed at cap (right-censored)',
             # all runs wall
             'wall_all_median_s': med(walls),
             'wall_all_min_s': rnd(min(walls)) if walls else None,
@@ -477,10 +486,11 @@ def main(argv=None):
                      'timeout & completeness=1.0 reported separately as deadline-complete '
                      'but not exited within cap'),
         'metric_definitions': {
-            'complete': 'tasks_passed==tasks_planned AND not timed_out AND not run_error',
+            'complete': 'tasks_passed==tasks_planned AND completeness integrity ok AND not timed_out AND not run_error AND returncode==0 (runner result)',
             'complete_count': 'count of strict complete runs out of 5 repeats',
             'completeness': 'independent verifier tasks_passed/tasks_planned on delivered snapshot',
-            'makespan_complete': 'wall_s of strict complete deliveries: median/min/max',
+            'overall_delivery_time': 'wall_s of EVERY project run (all k=5 runs): overall_delivery_mean_s and per-run overall_delivery_values; timed-out/not-exited runs are observed at the global cap (right-censored) and are NOT actual completion times',
+            'makespan_complete': 'auxiliary: wall_s of strict complete deliveries only: median/min/max; not the primary overall delivery time metric',
             'makespan_full_delivery': 'wall_s of all completeness==1.0 deliveries (incl. deadline-cutoff ones): median/min/max',
             'deadline_full_timeout': 'timed_out AND completeness==1.0: delivered fully verified content at cap but process did not exit within cap (SIGKILL); NOT strict complete',
         },

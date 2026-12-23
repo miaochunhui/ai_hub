@@ -1,13 +1,14 @@
 {
   "schema": "aihub.project-delivery-analysis.v1",
-  "generated_at": "2026-12-23T11:57:55+0800",
+  "generated_at": "2026-12-23T12:15:43+0800",
   "source_root": "/hf3fs-jd/data/tmp/aihub-project-20261223",
   "protocol": "project-level whole-tier delivery: one complete project delivery per (tier x repeat x arm), no per-task sandbox/cgroup/per-task timeout, tier-level global cap only (3m=180s, 10m=600s), independent verifier post-delivery; complete = all tasks passed AND exited within cap; timeout & completeness=1.0 reported separately as deadline-complete but not exited within cap",
   "metric_definitions": {
-    "complete": "tasks_passed==tasks_planned AND not timed_out AND not run_error",
+    "complete": "tasks_passed==tasks_planned AND completeness integrity ok AND not timed_out AND not run_error AND returncode==0 (runner result)",
     "complete_count": "count of strict complete runs out of 5 repeats",
     "completeness": "independent verifier tasks_passed/tasks_planned on delivered snapshot",
-    "makespan_complete": "wall_s of strict complete deliveries: median/min/max",
+    "overall_delivery_time": "wall_s of EVERY project run (all k=5 runs): overall_delivery_mean_s and per-run overall_delivery_values; timed-out/not-exited runs are observed at the global cap (right-censored) and are NOT actual completion times",
+    "makespan_complete": "auxiliary: wall_s of strict complete deliveries only: median/min/max; not the primary overall delivery time metric",
     "makespan_full_delivery": "wall_s of all completeness==1.0 deliveries (incl. deadline-cutoff ones): median/min/max",
     "deadline_full_timeout": "timed_out AND completeness==1.0: delivered fully verified content at cap but process did not exit within cap (SIGKILL); NOT strict complete"
   },
@@ -90,6 +91,45 @@
           "makespan_full_delivery_min_s": 36.224,
           "makespan_full_delivery_max_s": 71.528,
           "makespan_full_delivery_n": 4,
+          "overall_delivery_mean_s": 52.101,
+          "overall_delivery_values": [
+            {
+              "repeat": 1,
+              "wall_s": 64.215,
+              "timed_out": false,
+              "complete": false,
+              "completeness": 0.875
+            },
+            {
+              "repeat": 2,
+              "wall_s": 45.789,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 3,
+              "wall_s": 42.748,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 4,
+              "wall_s": 36.224,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 5,
+              "wall_s": 71.528,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            }
+          ],
+          "overall_delivery_note": "wall-clock per project run; all k=5 runs included; timed-out runs are observed at cap (right-censored)",
           "wall_all_median_s": 45.789,
           "wall_all_min_s": 36.224,
           "wall_all_max_s": 71.528,
@@ -289,6 +329,45 @@
           "makespan_full_delivery_min_s": 28.21,
           "makespan_full_delivery_max_s": 40.387,
           "makespan_full_delivery_n": 5,
+          "overall_delivery_mean_s": 33.439,
+          "overall_delivery_values": [
+            {
+              "repeat": 1,
+              "wall_s": 33.27,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 2,
+              "wall_s": 40.387,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 3,
+              "wall_s": 31.912,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 4,
+              "wall_s": 33.417,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 5,
+              "wall_s": 28.21,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            }
+          ],
+          "overall_delivery_note": "wall-clock per project run; all k=5 runs included; timed-out runs are observed at cap (right-censored)",
           "wall_all_median_s": 33.27,
           "wall_all_min_s": 28.21,
           "wall_all_max_s": 40.387,
@@ -464,6 +543,45 @@
           "makespan_full_delivery_min_s": 28.212,
           "makespan_full_delivery_max_s": 72.644,
           "makespan_full_delivery_n": 5,
+          "overall_delivery_mean_s": 46.33,
+          "overall_delivery_values": [
+            {
+              "repeat": 1,
+              "wall_s": 72.644,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 2,
+              "wall_s": 28.212,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 3,
+              "wall_s": 54.429,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 4,
+              "wall_s": 40.449,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 5,
+              "wall_s": 35.914,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            }
+          ],
+          "overall_delivery_note": "wall-clock per project run; all k=5 runs included; timed-out runs are observed at cap (right-censored)",
           "wall_all_median_s": 40.449,
           "wall_all_min_s": 28.212,
           "wall_all_max_s": 72.644,
@@ -635,6 +753,45 @@
           "makespan_full_delivery_min_s": 140.682,
           "makespan_full_delivery_max_s": 180.047,
           "makespan_full_delivery_n": 5,
+          "overall_delivery_mean_s": 172.173,
+          "overall_delivery_values": [
+            {
+              "repeat": 1,
+              "wall_s": 180.047,
+              "timed_out": true,
+              "complete": false,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 2,
+              "wall_s": 180.043,
+              "timed_out": true,
+              "complete": false,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 3,
+              "wall_s": 180.046,
+              "timed_out": true,
+              "complete": false,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 4,
+              "wall_s": 140.682,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 5,
+              "wall_s": 180.046,
+              "timed_out": true,
+              "complete": false,
+              "completeness": 1.0
+            }
+          ],
+          "overall_delivery_note": "wall-clock per project run; all k=5 runs included; timed-out runs are observed at cap (right-censored)",
           "wall_all_median_s": 180.046,
           "wall_all_min_s": 140.682,
           "wall_all_max_s": 180.047,
@@ -860,6 +1017,45 @@
           "makespan_full_delivery_min_s": 164.061,
           "makespan_full_delivery_max_s": 180.048,
           "makespan_full_delivery_n": 5,
+          "overall_delivery_mean_s": 175.539,
+          "overall_delivery_values": [
+            {
+              "repeat": 1,
+              "wall_s": 175.244,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 2,
+              "wall_s": 164.061,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 3,
+              "wall_s": 180.048,
+              "timed_out": true,
+              "complete": false,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 4,
+              "wall_s": 180.046,
+              "timed_out": true,
+              "complete": false,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 5,
+              "wall_s": 178.298,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            }
+          ],
+          "overall_delivery_note": "wall-clock per project run; all k=5 runs included; timed-out runs are observed at cap (right-censored)",
           "wall_all_median_s": 178.298,
           "wall_all_min_s": 164.061,
           "wall_all_max_s": 180.048,
@@ -1062,6 +1258,45 @@
           "makespan_full_delivery_min_s": 82.559,
           "makespan_full_delivery_max_s": 103.795,
           "makespan_full_delivery_n": 4,
+          "overall_delivery_mean_s": 88.838,
+          "overall_delivery_values": [
+            {
+              "repeat": 1,
+              "wall_s": 95.419,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 2,
+              "wall_s": 101.623,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 3,
+              "wall_s": 82.559,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 4,
+              "wall_s": 60.794,
+              "timed_out": false,
+              "complete": false,
+              "completeness": 0.875
+            },
+            {
+              "repeat": 5,
+              "wall_s": 103.795,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            }
+          ],
+          "overall_delivery_note": "wall-clock per project run; all k=5 runs included; timed-out runs are observed at cap (right-censored)",
           "wall_all_median_s": 95.419,
           "wall_all_min_s": 60.794,
           "wall_all_max_s": 103.795,
@@ -1261,6 +1496,45 @@
           "makespan_full_delivery_min_s": 55.662,
           "makespan_full_delivery_max_s": 78.346,
           "makespan_full_delivery_n": 5,
+          "overall_delivery_mean_s": 66.009,
+          "overall_delivery_values": [
+            {
+              "repeat": 1,
+              "wall_s": 64.373,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 2,
+              "wall_s": 55.662,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 3,
+              "wall_s": 66.055,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 4,
+              "wall_s": 78.346,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 5,
+              "wall_s": 65.608,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            }
+          ],
+          "overall_delivery_note": "wall-clock per project run; all k=5 runs included; timed-out runs are observed at cap (right-censored)",
           "wall_all_median_s": 65.608,
           "wall_all_min_s": 55.662,
           "wall_all_max_s": 78.346,
@@ -1540,6 +1814,45 @@
           "makespan_full_delivery_min_s": 141.491,
           "makespan_full_delivery_max_s": 282.13,
           "makespan_full_delivery_n": 5,
+          "overall_delivery_mean_s": 227.585,
+          "overall_delivery_values": [
+            {
+              "repeat": 1,
+              "wall_s": 275.751,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 2,
+              "wall_s": 184.812,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 3,
+              "wall_s": 282.13,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 4,
+              "wall_s": 141.491,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 5,
+              "wall_s": 253.741,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            }
+          ],
+          "overall_delivery_note": "wall-clock per project run; all k=5 runs included; timed-out runs are observed at cap (right-censored)",
           "wall_all_median_s": 253.741,
           "wall_all_min_s": 141.491,
           "wall_all_max_s": 282.13,
@@ -1715,6 +2028,45 @@
           "makespan_full_delivery_min_s": 129.372,
           "makespan_full_delivery_max_s": 232.898,
           "makespan_full_delivery_n": 5,
+          "overall_delivery_mean_s": 164.976,
+          "overall_delivery_values": [
+            {
+              "repeat": 1,
+              "wall_s": 157.413,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 2,
+              "wall_s": 129.372,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 3,
+              "wall_s": 171.214,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 4,
+              "wall_s": 232.898,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 5,
+              "wall_s": 133.981,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            }
+          ],
+          "overall_delivery_note": "wall-clock per project run; all k=5 runs included; timed-out runs are observed at cap (right-censored)",
           "wall_all_median_s": 157.413,
           "wall_all_min_s": 129.372,
           "wall_all_max_s": 232.898,
@@ -1890,6 +2242,45 @@
           "makespan_full_delivery_min_s": 259.974,
           "makespan_full_delivery_max_s": 432.61,
           "makespan_full_delivery_n": 5,
+          "overall_delivery_mean_s": 341.066,
+          "overall_delivery_values": [
+            {
+              "repeat": 1,
+              "wall_s": 386.866,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 2,
+              "wall_s": 259.974,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 3,
+              "wall_s": 292.837,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 4,
+              "wall_s": 333.043,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 5,
+              "wall_s": 432.61,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            }
+          ],
+          "overall_delivery_note": "wall-clock per project run; all k=5 runs included; timed-out runs are observed at cap (right-censored)",
           "wall_all_median_s": 333.043,
           "wall_all_min_s": 259.974,
           "wall_all_max_s": 432.61,
@@ -2061,6 +2452,45 @@
           "makespan_full_delivery_min_s": 489.349,
           "makespan_full_delivery_max_s": 600.08,
           "makespan_full_delivery_n": 5,
+          "overall_delivery_mean_s": 577.932,
+          "overall_delivery_values": [
+            {
+              "repeat": 1,
+              "wall_s": 600.079,
+              "timed_out": true,
+              "complete": false,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 2,
+              "wall_s": 600.076,
+              "timed_out": true,
+              "complete": false,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 3,
+              "wall_s": 489.349,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 4,
+              "wall_s": 600.08,
+              "timed_out": true,
+              "complete": false,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 5,
+              "wall_s": 600.076,
+              "timed_out": true,
+              "complete": false,
+              "completeness": 1.0
+            }
+          ],
+          "overall_delivery_note": "wall-clock per project run; all k=5 runs included; timed-out runs are observed at cap (right-censored)",
           "wall_all_median_s": 600.076,
           "wall_all_min_s": 489.349,
           "wall_all_max_s": 600.08,
@@ -2287,6 +2717,45 @@
           "makespan_full_delivery_min_s": 370.293,
           "makespan_full_delivery_max_s": 397.455,
           "makespan_full_delivery_n": 4,
+          "overall_delivery_mean_s": 389.383,
+          "overall_delivery_values": [
+            {
+              "repeat": 1,
+              "wall_s": 396.722,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 2,
+              "wall_s": 386.442,
+              "timed_out": false,
+              "complete": false,
+              "completeness": 0.9583
+            },
+            {
+              "repeat": 3,
+              "wall_s": 396.001,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 4,
+              "wall_s": 370.293,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 5,
+              "wall_s": 397.455,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            }
+          ],
+          "overall_delivery_note": "wall-clock per project run; all k=5 runs included; timed-out runs are observed at cap (right-censored)",
           "wall_all_median_s": 396.001,
           "wall_all_min_s": 370.293,
           "wall_all_max_s": 397.455,
@@ -2486,6 +2955,45 @@
           "makespan_full_delivery_min_s": 213.433,
           "makespan_full_delivery_max_s": 407.664,
           "makespan_full_delivery_n": 5,
+          "overall_delivery_mean_s": 334.237,
+          "overall_delivery_values": [
+            {
+              "repeat": 1,
+              "wall_s": 343.083,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 2,
+              "wall_s": 213.433,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 3,
+              "wall_s": 319.556,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 4,
+              "wall_s": 387.45,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 5,
+              "wall_s": 407.664,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            }
+          ],
+          "overall_delivery_note": "wall-clock per project run; all k=5 runs included; timed-out runs are observed at cap (right-censored)",
           "wall_all_median_s": 343.083,
           "wall_all_min_s": 213.433,
           "wall_all_max_s": 407.664,
@@ -2661,6 +3169,45 @@
           "makespan_full_delivery_min_s": 172.136,
           "makespan_full_delivery_max_s": 513.437,
           "makespan_full_delivery_n": 5,
+          "overall_delivery_mean_s": 328.718,
+          "overall_delivery_values": [
+            {
+              "repeat": 1,
+              "wall_s": 513.437,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 2,
+              "wall_s": 323.078,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 3,
+              "wall_s": 322.591,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 4,
+              "wall_s": 172.136,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            },
+            {
+              "repeat": 5,
+              "wall_s": 312.348,
+              "timed_out": false,
+              "complete": true,
+              "completeness": 1.0
+            }
+          ],
+          "overall_delivery_note": "wall-clock per project run; all k=5 runs included; timed-out runs are observed at cap (right-censored)",
           "wall_all_median_s": 322.591,
           "wall_all_min_s": 172.136,
           "wall_all_max_s": 513.437,

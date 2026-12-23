@@ -17,23 +17,23 @@ asof: 2026-12-23
 
 ## 正式口径：项目级整档交付
 
-交付单元是**整个档位项目**：每（harness×档位×repeat）一个完整项目环境，全题一次性交付，不按单题拆容器/沙箱/cgroup/逐题 timeout，仅设档位级 cap，超时杀进程组；每 repeat 7 臂并行（非 28 逐题 worker）。`completeness=tasks_passed/tasks_planned`（独立 verifier 交付后校验快照，0 异常）；`complete`=全 pass 且未超时、无 run_error；makespan 仅在 complete 交付间比较，cap 时刻≠完成耗时。旧逐题协议仅历史、不混算。
+交付单元是**整个档位项目**：每（harness×档位×repeat）一个完整项目环境，全题一次性交付，不按单题拆容器/沙箱/cgroup/逐题 timeout，仅设档位级 cap，超时杀进程组；每 repeat 7 臂并行（非 28 逐题 worker）。`completeness=tasks_passed/tasks_planned`（独立 verifier 交付后校验快照，0 异常）；`complete`=全 pass、完整性通过、rc=0、未超时；主指标为**整体交付耗时**（每次项目交付 wall-clock，k=5 全部 run 纳入，超时/未退出按 cap 右删失并标 *），与完整性并列展示；complete-only makespan 仅辅助，cap 时刻≠实际完成耗时。旧逐题协议仅历史、不混算。
 
 ## 3m / 10m 项目级正式结果（k=5×7 臂，2026-12-23）
 
-数据 `/hf3fs-jd/data/tmp/aihub-project-20261223/{3m,10m}/r1-r5`（runner `run_project.py`，analysis `ops/aihub-project/analyze_project.py`）：各 35 次整档交付，同模型/初始包/cap，0 verify 异常、0 run_error，通过题 Q5.0；makespan 为**仅完整交付**中位数(最小-最大,秒)。
+数据 `/hf3fs-jd/data/tmp/aihub-project-20261223/{3m,10m}/r1-r5`（runner `run_project.py`，analysis `ops/aihub-project/analyze_project.py`）：各 35 次整档交付，同模型/初始包/cap，0 verify 异常、0 run_error；整体交付耗时为**全部 5 次**均值(s)，`*` 表示含 cap 右删失超时。
 
-| 臂 | 3m 完整/5 | 3m completeness | 3m makespan | 10m 完整/5 | 10m completeness | 10m makespan |
-| --- | ---: | --- | --- | ---: | --- | --- |
-| opencode | 5/5 | 1.0000 | 33.270(28.210-40.387) | 5/5 | 1.0000 | 157.413(129.372-232.898) |
-| pi | 4/5 | 0.9750(0.875-1.0) | 44.269(36.224-71.528) | 5/5 | 1.0000 | 253.741(141.491-282.130) |
-| openworker | 5/5 | 1.0000 | 65.608(55.662-78.346) | 5/5 | 1.0000 | 322.591(172.136-513.437) |
-| claude-code | 5/5 | 1.0000 | 40.449(28.212-72.644) | 5/5 | 1.0000 | 333.043(259.974-432.610) |
-| antigravity | 4/5 | 0.9750(0.875-1.0) | 98.521(82.559-103.795) | 5/5 | 1.0000 | 343.083(213.433-407.664) |
-| codex | 3/5 | 1.0000 | 175.244(164.061-178.298) | 4/5 | 0.9917(0.9583-1.0) | 396.361(370.293-397.455) |
-| dsh | 1/5 | 1.0000 | 140.682(仅 r4) | 1/5 | 1.0000 | 489.349(仅 r3) |
+| 臂 | 3m 整体交付耗时均值(s) | 3m 完整/5 | 10m 整体交付耗时均值(s) | 10m 完整/5 |
+| --- | ---: | ---: | ---: | ---: |
+| opencode | 33.44 | 5/5 | 164.98 | 5/5 |
+| pi | 52.10 | 4/5 | 227.59 | 5/5 |
+| openworker | 66.01 | 5/5 | 328.72 | 5/5 |
+| antigravity | 88.84 | 4/5 | 334.24 | 5/5 |
+| claude-code | 46.33 | 5/5 | 341.07 | 5/5 |
+| codex | 175.54* | 3/5 | 389.38 | 4/5 |
+| dsh | 172.17* | 1/5 | 577.93* | 1/5 |
 
-**超时** dsh 3m/10m 各 4、codex 3m 2；超时 run 快照 completeness 均 1.0，记不完整且 cap 时刻不作完成耗时。**失败** 3m log-summary r1 pi/r4 antigravity 7/8（hidden 规范歧义）、10m codex r2 bugfix-03 23/24。**重跑** antigravity 10m r2 首次 rc=-7 已整次重跑替换（rc=0, 213.433s）。**结论** 3m opencode/claude-code/openworker 5/5、pi/antigravity 4/5、codex 3/5、dsh 1/5；10m 五臂 5/5，中位 opencode 157.413s<pi 253.741s<openworker 322.591s<claude-code 333.043s<antigravity 343.083s（k=5 样本，不作 SOTA）；未完整臂不与 5/5 比速度。
+**超时** dsh 3m/10m 各 4、codex 3m 2；超时 run 的 cap 时刻为右删失，不冒充实际完成时间。**失败** 3m log-summary r1 pi/r4 antigravity 7/8（hidden 规范歧义）、10m codex r2 bugfix-03 23/24。**重跑** antigravity 10m r2 首次 rc=-7 已整次重跑替换（rc=0, 213.433s）。**结论** 按整体交付耗时均值：3m opencode 33.44s、10m opencode 164.98s 最低且两档 5/5；`claude-code`/`openworker` 两档 5/5；`pi` 3m 4/5、10m 5/5；`dsh` 超时多（均值含 cap）。完整性与整体耗时并列看，不宣称不完整交付更快。
 
 ## 30m 五题库：历史/旧协议，待项目级重跑
 

@@ -176,6 +176,12 @@
         "date": "2026-12-23",
         "reason": "修正审计项：明确同机进程级隔离与无硬配额限制；30m 标为项目级重跑待做；完善项目级完整性与部署限制披露",
         "commit": "78abf6a49716603464da2f568d97c7646c542a0d"
+      },
+      {
+        "version": "v13",
+        "date": "2026-12-23",
+        "reason": "主指标改为整体交付耗时（k=5 全部 run、超时 cap 右删失标*），与完整性并列；complete-only makespan 仅辅助",
+        "commit": "bd78b99021e899ab36fce923961cd2f23a2b679e"
       }
     ],
     "aihub/results/index.html": [
@@ -304,6 +310,12 @@
         "date": "2026-12-23",
         "reason": "修正审计项：antigravity 10m r2 重跑替换后更新范围(213.433–407.664s)；披露隔离限制、3m/10m 重叠与 log-summary 规范歧义；修正证据路径/措辞",
         "commit": "78abf6a49716603464da2f568d97c7646c542a0d"
+      },
+      {
+        "version": "v22",
+        "date": "2026-12-23",
+        "reason": "3m/10m 结果表改为整体交付耗时均值+完整/5+completeness+超时；更新结论（opencode 两档整体耗时均值最低且 5/5）",
+        "commit": "bd78b99021e899ab36fce923961cd2f23a2b679e"
       }
     ],
     "aihub/roadmap/index.html": [
@@ -826,6 +838,12 @@
         "date": "2026-12-23",
         "reason": "修正审计项：更新 antigravity 10m r2 重跑结果；披露执行环境限制与 3m log-summary 规范歧义；30m 历史定位一致",
         "commit": "78abf6a49716603464da2f568d97c7646c542a0d"
+      },
+      {
+        "version": "v16",
+        "date": "2026-12-23",
+        "reason": "Benchmark 结果表改为整体交付耗时均值与完整/5；说明超时右删失与完整/耗时并列",
+        "commit": "bd78b99021e899ab36fce923961cd2f23a2b679e"
       }
     ],
     "aihub/architecture/benchmarks/index.html": [
@@ -2334,6 +2352,12 @@
         "date": "2026-12-23",
         "reason": "更新项目级证据目录说明为最终版本（含审计/修复/重跑说明）",
         "commit": "78abf6a49716603464da2f568d97c7646c542a0d"
+      },
+      {
+        "version": "v13",
+        "date": "2026-12-23",
+        "reason": "项目级证据说明补充整体交付耗时/完整性口径",
+        "commit": "bd78b99021e899ab36fce923961cd2f23a2b679e"
       }
     ],
     "aihub/competitive/skill-tests/index.html": [
