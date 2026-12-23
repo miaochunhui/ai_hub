@@ -163,7 +163,7 @@
         "version": "v10",
         "date": "2026-12-23",
         "reason": "新增第五档 full：full-tests Top 30 外部题库（101,318），按 benchmark 分桶固定版本/官方协议，不参与自建 3m–100m SOTA 排名",
-        "commit": "19c0b5a8598f45c6aa1ccfafd6289267beb20e62"
+        "commit": "95972d3d803e8f75ed9a85833c79ec808ecb74e5"
       }
     ],
     "aihub/results/index.html": [
@@ -789,7 +789,7 @@
         "version": "v13",
         "date": "2026-12-23",
         "reason": "分级表增加 full 外部全量档并说明与自建四档不混算",
-        "commit": "19c0b5a8598f45c6aa1ccfafd6289267beb20e62"
+        "commit": "95972d3d803e8f75ed9a85833c79ec808ecb74e5"
       }
     ],
     "aihub/architecture/benchmarks/index.html": [
@@ -2223,7 +2223,7 @@
         "version": "v6",
         "date": "2026-12-23",
         "reason": "展示 Top 10 合计 29,589、Top 11–30 71,729、Top 30 合计 101,318；题库从 Top 10 扩展为 Top 30，明确单位/版本/未镜像边界",
-        "commit": "19c0b5a8598f45c6aa1ccfafd6289267beb20e62"
+        "commit": "95972d3d803e8f75ed9a85833c79ec808ecb74e5"
       }
     ],
     "aihub/data-sharing/index.html": [
